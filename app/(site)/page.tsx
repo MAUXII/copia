@@ -2,8 +2,7 @@ import { CommandLine } from "@/components/site/copy-button"
 import Link from "next/link"
 import { ComponentCard } from "@/components/site/component-card"
 import { KeysHero } from "@/components/site/keys-hero"
-import { GlyphRipple } from "@/components/site/glyph-ripple"
-import { Smoke } from "@/components/site/smoke"
+import { HeroGlyphBackground } from "@/components/site/hero-glyph-background"
 import { getComponents } from "@/lib/registry"
 import type { Meta } from "@/lib/schema"
 import { NAMESPACE } from "@/lib/site"
@@ -38,11 +37,7 @@ export default function Home() {
     <>
       {/* The hero follows the theme: white in light, near black in dark. */}
       <section className="relative isolate flex min-h-[640px] items-center justify-center overflow-hidden bg-white px-4 pt-24 pb-20 text-neutral-900 sm:min-h-[760px] dark:bg-[#0a0a0b] dark:text-neutral-50">
-        {/* A faint Ember smoke rising from the bottom edge, under the glyphs. */}
-        <Smoke className="absolute inset-0 -z-10 size-full opacity-[0.12] [mask-image:linear-gradient(to_top,black,transparent_75%)]" />
-        {/* Click anywhere: the glyph grid answers with a wave (like the Claude desktop background). */}
-        <GlyphRipple className="absolute inset-0 -z-10 size-full" />
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_35%,#fff_85%)] dark:bg-[radial-gradient(ellipse_at_center,transparent_35%,#0a0a0b_85%)]" />
+        <HeroGlyphBackground />
         <div className="flex w-full flex-col items-center gap-6 text-center">
           <KeysHero />
           <p className="max-w-sm text-[15px] leading-relaxed text-neutral-500 dark:text-neutral-400">
