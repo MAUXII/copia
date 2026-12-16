@@ -23,7 +23,7 @@ If your CLI answers `Unknown registry @copia`, install from the URL instead
 (or see [docs/installation.md](docs/installation.md) to add the namespace):
 
 ```bash
-npx shadcn@latest add https://copiaui.dev/r/dynamic-island.json
+npx shadcn@latest add https://www.copiaui.dev/r/dynamic-island.json
 ```
 
 Or open any component on the site, copy the code, or copy the ready-made

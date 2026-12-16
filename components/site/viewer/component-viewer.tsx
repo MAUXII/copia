@@ -2,8 +2,8 @@
 
 import Link from "next/link"
 import { Code2, Expand, Home, Info, Moon, RotateCcw, Shrink, SlidersHorizontal, Sun } from "lucide-react"
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react"
-import { demos } from "@/lib/demos"
+import { Suspense, useEffect, useMemo, useRef, useState } from "react"
+import { DemoBoundary, lazyDemo } from "../demo-boundary"
 import { defaultValues, type ControlValues } from "@/lib/jsx"
 import type { Control } from "@/lib/schema"
 import { Customizer } from "./customizer"
@@ -59,7 +59,7 @@ function DockButton({ label, onClick, active, children }: { label: string; onCli
 /** Full-screen component page: the demo fills the viewport, specs slide in from the left. */
 export function ComponentViewer({ name, installTarget, slug, componentName, controls, info, section = { label: "Copies", href: "/components/copies" } }: Props) {
   // The demo renders on the client so customizer values can flow into it as props.
-  const Demo = useMemo(() => lazy(demos[slug]), [slug])
+  const Demo = useMemo(() => lazyDemo(slug), [slug])
   const [values, setValues] = useState<ControlValues>(() => defaultValues(controls))
   const [customize, setCustomize] = useState(false)
   // Docs column open by default on desktop; closed on small screens.
@@ -176,9 +176,9 @@ export function ComponentViewer({ name, installTarget, slug, componentName, cont
             className={cn("h-full overflow-x-hidden overflow-y-auto transition-colors", light ? "bg-[#f2f2f0] text-neutral-900" : "bg-[#0b0b0c]")}
           >
             <div key={run} className={cn("flex min-h-full w-full flex-col bg-background text-foreground", light ? "light" : "dark")}>
-              <Suspense fallback={<div className="flex-1" />}>
-                <Demo {...values} />
-              </Suspense>
+              <DemoBoundary>
+                <Suspense fallback={<div className="flex-1" />}>{Demo && <Demo {...values} />}</Suspense>
+              </DemoBoundary>
             </div>
           </div>
 
