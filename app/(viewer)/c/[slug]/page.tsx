@@ -25,7 +25,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const meta = getComponent((await params).slug)
   if (!meta) return {}
-  return { title: meta.name, description: meta.description, openGraph: { images: [`/previews/${meta.slug}.webp`] } }
+  const image = { url: `/previews/${meta.slug}.webp`, width: 1280, height: 800, alt: meta.name }
+  return {
+    title: meta.name,
+    description: meta.description,
+    alternates: { canonical: `/c/${meta.slug}` },
+    openGraph: { type: "website", siteName: "Copia", url: `/c/${meta.slug}`, title: meta.name, description: meta.description, images: [image] },
+    twitter: { card: "summary_large_image", title: meta.name, description: meta.description, images: [image] },
+  }
 }
 
 const INTERACTIONS = ["hover", "cursor", "scroll", "click", "drag", "keyboard", "spring", "morph", "loop"]

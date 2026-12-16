@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Copia — free, open-source UI components", template: "%s · Copia" },
   description: "Free, open-source recreations of the best UI components on the web. Copy, paste or install with the shadcn CLI.",
+  openGraph: { type: "website", siteName: "Copia" },
+  twitter: { card: "summary_large_image" },
 }
 
 /** Applies the saved theme before paint so light mode does not flash dark. */

@@ -6,7 +6,7 @@ body:
     id: component
     attributes:
       label: Component
-      placeholder: https://copia-ui.vercel.app/c/<slug>
+      placeholder: https://copiaui.dev/c/<slug>
     validations:
       required: true
   - type: dropdown
