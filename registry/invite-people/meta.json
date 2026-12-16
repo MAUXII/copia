@@ -1,0 +1,80 @@
+{
+  "slug": "invite-people",
+  "name": "Invite People",
+  "description": "A share card where each person you invite pops into a row of stacked avatars while the count rolls up. Copia added email validation with a shake and error hint, duplicate detection, async onInvite, names on hover and a +N bubble past maxAvatars.",
+  "category": "cards",
+  "tags": [
+    "invite",
+    "share",
+    "avatars",
+    "input",
+    "team",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/invite-people",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "people",
+      "type": "{ email, name? }[]",
+      "default": "[]",
+      "description": "People already on the project."
+    },
+    {
+      "name": "onInvite",
+      "type": "(email) => boolean | void | Promise",
+      "default": "-",
+      "description": "Called with a valid email; false refuses it."
+    },
+    {
+      "name": "maxAvatars",
+      "type": "number",
+      "default": "6",
+      "description": "Avatars shown before the rest fold into +N."
+    },
+    {
+      "name": "title / placeholder / buttonLabel",
+      "type": "string",
+      "default": "\"Share project\" / \"name@company.com\" / \"Invite\"",
+      "description": "Copy."
+    },
+    {
+      "name": "palette",
+      "type": "[light, main, deep][]",
+      "default": "8 gradients",
+      "description": "Avatar fills, picked per email."
+    },
+    {
+      "name": "errorColor",
+      "type": "string",
+      "default": "\"#ff5a5f\"",
+      "description": "Error hint and field outline."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "errorColor",
+      "type": "color",
+      "default": "#ff5a5f"
+    },
+    {
+      "prop": "maxAvatars",
+      "type": "number",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 6
+    }
+  ],
+  "createdAt": "2026-12-16"
+}

@@ -1,0 +1,90 @@
+{
+  "slug": "command-button",
+  "name": "Command Button",
+  "description": "A search button that carries its own shortcut: press it (or click) and the key caps light up as the pill springs open into a search field. Copia added light/dark theming, a controlled open state and a spinner while an async onSearch runs.",
+  "category": "buttons",
+  "tags": [
+    "search",
+    "shortcut",
+    "kbd",
+    "command",
+    "morph",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/command-button",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "shortcut",
+      "type": "string",
+      "default": "\"mod+k\"",
+      "description": "`+`-joined keys: mod (⌘ on Mac, Ctrl elsewhere), ctrl, alt, shift and one key."
+    },
+    {
+      "name": "onSearch",
+      "type": "(query) => void | Promise",
+      "default": "-",
+      "description": "Called on Enter. Return a promise to show a spinner until it settles."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "\"Search tools...\"",
+      "description": "Placeholder of the open field."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "default": "300",
+      "description": "Width of the open field, in px."
+    },
+    {
+      "name": "bounce",
+      "type": "number",
+      "default": "30",
+      "description": "How springy the open is, 0 to 100."
+    },
+    {
+      "name": "open / onOpenChange",
+      "type": "boolean / (open) => void",
+      "default": "-",
+      "description": "Controlled or uncontrolled."
+    },
+    {
+      "name": "autoClose",
+      "type": "number",
+      "default": "-",
+      "description": "Fold back after this many ms with nothing typed."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "bounce",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "prop": "width",
+      "type": "number",
+      "min": 200,
+      "max": 420,
+      "step": 10,
+      "default": 300
+    }
+  ],
+  "createdAt": "2026-12-16"
+}

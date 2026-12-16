@@ -1,0 +1,92 @@
+{
+  "slug": "otp-input",
+  "name": "OTP Input",
+  "description": "One-time code boxes where each digit drops in with a bounce and a full code pulls the boxes together into one pill that fills green and says Verified. Copia added a wrong-code state (shake, red fill, clear), async onComplete, any length, paste and SMS autofill through one real input.",
+  "category": "text",
+  "tags": [
+    "otp",
+    "code",
+    "input",
+    "verify",
+    "morph",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/otp-code",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "length",
+      "type": "number",
+      "default": "6",
+      "description": "Number of digits."
+    },
+    {
+      "name": "value / onChange",
+      "type": "string / (value) => void",
+      "default": "-",
+      "description": "Controlled or uncontrolled."
+    },
+    {
+      "name": "onComplete",
+      "type": "(code) => boolean | void | Promise",
+      "default": "-",
+      "description": "Called when every box is filled; false rejects the code (shake, red, clear)."
+    },
+    {
+      "name": "resetAfter",
+      "type": "number",
+      "default": "-",
+      "description": "Clear this many ms after a code is verified."
+    },
+    {
+      "name": "verifiedLabel / errorLabel",
+      "type": "string",
+      "default": "\"Verified\" / \"Wrong code\"",
+      "description": "Text on the merged pill."
+    },
+    {
+      "name": "successColor / successTextColor",
+      "type": "string",
+      "default": "\"#34d17a\" / \"#04140a\"",
+      "description": "Fill and text when verified."
+    },
+    {
+      "name": "errorColor / errorTextColor",
+      "type": "string",
+      "default": "\"#ff5a5f\" / \"#ffffff\"",
+      "description": "Fill and text when rejected."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "successColor",
+      "type": "color",
+      "default": "#34d17a"
+    },
+    {
+      "prop": "errorColor",
+      "type": "color",
+      "default": "#ff5a5f"
+    },
+    {
+      "prop": "length",
+      "type": "number",
+      "min": 4,
+      "max": 8,
+      "step": 1,
+      "default": 6
+    }
+  ],
+  "createdAt": "2026-12-16"
+}
