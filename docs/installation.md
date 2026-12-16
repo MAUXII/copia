@@ -9,10 +9,22 @@ CSS variables. Your project needs shadcn set up (`npx shadcn@latest init`).
 npx shadcn@latest add @copia/<slug>
 ```
 
-If the `@copia` namespace is not available in your CLI yet, use the URL:
+The CLI finds `@copia` through the shadcn registry directory. If it answers
+`Unknown registry @copia` (the namespace is not in the directory yet, or your
+CLI is older), add the namespace to your `components.json` once:
+
+```json
+{
+  "registries": {
+    "@copia": "https://copiaui.dev/r/{name}.json"
+  }
+}
+```
+
+Or skip the namespace and install from the URL:
 
 ```bash
-npx shadcn@latest add https://copia-ui.vercel.app/r/<slug>.json
+npx shadcn@latest add https://copiaui.dev/r/<slug>.json
 ```
 
 The CLI copies one file into your components folder and installs its npm

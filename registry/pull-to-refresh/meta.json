@@ -1,0 +1,87 @@
+{
+  "slug": "pull-to-refresh",
+  "name": "Pull to Refresh",
+  "description": "Drag a feed down against rubber resistance while a drop stretches out of the handle (goo filter), snaps off past the threshold and becomes the spinner. Copia added trackpad and wheel pulls, keyboard refresh, a pull() handle for refresh buttons, async onRefresh, state callbacks and a haptic tick.",
+  "category": "cards",
+  "tags": [
+    "pull to refresh",
+    "goo",
+    "drag",
+    "rubber band",
+    "spinner",
+    "mobile"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/pull-refresh",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "onRefresh",
+      "type": "() => Promise | void",
+      "default": "-",
+      "description": "Runs on release past the threshold; the spinner stays until it settles."
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "default": "88",
+      "description": "Pixels of pull (after resistance) that trigger a refresh."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "text colour",
+      "description": "Handle, drop and spinner disc."
+    },
+    {
+      "name": "spinnerColor",
+      "type": "string",
+      "default": "background colour",
+      "description": "Spinner arc."
+    },
+    {
+      "name": "wheel",
+      "type": "boolean",
+      "default": "true",
+      "description": "Also pull with a trackpad or wheel scrolled up."
+    },
+    {
+      "name": "haptics",
+      "type": "boolean",
+      "default": "true",
+      "description": "Vibrate briefly when the pull arms."
+    },
+    {
+      "name": "onStateChange",
+      "type": "(state) => void",
+      "default": "-",
+      "description": "idle, pulling, armed or refreshing: drive your own label."
+    },
+    {
+      "name": "ref",
+      "type": "{ pull() }",
+      "default": "-",
+      "description": "Play a full pull from code, e.g. a refresh button."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "threshold",
+      "type": "number",
+      "min": 50,
+      "max": 140,
+      "step": 2,
+      "default": 88
+    }
+  ],
+  "createdAt": "2026-12-16"
+}

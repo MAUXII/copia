@@ -46,9 +46,9 @@ describe("isValidPrUrl", () => {
 
 describe("buildPrompt", () => {
   it("names the registry item and includes the demo source", () => {
-    const prompt = buildPrompt(meta, "https://copia.dev/r/magnetic-button.json", "<MagneticButton>Hover me</MagneticButton>")
+    const prompt = buildPrompt(meta, "https://copiaui.dev/r/magnetic-button.json", "<MagneticButton>Hover me</MagneticButton>")
     expect(prompt).toContain("@copia/magnetic-button")
-    expect(prompt).toContain("https://copia.dev/r/magnetic-button.json")
+    expect(prompt).toContain("https://copiaui.dev/r/magnetic-button.json")
     expect(prompt).toContain("<MagneticButton>Hover me</MagneticButton>")
   })
 })

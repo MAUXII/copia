@@ -24,6 +24,10 @@ invented it.
 | React Bits | `https://reactbits.dev/<category>/<slug>` | Text and background effects. |
 | Cult UI | `https://cult-ui.com/docs/components/<slug>` | Polished product-style components. |
 | Build UI | `https://buildui.com/recipes/<slug>` | Recipes with explanations. |
+| DesignBookmark Motion | `https://designbookmark.com/motion/<slug>`; free code at `/motion-src/code/db-<slug>.txt`, previews at `/motion-preview/db-<slug>.webm` | Small product interactions (inputs, cards, AI). Free pieces carry their code (some MIT React, some one-file HTML with the spring numbers as CSS tokens); Pro pieces show only the preview, so rebuild from the video. The slug in file names can differ from the page (`pull-refresh`). |
+| AffectUI | `https://affectui.com` | React components for AI products, one file each. |
+| Animista | `https://animista.net` | Ready CSS keyframe animations to tune and copy. |
+| Easings | `https://easings.net` | Every easing curve with its cubic-bezier. |
 
 ## Originals (where the trick was born)
 

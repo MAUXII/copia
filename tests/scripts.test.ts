@@ -57,4 +57,9 @@ describe("buildRegistryJson", () => {
       files: [{ path: "registry/ok-button/ok-button.tsx", type: "registry:component" }],
     })
   })
+  it("adds the types package for a dependency that ships none", () => {
+    const items = buildRegistryJson().items
+    expect(items.find((i) => i.dependencies.includes("three"))).toMatchObject({ devDependencies: ["@types/three"] })
+    expect(items.find((i) => !i.dependencies.includes("three"))).not.toHaveProperty("devDependencies")
+  })
 })

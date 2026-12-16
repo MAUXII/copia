@@ -1,0 +1,54 @@
+{
+  "slug": "expand-card",
+  "name": "Expand Card",
+  "description": "A list of rows where the one you pick rises to the top and opens into a detail card: the thumbnail grows into a cover, the title slides under it and the details fade in while the others fall away. Copia added image or gradient thumbnails, keyboard and Escape support, a controlled open item and heights measured from the content.",
+  "category": "cards",
+  "tags": [
+    "expand",
+    "card",
+    "list",
+    "morph",
+    "detail",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/expand-card",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "{ id, title, subtitle?, value?, image?, art?, description?, chips?, action? }[]",
+      "default": "-",
+      "description": "Rows; image is a URL, art any CSS background."
+    },
+    {
+      "name": "open / onOpenChange",
+      "type": "string | null / (id) => void",
+      "default": "-",
+      "description": "Controlled or uncontrolled open row."
+    },
+    {
+      "name": "placeholderColor",
+      "type": "string",
+      "default": "\"#8b8b8b\"",
+      "description": "Thumbnail colour when a row has neither image nor art."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "placeholderColor",
+      "type": "color",
+      "default": "#8b8b8b"
+    }
+  ],
+  "createdAt": "2026-12-16"
+}

@@ -1,6 +1,14 @@
 import { getComponents } from "../registry"
 import { SITE_URL } from "../site"
 
+/** Packages that ship no types of their own: installing them alone breaks a strict TypeScript project. */
+const TYPES_PACKAGES: Record<string, string> = { three: "@types/three" }
+
+function devDependenciesFor(dependencies: string[]) {
+  const dev = dependencies.flatMap((dep) => (TYPES_PACKAGES[dep] ? [TYPES_PACKAGES[dep]] : []))
+  return dev.length ? { devDependencies: dev } : {}
+}
+
 export type RegistryJson = ReturnType<typeof buildRegistryJson>
 
 export function buildRegistryJson(root = "registry") {
@@ -14,6 +22,7 @@ export function buildRegistryJson(root = "registry") {
       title: meta.name,
       description: meta.description,
       dependencies: meta.dependencies,
+      ...devDependenciesFor(meta.dependencies),
       files: [{ path: `registry/${meta.slug}/${meta.slug}.tsx`, type: "registry:component" as const }],
     })),
   }

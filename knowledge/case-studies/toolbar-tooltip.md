@@ -29,3 +29,16 @@ instant. Leaving the toolbar fades it out.
 - Works with keyboard focus (`onFocus`), `aria-keyshortcuts`, `role="tooltip"`.
 - `side` prop (top or bottom) and configurable `delay`.
 - Items are data (`label`, `icon`, `shortcut`, `onClick`).
+
+## Update: Morph tooltip (DesignBookmark)
+
+Studied [Morph tooltip](https://designbookmark.com/motion/morph-tooltip) from
+its preview video (a Pro piece, code not used): a design-tool toolbar (Move,
+Frame, Pen, Text, Comment) where the selected tool's icon stays bright, a hover
+pill highlights the button under the cursor, and a white tooltip with a nose
+glides between buttons, blurring as the label changes.
+
+Added from it:
+- `selectable` with `value` / `defaultValue` / `onValueChange` and `aria-pressed`.
+- One hover pill shared through `layoutId`, so it slides instead of each button lighting.
+- `tooltipVariant="light"`: a white bubble with a rotated-square nose.

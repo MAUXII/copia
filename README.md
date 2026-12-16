@@ -19,6 +19,13 @@ The website is the showcase of what the machine has copied so far.
 npx shadcn@latest add @copia/dynamic-island
 ```
 
+If your CLI answers `Unknown registry @copia`, install from the URL instead
+(or see [docs/installation.md](docs/installation.md) to add the namespace):
+
+```bash
+npx shadcn@latest add https://copiaui.dev/r/dynamic-island.json
+```
+
 Or open any component on the site, copy the code, or copy the ready-made
 prompt for your AI editor.
 
@@ -40,7 +47,7 @@ To only install the skills (the "brain") into your agent:
 npx skills add MAUXII/copia
 ```
 
-Prefer to request instead? Use the [requests page](https://copia-ui.vercel.app/requests)
+Prefer to request instead? Use the [requests page](https://copiaui.dev/requests)
 or [open an issue](https://github.com/MAUXII/copia/issues/new/choose).
 
 ## Develop
