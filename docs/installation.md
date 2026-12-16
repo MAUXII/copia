@@ -16,7 +16,7 @@ CLI is older), add the namespace to your `components.json` once:
 ```json
 {
   "registries": {
-    "@copia": "https://copiaui.dev/r/{name}.json"
+    "@copia": "https://www.copiaui.dev/r/{name}.json"
   }
 }
 ```
@@ -24,7 +24,7 @@ CLI is older), add the namespace to your `components.json` once:
 Or skip the namespace and install from the URL:
 
 ```bash
-npx shadcn@latest add https://copiaui.dev/r/<slug>.json
+npx shadcn@latest add https://www.copiaui.dev/r/<slug>.json
 ```
 
 The CLI copies one file into your components folder and installs its npm
