@@ -1,7 +1,7 @@
 {
   "slug": "toolbar-tooltip",
   "name": "Toolbar Tooltip",
-  "description": "Vercel-style floating toolbar where one shared tooltip glides between buttons, resizing to fit labels and keyboard shortcuts; works with focus and keyboard.",
+  "description": "Vercel-style floating toolbar where one shared tooltip glides between buttons, resizing to fit labels and keyboard shortcuts, and one hover pill slides under them; a light tooltip with a nose and a selectable tool-picker mode (from DesignBookmark's Morph tooltip); works with focus and keyboard.",
   "category": "navigation",
   "tags": [
     "vercel",
@@ -41,6 +41,24 @@
       "type": "\"top\" | \"bottom\"",
       "default": "\"top\"",
       "description": "Where the tooltip appears."
+    },
+    {
+      "name": "tooltipVariant",
+      "type": "\"dark\" | \"light\"",
+      "default": "\"dark\"",
+      "description": "Dark bubble, or a white one with a nose."
+    },
+    {
+      "name": "selectable",
+      "type": "boolean",
+      "default": "false",
+      "description": "Turn the buttons into a tool picker; the selected icon stays bright."
+    },
+    {
+      "name": "value / defaultValue / onValueChange",
+      "type": "string / string / (v) => void",
+      "default": "first item",
+      "description": "Selected tool, controlled or not (item value, or its label)."
     }
   ],
   "createdAt": "2026-10-18",
@@ -61,6 +79,22 @@
         "bottom"
       ],
       "default": "top"
+    },
+    {
+      "prop": "tooltipVariant",
+      "type": "select",
+      "options": [
+        "dark",
+        "light"
+      ],
+      "default": "dark"
+    }
+  ],
+  "credits": [
+    {
+      "author": "DesignBookmark (Morph tooltip)",
+      "url": "https://designbookmark.com/motion/morph-tooltip",
+      "handle": "designbookmark"
     }
   ]
 }
