@@ -42,3 +42,24 @@ Added from it:
 - `selectable` with `value` / `defaultValue` / `onValueChange` and `aria-pressed`.
 - One hover pill shared through `layoutId`, so it slides instead of each button lighting.
 - `tooltipVariant="light"`: a white bubble with a rotated-square nose.
+
+## Fix: no layout animation (2026-12-16)
+
+The hover pill used a shared `layoutId` and the tooltip resized with
+`layout`. Both measure the screen box, so inside a scaled parent (the demo
+had `scale-[1.6]`) they moved by the wrong distance and the pill drifted off
+the buttons. They now animate `x` and `width` measured with `offsetLeft` and
+`offsetWidth`, which are in the toolbar's own coordinates and stay right at
+any scale:
+
+- One hover pill for the toolbar. It appears in place on the first hover and
+  slides after that.
+- The tooltip width comes from hidden copies of every label, measured once.
+- The selected tool has its own pill that slides to the next pick; before,
+  only the icon colour changed and the selection was hard to see.
+- The toolbar uses theme colours (`bg-popover`, `ring-border`), so it turns
+  light in the light theme.
+- New `size="lg"` (40px buttons).
+- Focus moving between buttons no longer closes and reopens the tooltip.
+- In the demo the tool picker opens its tooltip below, so it no longer
+  covers the first toolbar.
