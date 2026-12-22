@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Bot, Copy, LayoutGrid, Sparkles } from "lucide-react"
 import { ComponentGrid } from "@/components/site/component-grid"
+import { newestSlugs } from "@/lib/filter"
 import { getComponents } from "@/lib/registry"
 
 export type Collection = "all" | "craft" | "copies" | "agents"
@@ -48,7 +49,7 @@ export function Library({ collection }: { collection: Collection }) {
             </Link>
           ))}
         </div>
-        {items.length ? <ComponentGrid items={items} /> : <p className="border-t border-border pt-10 text-sm text-muted-foreground">Nothing here yet.</p>}
+        {items.length ? <ComponentGrid items={items} fresh={newestSlugs(all)} /> : <p className="border-t border-border pt-10 text-sm text-muted-foreground">Nothing here yet.</p>}
     </div>
   )
 }

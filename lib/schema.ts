@@ -57,7 +57,8 @@ export const MetaSchema = z.object({
     }),
   ),
   controls: z.array(ControlSchema).optional(),
-  createdAt: z.iso.date(),
+  /** A day, or a UTC moment so pieces added on the same day still sort by age. */
+  createdAt: z.union([z.iso.date(), z.iso.datetime()]),
 })
 
 export type Meta = z.infer<typeof MetaSchema>

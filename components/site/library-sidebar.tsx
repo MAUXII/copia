@@ -3,6 +3,8 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { CollectionSwitch } from "@/components/site/collection-switch"
+import { NewBadge } from "@/components/site/new-badge"
+import { newestSlugs } from "@/lib/filter"
 import { CATEGORIES, type Meta } from "@/lib/schema"
 import { cn } from "@/lib/utils"
 
@@ -22,7 +24,7 @@ function SidebarLink({ href, active, isNew, children }: { href: string; active?:
       )}
     >
       <span className="truncate">{children}</span>
-      {isNew && <span className="rounded-full bg-[color-mix(in_oklab,var(--highlight)_14%,transparent)] px-1.5 py-px text-[10px] font-semibold tracking-wide text-highlight uppercase">New</span>}
+      {isNew && <NewBadge />}
     </Link>
   )
 }
@@ -45,8 +47,7 @@ export function LibrarySidebar({ all }: { all: Meta[] }) {
   const items = active === "all" ? all : all.filter((m) => m.collection === active)
   const counts = { all: all.length, craft: 0, copies: 0, agents: 0 }
   for (const m of all) counts[m.collection]++
-  // "New" marks the most recent day components were added.
-  const newest = all.reduce((latest, m) => (m.createdAt > latest ? m.createdAt : latest), "")
+  const newest = newestSlugs(all)
   return (
     <div className="hidden md:block">
       <div className="sticky top-14 h-[calc(100dvh-3.5rem)] w-60 overflow-y-auto py-6 pr-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -59,7 +60,7 @@ export function LibrarySidebar({ all }: { all: Meta[] }) {
               <div key={category} className="flex flex-col">
                 <SectionLabel count={list.length}>{CATEGORY_LABELS[category]}</SectionLabel>
                 {list.map((m) => (
-                  <SidebarLink key={m.slug} href={`/c/${m.slug}`} isNew={m.createdAt === newest}>
+                  <SidebarLink key={m.slug} href={`/c/${m.slug}`} isNew={newest.has(m.slug)}>
                     {m.name}
                   </SidebarLink>
                 ))}

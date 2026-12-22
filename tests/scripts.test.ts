@@ -23,13 +23,12 @@ describe("createComponent", () => {
     expect(meta.slug).toBe("my-thing")
     expect(readFileSync(path.join(dir, "my-thing.tsx"), "utf8")).toContain("export function MyThing")
   })
-  it("accepts a category and uses the local date", () => {
+  it("accepts a category and records when it was made", () => {
     createComponent("my-button", tmp, { category: "buttons" })
     const meta = JSON.parse(readFileSync(path.join(tmp, "my-button", "meta.json"), "utf8"))
     expect(meta.category).toBe("buttons")
-    const now = new Date()
-    const local = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`
-    expect(meta.createdAt).toBe(local)
+    expect(meta.createdAt).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/)
+    expect(Math.abs(Date.now() - Date.parse(meta.createdAt))).toBeLessThan(60_000)
   })
   it("rejects an unknown category", () => {
     expect(() => createComponent("my-thing", tmp, { category: "misc" })).toThrow(/category/)
