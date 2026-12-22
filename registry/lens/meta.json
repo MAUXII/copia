@@ -1,12 +1,13 @@
 {
   "slug": "lens",
   "name": "Lens",
-  "description": "A round magnifier that follows the pointer over any image or element. Copia added a ring round the glass, and arrow keys and touch to move it.",
+  "description": "A drop of glass that follows the pointer over any image or element, enlarging the middle and bending the edge like a real lens. Copia added the refraction, the colour fringe, and arrow keys and touch to move it.",
   "category": "effects",
   "tags": [
     "lens",
+    "glass",
     "magnifier",
-    "zoom",
+    "refraction",
     "image",
     "hover"
   ],
@@ -35,19 +36,37 @@
       "name": "children",
       "type": "ReactNode",
       "default": "required",
-      "description": "What the lens looks at. It is drawn twice, the second time enlarged."
+      "description": "What the lens looks at. It is drawn twice, the second time inside the glass."
     },
     {
       "name": "zoomFactor",
       "type": "number",
-      "default": "1.3",
-      "description": "How much the lens enlarges."
+      "default": "1.4",
+      "description": "How much the middle of the lens enlarges."
     },
     {
       "name": "lensSize",
       "type": "number",
       "default": "170",
       "description": "Diameter of the lens in px."
+    },
+    {
+      "name": "refraction",
+      "type": "number",
+      "default": "0.6",
+      "description": "How far the curved edge bends the picture, from 0 (flat glass) to 1."
+    },
+    {
+      "name": "dispersion",
+      "type": "number",
+      "default": "0.2",
+      "description": "How far the edge splits light into colours, from 0 to 1."
+    },
+    {
+      "name": "lightColor",
+      "type": "string",
+      "default": "\"#ffffff\"",
+      "description": "Colour of the light on the rim."
     },
     {
       "name": "defaultPosition",
@@ -68,27 +87,9 @@
       "description": "Where a static lens sits."
     },
     {
-      "name": "duration",
-      "type": "number",
-      "default": "0.1",
-      "description": "Seconds the lens takes to appear and to go."
-    },
-    {
-      "name": "ringWidth",
-      "type": "number",
-      "default": "0",
-      "description": "Thickness of the ring in px. 0 leaves it out."
-    },
-    {
-      "name": "ringColor",
-      "type": "string",
-      "default": "\"#ffffff\"",
-      "description": "Colour of the ring."
-    },
-    {
       "name": "ariaLabel",
       "type": "string",
-      "default": "\"Zoom Area\"",
+      "default": "\"Zoom area\"",
       "description": "What a screen reader calls the area."
     },
     {
@@ -103,39 +104,39 @@
       "prop": "zoomFactor",
       "type": "number",
       "min": 1,
-      "max": 4,
+      "max": 3,
       "step": 0.1,
-      "default": 2
+      "default": 1.4
     },
     {
       "prop": "lensSize",
       "type": "number",
-      "min": 80,
+      "min": 90,
       "max": 240,
       "step": 10,
-      "default": 150
+      "default": 170
     },
     {
-      "prop": "duration",
+      "prop": "refraction",
       "type": "number",
       "min": 0,
       "max": 1,
       "step": 0.05,
-      "default": 0.1
+      "default": 0.6
     },
     {
-      "prop": "ringWidth",
+      "prop": "dispersion",
       "type": "number",
       "min": 0,
-      "max": 8,
-      "step": 1,
-      "default": 3
+      "max": 1,
+      "step": 0.05,
+      "default": 0.2
     },
     {
-      "prop": "ringColor",
+      "prop": "lightColor",
       "type": "color",
       "default": "#ffffff"
     }
   ],
-  "createdAt": "2026-12-22"
+  "createdAt": "2026-12-22T11:12:54Z"
 }

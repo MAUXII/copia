@@ -5,11 +5,10 @@ import { Lens, type LensPosition, type LensProps } from "./lens"
 
 /** The lens tours the photo until you point at it, and stops touring for good once you press, type or scroll. */
 export default function Demo({
-  zoomFactor = 2,
-  lensSize = 150,
-  ringWidth = 3,
+  zoomFactor = 1.4,
+  lensSize = 170,
   ...props
-}: Pick<LensProps, "zoomFactor" | "lensSize" | "duration" | "ringWidth" | "ringColor">) {
+}: Pick<LensProps, "zoomFactor" | "lensSize" | "refraction" | "dispersion" | "lightColor">) {
   const root = useRef<HTMLDivElement>(null)
   const box = useRef<HTMLDivElement>(null)
   const [tour, setTour] = useState<LensPosition>()
@@ -48,7 +47,6 @@ export default function Demo({
           {...props}
           zoomFactor={zoomFactor}
           lensSize={lensSize}
-          ringWidth={ringWidth}
           defaultPosition={tour}
           ariaLabel="Photo of a camp, with a lens"
           className="rounded-[28px]"
