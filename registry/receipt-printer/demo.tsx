@@ -1,63 +1,50 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { ReceiptPrinter, type ReceiptPrinterHandle, type ReceiptPrinterProps } from "./receipt-printer"
+import { ReceiptPrinter, type ReceiptPrint, type ReceiptPrinterHandle, type ReceiptPrinterProps } from "./receipt-printer"
 
-const items = [
-  { name: "Flat white", quantity: 2, price: 4.5 },
-  { name: "Almond croissant", quantity: 1, price: 3.8 },
-  { name: "Oat milk", quantity: 2, price: 0.6 },
-  { name: "Banana bread", quantity: 1, price: 3.2 },
+const photo = (file: string) => `/demo/receipt-printer/${file}.webp`
+
+const prints: ReceiptPrint[] = [
+  { src: photo("fiery-profile"), alt: "A woman in profile, hair in the wind", title: "Golden hour", caption: "Roll 04, windy", date: "19:42", header: ["No. 01", "COPIA PHOTO"], focus: [0.5, 0] },
+  { src: photo("fuji"), alt: "Mount Fuji under blossom", title: "Mount Fuji", caption: "Roll 04, no clouds", date: "06:10", header: ["No. 02", "COPIA PHOTO"], focus: [0.5, 1] },
+  { src: photo("close-up-eye"), alt: "Close-up of an eye", title: "Look here", caption: "Roll 05, 85 mm", date: "14:27", header: ["No. 03", "COPIA PHOTO"], focus: [0.5, 0.4] },
+  { src: photo("blurred-monochrome-portrait"), alt: "A person turning their head", title: "Hold still", caption: "Roll 05, half a second", date: "15:03", header: ["No. 04", "COPIA PHOTO"], focus: [0.5, 0.15] },
+  { src: photo("kyoto"), alt: "A path under red shrine gates", title: "Ten thousand gates", caption: "Roll 06, before breakfast", date: "05:31", header: ["No. 05", "COPIA PHOTO"], focus: [0.5, 0.45] },
 ]
 
-const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
+type DemoProps = Omit<ReceiptPrinterProps, "prints" | "ref" | "className" | "onPrint" | "onTear">
 
-/** Prints, tears and prints again by itself until you click, scroll or press a key. */
-export default function Demo({ paperColor, ...props }: Pick<ReceiptPrinterProps, "paperColor" | "inkColor" | "mutedInkColor" | "tax" | "sound">) {
+/** Tears and tosses by itself until you click, scroll or press a key. */
+export default function Demo({ deskColor, ...props }: DemoProps) {
   const printer = useRef<ReceiptPrinterHandle>(null)
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    let stop = false
-    const halt = (e: Event) => {
-      if (e.isTrusted) stop = true
-    }
+    let since = 0
+    // Holds each finished sheet for a moment, then tears it.
+    const timer = setInterval(() => {
+      if (++since >= 4 && printer.current?.tear()) since = -11
+    }, 100)
+    const stop = (event: Event) => event.isTrusted && clearInterval(timer)
     const events = ["pointerdown", "keydown", "wheel"] as const
-    for (const name of events) window.addEventListener(name, halt, { passive: true })
-    // Keeps asking until the printer is ready for the next step.
-    const until = async (act: () => boolean | undefined) => {
-      while (!stop && !act()) await wait(200)
-    }
-    ;(async () => {
-      while (!stop) {
-        await wait(3900)
-        await until(() => printer.current?.tear())
-        await wait(900)
-        await until(() => printer.current?.print())
-      }
-    })()
+    events.forEach((name) => addEventListener(name, stop, { passive: true }))
     return () => {
-      stop = true
-      for (const name of events) window.removeEventListener(name, halt)
+      clearInterval(timer)
+      events.forEach((name) => removeEventListener(name, stop))
     }
   }, [])
 
   return (
-    <div className="grid flex-1 place-items-center p-6">
-      {/* A short window (the preview recorder) gets the same piece, scaled to fit. */}
-      <div className="[@media(max-height:400px)]:-my-24 [@media(max-height:400px)]:scale-[0.66]">
-        <ReceiptPrinter
-          {...props}
-          // White is the light-mode default; leaving it out keeps the dimmer paper in dark mode.
-          paperColor={paperColor === "#ffffff" ? undefined : paperColor}
-          ref={printer}
-          merchant="Copia Coffee"
-          order="#4182"
-          date="14 Oct 2026 · 08:42"
-          items={items}
-          className="h-[27.5rem]"
-        />
-      </div>
+    <div className="relative min-h-80 flex-1 self-stretch">
+      <ReceiptPrinter
+        {...props}
+        // The picker always sends a value; its untouched default means "follow the theme".
+        deskColor={deskColor?.toLowerCase() === "#f4f4f4" ? undefined : deskColor}
+        ref={printer}
+        prints={prints}
+        className="absolute inset-0"
+      />
     </div>
   )
 }
