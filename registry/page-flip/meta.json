@@ -1,0 +1,35 @@
+{
+  "slug": "page-flip",
+  "name": "Page Flip",
+  "description": "Pages you turn by the corner: drag one over the spine, or tap to turn it, one page at a time or as an open book. Copia added the paper: the sheet bends into a lit ridge at the fold, casts a shade on the page below, and its print shows through the back.",
+  "category": "cards",
+  "tags": ["page flip", "book", "page curl", "gallery", "drag"],
+  "author": { "name": "Copia", "github": "MAUXII" },
+  "inspiration": { "author": "Kokonut UI", "url": "https://kokonutui.com/docs/cards/page-flip", "handle": "kokonutui" },
+  "assets": [
+    { "file": "lake-braies.webp", "author": "Pietro De Grandi", "source": "https://unsplash.com/photos/T7K4aEPoGGk", "license": "Unsplash License" },
+    { "file": "desert-bloom.webp", "author": "milan-bundalo", "source": "https://www.lummi.ai/photo/desert-bloom-serenity-uh2u7", "license": "Lummi License (free, credit appreciated)" },
+    { "file": "sea-of-clouds.webp", "author": "Samuel Ferrara", "source": "https://unsplash.com/photos/1527pjeb6jg", "license": "Unsplash License" }
+  ],
+  "dependencies": ["motion"],
+  "props": [
+    { "name": "pages", "type": "ReactNode[]", "default": "-", "description": "Pages in reading order. With two pages open, the first is the cover, alone on the right." },
+    { "name": "layout", "type": "\"auto\" | \"single\" | \"spread\"", "default": "\"auto\"", "description": "Pages open at once. \"auto\" shows one below 520px of width and two above." },
+    { "name": "aspect", "type": "number", "default": "0.75", "description": "Width of a page divided by its height." },
+    { "name": "onSpreadChange", "type": "(spread: number) => void", "default": "-", "description": "Called with the spread index (the page index, one page at a time) after a page settles." },
+    { "name": "controls", "type": "boolean", "default": "false", "description": "Show the previous and next buttons with the page count." },
+    { "name": "showThrough", "type": "number", "default": "0.18", "description": "How much of the print shows through the back of a single sheet, 0 to 1." },
+    { "name": "paperColor", "type": "string", "default": "light and dark paper", "description": "Colour of the paper." },
+    { "name": "backColor", "type": "string", "default": "a shade off the paper", "description": "Colour of the back of a sheet." },
+    { "name": "label", "type": "string", "default": "\"Book\"", "description": "Name for screen readers." },
+    { "name": "ref", "type": "Ref<PageFlipHandle>", "default": "-", "description": "`turn(1 | -1)`, `hold(x, y)` to lift the corner and `drop()` to let go." },
+    { "name": "className", "type": "string", "default": "-", "description": "Extra classes for the root." }
+  ],
+  "controls": [
+    { "prop": "showThrough", "type": "number", "min": 0, "max": 0.6, "step": 0.02, "default": 0.18 },
+    { "prop": "paperColor", "type": "color", "default": "#fbfaf7" },
+    { "prop": "backColor", "type": "color", "default": "#f1efe9" },
+    { "prop": "controls", "type": "boolean", "default": false }
+  ],
+  "createdAt": "2026-12-22T15:39:47Z"
+}

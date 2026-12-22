@@ -1,0 +1,171 @@
+{
+  "slug": "file-upload",
+  "name": "File Upload",
+  "description": "A drop zone where the file is the object: it falls from where you let go, lands with weight, fills as it uploads and settles as done. Copia added pictures that develop from grey to colour with the progress.",
+  "category": "cards",
+  "tags": [
+    "upload",
+    "dropzone",
+    "drag and drop",
+    "progress",
+    "file"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/inputs/file-upload",
+    "handle": "kokonutui"
+  },
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "onUpload",
+      "type": "(file, { onProgress, signal }) => Promise<void>",
+      "default": "simulated",
+      "description": "Uploads one file. Resolve to mark it done, reject to show the error with Retry."
+    },
+    {
+      "name": "onUploadSuccess / onUploadError",
+      "type": "(file) => void / (error, file) => void",
+      "default": "-",
+      "description": "Called when a file is up, or was turned away or failed."
+    },
+    {
+      "name": "onComplete",
+      "type": "(files: File[]) => void",
+      "default": "-",
+      "description": "Called with every uploaded file once nothing is queued or in flight."
+    },
+    {
+      "name": "onFileRemove",
+      "type": "(file: File) => void",
+      "default": "-",
+      "description": "Called when a file is taken out or replaced."
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "default": "false",
+      "description": "Take several files, with a row for each under the zone. Off, a new file replaces the old one."
+    },
+    {
+      "name": "maxFiles",
+      "type": "number",
+      "default": "5",
+      "description": "Most files when `multiple`."
+    },
+    {
+      "name": "acceptedFileTypes",
+      "type": "string[]",
+      "default": "any",
+      "description": "MIME types, wildcards (`image/*`) or extensions (`.pdf`)."
+    },
+    {
+      "name": "maxFileSize",
+      "type": "number",
+      "default": "no limit",
+      "description": "Largest file, in bytes."
+    },
+    {
+      "name": "validateFile",
+      "type": "(file: File) => FileError | null",
+      "default": "-",
+      "description": "Your own check."
+    },
+    {
+      "name": "uploadDelay",
+      "type": "number",
+      "default": "2000",
+      "description": "Length of a simulated upload in ms, used without `onUpload`."
+    },
+    {
+      "name": "simulateFailure",
+      "type": "boolean",
+      "default": "false",
+      "description": "Simulated uploads only: the first attempt of every third file fails."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "\"Drop a file\"",
+      "description": "Text of the empty zone."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme muted",
+      "description": "Colour of the drop zone."
+    },
+    {
+      "name": "fillColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "What rises in the sheet while it uploads."
+    },
+    {
+      "name": "successColor / errorColor",
+      "type": "string",
+      "default": "\"#10b981\" / \"#ef4444\"",
+      "description": "The sheet once it is up, or when it failed."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<FileUploadHandle>",
+      "default": "-",
+      "description": "`add(files)` and `clear()` from code."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "multiple",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "simulateFailure",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "uploadDelay",
+      "type": "number",
+      "min": 400,
+      "max": 5000,
+      "step": 100,
+      "default": 1200
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#262626"
+    },
+    {
+      "prop": "fillColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "successColor",
+      "type": "color",
+      "default": "#10b981"
+    },
+    {
+      "prop": "errorColor",
+      "type": "color",
+      "default": "#ef4444"
+    }
+  ],
+  "createdAt": "2026-12-22T15:43:05Z"
+}

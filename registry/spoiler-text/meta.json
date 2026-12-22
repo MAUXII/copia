@@ -1,0 +1,80 @@
+{
+  "slug": "spoiler-text",
+  "name": "Spoiler Text",
+  "description": "Words hidden under a field of drifting specks. Press them and the specks scatter from the point you touched while the text comes into focus. Copia added the way back: with `toggle`, a second press gathers the specks to your finger, and it can turn around halfway.",
+  "category": "text",
+  "tags": [
+    "spoiler",
+    "hidden",
+    "reveal",
+    "particles",
+    "canvas"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/texts/spoiler-text",
+    "handle": "kokonutui"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "The hidden words. They stay inline and wrap with the text around them."
+    },
+    {
+      "name": "toggle",
+      "type": "boolean",
+      "default": "false",
+      "description": "Lets a second press hide the words again. The demo turns it on."
+    },
+    {
+      "name": "revealed / defaultRevealed",
+      "type": "boolean",
+      "default": "- / false",
+      "description": "Controlled or uncontrolled state."
+    },
+    {
+      "name": "onRevealedChange",
+      "type": "(revealed: boolean) => void",
+      "default": "-",
+      "description": "Called when a press asks to show or hide the words."
+    },
+    {
+      "name": "speckColor",
+      "type": "string",
+      "default": "colour of the text",
+      "description": "Colour of the specks."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Hidden text. Activate to reveal.\"",
+      "description": "What screen readers hear while the text is hidden."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "toggle",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "prop": "speckColor",
+      "type": "color",
+      "default": "#fafafa"
+    }
+  ],
+  "createdAt": "2026-12-22T15:39:47Z"
+}

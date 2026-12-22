@@ -1,0 +1,91 @@
+{
+  "slug": "notification-stack",
+  "name": "Notification Stack",
+  "description": "A pile of notifications that fans out into full cards when you reach for it and gathers back when you leave; throw a card sideways to dismiss it. Copia added the stagger, so the cards leave the pile one after the other, and new notifications that land on top.",
+  "category": "cards",
+  "tags": [
+    "notifications",
+    "stack",
+    "swipe",
+    "dismiss",
+    "fan"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/cards/notification-stack",
+    "handle": "kokonutui"
+  },
+  "dependencies": [
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "notifications",
+      "type": "StackNotification[]",
+      "default": "-",
+      "description": "Newest first, each with its own id: `app`, `title`, `body`, and optional `icon` and `time`. Add one at the front and it lands on the pile."
+    },
+    {
+      "name": "onDismiss",
+      "type": "(id: string) => void",
+      "default": "-",
+      "description": "Called after a notification has been swiped or clicked away."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "-",
+      "description": "Controlled fan. Leave out to open on hover, tap and keyboard focus."
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": "45",
+      "description": "Milliseconds each card waits for the one before it. 0 moves them together."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "default": "-",
+      "description": "Title over the stack, with the count and a \"Show all\" button. Hidden when left out."
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string",
+      "default": "\"You're all caught up\"",
+      "description": "Text once every card is gone."
+    },
+    {
+      "name": "cardColor",
+      "type": "string",
+      "default": "theme muted",
+      "description": "Card surface. The cards behind use a step darker."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "stagger",
+      "type": "number",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "default": 45
+    },
+    {
+      "prop": "cardColor",
+      "type": "color",
+      "default": "#262626"
+    }
+  ],
+  "createdAt": "2026-12-22T15:43:05Z"
+}

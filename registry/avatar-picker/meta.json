@@ -1,0 +1,34 @@
+{
+  "slug": "avatar-picker",
+  "name": "Avatar Picker",
+  "description": "One big avatar and a short row of faces: the one you pick flies into the big slot and the old one flies home. The big face is also a coin you can flick for a new one. Copia added the landing: the face that comes back shoves its neighbours aside.",
+  "category": "cards",
+  "tags": ["avatar", "profile", "picker", "shared element", "coin"],
+  "author": { "name": "Copia", "github": "MAUXII" },
+  "inspiration": { "author": "Kokonut UI", "url": "https://kokonutui.com/docs/inputs/avatar-picker", "handle": "kokonutui" },
+  "dependencies": ["motion", "lucide-react"],
+  "props": [
+    { "name": "value / defaultValue", "type": "{ displayName: string; variant: number }", "default": "- / \"Robin Vale\", 0", "description": "The name the faces are made from and which face of that name. Any integer is a face." },
+    { "name": "options", "type": "number[]", "default": "five, seven apart", "description": "Variants the row starts with." },
+    { "name": "onChange", "type": "(value) => void", "default": "-", "description": "Called when a face lands or the name changes, with the seed and a description of the face." },
+    { "name": "onComplete", "type": "(value) => void", "default": "-", "description": "Called by the submit button." },
+    { "name": "name", "type": "string", "default": "-", "description": "Form field name; a hidden input carries the seed." },
+    { "name": "title / description", "type": "string", "default": "-", "description": "Heading and quiet line above the avatar. Hidden when left out." },
+    { "name": "submitLabel", "type": "string", "default": "-", "description": "Label of the submit button. The button is hidden when left out." },
+    { "name": "nameField", "type": "boolean", "default": "false", "description": "Show the field that edits the name; the faces morph as you type." },
+    { "name": "shuffleButton", "type": "boolean", "default": "false", "description": "Show the shuffle button at the end of the row." },
+    { "name": "bezel", "type": "boolean", "default": "false", "description": "Show the ring of ticks that turns with the coin." },
+    { "name": "size", "type": "number", "default": "156", "description": "Diameter of the big avatar, in pixels." },
+    { "name": "palette", "type": "FacePalette", "default": "muted greys and pastels", "description": "Lists of #rrggbb the backgrounds, skins, hairs and shirts are picked from." },
+    { "name": "ink", "type": "string", "default": "\"#18181b\"", "description": "Colour of the eyes, brows, mouth and glasses." },
+    { "name": "edgeColor", "type": "string", "default": "light and dark grey", "description": "Colour of the coin's edge, seen while it turns." },
+    { "name": "ref", "type": "Ref<AvatarPickerHandle>", "default": "-", "description": "`choose(index)`, `spin(steps)` and `shuffle()`." },
+    { "name": "className", "type": "string", "default": "-", "description": "Extra classes for the root." }
+  ],
+  "controls": [
+    { "prop": "ink", "type": "color", "default": "#18181b" },
+    { "prop": "edgeColor", "type": "color", "default": "#d4d4d8" },
+    { "prop": "shuffleButton", "type": "boolean", "default": false }
+  ],
+  "createdAt": "2026-12-22T15:39:47Z"
+}

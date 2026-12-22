@@ -1,0 +1,92 @@
+{
+  "slug": "promise-toast",
+  "name": "Promise Toast",
+  "description": "A toast that follows a task: it fills up while the work is counted, then lands as done with Undo or failed with a retry. Toasts stack, fan out on hover and swipe away. Copia added the shape: each toast hugs what it says and springs from one size to the next.",
+  "category": "cards",
+  "tags": [
+    "toast",
+    "notification",
+    "promise",
+    "undo",
+    "retry",
+    "async"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/feedback/promise-toast",
+    "handle": "kokonutui"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "toaster",
+      "type": "PromiseToaster",
+      "default": "-",
+      "description": "What `usePromiseToast()` returned: `toasts`, `show(task, options)`, `dismiss`, `retry` and `undo`."
+    },
+    {
+      "name": "show(task, options)",
+      "type": "(report) => Promise, ToastOptions",
+      "default": "-",
+      "description": "Runs the task and shows it. Options: `loading`, `waiting`, `retrying`, `count`, `success`, `error` and `undo`."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "5000",
+      "description": "How long a finished toast stays, in ms. Hover, focus or a hidden tab pauses it."
+    },
+    {
+      "name": "retryLabel / undoLabel / dismissLabel",
+      "type": "string",
+      "default": "\"Try again\" / \"Undo\" / \"Dismiss\"",
+      "description": "Texts of the buttons."
+    },
+    {
+      "name": "successColor",
+      "type": "string",
+      "default": "\"#00bc7d\"",
+      "description": "Ring and check once the task is done."
+    },
+    {
+      "name": "errorColor",
+      "type": "string",
+      "default": "\"#ff2056\"",
+      "description": "Ring and mark when the task failed."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root, such as `fixed inset-x-4 bottom-4 w-auto`."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 1000,
+      "max": 10000,
+      "step": 500,
+      "default": 5000
+    },
+    {
+      "prop": "successColor",
+      "type": "color",
+      "default": "#00bc7d"
+    },
+    {
+      "prop": "errorColor",
+      "type": "color",
+      "default": "#ff2056"
+    }
+  ],
+  "createdAt": "2026-12-22T15:39:47Z"
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "prompt-box",
+  "name": "Prompt Box",
+  "description": "An AI input that grows with the text; on send the prompt lifts out, a status line opens above and Send turns into Stop. Copia added giving the prompt back: Stop or a failed request drops it into the field again, ready to edit.",
+  "category": "effects",
+  "collection": "agents",
+  "tags": [
+    "ai",
+    "prompt",
+    "input",
+    "textarea",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/prompt-box",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "onSubmit",
+      "type": "(prompt, signal) => void | string | Promise",
+      "default": "-",
+      "description": "The box thinks until it settles; a string replaces `doneLabel`. `signal` aborts on Stop."
+    },
+    {
+      "name": "value / onValueChange",
+      "type": "string / (value) => void",
+      "default": "-",
+      "description": "Controlled text. Leave out to let the box keep it."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "\"Ask anything\"",
+      "description": "Text of the empty field, also its accessible name."
+    },
+    {
+      "name": "thinkingLabel / doneLabel",
+      "type": "string",
+      "default": "\"Thinking\" / \"Done\"",
+      "description": "Status line while it works and after."
+    },
+    {
+      "name": "stoppedLabel / errorLabel",
+      "type": "string",
+      "default": "\"Stopped\" / \"Something went wrong\"",
+      "description": "Status line after Stop, or when `onSubmit` rejects."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "default": "theme muted",
+      "description": "The box."
+    },
+    {
+      "name": "buttonColor / buttonIconColor",
+      "type": "string",
+      "default": "theme foreground / background",
+      "description": "The round button when there is something to send, and its icon."
+    },
+    {
+      "name": "doneColor",
+      "type": "string",
+      "default": "\"#34d17a\"",
+      "description": "The dot when it is done."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "surfaceColor",
+      "type": "color",
+      "default": "#262626"
+    },
+    {
+      "prop": "buttonColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "buttonIconColor",
+      "type": "color",
+      "default": "#0b0b0c"
+    },
+    {
+      "prop": "doneColor",
+      "type": "color",
+      "default": "#34d17a"
+    }
+  ],
+  "createdAt": "2026-12-22T15:45:15Z"
+}

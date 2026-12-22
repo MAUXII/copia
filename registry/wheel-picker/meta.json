@@ -1,0 +1,121 @@
+{
+  "slug": "wheel-picker",
+  "name": "Wheel Picker",
+  "description": "iOS-style 3D drums you drag, flick, scroll or tap. Copia linked the wheels: roll the minutes past 59 and the hour moves on, and past noon AM becomes PM.",
+  "category": "effects",
+  "tags": [
+    "picker",
+    "time picker",
+    "wheel",
+    "drum",
+    "ios",
+    "3d",
+    "momentum"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/inputs/wheel-picker",
+    "handle": "kokonutui"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "columns",
+      "type": "WheelColumn[]",
+      "default": "12-hour clock",
+      "description": "The wheels, left to right: { id, label, options: [{ value, label }], loop?, turns?, className? }. `turns: { column, at? }` names the wheel this one moves when `linked`."
+    },
+    {
+      "name": "value",
+      "type": "Record<string, string>",
+      "default": "-",
+      "description": "Controlled selection, keyed by column id."
+    },
+    {
+      "name": "defaultValue",
+      "type": "Record<string, string>",
+      "default": "9:41 AM",
+      "description": "Initial selection when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value) => void",
+      "default": "-",
+      "description": "Called each time a wheel comes to rest on a new option."
+    },
+    {
+      "name": "linked",
+      "type": "boolean",
+      "default": "false",
+      "description": "Lets wheels turn each other the way a clock does."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Time\"",
+      "description": "Accessible name for the whole picker."
+    },
+    {
+      "name": "showLabels",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows each column's label above its wheel."
+    },
+    {
+      "name": "itemHeight",
+      "type": "number",
+      "default": "44",
+      "description": "Height of the selected row in px. Everything else follows from it."
+    },
+    {
+      "name": "selectedColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "Colour of the selected row's text."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<WheelPickerHandle>",
+      "default": "-",
+      "description": "`spin(column, options)` flicks a wheel from code."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the card."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "linked",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "prop": "showLabels",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "itemHeight",
+      "type": "number",
+      "min": 32,
+      "max": 48,
+      "step": 2,
+      "default": 44
+    },
+    {
+      "prop": "selectedColor",
+      "type": "color",
+      "default": "#18181b"
+    }
+  ],
+  "createdAt": "2026-12-22T15:43:06Z"
+}

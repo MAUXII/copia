@@ -1,0 +1,142 @@
+{
+  "slug": "hold-button",
+  "name": "Hold Button",
+  "description": "Press and hold to confirm: the pill fills and its text inverts at the edge, then it closes into a circle and draws a check. Let go early and the fill runs back. Copia added a hint that rolls in when someone taps instead of holding.",
+  "category": "buttons",
+  "tags": [
+    "button",
+    "hold",
+    "confirm",
+    "morph",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/hold-button",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "string",
+      "default": "-",
+      "description": "Text on the pill."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "Icon before the text, drawn at 18px."
+    },
+    {
+      "name": "onConfirm",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called once, when the hold reaches the end."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": "\"Keep holding\"",
+      "description": "Text that rolls in after a tap. Empty turns it off."
+    },
+    {
+      "name": "doneLabel",
+      "type": "string",
+      "default": "\"Done\"",
+      "description": "What screen readers hear when it is confirmed."
+    },
+    {
+      "name": "holdMs",
+      "type": "number",
+      "default": "1200",
+      "description": "How long to hold, in ms."
+    },
+    {
+      "name": "doneMs",
+      "type": "number",
+      "default": "1700",
+      "description": "How long the check stays, in ms. `Infinity` keeps it."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "default": "220",
+      "description": "Width of the pill, in px. Never wider than its container."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Turns the button off."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "default": "theme muted",
+      "description": "The empty pill."
+    },
+    {
+      "name": "fillColor / fillTextColor",
+      "type": "string",
+      "default": "theme foreground / background",
+      "description": "The fill, and the text it covers."
+    },
+    {
+      "name": "doneColor / checkColor",
+      "type": "string",
+      "default": "\"#34d17a\" / \"#000000\"",
+      "description": "The circle and its check."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "holdMs",
+      "type": "number",
+      "min": 400,
+      "max": 2400,
+      "step": 100,
+      "default": 1200
+    },
+    {
+      "prop": "surfaceColor",
+      "type": "color",
+      "default": "#262626"
+    },
+    {
+      "prop": "fillColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "fillTextColor",
+      "type": "color",
+      "default": "#0b0b0c"
+    },
+    {
+      "prop": "doneColor",
+      "type": "color",
+      "default": "#34d17a"
+    },
+    {
+      "prop": "checkColor",
+      "type": "color",
+      "default": "#000000"
+    }
+  ],
+  "createdAt": "2026-12-22T15:45:15Z"
+}

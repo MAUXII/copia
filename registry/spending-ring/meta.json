@@ -1,0 +1,32 @@
+{
+  "slug": "spending-ring",
+  "name": "Spending Ring",
+  "description": "A thick ring you spin like a dial: flick it and it settles with one category under the marker, lit and swollen. Copia added the rolling number, which turns digit by digit to each slice that passes.",
+  "category": "cards",
+  "tags": ["spending", "donut", "chart", "dial", "finance"],
+  "author": { "name": "Copia", "github": "MAUXII" },
+  "inspiration": { "author": "Kokonut UI", "url": "https://kokonutui.com/docs/cards/spending-ring", "handle": "kokonutui" },
+  "dependencies": [],
+  "props": [
+    { "name": "categories", "type": "SpendingCategory[]", "default": "-", "description": "Slices, clockwise: `{ name, amount, change, color }`. `change` and `color` are optional." },
+    { "name": "defaultIndex", "type": "number", "default": "0", "description": "Category under the marker at first." },
+    { "name": "onSelect", "type": "(index: number) => void", "default": "-", "description": "Called when another category comes under the marker." },
+    { "name": "currency / locale", "type": "string", "default": "\"USD\" / \"en-US\"", "description": "Currency and locale the amounts are written in." },
+    { "name": "cents", "type": "boolean", "default": "false", "description": "Write the amounts with cents." },
+    { "name": "thickness", "type": "number", "default": "28", "description": "Width of the ring, in units of a 240 wide drawing." },
+    { "name": "size", "type": "number", "default": "280", "description": "Diameter of the dial, in pixels." },
+    { "name": "activeColor", "type": "string", "default": "each slice's own", "description": "One colour for whichever slice is under the marker." },
+    { "name": "tinted", "type": "boolean", "default": "false", "description": "Keep the other slices in their own colours, dimmed, instead of a quiet neutral." },
+    { "name": "details", "type": "boolean", "default": "false", "description": "Show the share and the change under the number, and the total and every category below." },
+    { "name": "title", "type": "string", "default": "\"Total\"", "description": "Heading of the details." },
+    { "name": "ref", "type": "Ref<SpendingRingHandle>", "default": "-", "description": "`select(index)` and `flick(degreesPerSecond)`." },
+    { "name": "className", "type": "string", "default": "-", "description": "Extra classes for the root." }
+  ],
+  "controls": [
+    { "prop": "activeColor", "type": "color", "default": "#0ea5e9" },
+    { "prop": "thickness", "type": "number", "min": 14, "max": 36, "step": 1, "default": 28 },
+    { "prop": "tinted", "type": "boolean", "default": false },
+    { "prop": "cents", "type": "boolean", "default": false }
+  ],
+  "createdAt": "2026-12-22T15:39:47Z"
+}
