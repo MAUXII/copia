@@ -1,0 +1,112 @@
+{
+  "slug": "photo-straighten",
+  "name": "Photo Straighten",
+  "description": "Level a crooked photo on a ruler you drag or flick, while the crop grows to hide the corners. Copia added a horizon tool: draw a line on the photo and it levels to it.",
+  "category": "effects",
+  "tags": [
+    "photo",
+    "crop",
+    "rotate",
+    "ruler",
+    "horizon",
+    "image"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/media/photo-straighten",
+    "handle": "kokonutui"
+  },
+  "assets": [
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "src / alt",
+      "type": "string",
+      "default": "required",
+      "description": "The photo and its alt text."
+    },
+    {
+      "name": "aspectRatio",
+      "type": "number",
+      "default": "4 / 3",
+      "description": "Width over height of the crop."
+    },
+    {
+      "name": "tilt",
+      "type": "number",
+      "default": "0",
+      "description": "Degrees the component tilts the photo by before any correction; what Auto undoes."
+    },
+    {
+      "name": "defaultAngle",
+      "type": "number",
+      "default": "0",
+      "description": "Correction to start from, in degrees."
+    },
+    {
+      "name": "onAngleChange",
+      "type": "(degrees) => void",
+      "default": "-",
+      "description": "Called each time the correction changes."
+    },
+    {
+      "name": "drawHorizon",
+      "type": "boolean",
+      "default": "false",
+      "description": "Draw a line on the photo to level it to that line."
+    },
+    {
+      "name": "levelColor",
+      "type": "string",
+      "default": "emerald, per theme",
+      "description": "Colour of \"Level\" and of the zero mark."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<PhotoStraightenHandle>",
+      "default": "-",
+      "description": "turnTo(degrees, seconds?) moves the ruler from code."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "tilt",
+      "type": "number",
+      "min": -15,
+      "max": 15,
+      "step": 0.1,
+      "default": 4.2
+    },
+    {
+      "prop": "drawHorizon",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "prop": "levelColor",
+      "type": "color",
+      "default": "#009966"
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

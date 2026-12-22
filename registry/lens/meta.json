@@ -1,0 +1,141 @@
+{
+  "slug": "lens",
+  "name": "Lens",
+  "description": "A round magnifier that follows the pointer over any image or element. Copia added a ring round the glass, and arrow keys and touch to move it.",
+  "category": "effects",
+  "tags": [
+    "lens",
+    "magnifier",
+    "zoom",
+    "image",
+    "hover"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Magic UI",
+    "url": "https://magicui.design/docs/components/lens",
+    "handle": "magicuidesign"
+  },
+  "assets": [
+    {
+      "file": "aconcagua-camp.webp",
+      "author": "Slava Auchynnikau",
+      "source": "https://unsplash.com/photos/a-group-of-tents-sitting-on-top-of-a-mountain-6-XmefpXK3k",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "required",
+      "description": "What the lens looks at. It is drawn twice, the second time enlarged."
+    },
+    {
+      "name": "zoomFactor",
+      "type": "number",
+      "default": "1.3",
+      "description": "How much the lens enlarges."
+    },
+    {
+      "name": "lensSize",
+      "type": "number",
+      "default": "170",
+      "description": "Diameter of the lens in px."
+    },
+    {
+      "name": "defaultPosition",
+      "type": "{ x: number; y: number }",
+      "default": "-",
+      "description": "Where the lens rests while nothing points at it. Without it, the lens hides."
+    },
+    {
+      "name": "isStatic",
+      "type": "boolean",
+      "default": "false",
+      "description": "Pins the lens to position."
+    },
+    {
+      "name": "position",
+      "type": "{ x: number; y: number }",
+      "default": "{ x: 0, y: 0 }",
+      "description": "Where a static lens sits."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "0.1",
+      "description": "Seconds the lens takes to appear and to go."
+    },
+    {
+      "name": "ringWidth",
+      "type": "number",
+      "default": "0",
+      "description": "Thickness of the ring in px. 0 leaves it out."
+    },
+    {
+      "name": "ringColor",
+      "type": "string",
+      "default": "\"#ffffff\"",
+      "description": "Colour of the ring."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "default": "\"Zoom Area\"",
+      "description": "What a screen reader calls the area."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "zoomFactor",
+      "type": "number",
+      "min": 1,
+      "max": 4,
+      "step": 0.1,
+      "default": 2
+    },
+    {
+      "prop": "lensSize",
+      "type": "number",
+      "min": 80,
+      "max": 240,
+      "step": 10,
+      "default": 150
+    },
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.1
+    },
+    {
+      "prop": "ringWidth",
+      "type": "number",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "prop": "ringColor",
+      "type": "color",
+      "default": "#ffffff"
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

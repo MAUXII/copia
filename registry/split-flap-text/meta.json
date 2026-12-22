@@ -1,0 +1,100 @@
+{
+  "slug": "split-flap-text",
+  "name": "Split Flap Text",
+  "description": "Departure-board lettering where each tile flips through its drum, on a hinge, only as far as its new letter. Copia added a custom drum, for accents and symbols or for shorter trips.",
+  "category": "text",
+  "tags": [
+    "split flap",
+    "solari",
+    "departure board",
+    "flip",
+    "headline"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/texts/split-flap-text",
+    "handle": "kokonutui"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "-",
+      "description": "Show this text. Leave out to cycle through words."
+    },
+    {
+      "name": "words",
+      "type": "string[]",
+      "default": "four airport lines",
+      "description": "Lines to cycle through when text is not set."
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "default": "3800",
+      "description": "Time each word stays up, in ms."
+    },
+    {
+      "name": "length",
+      "type": "number",
+      "default": "longest word",
+      "description": "Tiles always shown, so the board does not change width."
+    },
+    {
+      "name": "charset",
+      "type": "string",
+      "default": "\" A-Z 0-9 :.-/&!?\"",
+      "description": "The characters on the drum, in flipping order. Anything not on it shows blank."
+    },
+    {
+      "name": "tileColor",
+      "type": "string",
+      "default": "\"#18181b\"",
+      "description": "Colour of the flaps."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "\"#fafafa\"",
+      "description": "Colour of the letters."
+    },
+    {
+      "name": "tileClassName",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for each tile."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the whole board. Set the font size here."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "tileColor",
+      "type": "color",
+      "default": "#18181b"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "interval",
+      "type": "number",
+      "min": 2000,
+      "max": 8000,
+      "step": 100,
+      "default": 2600
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

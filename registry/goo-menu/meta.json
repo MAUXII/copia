@@ -1,0 +1,115 @@
+{
+  "slug": "goo-menu",
+  "name": "Goo Menu",
+  "description": "A + button that pours out liquid bubbles. They peel off like drops, wobble when you pull one, and run back in when you pick one while the + spreads into a message. Copia added four directions to pour in and arrow-key control.",
+  "category": "buttons",
+  "tags": [
+    "menu",
+    "goo",
+    "fab",
+    "liquid",
+    "svg-filter",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/goo-menu",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "actions",
+      "type": "{ label, icon, message?, onSelect? }[]",
+      "default": "-",
+      "description": "The bubbles. Three to five work best."
+    },
+    {
+      "name": "direction",
+      "type": "\"up\" | \"down\" | \"left\" | \"right\"",
+      "default": "\"up\"",
+      "description": "Side the bubbles pour out to."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "112",
+      "description": "Distance from the button to the bubbles, in px."
+    },
+    {
+      "name": "messageDuration",
+      "type": "number",
+      "default": "2600",
+      "description": "How long the message stays, in ms."
+    },
+    {
+      "name": "open / onOpenChange",
+      "type": "boolean / (open) => void",
+      "default": "-",
+      "description": "Controlled or uncontrolled."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Actions\"",
+      "description": "Accessible name of the button."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "#2c2c2c dark, #e6e5e2 light",
+      "description": "Colour of the goo."
+    },
+    {
+      "name": "iconColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "Icons and message."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "direction",
+      "type": "select",
+      "options": [
+        "up",
+        "down",
+        "left",
+        "right"
+      ],
+      "default": "up"
+    },
+    {
+      "prop": "radius",
+      "type": "number",
+      "min": 90,
+      "max": 130,
+      "step": 2,
+      "default": 112
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#2c2c2c"
+    },
+    {
+      "prop": "iconColor",
+      "type": "color",
+      "default": "#fafafa"
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

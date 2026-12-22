@@ -1,0 +1,142 @@
+{
+  "slug": "focal-point-picker",
+  "name": "Focal Point Picker",
+  "description": "Mark where a photo's subject is and watch every crop follow it live; hover a crop to see what it cuts. Copia added rule-of-thirds lines the point snaps to.",
+  "category": "effects",
+  "tags": [
+    "image",
+    "focal point",
+    "crop",
+    "media",
+    "cms",
+    "object-position"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/media/focal-point-picker",
+    "handle": "kokonutui"
+  },
+  "assets": [
+    {
+      "file": "sea-of-clouds-wide.webp",
+      "author": "Samuel Ferrara",
+      "source": "https://unsplash.com/photos/1527pjeb6jg",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "src / alt",
+      "type": "string",
+      "default": "required",
+      "description": "The photo and its alt text."
+    },
+    {
+      "name": "imageRatio",
+      "type": "number",
+      "default": "read from the photo",
+      "description": "The image's natural width over height."
+    },
+    {
+      "name": "defaultValue",
+      "type": "{ x, y }",
+      "default": "{ x: 0.5, y: 0.5 }",
+      "description": "Where the point starts, 0 to 1 from the top left."
+    },
+    {
+      "name": "crops",
+      "type": "{ label, ratio }[]",
+      "default": "Avatar, Banner, Story",
+      "description": "The crops your layouts use; each previews the point live."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(point) => void",
+      "default": "-",
+      "description": "Called each time the point moves."
+    },
+    {
+      "name": "thirds",
+      "type": "boolean",
+      "default": "false",
+      "description": "Show rule-of-thirds lines while dragging, and snap the point to them."
+    },
+    {
+      "name": "showLabels",
+      "type": "boolean",
+      "default": "false",
+      "description": "Show each crop's name under its preview."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": "-",
+      "description": "A line of help under the crops."
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "default": "false",
+      "description": "Show where the point is, in percent, under the crops."
+    },
+    {
+      "name": "pointColor",
+      "type": "string",
+      "default": "\"#f54900\"",
+      "description": "Colour of the point."
+    },
+    {
+      "name": "markColor",
+      "type": "string",
+      "default": "\"#ffffff\"",
+      "description": "Colour of the ring around the point and of the thirds lines."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<FocalPointPickerHandle>",
+      "default": "-",
+      "description": "moveTo(point, seconds?) and showCrop(index) drive it from code."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "thirds",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "prop": "showLabels",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "showValue",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "pointColor",
+      "type": "color",
+      "default": "#f54900"
+    },
+    {
+      "prop": "markColor",
+      "type": "color",
+      "default": "#ffffff"
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

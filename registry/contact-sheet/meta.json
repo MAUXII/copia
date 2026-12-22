@@ -1,0 +1,199 @@
+{
+  "slug": "contact-sheet",
+  "name": "Contact Sheet",
+  "description": "A photographer's contact sheet: click a photo to circle it in marker, again to strike it out, and hover to check the detail through a loupe. Copia added keeping only the picks: they travel together and grow while the rest step out.",
+  "category": "cards",
+  "tags": [
+    "photos",
+    "gallery",
+    "selection",
+    "loupe",
+    "film"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/media/contact-sheet",
+    "handle": "kokonutui"
+  },
+  "assets": [
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "sea-of-clouds.webp",
+      "author": "Samuel Ferrara",
+      "source": "https://unsplash.com/photos/1527pjeb6jg",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "fog.webp",
+      "author": "v2osk",
+      "source": "https://unsplash.com/photos/1Z2niiBPg5A",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "valley.webp",
+      "author": "Urban Vintage",
+      "source": "https://unsplash.com/photos/78A265wPiO4",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "portrait.webp",
+      "author": "Aiony Haust",
+      "source": "https://unsplash.com/photos/3TLl_97HNJo",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "frames",
+      "type": "ContactFrame[]",
+      "default": "-",
+      "description": "The photos in order: `{ src, alt, x, y, zoom }`, with 3:2 images. `x`, `y` (0 to 1) and `zoom` crop the shot."
+    },
+    {
+      "name": "perStrip",
+      "type": "number",
+      "default": "3",
+      "description": "Frames per strip."
+    },
+    {
+      "name": "firstFrame",
+      "type": "number",
+      "default": "1",
+      "description": "Number of the first frame, for screen readers and the film edge."
+    },
+    {
+      "name": "marks / defaultMarks",
+      "type": "Record<number, \"pick\" | \"reject\">",
+      "default": "- / {}",
+      "description": "Controlled or starting marks, by frame index."
+    },
+    {
+      "name": "onMarksChange",
+      "type": "(marks) => void",
+      "default": "-",
+      "description": "Called with the new marks on every change."
+    },
+    {
+      "name": "picksOnly",
+      "type": "boolean",
+      "default": "-",
+      "description": "Show only the picks, gathered and larger. Leave out to let the sheet keep it (V key, or the button in `actions`)."
+    },
+    {
+      "name": "onPicksOnlyChange",
+      "type": "(picksOnly) => void",
+      "default": "-",
+      "description": "Called when the sheet switches between every frame and only the picks."
+    },
+    {
+      "name": "loupe",
+      "type": "boolean",
+      "default": "true",
+      "description": "Look at the detail through a loupe while hovering with a mouse."
+    },
+    {
+      "name": "title / hint",
+      "type": "string",
+      "default": "-",
+      "description": "Heading and quiet line above the photos."
+    },
+    {
+      "name": "actions",
+      "type": "boolean",
+      "default": "false",
+      "description": "Show a row with the count, the loupe switch, Picks, Clear and Export."
+    },
+    {
+      "name": "onExport",
+      "type": "(picked: number[]) => void",
+      "default": "-",
+      "description": "Called with the picked indexes when Export is pressed."
+    },
+    {
+      "name": "film",
+      "type": "boolean",
+      "default": "false",
+      "description": "Print the photos on film, with sprocket holes and frame numbers."
+    },
+    {
+      "name": "markColor",
+      "type": "string",
+      "default": "red, brighter in dark mode",
+      "description": "Ink of the marker."
+    },
+    {
+      "name": "loupeColor",
+      "type": "string",
+      "default": "\"#18181b\"",
+      "description": "Rim of the loupe."
+    },
+    {
+      "name": "filmColor / filmTextColor",
+      "type": "string",
+      "default": "\"#09090b\" / \"#ffb86a\"",
+      "description": "The film base and the numbers on its edge."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "markColor",
+      "type": "color",
+      "default": "#fb2c36"
+    },
+    {
+      "prop": "loupe",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "prop": "picksOnly",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "actions",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "film",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "loupeColor",
+      "type": "color",
+      "default": "#18181b"
+    },
+    {
+      "prop": "filmColor",
+      "type": "color",
+      "default": "#09090b"
+    },
+    {
+      "prop": "filmTextColor",
+      "type": "color",
+      "default": "#ffb86a"
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

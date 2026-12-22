@@ -1,0 +1,149 @@
+{
+  "slug": "currency-transfer",
+  "name": "Currency Transfer",
+  "description": "A transfer tracker where the amount rolls into the other currency, a live line says where the money is and the tick flies to the recipient when it arrives. Copia added a rate you can click to read the other way round.",
+  "category": "cards",
+  "tags": [
+    "payment",
+    "fintech",
+    "transfer",
+    "timeline",
+    "status",
+    "odometer"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/cards/currency-transfer",
+    "handle": "kokonutui"
+  },
+  "assets": [
+    {
+      "file": "lena.webp",
+      "author": "Zoish, drawn by DiceBear",
+      "source": "https://www.dicebear.com/styles/notionists/",
+      "license": "CC0 1.0"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "from / to",
+      "type": "TransferAccount",
+      "default": "required",
+      "description": "The two accounts: amount, currency, bank, and optionally symbol, last4, name and avatar."
+    },
+    {
+      "name": "rate",
+      "type": "number",
+      "default": "to.amount / from.amount",
+      "description": "Units of the receiving currency per one unit of the sending one."
+    },
+    {
+      "name": "txnId",
+      "type": "string",
+      "default": "-",
+      "description": "Transaction reference, copyable from a footer."
+    },
+    {
+      "name": "timestamp",
+      "type": "string",
+      "default": "-",
+      "description": "When the rate was locked."
+    },
+    {
+      "name": "status",
+      "type": "\"processing\" | \"completed\" | \"failed\"",
+      "default": "-",
+      "description": "Controlled status. Leave it out and the transfer completes on its own."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "default": "\"en-US\"",
+      "description": "BCP 47 locale for amounts, symbols and the rate."
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "default": "-",
+      "description": "Shows a Retry button when the transfer has failed."
+    },
+    {
+      "name": "showSteps",
+      "type": "boolean",
+      "default": "false",
+      "description": "Lists all four steps with their details, in place of the live line and the track."
+    },
+    {
+      "name": "showBadge",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows the status as a pill next to the name."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "default": "foreground",
+      "description": "Finished steps, the track and the spinner."
+    },
+    {
+      "name": "accentTextColor",
+      "type": "string",
+      "default": "background",
+      "description": "The tick on a finished step of the full list."
+    },
+    {
+      "name": "successColor",
+      "type": "string",
+      "default": "emerald, per theme",
+      "description": "The tick, the track and the badge on arrival, and the copied tick."
+    },
+    {
+      "name": "errorColor",
+      "type": "string",
+      "default": "red, per theme",
+      "description": "The cross, the failed segment or step, and the badge."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "showSteps",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "accentColor",
+      "type": "color",
+      "default": "#18181b"
+    },
+    {
+      "prop": "accentTextColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "successColor",
+      "type": "color",
+      "default": "#007a55"
+    },
+    {
+      "prop": "errorColor",
+      "type": "color",
+      "default": "#e7000b"
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

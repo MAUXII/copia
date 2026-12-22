@@ -1,0 +1,134 @@
+{
+  "slug": "receipt-printer",
+  "name": "Receipt Printer",
+  "description": "A receipt that prints line by line, then swings, tears off and falls when you pull it down. Copia added printer sound and a ref to print and tear from code.",
+  "category": "cards",
+  "tags": [
+    "receipt",
+    "checkout",
+    "physics",
+    "drag",
+    "tear"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/cards/receipt-printer",
+    "handle": "kokonutui"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "merchant",
+      "type": "string",
+      "default": "-",
+      "description": "Shop name, on the printer and at the top of the receipt."
+    },
+    {
+      "name": "items",
+      "type": "{ name, quantity, price }[]",
+      "default": "-",
+      "description": "One line per item; subtotal, tax and total are worked out from these."
+    },
+    {
+      "name": "order / date",
+      "type": "string",
+      "default": "-",
+      "description": "Order number and date line, printed as given."
+    },
+    {
+      "name": "tax",
+      "type": "number",
+      "default": "0.08",
+      "description": "Tax rate, 0.08 for 8%."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "default": "\"$\"",
+      "description": "Symbol in front of the total."
+    },
+    {
+      "name": "footer",
+      "type": "string",
+      "default": "\"Thank you, come again\"",
+      "description": "Last line of the receipt."
+    },
+    {
+      "name": "autoPrint",
+      "type": "boolean",
+      "default": "true",
+      "description": "Print as soon as the printer scrolls into view."
+    },
+    {
+      "name": "sound",
+      "type": "boolean",
+      "default": "false",
+      "description": "Motor ticks while it prints and a rip when it tears. Heard after the first click or key press."
+    },
+    {
+      "name": "paperColor",
+      "type": "string",
+      "default": "-",
+      "description": "Paper colour. Left out: white, slightly dimmer in dark mode."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "\"#27272a\"",
+      "description": "Main text and barcode."
+    },
+    {
+      "name": "mutedInkColor",
+      "type": "string",
+      "default": "\"#71717b\"",
+      "description": "Date, order, subtotal, tax and footer."
+    },
+    {
+      "name": "onPrint / onTear",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called when a receipt starts printing, and when it tears off."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<ReceiptPrinterHandle>",
+      "default": "-",
+      "description": "print() and tear(); each returns false when it is not the moment for it."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "paperColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#27272a"
+    },
+    {
+      "prop": "mutedInkColor",
+      "type": "color",
+      "default": "#71717b"
+    },
+    {
+      "prop": "tax",
+      "type": "number",
+      "min": 0,
+      "max": 0.25,
+      "step": 0.01,
+      "default": 0.08
+    },
+    {
+      "prop": "sound",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "word-roll",
+  "name": "Word Roll",
+  "description": "A line whose last word rolls to the next one letter by letter while the space it sits in springs to the new width. Copia added rolling back: the arrow keys and a small handle turn it both ways.",
+  "category": "text",
+  "tags": [
+    "rotating-text",
+    "headline",
+    "roll",
+    "letters",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/word-roll",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "lead",
+      "type": "string",
+      "default": "-",
+      "description": "Fixed start of the line."
+    },
+    {
+      "name": "words",
+      "type": "string[]",
+      "default": "-",
+      "description": "Words that take turns at the end of the line."
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "default": "2400",
+      "description": "Time between turns in ms. 0 turns only on a press."
+    },
+    {
+      "name": "onWordChange",
+      "type": "(index: number) => void",
+      "default": "-",
+      "description": "Called with the index of the word that rolls in."
+    },
+    {
+      "name": "leadColor",
+      "type": "string",
+      "default": "theme muted text",
+      "description": "Colour of the fixed part."
+    },
+    {
+      "name": "wordColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "Colour of the rolling word."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<WordRollHandle>",
+      "default": "-",
+      "description": "Gives you `next()` and `previous()`."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "leadColor",
+      "type": "color",
+      "default": "#a1a1a1"
+    },
+    {
+      "prop": "wordColor",
+      "type": "color",
+      "default": "#fafafa"
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

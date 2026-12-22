@@ -1,0 +1,114 @@
+{
+  "slug": "ai-voice",
+  "name": "AI Voice",
+  "description": "A voice input that records with a scrolling waveform and a ring that swells with the voice, then turns into a take you can play back, discard or send. Copia added a microphone mode that records real audio, plays it back in review and hands it to onSend.",
+  "category": "effects",
+  "collection": "agents",
+  "tags": [
+    "ai",
+    "voice",
+    "microphone",
+    "waveform",
+    "recorder",
+    "audio"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/ai/ai-voice",
+    "handle": "kokonutui"
+  },
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "microphone",
+      "type": "boolean",
+      "default": "false",
+      "description": "Record the real microphone: it drives the waveform, plays back in review and comes with onSend."
+    },
+    {
+      "name": "level",
+      "type": "number",
+      "default": "-",
+      "description": "Live input level from 0 to 1 from your own analyser. Without it, and without microphone, the waveform plays a simulated voice."
+    },
+    {
+      "name": "demo",
+      "type": "boolean",
+      "default": "false",
+      "description": "Plays a record, review and send loop until the first press. It never touches the microphone or your callbacks."
+    },
+    {
+      "name": "onListeningChange",
+      "type": "(listening: boolean) => void",
+      "default": "-",
+      "description": "Called when the user starts or stops recording."
+    },
+    {
+      "name": "onStop",
+      "type": "(duration: number) => void",
+      "default": "-",
+      "description": "Called with the take's length in seconds when recording stops."
+    },
+    {
+      "name": "onSend",
+      "type": "(duration: number, audio?: Blob) => void",
+      "default": "-",
+      "description": "Called when the user sends the take, with the audio when microphone is on."
+    },
+    {
+      "name": "onDiscard",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called when the user throws the take away."
+    },
+    {
+      "name": "labels",
+      "type": "{ idle?, recording?, blocked?, discard?, send? }",
+      "default": "English texts",
+      "description": "Replaces any of the texts."
+    },
+    {
+      "name": "recordColor",
+      "type": "string",
+      "default": "red, one shade per theme",
+      "description": "Colour of the stop square, the lamp and the ring."
+    },
+    {
+      "name": "waveColor",
+      "type": "string",
+      "default": "black in light, white in dark",
+      "description": "Colour of the waveform."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the wrapper."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "microphone",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "recordColor",
+      "type": "color",
+      "default": "#fb2c36"
+    },
+    {
+      "prop": "waveColor",
+      "type": "color",
+      "default": "#000000"
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

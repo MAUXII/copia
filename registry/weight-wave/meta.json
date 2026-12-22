@@ -1,0 +1,129 @@
+{
+  "slug": "weight-wave",
+  "name": "Weight Wave",
+  "description": "A line whose letters gain weight near the pointer, so a swell of bold rolls through it; left alone, it sweeps by itself. Copia added a ripple: press the line and the weight runs out both ways.",
+  "category": "text",
+  "tags": [
+    "variable-font",
+    "weight",
+    "hover",
+    "wave",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/weight-wave",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "-",
+      "description": "The line of text. The font must be variable, with a weight axis."
+    },
+    {
+      "name": "light",
+      "type": "number",
+      "default": "300",
+      "description": "Weight of the letters at rest."
+    },
+    {
+      "name": "bold",
+      "type": "number",
+      "default": "820",
+      "description": "Weight at the top of the swell."
+    },
+    {
+      "name": "spread",
+      "type": "number",
+      "default": "0.13",
+      "description": "Width of the swell, as a share of the line."
+    },
+    {
+      "name": "rest",
+      "type": "number",
+      "default": "0.42",
+      "description": "Opacity of the letters at rest."
+    },
+    {
+      "name": "sweep",
+      "type": "boolean",
+      "default": "true",
+      "description": "Sweeps by itself while nobody points at it."
+    },
+    {
+      "name": "ripple",
+      "type": "boolean",
+      "default": "true",
+      "description": "Pressing the line sends a ripple of weight out both ways."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "inherited",
+      "description": "Text colour."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<WeightWaveHandle>",
+      "default": "-",
+      "description": "Gives you `ripple(at)`, with `at` from 0 (left end) to 1 (right end)."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "light",
+      "type": "number",
+      "min": 100,
+      "max": 500,
+      "step": 10,
+      "default": 300
+    },
+    {
+      "prop": "bold",
+      "type": "number",
+      "min": 500,
+      "max": 900,
+      "step": 10,
+      "default": 820
+    },
+    {
+      "prop": "spread",
+      "type": "number",
+      "min": 0.05,
+      "max": 0.4,
+      "step": 0.01,
+      "default": 0.13
+    },
+    {
+      "prop": "sweep",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "prop": "ripple",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#fafafa"
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

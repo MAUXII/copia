@@ -1,0 +1,214 @@
+{
+  "slug": "seat-map",
+  "name": "Seat Map",
+  "description": "A seat picker for a show: drag along a row and the seats light up one after another, and it warns about any seat you would leave alone. Copia added quick picks that find the most central group of 2 to 5 seats together.",
+  "category": "cards",
+  "tags": [
+    "seats",
+    "booking",
+    "cinema",
+    "tickets",
+    "picker",
+    "drag"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/inputs/seat-map",
+    "handle": "kokonutui"
+  },
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "required",
+      "description": "What is on."
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "default": "-",
+      "description": "When and where, under the title."
+    },
+    {
+      "name": "tiers",
+      "type": "{ name, price, rows }[]",
+      "default": "required",
+      "description": "Price bands with their row letters, front to back."
+    },
+    {
+      "name": "blocks",
+      "type": "number[]",
+      "default": "[3, 6, 3]",
+      "description": "Seats per block, with an aisle between blocks."
+    },
+    {
+      "name": "taken",
+      "type": "string[]",
+      "default": "[]",
+      "description": "Seat ids already sold, like \"D7\"."
+    },
+    {
+      "name": "accessible",
+      "type": "string[]",
+      "default": "[]",
+      "description": "Seats with wheelchair space."
+    },
+    {
+      "name": "defaultSelected",
+      "type": "string[]",
+      "default": "[]",
+      "description": "Seats picked at the start."
+    },
+    {
+      "name": "maxSeats",
+      "type": "number",
+      "default": "8",
+      "description": "Most seats one booking can hold."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "default": "\"$\"",
+      "description": "Written before every price."
+    },
+    {
+      "name": "quickPick",
+      "type": "boolean",
+      "default": "false",
+      "description": "Offers buttons that find 2 to 5 central seats together, avoiding stranded ones."
+    },
+    {
+      "name": "rowLabels",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows each row's letter on both sides."
+    },
+    {
+      "name": "tierLabels",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows each tier's name and price above its rows."
+    },
+    {
+      "name": "legend",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows what free, yours and sold look like."
+    },
+    {
+      "name": "chips",
+      "type": "boolean",
+      "default": "false",
+      "description": "Lists your seats as chips that remove them."
+    },
+    {
+      "name": "seatsLeft",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows how many seats are left, next to the title."
+    },
+    {
+      "name": "screenLabel",
+      "type": "string",
+      "default": "-",
+      "description": "A word under the screen."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": "-",
+      "description": "A line under the seats."
+    },
+    {
+      "name": "selectedColor",
+      "type": "string",
+      "default": "foreground",
+      "description": "Colour of your seats and the main button."
+    },
+    {
+      "name": "selectedTextColor",
+      "type": "string",
+      "default": "background",
+      "description": "Text on selectedColor."
+    },
+    {
+      "name": "warningColor",
+      "type": "string",
+      "default": "orange, per theme",
+      "description": "Colour of stranded seats and the notice."
+    },
+    {
+      "name": "onChange",
+      "type": "(seats) => void",
+      "default": "-",
+      "description": "Called whenever the booking changes."
+    },
+    {
+      "name": "onContinue",
+      "type": "(seats, total) => void",
+      "default": "-",
+      "description": "Called when the main button is pressed."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<SeatMapHandle>",
+      "default": "-",
+      "description": "pick(seats) replaces the booking from code."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "quickPick",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "rowLabels",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "tierLabels",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "maxSeats",
+      "type": "number",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "prop": "selectedColor",
+      "type": "color",
+      "default": "#18181b"
+    },
+    {
+      "prop": "selectedTextColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "warningColor",
+      "type": "color",
+      "default": "#ea580c"
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

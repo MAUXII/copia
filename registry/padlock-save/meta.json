@@ -1,0 +1,82 @@
+{
+  "slug": "padlock-save",
+  "name": "Padlock Save",
+  "description": "A Save button with an open padlock that clicks shut when the save works, and rattles when it fails. Copia added real promises: the shackle trembles until your save settles.",
+  "category": "buttons",
+  "tags": [
+    "button",
+    "save",
+    "padlock",
+    "async",
+    "feedback",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/padlock-save",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "onSave",
+      "type": "() => unknown",
+      "default": "-",
+      "description": "Does the saving. Return a promise: it locks when that resolves, and rattles when it rejects or resolves to false."
+    },
+    {
+      "name": "labels",
+      "type": "{ idle?, saving?, saved?, failed? }",
+      "default": "Save, Saving, Saved, Couldn't save",
+      "description": "The words for each state."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "#2c2c2c dark, #e6e5e2 light",
+      "description": "Colour of the pill."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "Label and padlock."
+    },
+    {
+      "name": "errorColor",
+      "type": "string",
+      "default": "#ff5a5f",
+      "description": "Label of a failed save."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#2c2c2c"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "errorColor",
+      "type": "color",
+      "default": "#ff5a5f"
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

@@ -1,0 +1,98 @@
+{
+  "slug": "roll-links",
+  "name": "Roll Links",
+  "description": "A menu of big words: point at one and its letters roll over one after another while the others step back. Copia added a roll that starts at the letter under the cursor and spreads both ways.",
+  "category": "navigation",
+  "tags": [
+    "menu",
+    "links",
+    "hover",
+    "letters",
+    "stagger",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/roll-links",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "links",
+      "type": "{ label: string; href?: string }[]",
+      "default": "-",
+      "description": "The words, top to bottom. Without `href` a word is a button."
+    },
+    {
+      "name": "onSelect",
+      "type": "(index: number) => void",
+      "default": "-",
+      "description": "Called when a link is pressed."
+    },
+    {
+      "name": "origin",
+      "type": "\"start\" | \"pointer\"",
+      "default": "\"start\"",
+      "description": "Where the roll begins: the first letter, or the letter under the cursor."
+    },
+    {
+      "name": "active",
+      "type": "number | null",
+      "default": "-",
+      "description": "Rolls this link from code and ignores the pointer while it is set."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "Colour of the words."
+    },
+    {
+      "name": "dimColor",
+      "type": "string",
+      "default": "\"#828282\"",
+      "description": "Colour of the numbers, and of the other words while one is rolled."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Menu\"",
+      "description": "Name of the menu for screen readers."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root. A font size here scales everything."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "origin",
+      "type": "select",
+      "options": [
+        "start",
+        "pointer"
+      ],
+      "default": "start"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "dimColor",
+      "type": "color",
+      "default": "#828282"
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

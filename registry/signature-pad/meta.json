@@ -1,0 +1,64 @@
+{
+  "slug": "signature-pad",
+  "name": "Signature Pad",
+  "description": "A signature field with a sprung pen tip and ink that thins as you speed up, returned as SVG. Copia added a write method that signs by itself with the same pen, from points you give it.",
+  "category": "effects",
+  "tags": [
+    "signature",
+    "canvas",
+    "pen",
+    "ink",
+    "draw",
+    "svg"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/inputs/signature-pad",
+    "handle": "kokonutui"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "onChange",
+      "type": "(svg: string | null) => void",
+      "default": "-",
+      "description": "Called after each stroke, undo or clear, with the signature as SVG, or null once it is empty."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Signature\"",
+      "description": "Accessible name of the drawing area."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "#1e3a8a, lighter in dark",
+      "description": "Ink colour, on the pad and in the SVG. When set, it is used as given in both themes."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<SignaturePadHandle>",
+      "default": "-",
+      "description": "write(strokes) signs from { x, y, t } points, undo() and clear()."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#1e3a8a"
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

@@ -1,0 +1,137 @@
+{
+  "slug": "detent-dial",
+  "name": "Detent Dial",
+  "description": "A rotary knob that clicks from notch to notch, coasts when flicked and sends a swell round its ring of ticks. Copia added an origin, so the ring can fill both ways from a middle value.",
+  "category": "effects",
+  "tags": [
+    "dial",
+    "knob",
+    "rotary",
+    "slider",
+    "input",
+    "inertia"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/inputs/detent-dial",
+    "handle": "kokonutui"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Temperature\"",
+      "description": "Accessible name, also shown inside the knob."
+    },
+    {
+      "name": "min / max",
+      "type": "number",
+      "default": "16 / 30",
+      "description": "Ends of the range."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "0.5",
+      "description": "Distance between two notches."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "default": "21",
+      "description": "Initial value when uncontrolled. Double-clicking the knob returns here."
+    },
+    {
+      "name": "value / onValueChange",
+      "type": "number / (value) => void",
+      "default": "-",
+      "description": "Controlled value, and the callback for each new notch."
+    },
+    {
+      "name": "origin",
+      "type": "number",
+      "default": "min",
+      "description": "Value the lit ticks start from, e.g. the middle for balance or gain."
+    },
+    {
+      "name": "formatValue",
+      "type": "(value) => string",
+      "default": "21.0°",
+      "description": "Formats the readout, the end labels and aria-valuetext."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "240",
+      "description": "Diameter in px."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "default": "orange, per theme",
+      "description": "Colour of the current tick."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Dims the dial and ignores input."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<DetentDialHandle>",
+      "default": "-",
+      "description": "turnTo(value) spins the knob from code."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "origin",
+      "type": "number",
+      "min": 16,
+      "max": 30,
+      "step": 0.5,
+      "default": 16
+    },
+    {
+      "prop": "step",
+      "type": "number",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.5,
+      "default": 0.5
+    },
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 180,
+      "max": 280,
+      "step": 10,
+      "default": 240
+    },
+    {
+      "prop": "accentColor",
+      "type": "color",
+      "default": "#f54900"
+    },
+    {
+      "prop": "disabled",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

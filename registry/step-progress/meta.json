@@ -1,0 +1,92 @@
+{
+  "slug": "step-progress",
+  "name": "Step Progress",
+  "description": "Progress through a few steps: the line springs to the current one, which pops up, while the step you leave turns green and draws its check. Copia added a way back: press a finished step to return to it.",
+  "category": "navigation",
+  "tags": [
+    "stepper",
+    "progress",
+    "checkout",
+    "wizard",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/step-progress",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "steps",
+      "type": "string[]",
+      "default": "-",
+      "description": "Names of the steps, in order (two or more). The last one is the finish."
+    },
+    {
+      "name": "value / defaultValue",
+      "type": "number",
+      "default": "- / 0",
+      "description": "Controlled or uncontrolled step, counted from 0."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(step: number) => void",
+      "default": "-",
+      "description": "Called with the new step from Next, Back or a finished step."
+    },
+    {
+      "name": "nextLabel / backLabel / restartLabel",
+      "type": "string",
+      "default": "\"Next\" / \"Back\" / \"Start over\"",
+      "description": "Texts of the buttons. The last one replaces Next on the final step."
+    },
+    {
+      "name": "doneColor / checkColor",
+      "type": "string",
+      "default": "\"#34d17a\" / \"#04140a\"",
+      "description": "Line and finished steps, and the check on them."
+    },
+    {
+      "name": "activeColor / activeTextColor",
+      "type": "string",
+      "default": "theme foreground / background",
+      "description": "Fill and text of the current step and the main button."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "doneColor",
+      "type": "color",
+      "default": "#34d17a"
+    },
+    {
+      "prop": "checkColor",
+      "type": "color",
+      "default": "#04140a"
+    },
+    {
+      "prop": "activeColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "activeTextColor",
+      "type": "color",
+      "default": "#0b0b0c"
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

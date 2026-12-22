@@ -1,0 +1,95 @@
+{
+  "slug": "sidebar-collapse",
+  "name": "Sidebar Collapse",
+  "description": "A sidebar that folds to an icon rail: labels leave together and read back in one after another, and the toggle turns over into the logo's place. Copia added unread counts that ride to the icon's corner and shrink into a dot.",
+  "category": "navigation",
+  "tags": [
+    "sidebar",
+    "collapse",
+    "rail",
+    "menu",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/sidebar-collapse",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "{ id, label, icon, badge? }[]",
+      "default": "-",
+      "description": "Rows of the sidebar. `badge` is an unread count."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "-",
+      "description": "Name next to the logo."
+    },
+    {
+      "name": "logo",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "Logo, 28px. The toggle takes its place when folded."
+    },
+    {
+      "name": "value / defaultValue",
+      "type": "string",
+      "default": "- / first item",
+      "description": "Controlled or uncontrolled id of the current page."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(id: string) => void",
+      "default": "-",
+      "description": "Called with the id of the pressed item."
+    },
+    {
+      "name": "open / defaultOpen",
+      "type": "boolean",
+      "default": "- / true",
+      "description": "Controlled or uncontrolled open state."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "-",
+      "description": "Called when the toggle is pressed."
+    },
+    {
+      "name": "badgeColor / badgeTextColor",
+      "type": "string",
+      "default": "theme foreground / background",
+      "description": "Fill and number of the unread badge."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "badgeColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "badgeTextColor",
+      "type": "color",
+      "default": "#0b0b0c"
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

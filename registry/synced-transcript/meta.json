@@ -1,0 +1,117 @@
+{
+  "slug": "synced-transcript",
+  "name": "Synced Transcript",
+  "description": "A transcript that follows the spoken word, jumps to any word you click and waits while you scroll away. Copia added real audio: pass a file and it drives the words.",
+  "category": "text",
+  "tags": [
+    "transcript",
+    "captions",
+    "podcast",
+    "lyrics",
+    "karaoke",
+    "audio"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/media/synced-transcript",
+    "handle": "kokonutui"
+  },
+  "dependencies": [
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "segments",
+      "type": "TranscriptSegment[]",
+      "default": "required",
+      "description": "What is said: speaker, start, end and text, in seconds. Words share the time by their length."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "-",
+      "description": "Name of the recording, above the words."
+    },
+    {
+      "name": "src",
+      "type": "string",
+      "default": "-",
+      "description": "The recording. Left out, playback is simulated by a clock."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "from the audio or segments",
+      "description": "Length in seconds."
+    },
+    {
+      "name": "onTimeChange",
+      "type": "(seconds: number) => void",
+      "default": "-",
+      "description": "Called each time the current time changes."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "The play button, the progress bar and Back to now."
+    },
+    {
+      "name": "accentTextColor",
+      "type": "string",
+      "default": "theme background",
+      "description": "What sits on the accent."
+    },
+    {
+      "name": "highlightColor",
+      "type": "string",
+      "default": "11% of the foreground",
+      "description": "The highlight behind the spoken word."
+    },
+    {
+      "name": "spokenColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "The words already spoken."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<SyncedTranscriptHandle>",
+      "default": "-",
+      "description": "Gives your code play(), pause() and seek()."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "accentColor",
+      "type": "color",
+      "default": "#0a0a0a"
+    },
+    {
+      "prop": "accentTextColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "highlightColor",
+      "type": "color",
+      "default": "#dcdcdc"
+    },
+    {
+      "prop": "spokenColor",
+      "type": "color",
+      "default": "#0a0a0a"
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

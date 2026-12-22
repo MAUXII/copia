@@ -1,0 +1,158 @@
+{
+  "slug": "tear-button",
+  "name": "Tear Button",
+  "description": "A confirm button you tear off like a ticket stub, hole by hole, until it comes away and falls. Copia added an optional Undo button in the stub's place.",
+  "category": "buttons",
+  "tags": [
+    "confirm",
+    "delete",
+    "ticket",
+    "tear",
+    "physics",
+    "undo"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/buttons/tear-button",
+    "handle": "kokonutui"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "required",
+      "description": "What the ticket does."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "\"Tear off the stub to confirm\"",
+      "description": "Line under the label."
+    },
+    {
+      "name": "stubLabel",
+      "type": "string",
+      "default": "\"Tear\"",
+      "description": "Text on the stub."
+    },
+    {
+      "name": "confirmedLabel",
+      "type": "string",
+      "default": "required",
+      "description": "Replaces the label once torn, and is announced."
+    },
+    {
+      "name": "confirmedDescription",
+      "type": "string",
+      "default": "-",
+      "description": "Replaces the description once torn."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "default": "trash can",
+      "description": "Shown in the round chip until the stub is torn."
+    },
+    {
+      "name": "tone",
+      "type": "\"default\" | \"muted\" | \"danger\"",
+      "default": "\"default\"",
+      "description": "Paper preset, with a light and a dark version."
+    },
+    {
+      "name": "paperColor",
+      "type": "string",
+      "default": "from tone",
+      "description": "Paper colour, over the tone's."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "from tone",
+      "description": "Colour of the text, icon and perforation, over the tone's."
+    },
+    {
+      "name": "onConfirm",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called once the stub comes away."
+    },
+    {
+      "name": "resetAfter",
+      "type": "number",
+      "default": "2400",
+      "description": "Prints a fresh stub this many ms after confirming. Off when 0."
+    },
+    {
+      "name": "undo",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows an Undo button where the stub was, until the fresh stub is printed."
+    },
+    {
+      "name": "undoLabel",
+      "type": "string",
+      "default": "\"Undo\"",
+      "description": "Text of the Undo button."
+    },
+    {
+      "name": "onUndo",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called when Undo is pressed. The stub is put back at once."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<TearButtonHandle>",
+      "default": "-",
+      "description": "pull(progress) and release() move the stub from code."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "tone",
+      "type": "select",
+      "options": [
+        "default",
+        "muted",
+        "danger"
+      ],
+      "default": "default"
+    },
+    {
+      "prop": "undo",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "resetAfter",
+      "type": "number",
+      "min": 800,
+      "max": 6000,
+      "step": 200,
+      "default": 2400
+    },
+    {
+      "prop": "paperColor",
+      "type": "color",
+      "default": "#18181b"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#ffffff"
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

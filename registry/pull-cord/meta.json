@@ -1,0 +1,124 @@
+{
+  "slug": "pull-cord",
+  "name": "Pull Cord",
+  "description": "A lamp switch you pull on a simulated cord: it stretches, clicks and swings back. Copia added a pull method, so your code can tug the cord too.",
+  "category": "buttons",
+  "tags": [
+    "toggle",
+    "switch",
+    "lamp",
+    "rope",
+    "physics"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/buttons/pull-cord",
+    "handle": "kokonutui"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "checked / onCheckedChange",
+      "type": "boolean / (checked) => void",
+      "default": "-",
+      "description": "Controlled state. The callback runs each time the switch clicks."
+    },
+    {
+      "name": "defaultChecked",
+      "type": "boolean",
+      "default": "true",
+      "description": "Initial state when uncontrolled."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Desk lamp\"",
+      "description": "Title on the card, and the switch's accessible name."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "default": "\"On · pull the cord\"",
+      "description": "Second line of text."
+    },
+    {
+      "name": "bulbColor",
+      "type": "string",
+      "default": "\"#ffd230\"",
+      "description": "Colour of the lit bulb."
+    },
+    {
+      "name": "litColor / unlitColor",
+      "type": "string",
+      "default": "\"#ffffff\" / \"#09090b\"",
+      "description": "Colour of the card with the lamp on and off."
+    },
+    {
+      "name": "shadeColor",
+      "type": "string",
+      "default": "#18181b lit, #27272a unlit",
+      "description": "Colour of the shade."
+    },
+    {
+      "name": "cordColor",
+      "type": "string",
+      "default": "#9f9fa9 lit, #52525c unlit",
+      "description": "Colour of the cord."
+    },
+    {
+      "name": "beadColor",
+      "type": "string",
+      "default": "#27272a lit, #d4d4d8 unlit",
+      "description": "Colour of the bead."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<PullCordHandle>",
+      "default": "-",
+      "description": "pull() tugs the cord like a hand would and clicks the switch."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "bulbColor",
+      "type": "color",
+      "default": "#ffd230"
+    },
+    {
+      "prop": "litColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "unlitColor",
+      "type": "color",
+      "default": "#09090b"
+    },
+    {
+      "prop": "shadeColor",
+      "type": "color",
+      "default": "#18181b"
+    },
+    {
+      "prop": "cordColor",
+      "type": "color",
+      "default": "#9f9fa9"
+    },
+    {
+      "prop": "beadColor",
+      "type": "color",
+      "default": "#27272a"
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

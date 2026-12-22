@@ -1,0 +1,98 @@
+{
+  "slug": "apple-activity-card",
+  "name": "Apple Activity Card",
+  "description": "Activity rings that draw with a count and go on for another lap past the goal, next to one large number that follows the ring you point at. Copia added the kick: a ring that closes nudges the rings around it.",
+  "category": "cards",
+  "tags": [
+    "activity",
+    "rings",
+    "progress",
+    "health",
+    "counter"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/cards/apple-activity-card",
+    "handle": "kokonutui"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "activities",
+      "type": "ActivityData[]",
+      "default": "-",
+      "description": "Rings, outermost first: `{ label, color, colorEnd, size, current, target, unit }`. `colorEnd` and `size` are optional."
+    },
+    {
+      "name": "heroIndex",
+      "type": "number",
+      "default": "0",
+      "description": "Ring whose number shows while none is pointed at or focused."
+    },
+    {
+      "name": "active",
+      "type": "number | null",
+      "default": "-",
+      "description": "Controlled ring in focus. Leave out to follow the pointer and the keyboard."
+    },
+    {
+      "name": "onActiveChange",
+      "type": "(index: number | null) => void",
+      "default": "-",
+      "description": "Called when the pointer or the keyboard moves to a ring, or leaves it."
+    },
+    {
+      "name": "title / titleAs",
+      "type": "string / \"h1\" to \"h6\"",
+      "default": "- / \"h2\"",
+      "description": "Heading above the rings, and its level."
+    },
+    {
+      "name": "details",
+      "type": "boolean",
+      "default": "false",
+      "description": "List every ring with its numbers instead of the one large number."
+    },
+    {
+      "name": "outerColor / middleColor / innerColor",
+      "type": "string",
+      "default": "the ring's own gradient",
+      "description": "Override the colour of the first, second and third ring."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "outerColor",
+      "type": "color",
+      "default": "#ff2d55"
+    },
+    {
+      "prop": "middleColor",
+      "type": "color",
+      "default": "#a3f900"
+    },
+    {
+      "prop": "innerColor",
+      "type": "color",
+      "default": "#04c7dd"
+    },
+    {
+      "prop": "details",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

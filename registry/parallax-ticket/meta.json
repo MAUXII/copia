@@ -1,0 +1,158 @@
+{
+  "slug": "parallax-ticket",
+  "name": "Parallax Ticket",
+  "description": "A ticket that leans toward the pointer while its layers slide by their own depth and a glare follows, then flips to its back with a small overshoot. Copia added a real QR code: the back encodes your text and scans.",
+  "category": "cards",
+  "tags": [
+    "ticket",
+    "tilt",
+    "parallax",
+    "flip",
+    "qr",
+    "3d"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/parallax-ticket",
+    "handle": "designbookmark"
+  },
+  "assets": [
+    {
+      "file": "northern-lights.webp",
+      "author": "pablostanley",
+      "source": "https://www.lummi.ai/photo/majestic-snowy-mountains-and-northern-lights-5pag0",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "image",
+      "type": "string",
+      "default": "-",
+      "description": "Picture on the front."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "-",
+      "description": "Big text on the front. A line break in the string breaks the line."
+    },
+    {
+      "name": "details / number",
+      "type": "string",
+      "default": "-",
+      "description": "Small line under the title and the short text at the right."
+    },
+    {
+      "name": "code",
+      "type": "string",
+      "default": "-",
+      "description": "What the QR code says, up to 106 bytes. Longer text leaves the tile empty."
+    },
+    {
+      "name": "seat",
+      "type": "{ label, value }[]",
+      "default": "[]",
+      "description": "Pairs under the code."
+    },
+    {
+      "name": "flipHint",
+      "type": "string",
+      "default": "\"Tap to flip back\"",
+      "description": "Last line on the back."
+    },
+    {
+      "name": "flipped / onFlippedChange",
+      "type": "boolean / (flipped) => void",
+      "default": "-",
+      "description": "Controlled or uncontrolled side."
+    },
+    {
+      "name": "tilt",
+      "type": "number",
+      "default": "14",
+      "description": "Most the card leans, in degrees."
+    },
+    {
+      "name": "depth",
+      "type": "number",
+      "default": "12",
+      "description": "How far the nearest layer slides, in px."
+    },
+    {
+      "name": "textColor / shadeColor",
+      "type": "string",
+      "default": "\"#ffffff\" / \"#000000\"",
+      "description": "Text on the picture and the shade behind it."
+    },
+    {
+      "name": "glareColor",
+      "type": "string",
+      "default": "\"#ffffff\"",
+      "description": "Light that follows the pointer."
+    },
+    {
+      "name": "codeColor / codeBackground",
+      "type": "string",
+      "default": "\"#000000\" / \"#ffffff\"",
+      "description": "QR squares and their tile. Keep the contrast high so it scans."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "tilt",
+      "type": "number",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "prop": "depth",
+      "type": "number",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "shadeColor",
+      "type": "color",
+      "default": "#000000"
+    },
+    {
+      "prop": "glareColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "codeColor",
+      "type": "color",
+      "default": "#000000"
+    },
+    {
+      "prop": "codeBackground",
+      "type": "color",
+      "default": "#ffffff"
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

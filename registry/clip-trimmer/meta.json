@@ -1,0 +1,162 @@
+{
+  "slug": "clip-trimmer",
+  "name": "Clip Trimmer",
+  "description": "A video trimmer with a filmstrip, handles that snap to whole seconds and a playhead that loops the kept range. Copia added editor keys: arrows move the playhead, I and O cut at it.",
+  "category": "effects",
+  "tags": [
+    "video",
+    "trim",
+    "timeline",
+    "editor",
+    "filmstrip",
+    "range"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/media/clip-trimmer",
+    "handle": "kokonutui"
+  },
+  "assets": [
+    {
+      "file": "golden-lake.webp",
+      "author": "Tobias Reich",
+      "source": "https://unsplash.com/photos/JLl83G_pFpc",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "src",
+      "type": "string",
+      "default": "required",
+      "description": "A wide image, panned across to stand in for footage."
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "default": "\"\"",
+      "description": "Describes the footage."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "12",
+      "description": "Clip length in seconds."
+    },
+    {
+      "name": "defaultRange",
+      "type": "{ start, end }",
+      "default": "{ start: 2.4, end: 9 }",
+      "description": "The kept range at the start."
+    },
+    {
+      "name": "minLength",
+      "type": "number",
+      "default": "1",
+      "description": "The shortest clip you can trim to, in seconds."
+    },
+    {
+      "name": "onRangeChange",
+      "type": "(range) => void",
+      "default": "-",
+      "description": "Called each time the kept range changes."
+    },
+    {
+      "name": "showRuler",
+      "type": "boolean",
+      "default": "false",
+      "description": "Show a ruler under the strip; the second a handle snaps to lights up."
+    },
+    {
+      "name": "showDuration",
+      "type": "boolean",
+      "default": "false",
+      "description": "Show the kept length and the full length under the strip."
+    },
+    {
+      "name": "showReset",
+      "type": "boolean",
+      "default": "false",
+      "description": "Show a Reset button on the picture while something is cut."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "default": "\"#f54900\"",
+      "description": "Colour of the frame, its handles and the second a handle snapped to."
+    },
+    {
+      "name": "gripColor",
+      "type": "string",
+      "default": "\"#ffffff\"",
+      "description": "Colour of the grips, at 60% until you hold one."
+    },
+    {
+      "name": "playheadColor",
+      "type": "string",
+      "default": "#18181b, dark #ffffff",
+      "description": "Colour of the playhead."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<ClipTrimmerHandle>",
+      "default": "-",
+      "description": "play(), pause(), and trim(part, to, seconds), which drags a handle to a time."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "accentColor",
+      "type": "color",
+      "default": "#f54900"
+    },
+    {
+      "prop": "gripColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "playheadColor",
+      "type": "color",
+      "default": "#18181b"
+    },
+    {
+      "prop": "minLength",
+      "type": "number",
+      "min": 0.5,
+      "max": 4,
+      "step": 0.5,
+      "default": 1
+    },
+    {
+      "prop": "showRuler",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "showDuration",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "showReset",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "createdAt": "2026-12-22"
+}

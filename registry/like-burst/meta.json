@@ -1,0 +1,95 @@
+{
+  "slug": "like-burst",
+  "name": "Like Burst",
+  "description": "A like button: the heart squashes, fills and throws out a ring of dots while the count rolls up by one. Copia added a live count that rolls when other people like it too.",
+  "category": "buttons",
+  "tags": [
+    "like",
+    "heart",
+    "counter",
+    "burst",
+    "particles",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/like-burst",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "liked / defaultLiked",
+      "type": "boolean",
+      "default": "- / false",
+      "description": "Controlled or uncontrolled state."
+    },
+    {
+      "name": "onLikedChange",
+      "type": "(liked) => void",
+      "default": "-",
+      "description": "Called with the new state on every press."
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "default": "1284",
+      "description": "Likes from everyone else; yours is added on top. When it changes, the number rolls to it."
+    },
+    {
+      "name": "formatCount",
+      "type": "(count) => string",
+      "default": "1,284",
+      "description": "Text for the number."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Like\"",
+      "description": "Accessible name; the number is read after it."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "#ff4d6d",
+      "description": "The filled heart, and the dots that match it."
+    },
+    {
+      "name": "dotColors",
+      "type": "string[]",
+      "default": "6 colours",
+      "description": "The other dots in the ring, clockwise."
+    },
+    {
+      "name": "outlineColor",
+      "type": "string",
+      "default": "theme foreground at 78%",
+      "description": "Outline of the empty heart."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#ff4d6d"
+    },
+    {
+      "prop": "outlineColor",
+      "type": "color",
+      "default": "#c7c7c7"
+    }
+  ],
+  "createdAt": "2026-12-22"
+}
