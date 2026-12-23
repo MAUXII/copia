@@ -177,6 +177,30 @@ stagger children in after ~150 ms; reverse order on exit.
 **Seen in.** Lucas Bebber's Codrops "Creative Gooey Effects" (2015); Copia craft pieces.
 **Pitfalls.** Text inside the filter smears; gradients and borders turn to mud; filters repaint every animated frame, so keep the area small; ids must be unique per instance (`useId`).
 
+## Row-by-row warp (genie)
+
+**Idea.** A picture pours into a point, and what is inside bends with the outline.
+**Mechanism.** Swap the `<img>` for a canvas while it moves. For each screen pixel row, find the source row that lands there and the funnel's width at that height, then draw that one row with `drawImage`. The funnel stands still and the picture runs through it.
+**Numbers.** Narrowing `smoothstep(y)^3.3`; 0.32 s to form the neck, 0.42 s to slide; back in 0.44 s.
+**Seen in.** `genie-save`.
+**Pitfalls.** Narrow rows sparkle: read them from halved copies. Slopes show stairs: cut the result with one smooth path (`destination-in`).
+
+## Simulate once, scrub as a film (crumpled paper)
+
+**Idea.** A simulation that is too heavy to run live, but must follow a slider both ways.
+**Mechanism.** Run it once in short slices between frames, keep every few steps as a frame, then interpolate between frames. For paper, split the sheet into facets: links inside a facet are stiff, links across two are weak.
+**Numbers.** 40 x 56 points, 260 facets, stiffness 0.55 inside and 0.012 across, 156 steps, 9 ms per slice, 40 frames kept.
+**Seen in.** `crumple-notes`.
+**Pitfalls.** The first film takes about a second, so show the resting state until then. Equal stiffness everywhere reads as cloth.
+
+## Shredder (one object, two copies)
+
+**Idea.** Something slides behind a bar and comes out changed.
+**Mechanism.** One copy above, clipped at the bar; a second copy below, cut into windows that each show their own slice. Both move at the same speed. Every strip hinges at the slot.
+**Numbers.** 12 strips, up to 12 degrees at the edges, fall at 1500 px/s².
+**Seen in.** `shred-to-delete`.
+**Pitfalls.** Shade every other strip, or the cuts do not read. Make the fall a function of time, so undo plays it backwards.
+
 ## Recording tip
 
 The preview recorder uses Chrome's screencast, which only sends frames when
