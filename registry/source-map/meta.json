@@ -1,0 +1,95 @@
+{
+  "slug": "source-map",
+  "name": "Source Map",
+  "description": "A message and the fields read from it, joined by threads that show where each value came from. Point at either end to light the pair. Copia added pinning a pair with a press, and fields that fill in one by one as they arrive.",
+  "category": "cards",
+  "tags": [
+    "extraction",
+    "fields",
+    "ai",
+    "threads",
+    "source",
+    "highlight"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Flo",
+    "url": "https://x.com/flohoeller/status/2128439382818345045",
+    "handle": "flohoeller"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "message",
+      "type": "string",
+      "default": "required",
+      "description": "The text the fields were read from. Line breaks are kept."
+    },
+    {
+      "name": "fields",
+      "type": "{ name, value?, from?, color? }[]",
+      "default": "required",
+      "description": "The fields. `from` is the exact words in the message. No `value` yet shows a placeholder; `null` says the message does not have it."
+    },
+    {
+      "name": "title / from",
+      "type": "string",
+      "default": "-",
+      "description": "Subject and sender above the message."
+    },
+    {
+      "name": "missingLabel",
+      "type": "string",
+      "default": "\"Not in message\"",
+      "description": "Text for a field whose value is `null`."
+    },
+    {
+      "name": "active",
+      "type": "string | null",
+      "default": "-",
+      "description": "Name of the lit field, when you control it."
+    },
+    {
+      "name": "onActiveChange",
+      "type": "(name: string | null) => void",
+      "default": "-",
+      "description": "Called with the field under the pointer, focused or pinned."
+    },
+    {
+      "name": "threadColor",
+      "type": "string",
+      "default": "five colours in turn",
+      "description": "One colour for every field."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "default": "theme muted",
+      "description": "The two panels."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "threadColor",
+      "type": "color",
+      "default": "#3f9ae8"
+    },
+    {
+      "prop": "surfaceColor",
+      "type": "color",
+      "default": "#262626"
+    }
+  ],
+  "createdAt": "2026-12-23T00:49:47Z"
+}

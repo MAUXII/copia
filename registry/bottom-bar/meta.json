@@ -1,0 +1,106 @@
+{
+  "slug": "bottom-bar",
+  "name": "Bottom Bar",
+  "description": "A mobile tab bar where the picked tab opens to show its name and the others shuffle over to make room. Copia added a colour per tab, which the pill takes on as it travels.",
+  "category": "navigation",
+  "tags": [
+    "tab bar",
+    "tabs",
+    "mobile",
+    "navigation",
+    "spring",
+    "morph"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/bottom-bar",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "tabs",
+      "type": "{ id, label, icon, color? }[]",
+      "default": "required",
+      "description": "The tabs. `color` tints the icon, the name and the pill while the tab is picked."
+    },
+    {
+      "name": "value / defaultValue",
+      "type": "string",
+      "default": "- / first tab",
+      "description": "Controlled or uncontrolled tab, by id."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(id: string) => void",
+      "default": "-",
+      "description": "Called when another tab is picked."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Main\"",
+      "description": "Accessible name of the bar."
+    },
+    {
+      "name": "activeColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "The picked icon and name, for tabs without their own colour."
+    },
+    {
+      "name": "iconColor",
+      "type": "string",
+      "default": "theme muted foreground",
+      "description": "The other icons."
+    },
+    {
+      "name": "pillColor",
+      "type": "string",
+      "default": "soft wash of the picked colour",
+      "description": "The pill behind the picked tab."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "default": "theme muted",
+      "description": "The bar itself."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the full-width root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "activeColor",
+      "type": "color",
+      "default": "#2b8cff"
+    },
+    {
+      "prop": "iconColor",
+      "type": "color",
+      "default": "#a1a1a1"
+    },
+    {
+      "prop": "pillColor",
+      "type": "color",
+      "default": "#1c3049"
+    },
+    {
+      "prop": "surfaceColor",
+      "type": "color",
+      "default": "#262626"
+    }
+  ],
+  "createdAt": "2026-12-23T00:39:59Z"
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "doorway-cards",
+  "name": "Doorway Cards",
+  "description": "Doors drawn in thin lines that turn into the real, lit place when you point at them. Copia added lamps that flicker on a beat after the scene, three doors of its own and full keyboard use.",
+  "category": "cards",
+  "tags": [
+    "hover",
+    "illustration",
+    "line art",
+    "svg",
+    "crossfade",
+    "links"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Adrian",
+    "url": "https://x.com/adriankuleszo/status/2128308269613736088",
+    "handle": "adriankuleszo"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "cards",
+      "type": "{ title, href, art }[]",
+      "default": "-",
+      "description": "The cards, left to right. `art` is `townhouse`, `lift`, `theatre` or your own `{ Line, Scene, Lamps, color }` on a 300 x 552 sheet."
+    },
+    {
+      "name": "active / onActiveChange",
+      "type": "number | null / (index) => void",
+      "default": "-",
+      "description": "Controlled or uncontrolled. A card stays lit until another one lights up."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "default": "\"Step inside\"",
+      "description": "Words at the foot of every card."
+    },
+    {
+      "name": "paperColor",
+      "type": "string",
+      "default": "theme muted",
+      "description": "Colour of an unlit card."
+    },
+    {
+      "name": "lineColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "Lines and text of an unlit card."
+    },
+    {
+      "name": "litTextColor",
+      "type": "string",
+      "default": "\"#ffffff\"",
+      "description": "Text on a lit card."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "paperColor",
+      "type": "color",
+      "default": "#262626"
+    },
+    {
+      "prop": "lineColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "litTextColor",
+      "type": "color",
+      "default": "#ffffff"
+    }
+  ],
+  "createdAt": "2026-12-23T00:53:09Z"
+}
