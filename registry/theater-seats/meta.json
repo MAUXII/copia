@@ -1,0 +1,180 @@
+{
+  "slug": "theater-seats",
+  "name": "Theater Seats",
+  "description": "Pick cinema seats, then go and sit in them: the camera drops from the map into your seat. Copia added real floor plans, so a hall is built from its own seat map. The demo has two halls of a cinema in São Paulo.",
+  "category": "cards",
+  "tags": [
+    "seats",
+    "cinema",
+    "3d",
+    "three",
+    "booking",
+    "tickets"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Charles Postiaux",
+    "url": "https://x.com/PostiauxCharles/status/2124825172138184760",
+    "handle": "postiauxcharles"
+  },
+  "assets": [
+    {
+      "file": "sea-of-clouds-wide.webp",
+      "author": "Samuel Ferrara",
+      "source": "https://unsplash.com/photos/1527pjeb6jg",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react",
+    "three"
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "required",
+      "description": "What is on. Also written on the screen."
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "default": "-",
+      "description": "Where or when."
+    },
+    {
+      "name": "screen",
+      "type": "string",
+      "default": "drawn sky",
+      "description": "Picture on the screen."
+    },
+    {
+      "name": "halls",
+      "type": "TheaterHall[]",
+      "default": "one small hall",
+      "description": "Each hall is { name, map, first?, seating?, screen?, door?, taken?, price? } and its own colours. map has one string per row, front first: o seat, . nothing, w wheelchair space, c companion."
+    },
+    {
+      "name": "defaultHall",
+      "type": "number",
+      "default": "0",
+      "description": "Hall to start in."
+    },
+    {
+      "name": "onHallChange",
+      "type": "(index: number) => void",
+      "default": "-",
+      "description": "Called when another hall is chosen."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "default": "€",
+      "description": "Written before prices."
+    },
+    {
+      "name": "maxTickets",
+      "type": "number",
+      "default": "6",
+      "description": "Most seats in one booking."
+    },
+    {
+      "name": "defaultSeats",
+      "type": "string[]",
+      "default": "two good ones",
+      "description": "Seats to start with, side by side."
+    },
+    {
+      "name": "onChange",
+      "type": "(seats: string[]) => void",
+      "default": "-",
+      "description": "Called with the new seats."
+    },
+    {
+      "name": "onBook",
+      "type": "(seats: string[], total: number, hall: TheaterHall) => void",
+      "default": "-",
+      "description": "Called by the main button."
+    },
+    {
+      "name": "inside",
+      "type": "boolean",
+      "default": "-",
+      "description": "Show the room. Leave out to let the button decide."
+    },
+    {
+      "name": "onInsideChange",
+      "type": "(inside: boolean) => void",
+      "default": "-",
+      "description": "Called by the Preview button."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "default": "#3b82f6",
+      "description": "Your seats, on the map and in the room."
+    },
+    {
+      "name": "seatColor",
+      "type": "string",
+      "default": "the hall's own",
+      "description": "Leather of the seats."
+    },
+    {
+      "name": "wallColor",
+      "type": "string",
+      "default": "the hall's own",
+      "description": "Side walls."
+    },
+    {
+      "name": "floorColor",
+      "type": "string",
+      "default": "the hall's own",
+      "description": "Stairs, and a hint of it in the carpet."
+    },
+    {
+      "name": "lightColor",
+      "type": "string",
+      "default": "the hall's own",
+      "description": "Lamps and the light they give."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "accentColor",
+      "type": "color",
+      "default": "#3b82f6"
+    },
+    {
+      "prop": "seatColor",
+      "type": "color",
+      "default": "#24232a"
+    },
+    {
+      "prop": "wallColor",
+      "type": "color",
+      "default": "#8a4537"
+    },
+    {
+      "prop": "floorColor",
+      "type": "color",
+      "default": "#a3263d"
+    },
+    {
+      "prop": "lightColor",
+      "type": "color",
+      "default": "#ffe9d2"
+    }
+  ],
+  "createdAt": "2026-12-23T13:44:19Z"
+}

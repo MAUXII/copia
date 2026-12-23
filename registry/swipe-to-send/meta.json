@@ -1,0 +1,122 @@
+{
+  "slug": "swipe-to-send",
+  "name": "Swipe To Send",
+  "description": "A payment you push away: a faint light waits behind the button, wells up across the whole stage as you pull, and its small arrow comes back as a huge one made of light. Copia added real promises, a way back when sending fails, and a version for keyboards.",
+  "category": "buttons",
+  "tags": [
+    "payment",
+    "swipe",
+    "drag",
+    "confirm",
+    "shader",
+    "light"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Yogi Suria",
+    "url": "https://memorabl.es/work/swipe-to-send",
+    "handle": "suriadesign"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "amount",
+      "type": "number",
+      "default": "required",
+      "description": "How much."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "default": "$",
+      "description": "Written before the amount."
+    },
+    {
+      "name": "to",
+      "type": "string",
+      "default": "required",
+      "description": "Who gets it."
+    },
+    {
+      "name": "avatar",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "Picture or initials."
+    },
+    {
+      "name": "note",
+      "type": "string",
+      "default": "-",
+      "description": "What it is for."
+    },
+    {
+      "name": "onSend",
+      "type": "() => unknown",
+      "default": "-",
+      "description": "Does the sending. The light travels until the promise settles; the button comes back if it rejects."
+    },
+    {
+      "name": "onDone",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called when the receipt is closed."
+    },
+    {
+      "name": "distance",
+      "type": "number",
+      "default": "130",
+      "description": "How far the button must travel, in px."
+    },
+    {
+      "name": "labels",
+      "type": "{ swipe?, more?, release?, sending?, sent?, done?, failed? }",
+      "default": "Swipe to send, Keep going…",
+      "description": "All the words."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "#6a5cff",
+      "description": "Main colour of the light."
+    },
+    {
+      "name": "secondColor",
+      "type": "string",
+      "default": "#2fc4ff",
+      "description": "Second colour of the light."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "distance",
+      "type": "number",
+      "min": 60,
+      "max": 220,
+      "step": 2,
+      "default": 130
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#6a5cff"
+    },
+    {
+      "prop": "secondColor",
+      "type": "color",
+      "default": "#2fc4ff"
+    }
+  ],
+  "createdAt": "2026-12-23T13:44:25Z"
+}

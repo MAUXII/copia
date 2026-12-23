@@ -1,0 +1,177 @@
+{
+  "slug": "pixel-reveal",
+  "name": "Pixel Reveal",
+  "description": "A place for a picture that is still being made: blocks churn, take its colours, then sharpen. Copia added rough previews that tint the blocks while they wait, and blocks that wake under the pointer.",
+  "category": "effects",
+  "collection": "agents",
+  "tags": [
+    "image",
+    "loader",
+    "ai",
+    "pixels",
+    "mosaic",
+    "shader"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Jakub Antalik",
+    "url": "https://libraries.dev/image",
+    "handle": "jakubantalik"
+  },
+  "assets": [
+    {
+      "file": "desert-bloom.webp",
+      "author": "milan-bundalo",
+      "source": "https://www.lummi.ai/photo/desert-bloom-serenity-uh2u7",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "sea-of-clouds.webp",
+      "author": "Samuel Ferrara",
+      "source": "https://unsplash.com/photos/1527pjeb6jg",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "src",
+      "type": "string",
+      "default": "-",
+      "description": "The picture. Change it to break the old one up and build the new one."
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "default": "required",
+      "description": "What the picture shows."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "description": "Keep churning, even when there is a picture."
+    },
+    {
+      "name": "preview",
+      "type": "string",
+      "default": "-",
+      "description": "A rough, early version. The blocks take its colours while they churn."
+    },
+    {
+      "name": "cell",
+      "type": "number",
+      "default": "14",
+      "description": "Side of a block in px."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "How fast the blocks churn."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "1.5",
+      "description": "Seconds the picture takes to come in."
+    },
+    {
+      "name": "keepColors",
+      "type": "boolean",
+      "default": "true",
+      "description": "Break up with the outgoing picture's own colours."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "default": "true",
+      "description": "Blocks light up under the pointer."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "The blocks."
+    },
+    {
+      "name": "background",
+      "type": "string",
+      "default": "theme muted",
+      "description": "Behind the blocks."
+    },
+    {
+      "name": "loadingLabel",
+      "type": "string",
+      "default": "Making the picture",
+      "description": "What a screen reader hears."
+    },
+    {
+      "name": "onReveal",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called when the picture is complete."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "default": "-",
+      "description": "Styles for the root."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "cell",
+      "type": "number",
+      "min": 6,
+      "max": 32,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": 0.2,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 0.5,
+      "max": 4,
+      "step": 0.1,
+      "default": 1.5
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "background",
+      "type": "color",
+      "default": "#262626"
+    }
+  ],
+  "createdAt": "2026-12-23T13:44:21Z"
+}
