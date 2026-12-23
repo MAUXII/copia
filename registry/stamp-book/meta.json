@@ -1,0 +1,110 @@
+{
+  "slug": "stamp-book",
+  "name": "Stamp Book",
+  "description": "A pocket book with a frosted cover: point at it and the stamps peek out, press it and they slide out in a row. Copia added pulling the cover open by hand.",
+  "category": "cards",
+  "tags": [
+    "stamps",
+    "book",
+    "cover",
+    "3d",
+    "hover",
+    "drag"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Adi",
+    "url": "https://x.com/AdityaSur11/status/2126322654156050800",
+    "handle": "adityasur11"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "stamps",
+      "type": "{ label, art, width?, height?, paper? }[]",
+      "default": "required",
+      "description": "The stamps, from the back of the book to the front. art is any node; the perforated paper is drawn around it."
+    },
+    {
+      "name": "title / subtitle",
+      "type": "string",
+      "default": "\"\"",
+      "description": "Text printed on the cover."
+    },
+    {
+      "name": "coverColor",
+      "type": "string",
+      "default": "\"#dfb94b\"",
+      "description": "Colour of the first cover. The pages and the ink follow it."
+    },
+    {
+      "name": "altColors",
+      "type": "string[]",
+      "default": "[\"#d9259b\", \"#1d1d1d\"]",
+      "description": "Colours of the other covers, one dot each. An empty list hides the dots."
+    },
+    {
+      "name": "cover / defaultCover",
+      "type": "number",
+      "default": "0",
+      "description": "Which cover is on, controlled or at first."
+    },
+    {
+      "name": "onCoverChange",
+      "type": "(index: number) => void",
+      "default": "-",
+      "description": "Called when a colour dot is picked."
+    },
+    {
+      "name": "open / defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Whether the book is open, controlled or at first."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "-",
+      "description": "Called when the book opens or closes."
+    },
+    {
+      "name": "peek",
+      "type": "boolean",
+      "default": "false",
+      "description": "Lets the stamps peek out, as pointing at the book does."
+    },
+    {
+      "name": "frost",
+      "type": "number",
+      "default": "9",
+      "description": "Blur of what shows through the cover, in px."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "coverColor",
+      "type": "color",
+      "default": "#dfb94b"
+    },
+    {
+      "prop": "frost",
+      "type": "number",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "default": 9
+    }
+  ],
+  "createdAt": "2026-12-23T00:51:03Z"
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "range-slider",
+  "name": "Range Slider",
+  "description": "Two thumbs set a price range, each under a bubble that leans into its motion; when the thumbs meet, the two bubbles melt into one that shows the whole range. Copia added dragging the bar between the thumbs to move the range as one.",
+  "category": "effects",
+  "tags": ["slider", "range", "price", "filter", "input", "spring"],
+  "author": { "name": "Copia", "github": "MAUXII" },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/range-slider",
+    "handle": "designbookmark"
+  },
+  "dependencies": ["motion"],
+  "props": [
+    { "name": "label / hint", "type": "string", "default": "\"Price\" / \"per night\"", "description": "Name of the range, and the quiet text next to it." },
+    { "name": "min / max / step", "type": "number", "default": "0 / 1000 / 10", "description": "Limits and the distance between two values." },
+    { "name": "value / defaultValue", "type": "[number, number]", "default": "- / [240, 640]", "description": "Controlled or starting range, low value first." },
+    { "name": "onValueChange", "type": "(value) => void", "default": "-", "description": "Called with every new range while it changes." },
+    { "name": "onValueCommit", "type": "(value) => void", "default": "-", "description": "Called once when a drag ends, or after each key press." },
+    { "name": "format", "type": "(value: number) => string", "default": "$1,000", "description": "Writes a value for the bubbles and for screen readers." },
+    { "name": "thumbLabels", "type": "[string, string]", "default": "[\"Minimum\", \"Maximum\"]", "description": "Accessible names of the thumbs, followed by the label." },
+    { "name": "dragRange", "type": "boolean", "default": "true", "description": "Dragging the bar between the thumbs moves the whole range." },
+    { "name": "color", "type": "string", "default": "theme foreground", "description": "Thumbs, bar and bubbles." },
+    { "name": "valueColor", "type": "string", "default": "theme background", "description": "Text in the bubbles." },
+    { "name": "trackColor", "type": "string", "default": "foreground at 14%", "description": "The empty part of the track." },
+    { "name": "className", "type": "string", "default": "-", "description": "Extra classes for the card." }
+  ],
+  "controls": [
+    { "prop": "color", "type": "color", "default": "#fafafa" },
+    { "prop": "valueColor", "type": "color", "default": "#0b0b0c" },
+    { "prop": "trackColor", "type": "color", "default": "#454545" },
+    { "prop": "dragRange", "type": "boolean", "default": true }
+  ],
+  "createdAt": "2026-12-23T00:40:08Z"
+}

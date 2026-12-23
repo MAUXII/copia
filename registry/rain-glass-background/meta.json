@@ -1,0 +1,103 @@
+{
+  "slug": "rain-glass-background",
+  "name": "Rain Glass Background",
+  "description": "A view through a rainy, fogged-up window: drops gather and run, each a tiny lens, and dragging wipes the glass clear. Copia added a wipe() handle that clears the glass along a path from code.",
+  "category": "effects",
+  "tags": [
+    "rain",
+    "glass",
+    "webgl",
+    "refraction",
+    "background",
+    "hero"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/backgrounds/rain-glass-background",
+    "handle": "kokonutui"
+  },
+  "assets": [
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "src",
+      "type": "string",
+      "default": "-",
+      "description": "The view behind the window. Served with CORS so WebGL can read it."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "Headline over the glass."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "Content under the headline."
+    },
+    {
+      "name": "rain",
+      "type": "number",
+      "default": "0.6",
+      "description": "How hard it rains, from 0 (a few drops) to 1 (a downpour)."
+    },
+    {
+      "name": "fogColor",
+      "type": "string",
+      "default": "-",
+      "description": "The fog on the glass. Unset: #e9edef in light, #14181b in dark."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "default": "true",
+      "description": "Set false for a window you can't wipe."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<RainGlassBackgroundHandle>",
+      "default": "-",
+      "description": "wipe(path, ms) clears the glass along points from 0,0 to 1,1."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the pane. Set its height here."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "rain",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    {
+      "prop": "fogColor",
+      "type": "color",
+      "default": "#e9edef"
+    },
+    {
+      "prop": "interactive",
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "createdAt": "2026-12-23T00:41:00Z"
+}

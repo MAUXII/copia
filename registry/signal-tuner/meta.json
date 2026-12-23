@@ -1,0 +1,133 @@
+{
+  "slug": "signal-tuner",
+  "name": "Signal Tuner",
+  "description": "A bench signal tuner you can work: flip the switch, turn the knurled dial, and the wave on the green scope tightens or stretches. Copia added marked stations the dial falls into when you let go near one.",
+  "category": "effects",
+  "tags": [
+    "dial",
+    "knob",
+    "oscilloscope",
+    "retro",
+    "skeuomorphic",
+    "canvas"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "rebekah farr",
+    "url": "https://x.com/bekhovsgun/status/2118940937317495229",
+    "handle": "bekhovsgun"
+  },
+  "credits": [
+    {
+      "author": "DesignBookmark",
+      "url": "https://designbookmark.com/inspirations/interface/signal-tuner-rendered-in-splats-bekhovsgun",
+      "handle": "designbookmark"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "value / defaultValue",
+      "type": "number",
+      "default": "- / 110",
+      "description": "Frequency on the dial, 50 to 180, controlled or not."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number) => void",
+      "default": "-",
+      "description": "Called while the dial turns."
+    },
+    {
+      "name": "on / defaultOn",
+      "type": "boolean",
+      "default": "- / false",
+      "description": "Whether it is switched on, controlled or not."
+    },
+    {
+      "name": "onPowerChange",
+      "type": "(on: boolean) => void",
+      "default": "-",
+      "description": "Called when the switch flips."
+    },
+    {
+      "name": "stations",
+      "type": "number[]",
+      "default": "[]",
+      "description": "Frequencies marked on the scale. Let go within 2.5 of one and the dial falls into it."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Wave Tuner\"",
+      "description": "Name printed on the front."
+    },
+    {
+      "name": "caseColor",
+      "type": "string",
+      "default": "\"#cdb99b\"",
+      "description": "Enamel of the case."
+    },
+    {
+      "name": "trimColor",
+      "type": "string",
+      "default": "\"#5e1829\"",
+      "description": "Piping around the front."
+    },
+    {
+      "name": "dialColor",
+      "type": "string",
+      "default": "\"#1d1b1c\"",
+      "description": "Face of the dial."
+    },
+    {
+      "name": "pointerColor",
+      "type": "string",
+      "default": "\"#f8410c\"",
+      "description": "Pointer on the dial, and the station marks."
+    },
+    {
+      "name": "traceColor",
+      "type": "string",
+      "default": "\"#58f05c\"",
+      "description": "Trace and glow of the scope."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes. The tuner fills the width it is given."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "caseColor",
+      "type": "color",
+      "default": "#cdb99b"
+    },
+    {
+      "prop": "trimColor",
+      "type": "color",
+      "default": "#5e1829"
+    },
+    {
+      "prop": "dialColor",
+      "type": "color",
+      "default": "#1d1b1c"
+    },
+    {
+      "prop": "pointerColor",
+      "type": "color",
+      "default": "#f8410c"
+    },
+    {
+      "prop": "traceColor",
+      "type": "color",
+      "default": "#58f05c"
+    }
+  ],
+  "createdAt": "2026-12-23T00:46:52Z"
+}

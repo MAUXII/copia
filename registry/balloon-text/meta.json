@@ -1,0 +1,77 @@
+{
+  "slug": "balloon-text",
+  "name": "Balloon Text",
+  "description": "A word blown up in glossy foil: letters inflate as you type, dent under a press, and corkscrew away when you delete them. Copia added a list of foils, one per letter.",
+  "category": "text",
+  "tags": [
+    "balloon",
+    "foil",
+    "3d",
+    "webgl",
+    "typing",
+    "headline"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/texts/balloon-text",
+    "handle": "kokonutui"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "-",
+      "description": "The word to blow up. Letters it shares with the last word stay put."
+    },
+    {
+      "name": "color",
+      "type": "string | string[]",
+      "default": "\"#ff4f9a\"",
+      "description": "Foil color, any CSS color. A list gives each letter its own foil, repeated along the word."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "150",
+      "description": "Largest letter size in px. The line shrinks to fit its container."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "default": "true",
+      "description": "Set false for balloons that ignore the cursor."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the line."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#ff4f9a"
+    },
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 60,
+      "max": 150,
+      "step": 5,
+      "default": 150
+    },
+    {
+      "prop": "interactive",
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "createdAt": "2026-12-23T00:41:00Z"
+}

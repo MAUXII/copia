@@ -1,0 +1,143 @@
+{
+  "slug": "now-playing",
+  "name": "Now Playing",
+  "description": "A music player with a vinyl record you can grab, turn to scrub and flick to skip ahead. Copia added a record layout, with a large disc whose fine grooves catch a light that stays still while it turns.",
+  "category": "cards",
+  "tags": [
+    "music",
+    "vinyl",
+    "player",
+    "scrub",
+    "drag",
+    "disc"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/cards/now-playing",
+    "handle": "kokonutui"
+  },
+  "dependencies": [
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "tracks",
+      "type": "{ title, artist, duration, artwork? }[]",
+      "default": "required",
+      "description": "The songs in playing order. duration is in seconds; artwork picks one of three printed labels (0, 1 or 2)."
+    },
+    {
+      "name": "defaultTrack",
+      "type": "number",
+      "default": "0",
+      "description": "Index of the track loaded first."
+    },
+    {
+      "name": "defaultTime",
+      "type": "number",
+      "default": "0",
+      "description": "Where the first track starts, in seconds."
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "default": "true",
+      "description": "Start playing on mount."
+    },
+    {
+      "name": "variant",
+      "type": "\"card\" | \"record\"",
+      "default": "\"card\"",
+      "description": "The compact card, or a large lit record beside the controls."
+    },
+    {
+      "name": "accent",
+      "type": "string",
+      "default": "\"#f97316\"",
+      "description": "Meter, progress and label art."
+    },
+    {
+      "name": "discColor",
+      "type": "string",
+      "default": "follows the theme",
+      "description": "The vinyl: near black on light, black on dark."
+    },
+    {
+      "name": "labelColor",
+      "type": "string",
+      "default": "\"#f4f4f5\"",
+      "description": "Paper of the label."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "\"#18181b\"",
+      "description": "Ink printed on the label."
+    },
+    {
+      "name": "lightColor",
+      "type": "string",
+      "default": "\"#ffffff\"",
+      "description": "Light on the grooves of the record variant."
+    },
+    {
+      "name": "glassEffect",
+      "type": "boolean",
+      "default": "false",
+      "description": "Wraps the card in a glass shadow and refraction (Chromium only)."
+    },
+    {
+      "name": "onTrackChange",
+      "type": "(index: number) => void",
+      "default": "-",
+      "description": "Called when another track is loaded."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "variant",
+      "type": "select",
+      "options": [
+        "record",
+        "card"
+      ],
+      "default": "record"
+    },
+    {
+      "prop": "accent",
+      "type": "color",
+      "default": "#f97316"
+    },
+    {
+      "prop": "discColor",
+      "type": "color",
+      "default": "#18181b"
+    },
+    {
+      "prop": "labelColor",
+      "type": "color",
+      "default": "#f4f4f5"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#18181b"
+    },
+    {
+      "prop": "lightColor",
+      "type": "color",
+      "default": "#ffffff"
+    }
+  ],
+  "createdAt": "2026-12-23T00:42:21Z"
+}
