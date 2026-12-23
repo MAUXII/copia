@@ -1,0 +1,136 @@
+{
+  "slug": "loading-success",
+  "name": "Loading Success",
+  "description": "A submit button that closes into a round spinner, opens into a green pill with a check that draws itself, then settles back. Copia added real async work with a way to fail: it opens red, shakes and offers to try again.",
+  "category": "buttons",
+  "tags": [
+    "submit",
+    "loading",
+    "success",
+    "async",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/loading-success",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "action",
+      "type": "() => void | boolean | Promise",
+      "default": "-",
+      "description": "The work to wait for. `false` or a rejection means it failed."
+    },
+    {
+      "name": "label / doneLabel / errorLabel",
+      "type": "string",
+      "default": "\"Submit\" / \"Sent\" / \"Try again\"",
+      "description": "Texts of the three pills."
+    },
+    {
+      "name": "loadingLabel",
+      "type": "string",
+      "default": "\"Loading\"",
+      "description": "Read out while the action runs."
+    },
+    {
+      "name": "minDuration",
+      "type": "number",
+      "default": "1600",
+      "description": "Shortest time the spinner stays, in ms."
+    },
+    {
+      "name": "holdDuration",
+      "type": "number",
+      "default": "2000",
+      "description": "How long the result stays, in ms."
+    },
+    {
+      "name": "buttonColor / buttonTextColor",
+      "type": "string",
+      "default": "theme foreground / background",
+      "description": "Fill and text of the button."
+    },
+    {
+      "name": "doneColor / doneTextColor",
+      "type": "string",
+      "default": "\"#34d17a\" / \"#04140a\"",
+      "description": "Fill and text once it is done."
+    },
+    {
+      "name": "errorColor / errorTextColor",
+      "type": "string",
+      "default": "\"#ff5a5f\" / \"#1c0405\"",
+      "description": "Fill and text when it failed."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLButtonElement>",
+      "default": "-",
+      "description": "The button element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "minDuration",
+      "type": "number",
+      "min": 0,
+      "max": 4000,
+      "step": 100,
+      "default": 1600
+    },
+    {
+      "prop": "holdDuration",
+      "type": "number",
+      "min": 500,
+      "max": 5000,
+      "step": 100,
+      "default": 2000
+    },
+    {
+      "prop": "buttonColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "buttonTextColor",
+      "type": "color",
+      "default": "#0b0b0c"
+    },
+    {
+      "prop": "doneColor",
+      "type": "color",
+      "default": "#34d17a"
+    },
+    {
+      "prop": "doneTextColor",
+      "type": "color",
+      "default": "#04140a"
+    },
+    {
+      "prop": "errorColor",
+      "type": "color",
+      "default": "#ff5a5f"
+    },
+    {
+      "prop": "errorTextColor",
+      "type": "color",
+      "default": "#1c0405"
+    }
+  ],
+  "createdAt": "2026-12-22T15:27:20Z"
+}

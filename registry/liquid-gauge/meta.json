@@ -1,0 +1,125 @@
+{
+  "slug": "liquid-gauge",
+  "name": "Liquid Gauge",
+  "description": "A usage meter filled with a simulated liquid that sloshes when you drag it, ripples when you press it and bubbles as it rises. Copia added splash and slosh methods, so your code can disturb the liquid too.",
+  "category": "cards",
+  "tags": [
+    "gauge",
+    "meter",
+    "progress",
+    "slider",
+    "liquid",
+    "physics"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/cards/liquid-gauge",
+    "handle": "kokonutui"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "value / onValueChange",
+      "type": "number / (value) => void",
+      "default": "-",
+      "description": "Controlled fill, 0 to 100."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "default": "72",
+      "description": "Initial fill when uncontrolled."
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "default": "false",
+      "description": "Turns the gauge into a display (role meter)."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Storage\"",
+      "description": "Title on the gauge, and its accessible name."
+    },
+    {
+      "name": "total / unit",
+      "type": "number / string",
+      "default": "128 / \"GB\"",
+      "description": "Capacity shown in the subline."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "default": "free share, or \"Almost full\"",
+      "description": "Line at the bottom."
+    },
+    {
+      "name": "warnAt",
+      "type": "number",
+      "default": "90",
+      "description": "From this fill on, the liquid turns warnColor."
+    },
+    {
+      "name": "liquidColor",
+      "type": "string",
+      "default": "#18181b, dark #f4f4f5",
+      "description": "Colour of the liquid."
+    },
+    {
+      "name": "liquidTextColor",
+      "type": "string",
+      "default": "#ffffff, dark #18181b",
+      "description": "Colour of the text and bubbles under the liquid."
+    },
+    {
+      "name": "rimColor",
+      "type": "string",
+      "default": "#d4d4d8, dark #52525c",
+      "description": "Colour of the band riding the surface. Follows a custom liquid colour."
+    },
+    {
+      "name": "warnColor",
+      "type": "string",
+      "default": "\"#fb2c36\"",
+      "description": "Colour of the liquid from warnAt on."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<LiquidGaugeHandle>",
+      "default": "-",
+      "description": "splash(x, strength) drops something in; slosh(distance) rocks the whole body."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "liquidColor",
+      "type": "color",
+      "default": "#18181b"
+    },
+    {
+      "prop": "warnColor",
+      "type": "color",
+      "default": "#fb2c36"
+    },
+    {
+      "prop": "warnAt",
+      "type": "number",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "default": 90
+    }
+  ],
+  "createdAt": "2026-12-22T10:30:26Z"
+}

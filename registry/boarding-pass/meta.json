@@ -1,0 +1,115 @@
+{
+  "slug": "boarding-pass",
+  "name": "Boarding Pass",
+  "description": "A boarding pass that keeps itself current: an update knocks the pass, only the characters that changed roll over, and the old value stays struck through. Copia added an issued prop, so changes stay marked after a reload.",
+  "category": "cards",
+  "tags": [
+    "ticket",
+    "flight",
+    "travel",
+    "status",
+    "flip"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/cards/boarding-pass",
+    "handle": "kokonutui"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "flight",
+      "type": "Flight",
+      "default": "required",
+      "description": "The flight as it is now. Pass a new object and what differs rolls over. City, group, passenger, date and note are optional."
+    },
+    {
+      "name": "issued",
+      "type": "Flight",
+      "default": "first flight given",
+      "description": "What the pass said when it was issued. Values that differ are marked."
+    },
+    {
+      "name": "paperColor",
+      "type": "string",
+      "default": "#f5f5f5, dark #262626 (theme muted)",
+      "description": "Colour of the card."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "#0a0a0a, dark #fafafa (theme foreground)",
+      "description": "Colour of the values and the barcode."
+    },
+    {
+      "name": "changedColor",
+      "type": "string",
+      "default": "#f54900, dark #ff8904",
+      "description": "Colour of changed values and the gate change pill."
+    },
+    {
+      "name": "onTimeColor",
+      "type": "string",
+      "default": "#007a55, dark #00d492",
+      "description": "Colour of the \"On time\" pill."
+    },
+    {
+      "name": "delayedColor",
+      "type": "string",
+      "default": "#c10007, dark #ff6467",
+      "description": "Colour of the \"Delayed\" pill."
+    },
+    {
+      "name": "boardingColor",
+      "type": "string",
+      "default": "#0069a8, dark #00bcff",
+      "description": "Colour of the \"Boarding\" pill."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "paperColor",
+      "type": "color",
+      "default": "#f5f5f5"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#0a0a0a"
+    },
+    {
+      "prop": "changedColor",
+      "type": "color",
+      "default": "#f54900"
+    },
+    {
+      "prop": "onTimeColor",
+      "type": "color",
+      "default": "#007a55"
+    },
+    {
+      "prop": "delayedColor",
+      "type": "color",
+      "default": "#c10007"
+    },
+    {
+      "prop": "boardingColor",
+      "type": "color",
+      "default": "#0069a8"
+    }
+  ],
+  "createdAt": "2026-12-22T10:44:06Z"
+}

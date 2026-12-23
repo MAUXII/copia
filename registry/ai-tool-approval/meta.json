@@ -1,0 +1,150 @@
+{
+  "slug": "ai-tool-approval",
+  "name": "AI Tool Approval",
+  "description": "An agent asks before it runs a command. Copia made the answer become the status: the pill you press shrinks to a disc, travels to the command and spins there while the card closes around them.",
+  "category": "cards",
+  "collection": "agents",
+  "tags": [
+    "ai",
+    "agent",
+    "tool call",
+    "approval",
+    "permission",
+    "human in the loop",
+    "ai sdk"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/ai/ai-tool-approval",
+    "handle": "kokonutui"
+  },
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "-",
+      "description": "What the agent wants to do, in one sentence."
+    },
+    {
+      "name": "command",
+      "type": "string",
+      "default": "-",
+      "description": "The command, path or address it will use. Stays on the card in every state."
+    },
+    {
+      "name": "state",
+      "type": "ToolCallState",
+      "default": "-",
+      "description": "Where the call is, with the AI SDK's own names: \"approval-requested\", \"approval-responded\", \"output-available\", \"output-denied\" or \"output-error\". Leave out to let the card keep the answer itself."
+    },
+    {
+      "name": "output",
+      "type": "string[]",
+      "default": "[]",
+      "description": "Output so far. The last line shows under the command; press the card to read them all."
+    },
+    {
+      "name": "onRespond",
+      "type": "(approved, always) => void",
+      "default": "-",
+      "description": "Called with the answer. `always` is true when \"Don't ask again\" was ticked."
+    },
+    {
+      "name": "destructive",
+      "type": "boolean",
+      "default": "false",
+      "description": "The call cannot be undone: Allow has to be held for 900 ms."
+    },
+    {
+      "name": "reason",
+      "type": "string",
+      "default": "-",
+      "description": "Why the agent wants this, under the title."
+    },
+    {
+      "name": "details",
+      "type": "Record<string, string | number | boolean>",
+      "default": "-",
+      "description": "More fields of the call, listed under the command."
+    },
+    {
+      "name": "allowAlways",
+      "type": "boolean",
+      "default": "false",
+      "description": "Adds a \"Don't ask again\" tick box. Never shown on destructive calls."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows the whole output as soon as there is some."
+    },
+    {
+      "name": "prompt",
+      "type": "string",
+      "default": "\"$\"",
+      "description": "Sign before the command."
+    },
+    {
+      "name": "allowLabel",
+      "type": "string",
+      "default": "\"Allow\" or \"Hold to allow\"",
+      "description": "Text of the button that allows the call."
+    },
+    {
+      "name": "denyLabel",
+      "type": "string",
+      "default": "\"Deny\"",
+      "description": "Text of the button that refuses the call."
+    },
+    {
+      "name": "successColor",
+      "type": "string",
+      "default": "emerald, one shade per theme",
+      "description": "Colour of the finished tick."
+    },
+    {
+      "name": "dangerColor",
+      "type": "string",
+      "default": "red, one shade per theme",
+      "description": "Colour of a destructive Allow and of a failed call."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the box around the card, for example `justify-center`."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "successColor",
+      "type": "color",
+      "default": "#009966"
+    },
+    {
+      "prop": "dangerColor",
+      "type": "color",
+      "default": "#e7000b"
+    },
+    {
+      "prop": "destructive",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "allowAlways",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "createdAt": "2026-12-22T15:43:05Z"
+}

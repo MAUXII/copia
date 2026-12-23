@@ -1,0 +1,101 @@
+{
+  "slug": "bell-button",
+  "name": "Bell Button",
+  "description": "A subscribe button whose bell swings and rings, with a clapper that really strikes the sides. Copia added ring(), so the bell can also sound when something new arrives.",
+  "category": "buttons",
+  "tags": [
+    "subscribe",
+    "notification",
+    "bell",
+    "toggle",
+    "physics",
+    "pendulum"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/buttons/bell-button",
+    "handle": "kokonutui"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"default\" | \"compact\" | \"icon\"",
+      "default": "\"default\"",
+      "description": "Label and count, the label, or the bell alone."
+    },
+    {
+      "name": "subscribed / onSubscribedChange",
+      "type": "boolean / (subscribed) => void",
+      "default": "-",
+      "description": "Controlled state, and the call on every press."
+    },
+    {
+      "name": "defaultSubscribed",
+      "type": "boolean",
+      "default": "false",
+      "description": "Starting state when uncontrolled."
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "default": "-",
+      "description": "Subscribers, not counting this one. Left out, no count is shown."
+    },
+    {
+      "name": "label / subscribedLabel",
+      "type": "string",
+      "default": "\"Notify me\" / \"Subscribed\"",
+      "description": "Text while off and while on. label is also the accessible name."
+    },
+    {
+      "name": "activeColor",
+      "type": "string",
+      "default": "#18181b, dark #f4f4f5",
+      "description": "Fill while subscribed."
+    },
+    {
+      "name": "activeTextColor",
+      "type": "string",
+      "default": "#ffffff, dark #18181b",
+      "description": "Text and bell while subscribed."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<BellButtonHandle>",
+      "default": "-",
+      "description": "Gives you ring(). A muted bell only shakes."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "activeColor",
+      "type": "color",
+      "default": "#18181b"
+    },
+    {
+      "prop": "activeTextColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "count",
+      "type": "number",
+      "min": 0,
+      "max": 20000,
+      "step": 1,
+      "default": 1284
+    }
+  ],
+  "createdAt": "2026-12-22T11:12:54Z"
+}

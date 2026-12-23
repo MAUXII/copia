@@ -1,0 +1,105 @@
+{
+  "slug": "plucked-text",
+  "name": "Plucked Text",
+  "description": "A headline sitting on a string you can pull, pluck and strum, and the letters ride its real standing waves. Copia added sound: every pluck can play its note.",
+  "category": "text",
+  "tags": [
+    "text",
+    "headline",
+    "string",
+    "pluck",
+    "physics",
+    "sound"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/texts/plucked-text",
+    "handle": "kokonutui"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "required",
+      "description": "The line of text that sits on the string. Keep it to one line."
+    },
+    {
+      "name": "tension",
+      "type": "number",
+      "default": "1",
+      "description": "How taut the string is. Higher rings faster and settles sooner."
+    },
+    {
+      "name": "strum",
+      "type": "boolean",
+      "default": "true",
+      "description": "Strum the string when the cursor sweeps across it, not only on drag."
+    },
+    {
+      "name": "sound",
+      "type": "boolean",
+      "default": "false",
+      "description": "Play the note of every pluck and strum. Silent until the first click or key press."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "zinc, per theme",
+      "description": "Colour of the letters."
+    },
+    {
+      "name": "stringColor",
+      "type": "string",
+      "default": "zinc, per theme",
+      "description": "Colour of the string and its two pins."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<PluckedTextHandle>",
+      "default": "-",
+      "description": "pluck(at?, pull?, seconds?) plays the string from code."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "tension",
+      "type": "number",
+      "min": 0.5,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "strum",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "prop": "sound",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#18181b"
+    },
+    {
+      "prop": "stringColor",
+      "type": "color",
+      "default": "#9f9fa9"
+    }
+  ],
+  "createdAt": "2026-12-22T10:58:00Z"
+}

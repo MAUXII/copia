@@ -1,0 +1,110 @@
+{
+  "slug": "number-stepper",
+  "name": "Number Stepper",
+  "description": "Minus and plus roll a number up or down, and at the limit the button shakes and the number leans, so you feel the wall. Copia added holding a button to keep counting, with the number rolling through every value.",
+  "category": "buttons",
+  "tags": [
+    "stepper",
+    "number",
+    "input",
+    "quantity",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/number-stepper",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "-",
+      "description": "What is being counted."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "-",
+      "description": "Quiet second line, such as the limit."
+    },
+    {
+      "name": "value / defaultValue",
+      "type": "number",
+      "default": "- / min",
+      "description": "Controlled or uncontrolled value."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value) => void",
+      "default": "-",
+      "description": "Called on every change."
+    },
+    {
+      "name": "min / max / step",
+      "type": "number",
+      "default": "0 / 10 / 1",
+      "description": "Range and step."
+    },
+    {
+      "name": "repeat",
+      "type": "boolean",
+      "default": "true",
+      "description": "Keep a button pressed to keep counting."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "default": "theme muted",
+      "description": "The card."
+    },
+    {
+      "name": "buttonColor",
+      "type": "string",
+      "default": "9% of the theme foreground",
+      "description": "The two round buttons."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "Number, label and signs."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "repeat",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "prop": "surfaceColor",
+      "type": "color",
+      "default": "#262626"
+    },
+    {
+      "prop": "buttonColor",
+      "type": "color",
+      "default": "#393939"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#fafafa"
+    }
+  ],
+  "createdAt": "2026-12-22T15:45:15Z"
+}

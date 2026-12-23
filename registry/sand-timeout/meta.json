@@ -1,0 +1,109 @@
+{
+  "slug": "sand-timeout",
+  "name": "Sand Timeout",
+  "description": "A session timeout whose question crumbles into sand as the time runs out; the button pours every grain back into place. Copia added a pause that holds the clock and the sand.",
+  "category": "text",
+  "tags": [
+    "timeout",
+    "countdown",
+    "sand",
+    "canvas",
+    "session",
+    "particles"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/sand-timeout",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "\"Still there?\"",
+      "description": "The question that crumbles. It shrinks to fit one line, so keep it short."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "15",
+      "description": "Seconds until the session ends."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": "false",
+      "description": "Hold the clock and the sand, for example while an upload runs."
+    },
+    {
+      "name": "onStay",
+      "type": "(expired: boolean) => void",
+      "default": "-",
+      "description": "Called when the button is pressed. `expired` is true when the time had already run out."
+    },
+    {
+      "name": "onTimeout",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called once when the time runs out, also in a background tab."
+    },
+    {
+      "name": "stayLabel / expiredLabel",
+      "type": "string",
+      "default": "\"Stay signed in\" / \"Sign in again\"",
+      "description": "Accessible name of the button before and after the time runs out."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "Letters and sand."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "default": "theme muted",
+      "description": "Surface behind everything."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 3,
+      "max": 30,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "prop": "paused",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "surfaceColor",
+      "type": "color",
+      "default": "#262626"
+    }
+  ],
+  "createdAt": "2026-12-22T11:00:32Z"
+}

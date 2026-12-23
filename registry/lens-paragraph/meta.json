@@ -1,0 +1,114 @@
+{
+  "slug": "lens-paragraph",
+  "name": "Lens Paragraph",
+  "description": "A paragraph read through a soft lens: the words under it swell while their neighbours step aside and the lines part. Copia added a word prop that holds the lens on any word, to follow speech.",
+  "category": "text",
+  "tags": [
+    "text",
+    "lens",
+    "fisheye",
+    "reading",
+    "hover",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/lens-paragraph",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "-",
+      "description": "The paragraph, as plain text."
+    },
+    {
+      "name": "magnification",
+      "type": "number",
+      "default": "1.9",
+      "description": "Size of the word in the middle of the lens."
+    },
+    {
+      "name": "dim",
+      "type": "number",
+      "default": "0.42",
+      "description": "Opacity of the words outside the lens while it is open."
+    },
+    {
+      "name": "autoRead",
+      "type": "boolean",
+      "default": "true",
+      "description": "The lens reads along by itself while nobody is pointing. Off with reduced motion."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "0.2",
+      "description": "Reading speed, in lines per second."
+    },
+    {
+      "name": "word",
+      "type": "number | null",
+      "default": "null",
+      "description": "Word to hold the lens on, for example the one being spoken. The pointer and the arrow keys still win."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "Colour of the text."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Paragraph with a reading lens…\"",
+      "description": "Accessible name of the reading area."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root. The lens scales with the font size set here."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "magnification",
+      "type": "number",
+      "min": 1.2,
+      "max": 2.6,
+      "step": 0.1,
+      "default": 1.9
+    },
+    {
+      "prop": "dim",
+      "type": "number",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.01,
+      "default": 0.42
+    },
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.4
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#fafafa"
+    }
+  ],
+  "createdAt": "2026-12-22T15:11:55Z"
+}

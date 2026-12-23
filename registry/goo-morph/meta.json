@@ -1,0 +1,94 @@
+{
+  "slug": "goo-morph",
+  "name": "Goo Morph",
+  "description": "One word melts into the next like liquid, over and over, or when you press it. Copia added an index prop, so tabs or a scroll position can drive it, and a press halfway melts back.",
+  "category": "text",
+  "tags": [
+    "text",
+    "morph",
+    "goo",
+    "liquid",
+    "svg-filter",
+    "rotating-words"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/goo-morph",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "words",
+      "type": "string[]",
+      "default": "-",
+      "description": "The words, in order. The last one melts into the first."
+    },
+    {
+      "name": "meltDuration",
+      "type": "number",
+      "default": "1050",
+      "description": "How long one melt takes, in ms."
+    },
+    {
+      "name": "hold",
+      "type": "number",
+      "default": "1600",
+      "description": "How long a word rests, in ms."
+    },
+    {
+      "name": "index",
+      "type": "number",
+      "default": "-",
+      "description": "Melts to this word and stays there. Leave out to let it play."
+    },
+    {
+      "name": "onIndexChange",
+      "type": "(index: number) => void",
+      "default": "-",
+      "description": "Called with the word a melt is heading to. With index set, a press only calls this."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "text colour around it",
+      "description": "Colour of the words."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "meltDuration",
+      "type": "number",
+      "min": 400,
+      "max": 3000,
+      "step": 50,
+      "default": 1050
+    },
+    {
+      "prop": "hold",
+      "type": "number",
+      "min": 200,
+      "max": 4000,
+      "step": 100,
+      "default": 1600
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#fafafa"
+    }
+  ],
+  "createdAt": "2026-12-22T11:15:59Z"
+}

@@ -44,7 +44,7 @@ public/demo/<slug>/*               demo images, each credited in meta.json → a
     { "prop": "tint", "type": "boolean", "default": false },
     { "prop": "curve", "type": "select", "options": ["linear", "exponential"], "default": "exponential" }
   ],
-  "createdAt": "2026-10-18"
+  "createdAt": "2026-10-18T14:05:00Z"
 }
 ```
 

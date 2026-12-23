@@ -1,0 +1,108 @@
+{
+  "slug": "fan-cards",
+  "name": "Fan Cards",
+  "description": "A stack of cards that fans out like a hand when you reach for it, and lifts the one under the pointer. Copia added picking: the card you choose stays on top when the fan closes.",
+  "category": "cards",
+  "tags": [
+    "cards",
+    "stack",
+    "fan",
+    "hover",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/fan-cards",
+    "handle": "designbookmark"
+  },
+  "assets": [
+    {
+      "file": "minimalist-geometric-composition.webp",
+      "author": "viridianagdz",
+      "source": "https://www.lummi.ai/photo/minimalist-geometric-composition-SBDGZ",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "artistic-orchid.webp",
+      "author": "ms.designs.0711",
+      "source": "https://www.lummi.ai/photo/artistic-orchid-close-up-pv618",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "modern-building-corner.webp",
+      "author": "mikiwa",
+      "source": "https://www.lummi.ai/photo/modern-building-corner-dr5dz",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "cards",
+      "type": "{ title, note?, art }[]",
+      "default": "-",
+      "description": "The hand, left to right. `art` is any CSS background."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "-",
+      "description": "Controlled fan. Leave out to open on hover, tap and keyboard focus."
+    },
+    {
+      "name": "active",
+      "type": "number | null",
+      "default": "-",
+      "description": "Controlled lifted card. Leave out to follow the pointer and the focus."
+    },
+    {
+      "name": "front / defaultFront",
+      "type": "number",
+      "default": "- / the middle card",
+      "description": "The card on top of the closed stack."
+    },
+    {
+      "name": "onPick",
+      "type": "(index) => void",
+      "default": "-",
+      "description": "Called when a card is picked."
+    },
+    {
+      "name": "cardColor",
+      "type": "string",
+      "default": "theme muted",
+      "description": "Surface of the cards."
+    },
+    {
+      "name": "gapColor",
+      "type": "string",
+      "default": "theme background",
+      "description": "Gap cut around each card. Match it to what is behind the fan."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "cardColor",
+      "type": "color",
+      "default": "#262626"
+    },
+    {
+      "prop": "gapColor",
+      "type": "color",
+      "default": "#0b0b0c"
+    }
+  ],
+  "createdAt": "2026-12-22T15:11:55Z"
+}

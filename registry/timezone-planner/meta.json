@@ -1,0 +1,156 @@
+{
+  "slug": "timezone-planner",
+  "name": "Time Zone Planner",
+  "description": "One meeting across several cities. Drag the puck and every clock rolls at once, while each city's working hours fill their bar when the meeting is inside them. Copia laid the original's dial out as bars and added 12-hour times.",
+  "category": "cards",
+  "tags": [
+    "timezone",
+    "meeting",
+    "scheduler",
+    "world clock",
+    "drag",
+    "slider"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/inputs/timezone-planner",
+    "handle": "kokonutui"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "people",
+      "type": "PlannerPerson[]",
+      "default": "-",
+      "description": "One bar each: { id, city, timeZone, name?, workStart?, workEnd? }. The bars run on the first one's clock. Three read best."
+    },
+    {
+      "name": "date",
+      "type": "Date",
+      "default": "today",
+      "description": "The day to plan. Daylight saving follows it."
+    },
+    {
+      "name": "defaultStart",
+      "type": "number",
+      "default": "960",
+      "description": "Start of the meeting in minutes after midnight, on the first clock."
+    },
+    {
+      "name": "defaultDuration",
+      "type": "number",
+      "default": "60",
+      "description": "Length of the meeting in minutes. The puck is as wide as the meeting is long."
+    },
+    {
+      "name": "onChange",
+      "type": "(slot: PlannerSlot) => void",
+      "default": "-",
+      "description": "Called when the slot settles, with start, end and the ids of everyone in working hours."
+    },
+    {
+      "name": "hour12",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows times as 4:00 pm instead of 16:00."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "-",
+      "description": "Heading above the bars, with the day and a \"Best time\" button beside it."
+    },
+    {
+      "name": "resizable",
+      "type": "boolean",
+      "default": "false",
+      "description": "Adds buttons that make the meeting shorter or longer. The + and - keys always do."
+    },
+    {
+      "name": "showNames",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows each person's name next to their city."
+    },
+    {
+      "name": "showStatus",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows Working, Early, Late or Asleep next to each city."
+    },
+    {
+      "name": "showNight",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shades the hours each city sleeps through."
+    },
+    {
+      "name": "showNow",
+      "type": "boolean",
+      "default": "false",
+      "description": "Marks the current time on the bars when the planned day is today."
+    },
+    {
+      "name": "workColor",
+      "type": "string",
+      "default": "emerald, one shade per theme",
+      "description": "Fill of the working hours."
+    },
+    {
+      "name": "nowColor",
+      "type": "string",
+      "default": "\"#ff6900\"",
+      "description": "Colour of the current time mark."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the card."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "workColor",
+      "type": "color",
+      "default": "#00bc7d"
+    },
+    {
+      "prop": "hour12",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "showNight",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "showStatus",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "resizable",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "showNow",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "nowColor",
+      "type": "color",
+      "default": "#ff6900"
+    }
+  ],
+  "createdAt": "2026-12-22T15:22:12Z"
+}

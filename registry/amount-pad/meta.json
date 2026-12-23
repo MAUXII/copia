@@ -1,0 +1,140 @@
+{
+  "slug": "amount-pad",
+  "name": "Amount Pad",
+  "description": "A keypad for sending money where digits spring into place, commas slide them along and Send folds into a tick. The keys sit beside the amount when there is room. Copia added hold delete to clear, and the balance now caps the amount too.",
+  "category": "cards",
+  "tags": [
+    "amount",
+    "keypad",
+    "numpad",
+    "payment",
+    "money",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/inputs/amount-pad",
+    "handle": "kokonutui"
+  },
+  "credits": [
+    {
+      "author": "Zoish (Notionists avatar)",
+      "url": "https://www.dicebear.com/styles/notionists/"
+    }
+  ],
+  "assets": [
+    {
+      "file": "maya.png",
+      "author": "Zoish (Notionists, drawn by DiceBear)",
+      "source": "https://www.dicebear.com/styles/notionists/",
+      "license": "CC0 1.0"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "recipient",
+      "type": "{ name, handle?, avatar? }",
+      "default": "-",
+      "description": "Who the money goes to. Initials show until the avatar loads; without it the row is hidden."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "default": "\"$\"",
+      "description": "Currency sign drawn before the amount."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "Infinity",
+      "description": "Largest amount allowed in one go."
+    },
+    {
+      "name": "balance",
+      "type": "number",
+      "default": "-",
+      "description": "Shown under the amount. You cannot type more than this either."
+    },
+    {
+      "name": "presets",
+      "type": "number[]",
+      "default": "[]",
+      "description": "One-tap amounts, shown under the amount."
+    },
+    {
+      "name": "onSend",
+      "type": "(amount: number) => void",
+      "default": "-",
+      "description": "Called with the amount when Send is pressed."
+    },
+    {
+      "name": "successColor",
+      "type": "string",
+      "default": "emerald, one shade per theme",
+      "description": "Fill of the circle once sent; its tick turns black or white to stay readable."
+    },
+    {
+      "name": "errorColor",
+      "type": "string",
+      "default": "red, one shade per theme",
+      "description": "Colour of the \"Up to\" message."
+    },
+    {
+      "name": "avatarColor",
+      "type": "string",
+      "default": "orange, one shade per theme",
+      "description": "Tint of the initials and the circle behind them."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the card."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "successColor",
+      "type": "color",
+      "default": "#009966"
+    },
+    {
+      "prop": "errorColor",
+      "type": "color",
+      "default": "#e7000b"
+    },
+    {
+      "prop": "avatarColor",
+      "type": "color",
+      "default": "#ca3500"
+    },
+    {
+      "prop": "max",
+      "type": "number",
+      "min": 100,
+      "max": 10000,
+      "step": 100,
+      "default": 2500
+    },
+    {
+      "prop": "currency",
+      "type": "select",
+      "options": [
+        "$",
+        "€",
+        "£",
+        "R$"
+      ],
+      "default": "$"
+    }
+  ],
+  "createdAt": "2026-12-22T10:58:00Z"
+}

@@ -1,0 +1,134 @@
+{
+  "slug": "password-strength",
+  "name": "Password Strength",
+  "description": "A password field with a four bar meter that fills bar by bar and walks from red to green, while the eye sweeps the characters out of their dots. Copia added a hint that always names the next thing missing.",
+  "category": "text",
+  "tags": [
+    "input",
+    "password",
+    "form",
+    "meter",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/password-strength",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Create a password\"",
+      "description": "Text above the field."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "-",
+      "description": "Controlled password. Leave out to let the field keep it."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value) => void",
+      "default": "-",
+      "description": "Called on every change."
+    },
+    {
+      "name": "revealed",
+      "type": "boolean",
+      "default": "-",
+      "description": "Controlled visibility. Leave out to let the eye keep it."
+    },
+    {
+      "name": "onRevealedChange",
+      "type": "(revealed) => void",
+      "default": "-",
+      "description": "Called when the eye is pressed."
+    },
+    {
+      "name": "rate",
+      "type": "(password) => number",
+      "default": "length, case, number, symbol",
+      "description": "Score from 0 to 4. Plug in zxcvbn or your own rules."
+    },
+    {
+      "name": "hint",
+      "type": "(password, score) => string",
+      "default": "names the next thing missing",
+      "description": "Line on the right."
+    },
+    {
+      "name": "words",
+      "type": "[string × 5]",
+      "default": "Too short, Weak, Fair, Good, Strong",
+      "description": "Words for the scores 0 to 4."
+    },
+    {
+      "name": "weakColor",
+      "type": "string",
+      "default": "#ff5a5f",
+      "description": "Colour at score 1."
+    },
+    {
+      "name": "fairColor",
+      "type": "string",
+      "default": "#ff9f0a",
+      "description": "Colour at score 2."
+    },
+    {
+      "name": "goodColor",
+      "type": "string",
+      "default": "#ffd23f",
+      "description": "Colour at score 3."
+    },
+    {
+      "name": "strongColor",
+      "type": "string",
+      "default": "#34d17a",
+      "description": "Colour at score 4."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "\"new-password\"",
+      "description": "Name of the input."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "weakColor",
+      "type": "color",
+      "default": "#ff5a5f"
+    },
+    {
+      "prop": "fairColor",
+      "type": "color",
+      "default": "#ff9f0a"
+    },
+    {
+      "prop": "goodColor",
+      "type": "color",
+      "default": "#ffd23f"
+    },
+    {
+      "prop": "strongColor",
+      "type": "color",
+      "default": "#34d17a"
+    }
+  ],
+  "createdAt": "2026-12-22T15:11:55Z"
+}

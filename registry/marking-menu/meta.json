@@ -1,0 +1,95 @@
+{
+  "slug": "marking-menu",
+  "name": "Marking Menu",
+  "description": "A radial menu you press and hold to open, or flick through blind once your hand knows the way. Copia added disabled items that keep their slice, so the other directions never move.",
+  "category": "navigation",
+  "tags": [
+    "radial menu",
+    "pie menu",
+    "gesture",
+    "flick",
+    "context menu",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/navigation/marking-menu",
+    "handle": "kokonutui"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "MarkingMenuItem[]",
+      "default": "eight destinations",
+      "description": "Up to eight { id, label, icon, disabled? }, clockwise from the top. A disabled item is dimmed and cannot be picked."
+    },
+    {
+      "name": "onSelect",
+      "type": "(item) => void",
+      "default": "-",
+      "description": "Called with the item picked, by menu, flick or keyboard."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "a small demo page",
+      "description": "The surface the menu opens over."
+    },
+    {
+      "name": "buttonLabel",
+      "type": "string",
+      "default": "\"Menu\"",
+      "description": "Text of the button that opens the menu from the keyboard."
+    },
+    {
+      "name": "highlightColor",
+      "type": "string",
+      "default": "#f4f4f5, dark #27272a",
+      "description": "Colour of the slice being pointed at."
+    },
+    {
+      "name": "selectedColor",
+      "type": "string",
+      "default": "#18181b, dark #ffffff",
+      "description": "Colour of the picked icon and of the tick that follows the pointer."
+    },
+    {
+      "name": "trailColor",
+      "type": "string",
+      "default": "#9f9fa9, dark #52525c",
+      "description": "Colour of the stroke the pointer leaves."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "highlightColor",
+      "type": "color",
+      "default": "#f4f4f5"
+    },
+    {
+      "prop": "selectedColor",
+      "type": "color",
+      "default": "#18181b"
+    },
+    {
+      "prop": "trailColor",
+      "type": "color",
+      "default": "#9f9fa9"
+    }
+  ],
+  "createdAt": "2026-12-22T10:30:26Z"
+}

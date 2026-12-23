@@ -1,0 +1,118 @@
+{
+  "slug": "lenticular-card",
+  "name": "Lenticular Card",
+  "description": "A ribbed postcard that holds several pictures at once: tilt it and one slides into the next. Copia added a sway mode that keeps it turning until someone picks a picture.",
+  "category": "cards",
+  "tags": [
+    "lenticular",
+    "postcard",
+    "tilt",
+    "photo",
+    "webgl"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/cards/lenticular-card",
+    "handle": "kokonutui"
+  },
+  "assets": [
+    {
+      "file": "kyoto.webp",
+      "author": "Lin Mei",
+      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "fuji.webp",
+      "author": "JJ Ying",
+      "source": "https://unsplash.com/photos/mt-fuji-japan-9Qwbfa_RM94",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "shibuya.webp",
+      "author": "Jezael Melgoza",
+      "source": "https://unsplash.com/photos/alY6_OpdwRQ",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "frames",
+      "type": "{ src, title, detail? }[]",
+      "default": "-",
+      "description": "Two to five pictures, printed under the same ribs."
+    },
+    {
+      "name": "defaultFrame",
+      "type": "number",
+      "default": "middle one",
+      "description": "The picture showing at the start."
+    },
+    {
+      "name": "rib",
+      "type": "number",
+      "default": "4",
+      "description": "Rib width in px. Wider ribs look more like an old postcard."
+    },
+    {
+      "name": "sway",
+      "type": "boolean",
+      "default": "false",
+      "description": "Keeps turning by itself, pauses under a pointer, stops once a picture is picked."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "\"#ffffff\"",
+      "description": "Words printed on the pictures."
+    },
+    {
+      "name": "shadeColor",
+      "type": "string",
+      "default": "\"#000000\"",
+      "description": "Shade behind the words."
+    },
+    {
+      "name": "glintColor",
+      "type": "string",
+      "default": "\"#fffcf5\"",
+      "description": "Light the ribs catch as the card turns."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "rib",
+      "type": "number",
+      "min": 3,
+      "max": 16,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "prop": "sway",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "shadeColor",
+      "type": "color",
+      "default": "#000000"
+    },
+    {
+      "prop": "glintColor",
+      "type": "color",
+      "default": "#fffcf5"
+    }
+  ],
+  "createdAt": "2026-12-22T10:30:26Z"
+}

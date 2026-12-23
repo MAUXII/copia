@@ -12,9 +12,9 @@ function toTitle(slug: string) {
   return slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ")
 }
 
-function localDate() {
-  const d = new Date()
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
+/** Now, in UTC and to the second, so components added on the same day still sort by age. */
+function timestamp() {
+  return new Date().toISOString().replace(/\.\d+Z$/, "Z")
 }
 
 export function createComponent(slug: string, root = "registry", options: { category?: string } = {}): void {
@@ -33,7 +33,7 @@ export function createComponent(slug: string, root = "registry", options: { cate
     slug,
     Component: toPascal(slug),
     Name: toTitle(slug),
-    date: localDate(),
+    date: timestamp(),
     category,
   }
   const render = (file: string) =>

@@ -1,0 +1,133 @@
+{
+  "slug": "liquid-slider",
+  "name": "Liquid Slider",
+  "description": "A vertical slider you fill like a glass, with a surface that sloshes under the finger and bubbles that rise when you pour. Copia added a goal mark that sends up a burst of bubbles when the level reaches it.",
+  "category": "effects",
+  "tags": [
+    "slider",
+    "range",
+    "water",
+    "fluid",
+    "wave",
+    "physics"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/inputs/liquid-slider",
+    "handle": "kokonutui"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Water today\"",
+      "description": "Accessible name, also shown above the number."
+    },
+    {
+      "name": "min / max",
+      "type": "number",
+      "default": "0 / 2000",
+      "description": "Values of the empty and the full glass."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "50",
+      "description": "Distance between two values."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "default": "1250",
+      "description": "Initial value when uncontrolled."
+    },
+    {
+      "name": "value / onValueChange",
+      "type": "number / (value) => void",
+      "default": "-",
+      "description": "Controlled value, and the callback for each new step."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "default": "\"ml\"",
+      "description": "Shown after the number."
+    },
+    {
+      "name": "formatValue",
+      "type": "(value) => string",
+      "default": "1,250",
+      "description": "Formats the readout, the graduations and aria-valuetext."
+    },
+    {
+      "name": "goal",
+      "type": "number",
+      "default": "-",
+      "description": "Marks a target on the left wall. Reaching it sends up a burst of bubbles. Not drawn at or below min."
+    },
+    {
+      "name": "goalLabel",
+      "type": "string",
+      "default": "\"Goal\"",
+      "description": "Text beside the goal mark."
+    },
+    {
+      "name": "liquidColor",
+      "type": "string",
+      "default": "sky blue",
+      "description": "Colour of the liquid."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "default": "lighter blue, per theme",
+      "description": "Colour of the liquid's surface. Follows liquidColor when only that is set."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<LiquidSliderHandle>",
+      "default": "-",
+      "description": "drag(x, value) and release() stir the liquid from code."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "goal",
+      "type": "number",
+      "min": 0,
+      "max": 2000,
+      "step": 50,
+      "default": 0
+    },
+    {
+      "prop": "step",
+      "type": "number",
+      "min": 10,
+      "max": 250,
+      "step": 10,
+      "default": 50
+    },
+    {
+      "prop": "liquidColor",
+      "type": "color",
+      "default": "#00a6f4"
+    },
+    {
+      "prop": "surfaceColor",
+      "type": "color",
+      "default": "#74d4ff"
+    }
+  ],
+  "createdAt": "2026-12-22T10:44:06Z"
+}

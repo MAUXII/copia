@@ -1,0 +1,159 @@
+{
+  "slug": "springy-input",
+  "name": "Springy Input",
+  "description": "An email field whose letters bounce in, shake when the address is wrong and fly off when it is right, before the field closes into a pill. Copia added async submits that can refuse the value with a message.",
+  "category": "text",
+  "tags": [
+    "input",
+    "email",
+    "form",
+    "caret",
+    "newsletter",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/springy-input",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Email address\"",
+      "description": "Floats up when the field is focused or filled."
+    },
+    {
+      "name": "type",
+      "type": "\"text\" | \"email\" | \"tel\" | \"url\" | \"search\"",
+      "default": "\"email\"",
+      "description": "Kind of text: picks the touch keyboard."
+    },
+    {
+      "name": "name / autoComplete",
+      "type": "string",
+      "default": "\"email\"",
+      "description": "Passed to the input."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "\"\"",
+      "description": "Text to start with."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value) => void",
+      "default": "-",
+      "description": "Called on every change."
+    },
+    {
+      "name": "validate",
+      "type": "(value) => string | null",
+      "default": "checks for an email",
+      "description": "Return a message to refuse the value."
+    },
+    {
+      "name": "onSubmit",
+      "type": "(value) => unknown",
+      "default": "-",
+      "description": "Called with a valid value. Return a promise to make the button wait; resolve to a message, or reject, to refuse the value."
+    },
+    {
+      "name": "submitLabel",
+      "type": "string",
+      "default": "\"Send\"",
+      "description": "Accessible name of the button."
+    },
+    {
+      "name": "successText",
+      "type": "string",
+      "default": "\"You're in\"",
+      "description": "What the pill says once it is done."
+    },
+    {
+      "name": "failureText",
+      "type": "string",
+      "default": "\"Something went wrong, try again\"",
+      "description": "Shown when onSubmit rejects without a message."
+    },
+    {
+      "name": "resetAfter",
+      "type": "number | null",
+      "default": "2.5",
+      "description": "Seconds the pill stays before the field comes back empty. null keeps it."
+    },
+    {
+      "name": "successColor",
+      "type": "string",
+      "default": "#34d17a",
+      "description": "The pill."
+    },
+    {
+      "name": "onSuccessColor",
+      "type": "string",
+      "default": "#000000",
+      "description": "Text and check on the pill."
+    },
+    {
+      "name": "errorColor",
+      "type": "string",
+      "default": "#ff9f0a dark, #c2660a light",
+      "description": "Error ring and message."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "Letters and caret."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "default": "theme muted",
+      "description": "Surface behind everything."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "successColor",
+      "type": "color",
+      "default": "#34d17a"
+    },
+    {
+      "prop": "onSuccessColor",
+      "type": "color",
+      "default": "#000000"
+    },
+    {
+      "prop": "errorColor",
+      "type": "color",
+      "default": "#ff9f0a"
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "surfaceColor",
+      "type": "color",
+      "default": "#262626"
+    }
+  ],
+  "createdAt": "2026-12-22T11:00:32Z"
+}

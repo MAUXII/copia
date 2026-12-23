@@ -1,0 +1,142 @@
+{
+  "slug": "lens",
+  "name": "Lens",
+  "description": "A drop of glass that follows the pointer over any image or element, enlarging the middle and bending the edge like a real lens. Copia added the refraction, the colour fringe, and arrow keys and touch to move it.",
+  "category": "effects",
+  "tags": [
+    "lens",
+    "glass",
+    "magnifier",
+    "refraction",
+    "image",
+    "hover"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Magic UI",
+    "url": "https://magicui.design/docs/components/lens",
+    "handle": "magicuidesign"
+  },
+  "assets": [
+    {
+      "file": "aconcagua-camp.webp",
+      "author": "Slava Auchynnikau",
+      "source": "https://unsplash.com/photos/a-group-of-tents-sitting-on-top-of-a-mountain-6-XmefpXK3k",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "required",
+      "description": "What the lens looks at. It is drawn twice, the second time inside the glass."
+    },
+    {
+      "name": "zoomFactor",
+      "type": "number",
+      "default": "1.4",
+      "description": "How much the middle of the lens enlarges."
+    },
+    {
+      "name": "lensSize",
+      "type": "number",
+      "default": "170",
+      "description": "Diameter of the lens in px."
+    },
+    {
+      "name": "refraction",
+      "type": "number",
+      "default": "0.6",
+      "description": "How far the curved edge bends the picture, from 0 (flat glass) to 1."
+    },
+    {
+      "name": "dispersion",
+      "type": "number",
+      "default": "0.2",
+      "description": "How far the edge splits light into colours, from 0 to 1."
+    },
+    {
+      "name": "lightColor",
+      "type": "string",
+      "default": "\"#ffffff\"",
+      "description": "Colour of the light on the rim."
+    },
+    {
+      "name": "defaultPosition",
+      "type": "{ x: number; y: number }",
+      "default": "-",
+      "description": "Where the lens rests while nothing points at it. Without it, the lens hides."
+    },
+    {
+      "name": "isStatic",
+      "type": "boolean",
+      "default": "false",
+      "description": "Pins the lens to position."
+    },
+    {
+      "name": "position",
+      "type": "{ x: number; y: number }",
+      "default": "{ x: 0, y: 0 }",
+      "description": "Where a static lens sits."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "default": "\"Zoom area\"",
+      "description": "What a screen reader calls the area."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "zoomFactor",
+      "type": "number",
+      "min": 1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1.4
+    },
+    {
+      "prop": "lensSize",
+      "type": "number",
+      "min": 90,
+      "max": 240,
+      "step": 10,
+      "default": 170
+    },
+    {
+      "prop": "refraction",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    {
+      "prop": "dispersion",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.2
+    },
+    {
+      "prop": "lightColor",
+      "type": "color",
+      "default": "#ffffff"
+    }
+  ],
+  "createdAt": "2026-12-22T11:12:54Z"
+}

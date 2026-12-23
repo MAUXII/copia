@@ -1,0 +1,125 @@
+{
+  "slug": "cart-button",
+  "name": "Cart Button",
+  "description": "An add to cart pill that opens into a stepper in place, with a + that never moves and presses you can hold. Copia added the throw: each item flies up from the +, drops into the basket and makes it dip while the count rolls, and it flies back out when you take it away.",
+  "category": "buttons",
+  "tags": [
+    "cart",
+    "shop",
+    "stepper",
+    "quantity",
+    "basket"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/buttons/cart-button",
+    "handle": "kokonutui"
+  },
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "quantity / defaultQuantity",
+      "type": "number",
+      "default": "- / 0",
+      "description": "Controlled or uncontrolled quantity. A change from outside throws items too."
+    },
+    {
+      "name": "onQuantityChange",
+      "type": "(quantity: number) => void",
+      "default": "-",
+      "description": "Called with the new quantity on every step."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "9",
+      "description": "Most of this item one order can hold."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "\"item\"",
+      "description": "Item name, shown under the label and read out by the buttons."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Add to cart\"",
+      "description": "Text while the cart holds none."
+    },
+    {
+      "name": "countLabel",
+      "type": "string",
+      "default": "\"in cart\"",
+      "description": "Words after the count."
+    },
+    {
+      "name": "item",
+      "type": "ReactNode",
+      "default": "a ball",
+      "description": "What drops into the basket, drawn in a 26px square."
+    },
+    {
+      "name": "itemColor",
+      "type": "string",
+      "default": "\"#ff7a1a\"",
+      "description": "Colour of the default ball."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme muted",
+      "description": "Colour of the pill."
+    },
+    {
+      "name": "buttonColor / buttonTextColor",
+      "type": "string",
+      "default": "theme foreground / background",
+      "description": "Fill and icon of the + button."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "max",
+      "type": "number",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "default": 9
+    },
+    {
+      "prop": "itemColor",
+      "type": "color",
+      "default": "#ff7a1a"
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#262626"
+    },
+    {
+      "prop": "buttonColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "buttonTextColor",
+      "type": "color",
+      "default": "#0b0b0c"
+    }
+  ],
+  "createdAt": "2026-12-22T15:43:06Z"
+}

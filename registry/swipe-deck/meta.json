@@ -1,0 +1,173 @@
+{
+  "slug": "swipe-deck",
+  "name": "Swipe Deck",
+  "description": "A deck of cards to throw left to skip or right to save. The top card tilts around the point you grab it by while the others rise. Copia added undo: Backspace brings the last card back.",
+  "category": "cards",
+  "tags": [
+    "cards",
+    "swipe",
+    "drag",
+    "deck",
+    "stack",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/swipe-deck",
+    "handle": "designbookmark"
+  },
+  "assets": [
+    {
+      "file": "northern-lights.webp",
+      "author": "pablostanley",
+      "source": "https://www.lummi.ai/photo/majestic-snowy-mountains-and-northern-lights-5pag0",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "coastal-ruins.webp",
+      "author": "mariana",
+      "source": "https://www.lummi.ai/photo/ancient-coastal-ruins-at-sunset-xvyJ1",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "night-desert.webp",
+      "author": "steph",
+      "source": "https://www.lummi.ai/photo/nighttime-desert-scene-pszfg",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "twilight-city.webp",
+      "author": "steph",
+      "source": "https://www.lummi.ai/photo/twilight-urban-landscape-wzl5w",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "fuji.webp",
+      "author": "JJ Ying",
+      "source": "https://unsplash.com/photos/mt-fuji-japan-9Qwbfa_RM94",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "{ id, title, image, value?, meta?, tags? }[]",
+      "default": "-",
+      "description": "The cards, top one first. A thrown card goes to the back."
+    },
+    {
+      "name": "onSwipe",
+      "type": "(item, direction) => void",
+      "default": "-",
+      "description": "Called when a card is thrown \"left\" or \"right\"."
+    },
+    {
+      "name": "onUndo",
+      "type": "(item, direction) => void",
+      "default": "-",
+      "description": "Called when a card is brought back, with the way it had gone."
+    },
+    {
+      "name": "rightLabel / leftLabel",
+      "type": "string",
+      "default": "\"Save\" / \"Skip\"",
+      "description": "Stamps on a card that goes right or left."
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "default": "110",
+      "description": "Px of drag that count as a decision. A fast flick counts sooner."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Cards\"",
+      "description": "Accessible name of the deck."
+    },
+    {
+      "name": "cardColor",
+      "type": "string",
+      "default": "theme muted",
+      "description": "Card surface."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "Title and value; the smaller text is a softer version of it."
+    },
+    {
+      "name": "rightColor / rightTextColor",
+      "type": "string",
+      "default": "#34d17a / #000000",
+      "description": "Right stamp and its text."
+    },
+    {
+      "name": "leftColor / leftTextColor",
+      "type": "string",
+      "default": "theme foreground / background",
+      "description": "Left stamp and its text."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<SwipeDeckHandle>",
+      "default": "-",
+      "description": "swipe(direction) throws the top card, undo() brings the last one back."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "threshold",
+      "type": "number",
+      "min": 60,
+      "max": 160,
+      "step": 5,
+      "default": 110
+    },
+    {
+      "prop": "cardColor",
+      "type": "color",
+      "default": "#262626"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "rightColor",
+      "type": "color",
+      "default": "#34d17a"
+    },
+    {
+      "prop": "rightTextColor",
+      "type": "color",
+      "default": "#000000"
+    },
+    {
+      "prop": "leftColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "leftTextColor",
+      "type": "color",
+      "default": "#0a0a0a"
+    }
+  ],
+  "createdAt": "2026-12-22T11:15:59Z"
+}

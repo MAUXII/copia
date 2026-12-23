@@ -1,0 +1,110 @@
+{
+  "slug": "activity-terrain",
+  "name": "Activity Terrain",
+  "description": "A contribution heatmap that tilts up into a 3D terrain you can turn and throw. Copia added a controlled view, so other UI can raise or flatten it, and turning from the keyboard.",
+  "category": "cards",
+  "tags": [
+    "heatmap",
+    "contributions",
+    "activity",
+    "3d",
+    "canvas",
+    "drag"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/cards/activity-terrain",
+    "handle": "kokonutui"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "data",
+      "type": "number[]",
+      "default": "required",
+      "description": "Count per day, oldest first."
+    },
+    {
+      "name": "endDate",
+      "type": "string",
+      "default": "required",
+      "description": "The day of the last value, as YYYY-MM-DD."
+    },
+    {
+      "name": "flat / onFlatChange",
+      "type": "boolean / (flat) => void",
+      "default": "-",
+      "description": "Controlled view: true is the flat heatmap, false the terrain."
+    },
+    {
+      "name": "defaultFlat",
+      "type": "boolean",
+      "default": "false",
+      "description": "Start in the flat view."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Activity\"",
+      "description": "Accessible name of the board."
+    },
+    {
+      "name": "unit / unitPlural",
+      "type": "string",
+      "default": "\"contribution\" / unit + \"s\"",
+      "description": "What is counted."
+    },
+    {
+      "name": "legend",
+      "type": "boolean",
+      "default": "true",
+      "description": "Show the Less to More key under the board."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "#18181b, dark #f4f4f5",
+      "description": "Colour of the busiest days; the steps below are mixed from it."
+    },
+    {
+      "name": "emptyColor",
+      "type": "string",
+      "default": "#e6e6e9, dark #343438",
+      "description": "Colour of a day with nothing in it."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "default": "#10b981, dark #34d399",
+      "description": "Colour of the day being read."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#18181b"
+    },
+    {
+      "prop": "emptyColor",
+      "type": "color",
+      "default": "#e6e6e9"
+    },
+    {
+      "prop": "accentColor",
+      "type": "color",
+      "default": "#10b981"
+    }
+  ],
+  "createdAt": "2026-12-22T11:12:54Z"
+}

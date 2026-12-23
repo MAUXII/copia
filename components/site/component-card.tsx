@@ -6,6 +6,9 @@ import type { Meta } from "@/lib/schema"
 import { PREVIEW_THEMES } from "@/lib/previews"
 import { cn } from "@/lib/utils"
 import { LiveDemo } from "./live-demo"
+import { NewBadge } from "./new-badge"
+
+type CardProps = { meta: Meta; isNew?: boolean }
 
 /** "Apple (iPhone Dynamic Island), studied via …" -> "after Apple". */
 function shortCredit(meta: Meta) {
@@ -14,13 +17,16 @@ function shortCredit(meta: Meta) {
 }
 
 /** Craft and agent pieces are small and light, so their card runs the demo live; you can use it right there. */
-function LiveCard({ meta }: { meta: Meta }) {
+function LiveCard({ meta, isNew }: CardProps) {
   return (
     <div className="group relative rounded-2xl border bg-card p-2 transition-colors hover:border-foreground/20">
       <LiveDemo slug={meta.slug} />
       <Link href={`/c/${meta.slug}`} className="flex items-end justify-between gap-2 rounded-lg px-2 pt-3 pb-1 outline-none focus-visible:outline-2 focus-visible:outline-highlight">
         <span className="flex flex-col gap-0.5">
-          <span className="text-sm font-medium">{meta.name}</span>
+          <span className="flex items-center gap-2 text-sm font-medium">
+            {meta.name}
+            {isNew && <NewBadge />}
+          </span>
           <span className="truncate text-xs text-muted-foreground">{shortCredit(meta)}</span>
         </span>
         <span className="text-xs text-muted-foreground transition-colors group-hover:text-foreground">Open →</span>
@@ -29,12 +35,12 @@ function LiveCard({ meta }: { meta: Meta }) {
   )
 }
 
-export function ComponentCard({ meta }: { meta: Meta }) {
-  if (meta.collection !== "copies") return <LiveCard meta={meta} />
-  return <VideoCard meta={meta} />
+export function ComponentCard({ meta, isNew }: CardProps) {
+  if (meta.collection !== "copies") return <LiveCard meta={meta} isNew={isNew} />
+  return <VideoCard meta={meta} isNew={isNew} />
 }
 
-function VideoCard({ meta }: { meta: Meta }) {
+function VideoCard({ meta, isNew }: CardProps) {
   // One take per theme; CSS shows the one that matches the page and only that one plays.
   const videos = useRef<(HTMLVideoElement | null)[]>([])
   const shown = () => videos.current.find((v) => v && v.offsetParent !== null) ?? null
@@ -87,7 +93,10 @@ function VideoCard({ meta }: { meta: Meta }) {
         ))}
       </div>
       <div className="flex flex-col gap-0.5 px-2 pt-3 pb-1">
-        <span className="text-sm font-medium">{meta.name}</span>
+        <span className="flex items-center gap-2 text-sm font-medium">
+          {meta.name}
+          {isNew && <NewBadge />}
+        </span>
         <span className="truncate text-xs text-muted-foreground">{shortCredit(meta)}</span>
       </div>
     </Link>

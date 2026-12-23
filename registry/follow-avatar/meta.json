@@ -1,0 +1,106 @@
+{
+  "slug": "follow-avatar",
+  "name": "Follow Avatar",
+  "description": "A profile card where your picture slides into the Follow button, rises out of it in an arc and lands at the front of the follower stack while the count rolls up. Copia added async follow: if the request fails, your picture travels home and the count goes back.",
+  "category": "cards",
+  "tags": [
+    "follow",
+    "avatar",
+    "profile",
+    "counter",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/follow-avatar",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "name",
+      "type": "string",
+      "default": "-",
+      "description": "Name on the card."
+    },
+    {
+      "name": "handle",
+      "type": "string",
+      "default": "-",
+      "description": "Second line, such as the @handle."
+    },
+    {
+      "name": "avatar",
+      "type": "string",
+      "default": "-",
+      "description": "Picture of the person, as any CSS background: a gradient or `url(/me.webp) center/cover`."
+    },
+    {
+      "name": "viewer",
+      "type": "string",
+      "default": "-",
+      "description": "Your own picture (same format). It travels from the button to the stack."
+    },
+    {
+      "name": "faces",
+      "type": "string[]",
+      "default": "-",
+      "description": "Pictures already in the stack, front first (same format)."
+    },
+    {
+      "name": "followers",
+      "type": "number",
+      "default": "-",
+      "description": "Follower count without you."
+    },
+    {
+      "name": "following / defaultFollowing",
+      "type": "boolean",
+      "default": "- / false",
+      "description": "Controlled or uncontrolled state."
+    },
+    {
+      "name": "onFollowingChange",
+      "type": "(following) => void | boolean | Promise",
+      "default": "-",
+      "description": "Called on every press. `false` or a rejection takes the change back (uncontrolled)."
+    },
+    {
+      "name": "followLabel / followingLabel / countLabel",
+      "type": "string",
+      "default": "\"Follow\" / \"Following\" / \"followers\"",
+      "description": "Texts on the card."
+    },
+    {
+      "name": "buttonColor / buttonTextColor",
+      "type": "string",
+      "default": "theme foreground / background",
+      "description": "Fill and text of the Follow button."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "buttonColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "buttonTextColor",
+      "type": "color",
+      "default": "#0b0b0c"
+    }
+  ],
+  "createdAt": "2026-12-22T10:48:02Z"
+}

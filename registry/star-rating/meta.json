@@ -1,0 +1,82 @@
+{
+  "slug": "star-rating",
+  "name": "Star Rating",
+  "description": "Stars light one after another up to the one you point at, each with a pop, while the word under them rolls to match. Copia added sliding: drag along the stars to change your mind, let go to rate, or slide off the left end to clear.",
+  "category": "buttons",
+  "tags": [
+    "rating",
+    "stars",
+    "review",
+    "input",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/star-rating",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "question",
+      "type": "string",
+      "default": "-",
+      "description": "The line above the stars."
+    },
+    {
+      "name": "labels",
+      "type": "string[]",
+      "default": "[\"Tap a star\", \"Poor\", … \"Loved it\"]",
+      "description": "The word for no rating, then one per star. Their number sets how many stars there are."
+    },
+    {
+      "name": "value / defaultValue",
+      "type": "number",
+      "default": "- / 0",
+      "description": "Controlled or uncontrolled rating, 0 for none."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number) => void",
+      "default": "-",
+      "description": "Called when a rating is set or cleared (0), not while pointing."
+    },
+    {
+      "name": "starColor",
+      "type": "string",
+      "default": "\"#ffd23f\"",
+      "description": "Colour of a lit star."
+    },
+    {
+      "name": "emptyColor",
+      "type": "string",
+      "default": "14% of the theme foreground",
+      "description": "Colour of an unlit star."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "starColor",
+      "type": "color",
+      "default": "#ffd23f"
+    },
+    {
+      "prop": "emptyColor",
+      "type": "color",
+      "default": "#454545"
+    }
+  ],
+  "createdAt": "2026-12-22T11:38:02Z"
+}

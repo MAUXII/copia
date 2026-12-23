@@ -1,0 +1,255 @@
+{
+  "slug": "receipt-printer",
+  "name": "Receipt Printer",
+  "description": "A thermal printer that turns photos into one-bit prints: pull the paper and it tears at the slot, swings in your hand and lands on a free spot of the desk. Copia added a choice of dithering, printer sound and a ref to print and tear from code.",
+  "category": "cards",
+  "tags": [
+    "printer",
+    "photo",
+    "dither",
+    "drag",
+    "tear",
+    "physics"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Ryan Putnam",
+    "url": "https://x.com/RypeArts/status/2130093675137118521",
+    "handle": "rypearts"
+  },
+  "credits": [
+    {
+      "author": "Kokonut UI",
+      "url": "https://kokonutui.com/docs/cards/receipt-printer",
+      "handle": "kokonutui"
+    }
+  ],
+  "assets": [
+    {
+      "file": "fiery-profile.webp",
+      "author": "ibis_design",
+      "source": "https://www.lummi.ai/photo/fiery-profile-portrait-fatsu",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "fuji.webp",
+      "author": "JJ Ying",
+      "source": "https://unsplash.com/photos/mt-fuji-japan-9Qwbfa_RM94",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "close-up-eye.webp",
+      "author": "rena",
+      "source": "https://www.lummi.ai/photo/close-up-eye-portrait-axhc4",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "blurred-monochrome-portrait.webp",
+      "author": "rena",
+      "source": "https://www.lummi.ai/photo/blurred-monochrome-portrait-noadq",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "kyoto.webp",
+      "author": "Lin Mei",
+      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "three"
+  ],
+  "props": [
+    {
+      "name": "prints",
+      "type": "ReceiptPrint[]",
+      "default": "-",
+      "description": "What to print, in a loop: `{ src, alt?, title, caption?, date?, header?, focus? }`. `focus` (0 to 1, twice) picks the part kept in the square. Photos from another origin need CORS headers."
+    },
+    {
+      "name": "autoPrint",
+      "type": "boolean",
+      "default": "true",
+      "description": "Print the first photo when the printer scrolls into view, and the next after each tear."
+    },
+    {
+      "name": "keep",
+      "type": "number",
+      "default": "4",
+      "description": "How many torn sheets stay on the desk, up to 4. The oldest fades out first."
+    },
+    {
+      "name": "dither",
+      "type": "\"diffusion\" | \"ordered\"",
+      "default": "\"diffusion\"",
+      "description": "How photos become one bit: error diffusion (soft grain) or an ordered matrix (regular pattern)."
+    },
+    {
+      "name": "sound",
+      "type": "boolean",
+      "default": "false",
+      "description": "Motor ticks while it prints and a rip when it tears. Heard after the first click or key press."
+    },
+    {
+      "name": "deskColor",
+      "type": "string",
+      "default": "-",
+      "description": "Desk. Left out, it follows the theme."
+    },
+    {
+      "name": "printerColor",
+      "type": "string",
+      "default": "\"#3c3c3e\"",
+      "description": "Printer housing."
+    },
+    {
+      "name": "paperColor",
+      "type": "string",
+      "default": "\"#f6f6f1\"",
+      "description": "Paper."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "\"#1d1d1b\"",
+      "description": "Everything printed, and the lines on the stickers."
+    },
+    {
+      "name": "ledColor",
+      "type": "string",
+      "default": "\"#3df08a\"",
+      "description": "Status light when ready."
+    },
+    {
+      "name": "busyColor",
+      "type": "string",
+      "default": "\"#ffb020\"",
+      "description": "Status light while it prints."
+    },
+    {
+      "name": "badgeColor",
+      "type": "string",
+      "default": "\"#ff5a2e\"",
+      "description": "Round \"C\" sticker."
+    },
+    {
+      "name": "smileyColor",
+      "type": "string",
+      "default": "\"#ffd23f\"",
+      "description": "Smiley sticker."
+    },
+    {
+      "name": "labelColor",
+      "type": "string",
+      "default": "\"#ece6db\"",
+      "description": "Paper label sticker."
+    },
+    {
+      "name": "tileColor",
+      "type": "string",
+      "default": "\"#2b62e3\"",
+      "description": "Square sticker with the halftone sun."
+    },
+    {
+      "name": "jellyColor",
+      "type": "string",
+      "default": "\"#f0246e\"",
+      "description": "First of the jelly shapes; the others turn around the colour wheel from it."
+    },
+    {
+      "name": "onPrint / onTear",
+      "type": "(print: ReceiptPrint) => void",
+      "default": "-",
+      "description": "Called when a photo starts printing, and when it tears off."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<ReceiptPrinterHandle>",
+      "default": "-",
+      "description": "print() and tear(side?); each returns false when it is not the moment for it."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "dither",
+      "type": "select",
+      "options": [
+        "diffusion",
+        "ordered"
+      ],
+      "default": "diffusion"
+    },
+    {
+      "prop": "keep",
+      "type": "number",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "prop": "sound",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "deskColor",
+      "type": "color",
+      "default": "#f4f4f4"
+    },
+    {
+      "prop": "printerColor",
+      "type": "color",
+      "default": "#3c3c3e"
+    },
+    {
+      "prop": "paperColor",
+      "type": "color",
+      "default": "#f6f6f1"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#1d1d1b"
+    },
+    {
+      "prop": "ledColor",
+      "type": "color",
+      "default": "#3df08a"
+    },
+    {
+      "prop": "busyColor",
+      "type": "color",
+      "default": "#ffb020"
+    },
+    {
+      "prop": "badgeColor",
+      "type": "color",
+      "default": "#ff5a2e"
+    },
+    {
+      "prop": "smileyColor",
+      "type": "color",
+      "default": "#ffd23f"
+    },
+    {
+      "prop": "labelColor",
+      "type": "color",
+      "default": "#ece6db"
+    },
+    {
+      "prop": "tileColor",
+      "type": "color",
+      "default": "#2b62e3"
+    },
+    {
+      "prop": "jellyColor",
+      "type": "color",
+      "default": "#f0246e"
+    }
+  ],
+  "createdAt": "2026-12-22T10:30:26Z"
+}

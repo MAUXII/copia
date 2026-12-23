@@ -1,0 +1,133 @@
+{
+  "slug": "stay-picker",
+  "name": "Stay Picker",
+  "description": "A date range picker for booking stays: every night shows its price, and the stay is one pill that wraps from week to week as you drag. Copia added a maximum stay next to the minimum.",
+  "category": "cards",
+  "tags": [
+    "date range",
+    "calendar",
+    "booking",
+    "hotel",
+    "drag",
+    "range"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/inputs/stay-picker",
+    "handle": "kokonutui"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "month",
+      "type": "string",
+      "default": "required",
+      "description": "First month shown, as YYYY-MM."
+    },
+    {
+      "name": "getNight",
+      "type": "(date) => { price, blocked? }",
+      "default": "required",
+      "description": "Price and availability of one night, by date (YYYY-MM-DD). You can still check out on a blocked one."
+    },
+    {
+      "name": "minNights",
+      "type": "number",
+      "default": "2",
+      "description": "Fewest nights one booking can be."
+    },
+    {
+      "name": "maxNights",
+      "type": "number",
+      "default": "no limit",
+      "description": "Most nights one booking can be."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "default": "\"$\"",
+      "description": "Put before every price."
+    },
+    {
+      "name": "onReserve",
+      "type": "({ checkIn, checkOut, total }) => void",
+      "default": "-",
+      "description": "Called when Reserve is pressed."
+    },
+    {
+      "name": "selectedColor / selectedTextColor",
+      "type": "string",
+      "default": "#18181b / #ffffff, dark #f4f4f5 / #18181b",
+      "description": "Check-in, check-out and the Reserve button."
+    },
+    {
+      "name": "bookedColor / bookedTextColor",
+      "type": "string",
+      "default": "#009966 / #ffffff, dark #00bc7d / #002c22",
+      "description": "A booked stay, and the lowest price of the month."
+    },
+    {
+      "name": "noteColor",
+      "type": "string",
+      "default": "#f54900, dark #ff8904",
+      "description": "Hints over the total."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "minNights",
+      "type": "number",
+      "min": 1,
+      "max": 7,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "prop": "maxNights",
+      "type": "number",
+      "min": 2,
+      "max": 28,
+      "step": 1,
+      "default": 28
+    },
+    {
+      "prop": "selectedColor",
+      "type": "color",
+      "default": "#18181b"
+    },
+    {
+      "prop": "selectedTextColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "bookedColor",
+      "type": "color",
+      "default": "#009966"
+    },
+    {
+      "prop": "bookedTextColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "noteColor",
+      "type": "color",
+      "default": "#f54900"
+    }
+  ],
+  "createdAt": "2026-12-22T11:12:54Z"
+}

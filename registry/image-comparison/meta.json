@@ -1,0 +1,122 @@
+{
+  "slug": "image-comparison",
+  "name": "Image Comparison",
+  "description": "Two images under one draggable divider, for before and after. It follows a drag or the pointer, with an optional spring. Copia added a vertical orientation, plus keyboard control and a controlled value.",
+  "category": "effects",
+  "tags": [
+    "image",
+    "comparison",
+    "before after",
+    "slider",
+    "drag"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Motion Primitives",
+    "url": "https://motion-primitives.com/docs/image-comparison",
+    "handle": "ibelick"
+  },
+  "assets": [
+    {
+      "file": "lake-graded.webp",
+      "author": "Tobias Reich",
+      "source": "https://unsplash.com/photos/JLl83G_pFpc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "lake-flat.webp",
+      "author": "Tobias Reich (flattened by Copia)",
+      "source": "https://unsplash.com/photos/JLl83G_pFpc",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "description": "Moves the divider left and right, or up and down."
+    },
+    {
+      "name": "enableHover",
+      "type": "boolean",
+      "default": "false",
+      "description": "Follow the pointer without pressing."
+    },
+    {
+      "name": "springOptions",
+      "type": "SpringOptions",
+      "default": "-",
+      "description": "Spring the divider follows the pointer with. Without it, the divider sticks to the pointer."
+    },
+    {
+      "name": "value / defaultValue / onValueChange",
+      "type": "number / number / (value) => void",
+      "default": "- / 50 / -",
+      "description": "Divider position from 0 to 100, controlled or not."
+    },
+    {
+      "name": "ImageComparisonImage: src / alt / position",
+      "type": "string / string / \"left\" | \"right\"",
+      "default": "-",
+      "description": "One of the two images and the side it shows on; left is the top when vertical."
+    },
+    {
+      "name": "ImageComparisonSlider: color",
+      "type": "string",
+      "default": "\"#ffffff\"",
+      "description": "Colour of the line, also available inside as --comparison-slider."
+    },
+    {
+      "name": "ImageComparisonSlider: label",
+      "type": "string",
+      "default": "\"Comparison position\"",
+      "description": "Name read by screen readers."
+    },
+    {
+      "name": "ImageComparisonSlider: children",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "A grip or anything else to carry on the line."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the frame; each part takes its own too."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "orientation",
+      "type": "select",
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    },
+    {
+      "prop": "enableHover",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "spring",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "sliderColor",
+      "type": "color",
+      "default": "#ffffff"
+    }
+  ],
+  "createdAt": "2026-12-22T10:58:00Z"
+}

@@ -1,0 +1,100 @@
+{
+  "slug": "jelly-slider",
+  "name": "Jelly Slider",
+  "description": "A slider made of jelly: the thumb stretches with its speed, a drop with the value peels off it while you drag, and both ends give like rubber. Copia added any range and step, with your own value format.",
+  "category": "effects",
+  "tags": [
+    "slider",
+    "range",
+    "goo",
+    "jelly",
+    "input",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/jelly-slider",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "value / defaultValue",
+      "type": "number",
+      "default": "- / 40",
+      "description": "Controlled or uncontrolled value."
+    },
+    {
+      "name": "onChange",
+      "type": "(value) => void",
+      "default": "-",
+      "description": "Called with every new value while dragging and on key presses."
+    },
+    {
+      "name": "min / max / step",
+      "type": "number",
+      "default": "0 / 100 / 1",
+      "description": "Range and distance between two values."
+    },
+    {
+      "name": "formatValue",
+      "type": "(value) => string",
+      "default": "String",
+      "description": "Text for a value, in the drop and on the scale. Keep it to about four characters."
+    },
+    {
+      "name": "scale",
+      "type": "boolean",
+      "default": "true",
+      "description": "Show the scale under the track."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Value\"",
+      "description": "Accessible name."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "Thumb, drop and fill."
+    },
+    {
+      "name": "valueColor",
+      "type": "string",
+      "default": "theme background",
+      "description": "Number inside the drop."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "scale",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "valueColor",
+      "type": "color",
+      "default": "#0b0b0c"
+    }
+  ],
+  "createdAt": "2026-12-22T10:48:02Z"
+}

@@ -1,0 +1,152 @@
+{
+  "slug": "slide-to-confirm",
+  "name": "Slide to Confirm",
+  "description": "Slide or flick the thumb to the end to confirm a payment, and the ink it leaves floods the track. Copia added a message for when it fails.",
+  "category": "buttons",
+  "tags": [
+    "slide",
+    "swipe",
+    "confirm",
+    "payment",
+    "checkout",
+    "button"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/buttons/slide-to-confirm",
+    "handle": "kokonutui"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Slide to confirm\"",
+      "description": "What sliding does."
+    },
+    {
+      "name": "confirmingLabel",
+      "type": "string",
+      "default": "\"Confirming\"",
+      "description": "Shown and read out while onConfirm runs."
+    },
+    {
+      "name": "doneLabel",
+      "type": "string",
+      "default": "\"Confirmed\"",
+      "description": "Shown once it is done."
+    },
+    {
+      "name": "failedLabel",
+      "type": "string",
+      "default": "-",
+      "description": "Shown and read out after onConfirm fails, until the next try."
+    },
+    {
+      "name": "keyboardHint",
+      "type": "string",
+      "default": "\"Press Enter to confirm.\"",
+      "description": "Added to the button's accessible name."
+    },
+    {
+      "name": "onConfirm",
+      "type": "() => Promise<unknown> | unknown",
+      "default": "-",
+      "description": "The real work. A rejected promise sends the thumb back."
+    },
+    {
+      "name": "resetAfter",
+      "type": "number | null",
+      "default": "2600",
+      "description": "Milliseconds before it goes back to the start. null stays done."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Fades the control and ignores presses."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "The trail behind the thumb."
+    },
+    {
+      "name": "inkTextColor",
+      "type": "string",
+      "default": "theme background",
+      "description": "The words on the trail."
+    },
+    {
+      "name": "successColor",
+      "type": "string",
+      "default": "emerald, per theme",
+      "description": "The trail and the tick once it is done."
+    },
+    {
+      "name": "failedColor",
+      "type": "string",
+      "default": "red, per theme",
+      "description": "The failed message."
+    },
+    {
+      "name": "thumbColor",
+      "type": "string",
+      "default": "per theme",
+      "description": "The thumb."
+    },
+    {
+      "name": "arrowColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "The arrow and the spinner on the thumb."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#0a0a0a"
+    },
+    {
+      "prop": "inkTextColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "successColor",
+      "type": "color",
+      "default": "#009966"
+    },
+    {
+      "prop": "failedColor",
+      "type": "color",
+      "default": "#e7000b"
+    },
+    {
+      "prop": "thumbColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "arrowColor",
+      "type": "color",
+      "default": "#0a0a0a"
+    }
+  ],
+  "createdAt": "2026-12-22T11:12:54Z"
+}

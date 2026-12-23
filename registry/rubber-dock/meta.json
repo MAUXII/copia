@@ -1,0 +1,132 @@
+{
+  "slug": "rubber-dock",
+  "name": "Rubber Dock",
+  "description": "A tab bar with a rubber pill that stretches between tabs, and grows into a card when you press the active one. Copia added counts on the icons that change colour as the pill passes.",
+  "category": "navigation",
+  "tags": [
+    "dock",
+    "tabs",
+    "tab bar",
+    "morph",
+    "spring",
+    "drag"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/rubber-dock",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "tabs",
+      "type": "{ label, icon, panel, badge? }[]",
+      "default": "-",
+      "description": "The tabs. `panel` is what the open card shows; `badge` is a count on the icon, hidden at 0."
+    },
+    {
+      "name": "RubberDockBlock",
+      "type": "{ index, className, children }",
+      "default": "-",
+      "description": "Wrapper for the parts of a panel: each one lands 45 ms after the one before."
+    },
+    {
+      "name": "value / defaultValue",
+      "type": "number",
+      "default": "- / 0",
+      "description": "Controlled or uncontrolled tab, by index."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(index) => void",
+      "default": "-",
+      "description": "Called when another tab is chosen by press, drag or keyboard."
+    },
+    {
+      "name": "open / onOpenChange",
+      "type": "boolean / (open) => void",
+      "default": "-",
+      "description": "Controlled or uncontrolled card."
+    },
+    {
+      "name": "expandedWidth",
+      "type": "number",
+      "default": "340",
+      "description": "Width of the open card, in px. It never gets wider than the window."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Sections\"",
+      "description": "Accessible name of the tab list."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "The rubber pill."
+    },
+    {
+      "name": "activeIconColor",
+      "type": "string",
+      "default": "theme background",
+      "description": "Icons under the pill."
+    },
+    {
+      "name": "iconColor",
+      "type": "string",
+      "default": "theme muted foreground",
+      "description": "Other icons."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "default": "theme muted",
+      "description": "Surface behind everything."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "expandedWidth",
+      "type": "number",
+      "min": 280,
+      "max": 400,
+      "step": 10,
+      "default": 340
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "activeIconColor",
+      "type": "color",
+      "default": "#0b0b0c"
+    },
+    {
+      "prop": "iconColor",
+      "type": "color",
+      "default": "#a1a1a1"
+    },
+    {
+      "prop": "surfaceColor",
+      "type": "color",
+      "default": "#262626"
+    }
+  ],
+  "createdAt": "2026-12-22T11:00:32Z"
+}

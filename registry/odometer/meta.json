@@ -1,0 +1,123 @@
+{
+  "slug": "odometer",
+  "name": "Odometer",
+  "description": "A number on real wheels: each digit is a curved drum that smears with its own speed, a carry ripples left and new wheels grow in at the front. Copia added turning any wheel by hand, with a flick or the arrow keys.",
+  "category": "text",
+  "tags": [
+    "number",
+    "counter",
+    "odometer",
+    "digits",
+    "drag",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/odometer",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "number",
+      "default": "-",
+      "description": "The number on show: whole, zero or more."
+    },
+    {
+      "name": "prefix",
+      "type": "string",
+      "default": "\"\"",
+      "description": "Sign before the number, such as \"$\"."
+    },
+    {
+      "name": "editable",
+      "type": "boolean",
+      "default": "false",
+      "description": "Lets people drag a digit, or use the arrow keys, to turn its wheel."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value) => void",
+      "default": "-",
+      "description": "Called while a wheel is turned by hand."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "999999999",
+      "description": "Largest value the wheels may be turned to."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Amount\"",
+      "description": "Accessible name when `editable`."
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": "70",
+      "description": "Milliseconds each higher wheel waits, so a carry ripples left."
+    },
+    {
+      "name": "blur",
+      "type": "number",
+      "default": "1",
+      "description": "Strength of the motion blur. 0 turns it off."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "inherited",
+      "description": "The digits."
+    },
+    {
+      "name": "prefixColor",
+      "type": "string",
+      "default": "theme muted foreground",
+      "description": "The prefix."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "stagger",
+      "type": "number",
+      "min": 0,
+      "max": 160,
+      "step": 10,
+      "default": 70
+    },
+    {
+      "prop": "blur",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "prefixColor",
+      "type": "color",
+      "default": "#a1a1a1"
+    }
+  ],
+  "createdAt": "2026-12-22T15:45:15Z"
+}

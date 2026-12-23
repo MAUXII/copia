@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest"
 import { render } from "@testing-library/react"
-import { filterComponents } from "@/lib/filter"
+import { filterComponents, newestSlugs, sortComponents } from "@/lib/filter"
 import { ComponentCard } from "@/components/site/component-card"
 import type { Meta } from "@/lib/schema"
 
@@ -39,6 +39,24 @@ describe("filterComponents", () => {
   })
   it("ignores accents", () => {
     expect(filterComponents(items, "all", "éfeito").map((m) => m.slug)).toEqual(["scramble-text"])
+  })
+})
+
+describe("sortComponents", () => {
+  const dated: Meta[] = [
+    { ...base, slug: "old", name: "B", createdAt: "2026-10-13" },
+    { ...base, slug: "morning", name: "C", createdAt: "2026-12-22T09:00:00Z" },
+    { ...base, slug: "evening", name: "D", createdAt: "2026-12-22T18:00:00Z" },
+    { ...base, slug: "same-day", name: "A", createdAt: "2026-10-13" },
+  ]
+  it("puts the latest first, also within a day, and ties by name", () => {
+    expect(sortComponents(dated, "newest").map((m) => m.slug)).toEqual(["evening", "morning", "same-day", "old"])
+  })
+  it("sorts by name", () => {
+    expect(sortComponents(dated, "name").map((m) => m.name)).toEqual(["A", "B", "C", "D"])
+  })
+  it("marks only the latest few as new", () => {
+    expect([...newestSlugs(dated, 2)]).toEqual(["evening", "morning"])
   })
 })
 
