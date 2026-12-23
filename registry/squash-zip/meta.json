@@ -1,0 +1,101 @@
+{
+  "slug": "squash-zip",
+  "name": "Squash Zip",
+  "description": "Files fanned out in 3D wind up, rush together and squash into one zip; press it and they burst back out. Copia added a working zipper, which closes tooth by tooth after the landing and has to open before the files can leave.",
+  "category": "cards",
+  "tags": [
+    "zip",
+    "files",
+    "download",
+    "export",
+    "3d",
+    "squash",
+    "archive"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/squash-zip",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "files",
+      "type": "SquashZipFile[]",
+      "default": "-",
+      "description": "The files, left to right: name, size and an optional art. The extension picks the badge and the drawing."
+    },
+    {
+      "name": "zipName",
+      "type": "string",
+      "default": "\"Files.zip\"",
+      "description": "Name on the zip."
+    },
+    {
+      "name": "zipNote",
+      "type": "string",
+      "default": "-",
+      "description": "Quiet line on the zip, such as the total size."
+    },
+    {
+      "name": "zipped / onZippedChange",
+      "type": "boolean / (zipped) => void",
+      "default": "-",
+      "description": "Controlled state, and the call on every press."
+    },
+    {
+      "name": "defaultZipped",
+      "type": "boolean",
+      "default": "false",
+      "description": "Starting state when uncontrolled."
+    },
+    {
+      "name": "paperColor",
+      "type": "string",
+      "default": "#f3f3f4, dark #29292b",
+      "description": "Surface of the files and the zip."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "Text and drawings."
+    },
+    {
+      "name": "zipperColor",
+      "type": "string",
+      "default": "#a9a9ae, dark #7d7d84",
+      "description": "Metal of the zipper."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "paperColor",
+      "type": "color",
+      "default": "#29292b"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "zipperColor",
+      "type": "color",
+      "default": "#7d7d84"
+    }
+  ],
+  "createdAt": "2026-12-23T01:03:30Z"
+}

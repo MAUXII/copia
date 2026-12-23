@@ -1,0 +1,129 @@
+{
+  "slug": "cookie-bite",
+  "name": "Cookie Bite",
+  "description": "A cookie consent banner where Accept eats the cookie in three bites and No thanks rolls it off the card. Copia added a way back: press the closed pill to change your choice.",
+  "category": "cards",
+  "tags": [
+    "cookie",
+    "consent",
+    "banner",
+    "physics",
+    "canvas"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/cookie-bite",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "\"We use cookies\"",
+      "description": "Heavy line."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "\"They remember you…\"",
+      "description": "Quiet lines under the title."
+    },
+    {
+      "name": "acceptLabel",
+      "type": "string",
+      "default": "\"Accept\"",
+      "description": "Text of the button that eats the cookie."
+    },
+    {
+      "name": "declineLabel",
+      "type": "string",
+      "default": "\"No thanks\"",
+      "description": "Text of the button that flicks the cookie away."
+    },
+    {
+      "name": "acceptedLabel",
+      "type": "string",
+      "default": "\"Cookies accepted\"",
+      "description": "Text of the pill after accepting."
+    },
+    {
+      "name": "declinedLabel",
+      "type": "string",
+      "default": "\"Essentials only\"",
+      "description": "Text of the pill after declining."
+    },
+    {
+      "name": "changeLabel",
+      "type": "string",
+      "default": "\"Change your choice\"",
+      "description": "Added to the pill's accessible name, because pressing it asks again."
+    },
+    {
+      "name": "choice",
+      "type": "\"accepted\" | \"declined\" | null",
+      "default": "-",
+      "description": "Controlled answer. null shows the question."
+    },
+    {
+      "name": "defaultChoice",
+      "type": "\"accepted\" | \"declined\" | null",
+      "default": "null",
+      "description": "Starting answer when uncontrolled."
+    },
+    {
+      "name": "onChoiceChange",
+      "type": "(choice) => void",
+      "default": "-",
+      "description": "Called at the press, before the animation. null means the question was reopened."
+    },
+    {
+      "name": "cookieColor",
+      "type": "string",
+      "default": "\"#d6924a\"",
+      "description": "Colour of the baked dough. Shadows, crumbs and the pale inside are mixed from it."
+    },
+    {
+      "name": "chipColor",
+      "type": "string",
+      "default": "\"#4a2816\"",
+      "description": "Colour of the chocolate."
+    },
+    {
+      "name": "acceptedColor",
+      "type": "string",
+      "default": "\"#30d158\"",
+      "description": "Colour of the check after accepting."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the banner, such as its place on the page."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "cookieColor",
+      "type": "color",
+      "default": "#d6924a"
+    },
+    {
+      "prop": "chipColor",
+      "type": "color",
+      "default": "#4a2816"
+    },
+    {
+      "prop": "acceptedColor",
+      "type": "color",
+      "default": "#30d158"
+    }
+  ],
+  "createdAt": "2026-12-23T01:04:19Z"
+}

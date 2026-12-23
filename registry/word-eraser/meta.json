@@ -1,0 +1,130 @@
+{
+  "slug": "word-eraser",
+  "name": "Word Eraser",
+  "description": "A rubber eraser you drag over a handwritten note: the letters come loose, pour down the page and pile up, and fly back when you ask. Copia added keyboard use and a tip that gets dirtier the more it rubs out.",
+  "category": "text",
+  "tags": [
+    "eraser",
+    "handwriting",
+    "physics",
+    "drag",
+    "canvas",
+    "3d"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Ann Nguyen",
+    "url": "https://x.com/ann_nnng/status/2124389917262283017"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "-",
+      "description": "The note. Wrap words in ==double equals== to highlight them."
+    },
+    {
+      "name": "fontSize",
+      "type": "number",
+      "default": "24",
+      "description": "Size of the handwriting, in px."
+    },
+    {
+      "name": "fontFamily",
+      "type": "string",
+      "default": "Caveat, Segoe Print...",
+      "description": "Any handwriting font. Reads the --font-caveat variable first."
+    },
+    {
+      "name": "restoreLabel",
+      "type": "string",
+      "default": "\"Put the words back\"",
+      "description": "Label of the button that puts the letters back."
+    },
+    {
+      "name": "onErasedChange",
+      "type": "(erased, total) => void",
+      "default": "-",
+      "description": "Called whenever letters fall or return."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<{ restore() }>",
+      "default": "-",
+      "description": "Puts every letter back from code."
+    },
+    {
+      "name": "paperColor",
+      "type": "string",
+      "default": "off-white / dark grey",
+      "description": "The sheet."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "near black / soft white",
+      "description": "The handwriting."
+    },
+    {
+      "name": "highlightColors",
+      "type": "string[]",
+      "default": "five markers",
+      "description": "Highlighter colours, used in turn."
+    },
+    {
+      "name": "sleeveColor",
+      "type": "string",
+      "default": "\"#cf3f36\"",
+      "description": "The eraser's card sleeve."
+    },
+    {
+      "name": "rubberColor",
+      "type": "string",
+      "default": "\"#f7f2e8\"",
+      "description": "The eraser itself."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "fontSize",
+      "type": "number",
+      "min": 16,
+      "max": 30,
+      "step": 1,
+      "default": 24
+    },
+    {
+      "prop": "paperColor",
+      "type": "color",
+      "default": "#262627"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#efece4"
+    },
+    {
+      "prop": "sleeveColor",
+      "type": "color",
+      "default": "#cf3f36"
+    },
+    {
+      "prop": "rubberColor",
+      "type": "color",
+      "default": "#f7f2e8"
+    }
+  ],
+  "createdAt": "2026-12-23T00:53:09Z"
+}

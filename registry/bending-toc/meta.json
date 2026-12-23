@@ -1,0 +1,124 @@
+{
+  "slug": "bending-toc",
+  "name": "Bending Contents",
+  "description": "A contents list whose side line bends out for the section you are on, and gently for the link under the pointer. Copia added scroll tracking, so the bend follows the page as you read.",
+  "category": "navigation",
+  "tags": [
+    "table of contents",
+    "navigation",
+    "line",
+    "scroll spy",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kevin",
+    "url": "https://x.com/keviduk/status/2125963533821067730",
+    "handle": "keviduk"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "{ id, label }[]",
+      "default": "required",
+      "description": "The sections, in page order. `id` is the id of the section on the page."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "-",
+      "description": "Heading above the list."
+    },
+    {
+      "name": "value / defaultValue",
+      "type": "string",
+      "default": "- / first item",
+      "description": "Controlled or uncontrolled section, by id."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(id: string) => void",
+      "default": "-",
+      "description": "Called when the section changes, by press or by scroll."
+    },
+    {
+      "name": "spy",
+      "type": "boolean",
+      "default": "false",
+      "description": "Follows the page: the section being read becomes the active one."
+    },
+    {
+      "name": "bend",
+      "type": "number",
+      "default": "6",
+      "description": "How far the line bends out, in px at the default text size."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "default": "blue, one shade per theme",
+      "description": "The bent part of the line."
+    },
+    {
+      "name": "lineColor",
+      "type": "string",
+      "default": "18% of the foreground",
+      "description": "The rest of the line."
+    },
+    {
+      "name": "activeColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "The active link and the title."
+    },
+    {
+      "name": "linkColor",
+      "type": "string",
+      "default": "theme muted foreground",
+      "description": "The other links."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the nav. Set a text size here and everything scales with it."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "bend",
+      "type": "number",
+      "min": 0,
+      "max": 14,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "prop": "accentColor",
+      "type": "color",
+      "default": "#3f86ff"
+    },
+    {
+      "prop": "lineColor",
+      "type": "color",
+      "default": "#373738"
+    },
+    {
+      "prop": "activeColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "linkColor",
+      "type": "color",
+      "default": "#a1a1a1"
+    }
+  ],
+  "createdAt": "2026-12-23T00:49:47Z"
+}

@@ -1,0 +1,136 @@
+{
+  "slug": "location-picker",
+  "name": "Location Picker",
+  "description": "Drag the map under a fixed pin: the pin lifts, the map glides to the nearest curb, the pin drops and the street name rolls in. Copia added a zoom, so more or fewer blocks fit around the pin.",
+  "category": "navigation",
+  "tags": [
+    "map",
+    "location",
+    "pin",
+    "drag",
+    "address",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kokonut UI",
+    "url": "https://kokonutui.com/docs/inputs/location-picker",
+    "handle": "kokonutui"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "onConfirm",
+      "type": "(pickup: { address, x, y }) => void",
+      "default": "-",
+      "description": "Called with the street address when the pickup is confirmed."
+    },
+    {
+      "name": "zoom",
+      "type": "number",
+      "default": "0.62",
+      "description": "How large the town is drawn. Lower shows more blocks around the pin."
+    },
+    {
+      "name": "mapHeight",
+      "type": "number",
+      "default": "288",
+      "description": "Height of the map in px."
+    },
+    {
+      "name": "showConfirm",
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows the confirm button under the address."
+    },
+    {
+      "name": "confirmLabel / confirmedLabel",
+      "type": "string",
+      "default": "\"Confirm pickup\" / \"Driver on the way\"",
+      "description": "Text on the button before and after it is confirmed."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "default": "\"#00a6f4\"",
+      "description": "Your position and the dotted walk to the pickup."
+    },
+    {
+      "name": "pinColor",
+      "type": "string",
+      "default": "follows the theme",
+      "description": "The pin: near black on light, near white on dark."
+    },
+    {
+      "name": "parkColor",
+      "type": "string",
+      "default": "follows the theme",
+      "description": "The park."
+    },
+    {
+      "name": "waterColor",
+      "type": "string",
+      "default": "follows the theme",
+      "description": "The river and the pond."
+    },
+    {
+      "name": "confirmedColor",
+      "type": "string",
+      "default": "follows the theme",
+      "description": "The button once confirmed."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "zoom",
+      "type": "number",
+      "min": 0.5,
+      "max": 1.2,
+      "step": 0.02,
+      "default": 0.8
+    },
+    {
+      "prop": "showConfirm",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "accentColor",
+      "type": "color",
+      "default": "#00a6f4"
+    },
+    {
+      "prop": "pinColor",
+      "type": "color",
+      "default": "#18181b"
+    },
+    {
+      "prop": "parkColor",
+      "type": "color",
+      "default": "#a4f4cf"
+    },
+    {
+      "prop": "waterColor",
+      "type": "color",
+      "default": "#b8e6fe"
+    },
+    {
+      "prop": "confirmedColor",
+      "type": "color",
+      "default": "#009966"
+    }
+  ],
+  "createdAt": "2026-12-23T00:42:21Z"
+}

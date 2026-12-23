@@ -1,0 +1,109 @@
+{
+  "slug": "dynamic-menu",
+  "name": "Dynamic Menu",
+  "description": "A small bar that springs open into its own links: it widens first, then drops, the two lines cross and the links rise in one by one. Copia added a highlight that slides to the link under the pointer or the keyboard.",
+  "category": "navigation",
+  "tags": [
+    "menu",
+    "navigation",
+    "navbar",
+    "morph",
+    "spring",
+    "stagger"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/dynamic-menu",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "brand",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "Shown in the bar, open or closed."
+    },
+    {
+      "name": "items",
+      "type": "{ label, href, badge? }[]",
+      "default": "-",
+      "description": "The links, top to bottom. `badge` is a small note at the end of the row."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Main\"",
+      "description": "Accessible name of the navigation."
+    },
+    {
+      "name": "open / onOpenChange",
+      "type": "boolean / (open) => void",
+      "default": "-",
+      "description": "Controlled or uncontrolled. The bar, Escape, a press outside and a chosen link all report here."
+    },
+    {
+      "name": "onSelect",
+      "type": "(item, event) => void",
+      "default": "-",
+      "description": "Called when a link is chosen. Prevent the event's default to navigate yourself."
+    },
+    {
+      "name": "closedWidth",
+      "type": "number",
+      "default": "150",
+      "description": "Width of the closed bar, in px."
+    },
+    {
+      "name": "openWidth",
+      "type": "number",
+      "default": "300",
+      "description": "Width of the open menu, in px. Never wider than its parent."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme muted",
+      "description": "Colour of the bar."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "Text, lines and highlight."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the menu."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "openWidth",
+      "type": "number",
+      "min": 220,
+      "max": 420,
+      "step": 10,
+      "default": 300
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#262626"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#fafafa"
+    }
+  ],
+  "createdAt": "2026-12-23T00:40:00Z"
+}

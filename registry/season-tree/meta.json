@@ -1,0 +1,161 @@
+{
+  "slug": "season-tree",
+  "name": "Season Tree",
+  "description": "A detailed tree over a ruler of months: scrub it and thousands of leaves change, each at its own moment, from snow to blossom, green, autumn and snow again. Copia added leaves that drift to the ground and a light breeze.",
+  "category": "effects",
+  "tags": [
+    "slider",
+    "tree",
+    "seasons",
+    "webgl",
+    "months",
+    "leaves"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Wuraola | Product Designer",
+    "url": "https://x.com/Wuraoladesigns/status/2127408034708091191",
+    "handle": "wuraoladesigns"
+  },
+  "credits": [
+    {
+      "author": "DesignBookmark",
+      "url": "https://designbookmark.com/inspirations/interface/tree-through-the-seasons-slider-wuraoladesigns",
+      "handle": "designbookmark"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "value / defaultValue",
+      "type": "number",
+      "default": "- / 0",
+      "description": "Moment of the year in quarters of a month: 0 is the start of January, 11 the start of December."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value) => void",
+      "default": "-",
+      "description": "Called with every new quarter of a month."
+    },
+    {
+      "name": "months",
+      "type": "string[]",
+      "default": "English names",
+      "description": "Twelve month names, January first."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Month\"",
+      "description": "Accessible name of the slider."
+    },
+    {
+      "name": "breeze",
+      "type": "boolean",
+      "default": "true",
+      "description": "A light breeze moves the leaves."
+    },
+    {
+      "name": "blossomColor",
+      "type": "string",
+      "default": "\"#eba9bf\"",
+      "description": "Spring blossom."
+    },
+    {
+      "name": "leafColor",
+      "type": "string",
+      "default": "\"#43761f\"",
+      "description": "Summer leaves."
+    },
+    {
+      "name": "autumnColor",
+      "type": "string",
+      "default": "\"#e8671a\"",
+      "description": "Autumn leaves in the middle of the crown."
+    },
+    {
+      "name": "autumnEdgeColor",
+      "type": "string",
+      "default": "\"#cc2224\"",
+      "description": "Autumn leaves toward the edge."
+    },
+    {
+      "name": "barkColor",
+      "type": "string",
+      "default": "\"#6b4f3a\"",
+      "description": "Trunk and branches."
+    },
+    {
+      "name": "snowColor",
+      "type": "string",
+      "default": "\"#f4f7fc\"",
+      "description": "Snow on the branches."
+    },
+    {
+      "name": "pillColor / pillTextColor",
+      "type": "string",
+      "default": "#18241d on #f4f4f0, swapped in dark",
+      "description": "The month pill with its needle, and its text."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the card."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "blossomColor",
+      "type": "color",
+      "default": "#eba9bf"
+    },
+    {
+      "prop": "leafColor",
+      "type": "color",
+      "default": "#43761f"
+    },
+    {
+      "prop": "autumnColor",
+      "type": "color",
+      "default": "#e8671a"
+    },
+    {
+      "prop": "autumnEdgeColor",
+      "type": "color",
+      "default": "#cc2224"
+    },
+    {
+      "prop": "barkColor",
+      "type": "color",
+      "default": "#6b4f3a"
+    },
+    {
+      "prop": "snowColor",
+      "type": "color",
+      "default": "#f4f7fc"
+    },
+    {
+      "prop": "pillColor",
+      "type": "color",
+      "default": "#f4f4f0"
+    },
+    {
+      "prop": "pillTextColor",
+      "type": "color",
+      "default": "#18241d"
+    },
+    {
+      "prop": "breeze",
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "createdAt": "2026-12-23T00:52:51Z"
+}

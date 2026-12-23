@@ -1,0 +1,144 @@
+{
+  "slug": "cat-slider",
+  "name": "Cat Slider",
+  "description": "A slider on a small white device with a dot-matrix screen, where a pixel cat stretches as far as the thumb goes while the word and the percentage change. Copia added petting: press the screen and the cat shuts its eyes, wags and sends up hearts.",
+  "category": "effects",
+  "tags": [
+    "slider",
+    "pixel",
+    "cat",
+    "dot-matrix",
+    "device",
+    "canvas"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Daniil Ch.",
+    "url": "https://x.com/daniildesigns/status/2125250576258883827",
+    "handle": "daniildesigns"
+  },
+  "credits": [
+    {
+      "author": "DesignBookmark",
+      "url": "https://designbookmark.com/inspirations/motion/pixel-cat-stretch-slider-daniildesigns",
+      "handle": "designbookmark"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "value / defaultValue",
+      "type": "number",
+      "default": "- / 0",
+      "description": "Controlled or starting value, 0 to 100."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value) => void",
+      "default": "-",
+      "description": "Called with every new value."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "5",
+      "description": "What the minus and plus keys and the arrow keys add."
+    },
+    {
+      "name": "labels",
+      "type": "string[]",
+      "default": "[\"SNUG\", \"YAWN\", \"REACH\", \"NOODLE\", \"LIMO\"]",
+      "description": "Words on the screen, spread evenly from 0 to 100."
+    },
+    {
+      "name": "fullLabel",
+      "type": "string",
+      "default": "\"ALL OF THE CAT\"",
+      "description": "Banner at 100, up to 14 characters."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "\"MEW-1\"",
+      "description": "Name printed on the case."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Cat length\"",
+      "description": "Accessible name of the slider."
+    },
+    {
+      "name": "defaultSound",
+      "type": "boolean",
+      "default": "false",
+      "description": "Starting position of the sound switch."
+    },
+    {
+      "name": "caseColor",
+      "type": "string",
+      "default": "\"#e4e4e7\"",
+      "description": "Plastic of the case and its keys. The print turns white on dark plastic."
+    },
+    {
+      "name": "screenColor",
+      "type": "string",
+      "default": "\"#0d0e10\"",
+      "description": "Glass of the screen."
+    },
+    {
+      "name": "dotColor",
+      "type": "string",
+      "default": "\"#f1f0ea\"",
+      "description": "Lit dots."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "default": "\"#f0603a\"",
+      "description": "Marker, thumb line, switch and hearts."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "caseColor",
+      "type": "color",
+      "default": "#e4e4e7"
+    },
+    {
+      "prop": "screenColor",
+      "type": "color",
+      "default": "#0d0e10"
+    },
+    {
+      "prop": "dotColor",
+      "type": "color",
+      "default": "#f1f0ea"
+    },
+    {
+      "prop": "accentColor",
+      "type": "color",
+      "default": "#f0603a"
+    },
+    {
+      "prop": "step",
+      "type": "number",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "default": 5
+    }
+  ],
+  "createdAt": "2026-12-23T00:52:51Z"
+}

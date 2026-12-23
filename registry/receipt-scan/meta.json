@@ -1,0 +1,153 @@
+{
+  "slug": "receipt-scan",
+  "name": "Receipt Scan",
+  "description": "A crumpled receipt read by a sweep of prismatic light: the print runs under it, comes out bright, and the total lifts off the paper. Copia added dragging the light up and down by hand.",
+  "category": "effects",
+  "tags": [
+    "receipt",
+    "scan",
+    "light",
+    "webgl",
+    "shader",
+    "paper"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Anuar D.",
+    "url": "https://x.com/Anuar_DesignX/status/2124488075677983063"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "merchant / address",
+      "type": "string",
+      "default": "required / -",
+      "description": "Name of the shop and the line under it."
+    },
+    {
+      "name": "date / time",
+      "type": "string",
+      "default": "required",
+      "description": "Printed as given; in solid labels once they are read."
+    },
+    {
+      "name": "lines",
+      "type": "{ label, price }[]",
+      "default": "required",
+      "description": "What was bought. The paper gets longer with each line."
+    },
+    {
+      "name": "total",
+      "type": "string",
+      "default": "required",
+      "description": "The total that lifts out."
+    },
+    {
+      "name": "totalLabel",
+      "type": "string",
+      "default": "\"Total\"",
+      "description": "Word printed before the total, and shown under it once it is out."
+    },
+    {
+      "name": "code",
+      "type": "string",
+      "default": "-",
+      "description": "Digits under the bars. The bars are drawn from them."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "1.7",
+      "description": "Seconds the light takes from top to bottom."
+    },
+    {
+      "name": "onScan",
+      "type": "(total: string) => void",
+      "default": "-",
+      "description": "Called when the receipt has been read."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<ReceiptScanHandle>",
+      "default": "-",
+      "description": "Gives your code scan() and reset()."
+    },
+    {
+      "name": "paperColor",
+      "type": "string",
+      "default": "#fbfaf7",
+      "description": "The paper, fully lit."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "#121212",
+      "description": "The print."
+    },
+    {
+      "name": "coolColor",
+      "type": "string",
+      "default": "#5fdcff",
+      "description": "The cool part of the light."
+    },
+    {
+      "name": "warmColor",
+      "type": "string",
+      "default": "#ff5ec4",
+      "description": "The warm part of the light."
+    },
+    {
+      "name": "deepColor",
+      "type": "string",
+      "default": "#8b3dff",
+      "description": "The deep part of the light."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the full-width root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 0.8,
+      "max": 4,
+      "step": 0.1,
+      "default": 1.7
+    },
+    {
+      "prop": "paperColor",
+      "type": "color",
+      "default": "#fbfaf7"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#121212"
+    },
+    {
+      "prop": "coolColor",
+      "type": "color",
+      "default": "#5fdcff"
+    },
+    {
+      "prop": "warmColor",
+      "type": "color",
+      "default": "#ff5ec4"
+    },
+    {
+      "prop": "deepColor",
+      "type": "color",
+      "default": "#8b3dff"
+    }
+  ],
+  "createdAt": "2026-12-23T00:49:47Z"
+}

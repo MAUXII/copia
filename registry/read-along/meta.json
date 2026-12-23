@@ -1,0 +1,136 @@
+{
+  "slug": "read-along",
+  "name": "Read Along",
+  "description": "A sentence read word by word by a pill that stretches from one word to the next; press a word to read from there. Copia added a voice: turn it on and the pill follows the browser reading aloud.",
+  "category": "text",
+  "tags": [
+    "text",
+    "karaoke",
+    "reading",
+    "highlight",
+    "spring",
+    "speech"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/read-along",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "required",
+      "description": "The sentence to read."
+    },
+    {
+      "name": "playing",
+      "type": "boolean",
+      "default": "true",
+      "description": "Reads by itself. When false, the pill stays on the word you press."
+    },
+    {
+      "name": "loop",
+      "type": "boolean",
+      "default": "true",
+      "description": "Starts again after the last word."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "Pace: 2 is twice as fast. Also the pace of the voice."
+    },
+    {
+      "name": "speak",
+      "type": "boolean",
+      "default": "false",
+      "description": "Reads aloud with the browser's voice from the word you press, and the pill follows it."
+    },
+    {
+      "name": "onWordChange",
+      "type": "(index: number) => void",
+      "default": "-",
+      "description": "Called with the word being read, or -1 between two readings."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Reading position\"",
+      "description": "Accessible name, read out before the sentence."
+    },
+    {
+      "name": "pillColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "The pill."
+    },
+    {
+      "name": "pillTextColor",
+      "type": "string",
+      "default": "theme background",
+      "description": "The word on the pill."
+    },
+    {
+      "name": "readColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "Words already read."
+    },
+    {
+      "name": "upcomingColor",
+      "type": "string",
+      "default": "50% of the foreground",
+      "description": "Words still to come."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the text. Set its size here and the pill follows."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "speak",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "pillColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "pillTextColor",
+      "type": "color",
+      "default": "#0b0b0c"
+    },
+    {
+      "prop": "readColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "upcomingColor",
+      "type": "color",
+      "default": "#838383"
+    }
+  ],
+  "createdAt": "2026-12-23T00:39:59Z"
+}

@@ -1,0 +1,141 @@
+{
+  "slug": "tear-split",
+  "name": "Tear Split",
+  "description": "A receipt you pull apart along its perforation to split the bill; tap a half to join it again. Copia added uneven shares that always add up to the cent.",
+  "category": "cards",
+  "tags": [
+    "receipt",
+    "split",
+    "bill",
+    "tear",
+    "drag",
+    "payment"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/tear-split",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "total",
+      "type": "number",
+      "default": "required",
+      "description": "The bill, in units of the currency (64.8 is 64.80)."
+    },
+    {
+      "name": "people",
+      "type": "[TearSplitPerson, TearSplitPerson]",
+      "default": "required",
+      "description": "Name and avatar (any CSS background) of who pays the top and the bottom half."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "required",
+      "description": "Small line above the total."
+    },
+    {
+      "name": "note",
+      "type": "string",
+      "default": "-",
+      "description": "Line on the lower half, such as what it was for."
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "default": "-",
+      "description": "Right end of that line, such as the time."
+    },
+    {
+      "name": "share",
+      "type": "number",
+      "default": "0.5",
+      "description": "The first person's part, from 0 to 1."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "default": "\"USD\"",
+      "description": "ISO 4217 code."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "default": "\"en-US\"",
+      "description": "Locale for the amounts."
+    },
+    {
+      "name": "split",
+      "type": "boolean",
+      "default": "-",
+      "description": "Controlled state: true is torn in two."
+    },
+    {
+      "name": "defaultSplit",
+      "type": "boolean",
+      "default": "false",
+      "description": "Starting state when uncontrolled."
+    },
+    {
+      "name": "onSplitChange",
+      "type": "(split: boolean) => void",
+      "default": "-",
+      "description": "Called when the last fibre gives, and when the halves are put back."
+    },
+    {
+      "name": "paperColor",
+      "type": "string",
+      "default": "\"#fbfaf7\"",
+      "description": "Colour of the paper."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "\"#161616\"",
+      "description": "Colour of the print."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the receipt."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "total",
+      "type": "number",
+      "min": 10,
+      "max": 240,
+      "step": 0.1,
+      "default": 64.8
+    },
+    {
+      "prop": "share",
+      "type": "number",
+      "min": 0.1,
+      "max": 0.9,
+      "step": 0.05,
+      "default": 0.5
+    },
+    {
+      "prop": "paperColor",
+      "type": "color",
+      "default": "#fbfaf7"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#161616"
+    }
+  ],
+  "createdAt": "2026-12-23T01:04:19Z"
+}

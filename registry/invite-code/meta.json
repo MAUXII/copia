@@ -1,0 +1,109 @@
+{
+  "slug": "invite-code",
+  "name": "Invite Code",
+  "description": "An invite code that rerolls: the characters tumble and land one by one, and copying sweeps a highlight across them while the pill widens to say so. Copia added codes from a server: the characters keep tumbling until yours arrives.",
+  "category": "buttons",
+  "tags": [
+    "code",
+    "copy",
+    "clipboard",
+    "reroll",
+    "scramble",
+    "invite"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Moiz Arshi",
+    "url": "https://x.com/MoizArshi29/status/2125111499048071528",
+    "handle": "moizarshi29"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "code",
+      "type": "string",
+      "default": "-",
+      "description": "The code to show. When it changes, the characters reroll into the new one."
+    },
+    {
+      "name": "onReroll",
+      "type": "() => string | Promise<string>",
+      "default": "-",
+      "description": "Returns the next code. The characters tumble until a promise settles. Without it there is no reroll button."
+    },
+    {
+      "name": "onCodeChange",
+      "type": "(code) => void",
+      "default": "-",
+      "description": "Called with a code once it has been drawn."
+    },
+    {
+      "name": "onCopy",
+      "type": "(code) => void | Promise<void>",
+      "default": "clipboard",
+      "description": "Does the copying. Throw or reject and nothing is confirmed."
+    },
+    {
+      "name": "copiedLabel",
+      "type": "string",
+      "default": "\"Copied\"",
+      "description": "Shown beside the tick after copying."
+    },
+    {
+      "name": "copiedFor",
+      "type": "number",
+      "default": "1900",
+      "description": "How long the confirmation stays, in ms."
+    },
+    {
+      "name": "alphabet",
+      "type": "string",
+      "default": "A-Z, 2-9",
+      "description": "Characters the reroll tumbles through. No 0, O, 1 or I."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme muted",
+      "description": "Colour of the pill."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "The code and the icons."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "copiedFor",
+      "type": "number",
+      "min": 800,
+      "max": 4000,
+      "step": 100,
+      "default": 1900
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#262626"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#fafafa"
+    }
+  ],
+  "createdAt": "2026-12-23T00:53:09Z"
+}

@@ -1,0 +1,141 @@
+{
+  "slug": "typewriter-keyboard",
+  "name": "Typewriter Keyboard",
+  "description": "Round typewriter keys that dip on their levers, and a beat later the lever strikes. Copia added the strip of paper that takes each letter, and typing on it with your own keyboard.",
+  "category": "text",
+  "tags": [
+    "keyboard",
+    "typewriter",
+    "typing",
+    "keys",
+    "input",
+    "mechanical"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Soybean°",
+    "url": "https://x.com/soybonjour/status/2125285106591936993",
+    "handle": "soybonjour"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "value / defaultValue",
+      "type": "string",
+      "default": "\"\"",
+      "description": "The typed text, controlled or at first."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "default": "-",
+      "description": "Called with the whole text after every key."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Typewriter\"",
+      "description": "Accessible name of the text field behind the keys."
+    },
+    {
+      "name": "strikeDelay",
+      "type": "number",
+      "default": "220",
+      "description": "Milliseconds between pressing a key and its lever striking the paper."
+    },
+    {
+      "name": "plateColor",
+      "type": "string",
+      "default": "follows the theme",
+      "description": "The plate under the keys: cool grey on light, near black on dark."
+    },
+    {
+      "name": "metalColor",
+      "type": "string",
+      "default": "\"#85878d\"",
+      "description": "Rings, levers and joints."
+    },
+    {
+      "name": "capColor",
+      "type": "string",
+      "default": "\"#ececf2\"",
+      "description": "Face of the keys."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "\"#2b2c30\"",
+      "description": "Letters on the keys and the paper."
+    },
+    {
+      "name": "deleteColor",
+      "type": "string",
+      "default": "\"#cb1b39\"",
+      "description": "Face of the delete key."
+    },
+    {
+      "name": "paperColor",
+      "type": "string",
+      "default": "\"#fbfaf4\"",
+      "description": "The strip of paper."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<{ press(key: string): void }>",
+      "default": "-",
+      "description": "Presses keys from code: a character, \"\\n\" for return or \"\\b\" for delete."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "strikeDelay",
+      "type": "number",
+      "min": 60,
+      "max": 500,
+      "step": 10,
+      "default": 220
+    },
+    {
+      "prop": "plateColor",
+      "type": "color",
+      "default": "#dadae2"
+    },
+    {
+      "prop": "metalColor",
+      "type": "color",
+      "default": "#85878d"
+    },
+    {
+      "prop": "capColor",
+      "type": "color",
+      "default": "#ececf2"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#2b2c30"
+    },
+    {
+      "prop": "deleteColor",
+      "type": "color",
+      "default": "#cb1b39"
+    },
+    {
+      "prop": "paperColor",
+      "type": "color",
+      "default": "#fbfaf4"
+    }
+  ],
+  "createdAt": "2026-12-23T00:51:03Z"
+}
