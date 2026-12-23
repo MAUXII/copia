@@ -19,6 +19,9 @@ const TRIP: [number, number][] = [
   [0.4, 0],
 ]
 
+/** On a phone it goes to the left edge, so the open list has nothing over its close button. */
+const NARROW: [number, number][] = [...TRIP.slice(0, 3), [0.3, 0.45], [0, 0.42]]
+
 export default function Demo({ color, inkColor, size = 40, ...props }: Pick<AgentBlobProps, "size" | "reach" | "color" | "inkColor" | "waitingColor">) {
   const box = useRef<HTMLDivElement>(null)
   const [own, setOwn] = useState(false)
@@ -36,6 +39,7 @@ export default function Demo({ color, inkColor, size = 40, ...props }: Pick<Agen
     let frame = 0
     let start = 0
     let step = 0
+    const trip = innerWidth < 480 ? NARROW : TRIP
     const send = (type: string, x: number, y: number) => {
       const el = box.current?.querySelector("button[aria-expanded]")
       const r = box.current?.getBoundingClientRect()
@@ -45,7 +49,7 @@ export default function Demo({ color, inkColor, size = 40, ...props }: Pick<Agen
       frame = requestAnimationFrame(play)
       start ||= now
       const t = (now - start) / 1000
-      const legs = step < 2 ? TRIP : [...TRIP].reverse()
+      const legs = step < 2 ? trip : [...trip].reverse()
       const k = Math.min(1, Math.max(0, (step < 2 ? t - 0.7 : t - 8) / 1.9)) * (legs.length - 1)
       const i = Math.min(legs.length - 2, Math.floor(k))
       const f = (k - i) ** 2 * (3 - 2 * (k - i))
