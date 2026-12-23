@@ -1,0 +1,99 @@
+{
+  "slug": "storage-scan",
+  "name": "Storage Scan",
+  "description": "Disk usage as a bar of living dots: a scan sweeps in and counts, pointing at a kind of file lights it up, and clearing it makes its blocks crumble into dust. Copia added real promises, with the blocks coming back if clearing fails.",
+  "category": "cards",
+  "tags": [
+    "storage",
+    "disk",
+    "chart",
+    "particles",
+    "dither",
+    "canvas"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "kshvbgde",
+    "url": "https://x.com/kshvbgde/status/2120782192385355974",
+    "handle": "kshvbgde"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "{ id, label, size, color, icon?, note?, paths?, clear? }[]",
+      "default": "required",
+      "description": "Kinds of file. clear makes one a suggestion: { message, action, busy, leaves? }."
+    },
+    {
+      "name": "capacity",
+      "type": "number",
+      "default": "required",
+      "description": "Size of the disk."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "default": "GB",
+      "description": "Unit of every size."
+    },
+    {
+      "name": "scanTime",
+      "type": "number",
+      "default": "3.4",
+      "description": "Seconds a scan takes."
+    },
+    {
+      "name": "autoScan",
+      "type": "boolean",
+      "default": "true",
+      "description": "Scan as soon as it is on screen."
+    },
+    {
+      "name": "onClear",
+      "type": "(item) => unknown",
+      "default": "-",
+      "description": "Does the clearing. Return a promise: the blocks come back if it rejects."
+    },
+    {
+      "name": "onScanned",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called when a scan ends."
+    },
+    {
+      "name": "doneColor",
+      "type": "string",
+      "default": "#34c759",
+      "description": "The tick after clearing."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "scanTime",
+      "type": "number",
+      "min": 1,
+      "max": 8,
+      "step": 0.2,
+      "default": 2.2
+    },
+    {
+      "prop": "doneColor",
+      "type": "color",
+      "default": "#34c759"
+    }
+  ],
+  "createdAt": "2026-12-23T13:23:26Z"
+}

@@ -1,0 +1,149 @@
+{
+  "slug": "agent-copy",
+  "name": "Agent Copy",
+  "description": "A copy button for AI agents: ink seeps out of the agent you point at and tints its neighbours. Copia added a prompt of its own for each agent, and ink that floods the button when it is copied.",
+  "category": "buttons",
+  "collection": "agents",
+  "tags": [
+    "copy",
+    "ai",
+    "agents",
+    "ink",
+    "shader",
+    "clipboard"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "SubhanHQ",
+    "url": "https://x.com/SubhanHQ/status/2132117570451063020",
+    "handle": "subhanhq"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "agents",
+      "type": "{ id, name, icon, color, value? }[]",
+      "default": "required",
+      "description": "The agents. value is the text for that agent."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "\"\"",
+      "description": "Copied when an agent has no text of its own."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Copy prompt",
+      "description": "The words on the button."
+    },
+    {
+      "name": "copiedLabel",
+      "type": "string",
+      "default": "Copied for {agent}",
+      "description": "Shown after copying."
+    },
+    {
+      "name": "highlight",
+      "type": "string | null",
+      "default": "null",
+      "description": "Id of an agent to show inked while nobody points at one."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "52",
+      "description": "Height of the pill in px."
+    },
+    {
+      "name": "spread",
+      "type": "number",
+      "default": "0.92",
+      "description": "How far the ink spreads on hover, in pill heights."
+    },
+    {
+      "name": "roughness",
+      "type": "number",
+      "default": "0.6",
+      "description": "How ragged the edge of the ink is, 0 to 1."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme muted",
+      "description": "The pill."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "The label."
+    },
+    {
+      "name": "copiedColor",
+      "type": "string",
+      "default": "#ffffff",
+      "description": "The label on the ink."
+    },
+    {
+      "name": "onCopy",
+      "type": "(agent, text) => void",
+      "default": "-",
+      "description": "Called once the text is on the clipboard."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 36,
+      "max": 96,
+      "step": 2,
+      "default": 84
+    },
+    {
+      "prop": "spread",
+      "type": "number",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.02,
+      "default": 0.92
+    },
+    {
+      "prop": "roughness",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#262626"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "copiedColor",
+      "type": "color",
+      "default": "#ffffff"
+    }
+  ],
+  "createdAt": "2026-12-23T13:23:21Z"
+}

@@ -1,0 +1,141 @@
+{
+  "slug": "card-copier",
+  "name": "Card Copier",
+  "description": "A toy photocopier for an email, a code or a link: drop the card on the glass, press the red button and take the copy, which is on your clipboard. Copia added the real copying, a one-press round and keyboard use.",
+  "category": "cards",
+  "tags": [
+    "copy",
+    "clipboard",
+    "photocopier",
+    "drag",
+    "dot-matrix",
+    "3d"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Justyna",
+    "url": "https://x.com/justyna_framer/status/2114005000619995191",
+    "handle": "justyna-framer"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "default": "required",
+      "description": "The text on the card, and what lands on the clipboard."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Email",
+      "description": "Small heading on the card."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "default": "250",
+      "description": "Width of the machine in px. Everything scales with it."
+    },
+    {
+      "name": "labels",
+      "type": "{ idle?, drop?, ready?, copying?, take?, taken?, failed? }",
+      "default": "PLACE ORIGINAL, DROP, READY…",
+      "description": "Words on the dot display. Long ones scroll. A-Z, 0-9 and . - ! ? only."
+    },
+    {
+      "name": "bodyColor",
+      "type": "string",
+      "default": "#232325",
+      "description": "The machine."
+    },
+    {
+      "name": "buttonColor",
+      "type": "string",
+      "default": "#e8432c",
+      "description": "The start button."
+    },
+    {
+      "name": "displayColor",
+      "type": "string",
+      "default": "#ff4a26",
+      "description": "Dots of the display."
+    },
+    {
+      "name": "lightColor",
+      "type": "string",
+      "default": "#ff5b3d",
+      "description": "The scanner's light."
+    },
+    {
+      "name": "paperColor",
+      "type": "string",
+      "default": "#e9e8e2",
+      "description": "The card and its copy."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "#2b2b2b",
+      "description": "Print on the card."
+    },
+    {
+      "name": "onCopy",
+      "type": "(value: string) => void",
+      "default": "-",
+      "description": "Called once the text is on the clipboard."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "width",
+      "type": "number",
+      "min": 180,
+      "max": 320,
+      "step": 5,
+      "default": 250
+    },
+    {
+      "prop": "bodyColor",
+      "type": "color",
+      "default": "#232325"
+    },
+    {
+      "prop": "buttonColor",
+      "type": "color",
+      "default": "#e8432c"
+    },
+    {
+      "prop": "displayColor",
+      "type": "color",
+      "default": "#ff4a26"
+    },
+    {
+      "prop": "lightColor",
+      "type": "color",
+      "default": "#ff5b3d"
+    },
+    {
+      "prop": "paperColor",
+      "type": "color",
+      "default": "#e9e8e2"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#2b2b2b"
+    }
+  ],
+  "createdAt": "2026-12-23T13:23:18Z"
+}
