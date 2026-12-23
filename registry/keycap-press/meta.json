@@ -1,0 +1,106 @@
+{
+  "slug": "keycap-press",
+  "name": "Keycap Press",
+  "description": "A send button made as one big mechanical key: each press types the next word above it, and the last one latches it green. Copia added async sending, so the key stays down until your request settles and comes back up if it fails.",
+  "category": "buttons",
+  "tags": [
+    "keyboard",
+    "key",
+    "send",
+    "typing",
+    "submit",
+    "async"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/keycap-press",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "words",
+      "type": "string[]",
+      "default": "[\"Ship\", \"it\", \"today\"]",
+      "description": "The message, one word per press. It stays on one line."
+    },
+    {
+      "name": "onSend",
+      "type": "(message) => void | boolean | Promise<void | boolean>",
+      "default": "-",
+      "description": "Called by the last press. A promise keeps the key down until it settles; false or a rejection lets it back up to try again."
+    },
+    {
+      "name": "onReset",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called when a press on the sent key erases the message."
+    },
+    {
+      "name": "sendLabel / sentLabel",
+      "type": "string",
+      "default": "\"Send\" / \"Sent\"",
+      "description": "Label once every word is typed, and once sent."
+    },
+    {
+      "name": "keyColor",
+      "type": "string",
+      "default": "#f1f1f2, dark #535353",
+      "description": "Colour of the key. The rim, front and sides are shades of it."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "#1b1b1d, dark #ffffff",
+      "description": "Colour of the label."
+    },
+    {
+      "name": "sentColor",
+      "type": "string",
+      "default": "#2cc16f",
+      "description": "Colour of the key once sent."
+    },
+    {
+      "name": "sentInkColor",
+      "type": "string",
+      "default": "#06210f",
+      "description": "Colour of the label once sent."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "keyColor",
+      "type": "color",
+      "default": "#535353"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "sentColor",
+      "type": "color",
+      "default": "#2cc16f"
+    },
+    {
+      "prop": "sentInkColor",
+      "type": "color",
+      "default": "#06210f"
+    }
+  ],
+  "createdAt": "2026-12-23T01:03:30Z"
+}

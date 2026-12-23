@@ -1,0 +1,150 @@
+{
+  "slug": "genie-save",
+  "name": "Genie Save",
+  "description": "Press Save and the photo pours into the button through a curved funnel; press again and it flows back out, or pull it down by hand. Copia added a funnel that bends sideways to a button placed off the middle.",
+  "category": "buttons",
+  "tags": [
+    "button",
+    "save",
+    "photo",
+    "genie",
+    "canvas",
+    "drag"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/genie-save",
+    "handle": "designbookmark"
+  },
+  "assets": [
+    {
+      "file": "fuji.webp",
+      "author": "JJ Ying",
+      "source": "https://unsplash.com/photos/mt-fuji-japan-9Qwbfa_RM94",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "src",
+      "type": "string",
+      "default": "-",
+      "description": "The photo to save."
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "default": "-",
+      "description": "What the photo shows."
+    },
+    {
+      "name": "width / height",
+      "type": "number",
+      "default": "264 / 174",
+      "description": "Size of the photo, in px. Never wider than its container."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "18",
+      "description": "Corner radius of the photo, in px."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "58",
+      "description": "Space between the photo and the button, in px."
+    },
+    {
+      "name": "buttonOffset",
+      "type": "number",
+      "default": "0",
+      "description": "Moves the button left or right of the middle, in px. The funnel bends to follow it."
+    },
+    {
+      "name": "saved",
+      "type": "boolean",
+      "default": "-",
+      "description": "Whether the photo is in the button. Leave it out to let the component keep it."
+    },
+    {
+      "name": "defaultSaved",
+      "type": "boolean",
+      "default": "false",
+      "description": "Starts with the photo in the button."
+    },
+    {
+      "name": "onSavedChange",
+      "type": "(saved: boolean) => void",
+      "default": "-",
+      "description": "Called when the photo is sent into the button, or taken out."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Save photo\"",
+      "description": "Name of the button for screen readers."
+    },
+    {
+      "name": "icon / savedIcon",
+      "type": "ReactNode",
+      "default": "arrow / check",
+      "description": "Icon while the photo is out, and once it is in."
+    },
+    {
+      "name": "buttonColor",
+      "type": "string",
+      "default": "theme muted",
+      "description": "The button."
+    },
+    {
+      "name": "iconColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "The icon."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "buttonOffset",
+      "type": "number",
+      "min": -108,
+      "max": 108,
+      "step": 4,
+      "default": 0
+    },
+    {
+      "prop": "radius",
+      "type": "number",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "prop": "buttonColor",
+      "type": "color",
+      "default": "#262626"
+    },
+    {
+      "prop": "iconColor",
+      "type": "color",
+      "default": "#fafafa"
+    }
+  ],
+  "createdAt": "2026-12-23T01:02:32Z"
+}

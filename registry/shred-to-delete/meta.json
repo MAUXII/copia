@@ -1,0 +1,154 @@
+{
+  "slug": "shred-to-delete",
+  "name": "Shred to Delete",
+  "description": "Hold Delete and the card above is fed through the button like a paper shredder, coming out below in strips. Let go early and the strips line up and zip back. Copia added an undo that calls the fallen strips back up.",
+  "category": "buttons",
+  "tags": [
+    "button",
+    "delete",
+    "hold",
+    "shredder",
+    "undo",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/shred-to-delete",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "What goes through the shredder: the content of the card. Without it the button is off."
+    },
+    {
+      "name": "onDelete",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called once, when the card is all strips. Pass the next card, or nothing, as children."
+    },
+    {
+      "name": "undoMs",
+      "type": "number",
+      "default": "0",
+      "description": "How long the strips can still be called back, in ms: the button then reads \"Undo\". 0 turns it off."
+    },
+    {
+      "name": "onUndo",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called when the strips are called back. Pass the deleted card as children again."
+    },
+    {
+      "name": "holdMs",
+      "type": "number",
+      "default": "1350",
+      "description": "How long to hold, in ms."
+    },
+    {
+      "name": "strips",
+      "type": "number",
+      "default": "12",
+      "description": "How many strips the shredder cuts, 4 to 24."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "default": "296",
+      "description": "Width of the button, in px. The card is 40px narrower. Never wider than its container."
+    },
+    {
+      "name": "cardHeight",
+      "type": "number",
+      "default": "60",
+      "description": "Height of the card, in px."
+    },
+    {
+      "name": "label / busyLabel / doneLabel / undoLabel",
+      "type": "string",
+      "default": "\"Hold to delete\" / \"Shredding\" / \"Deleted\" / \"Undo\"",
+      "description": "Text of the button in each state."
+    },
+    {
+      "name": "cardColor",
+      "type": "string",
+      "default": "theme muted",
+      "description": "The card."
+    },
+    {
+      "name": "stripColor",
+      "type": "string",
+      "default": "a shade off the card",
+      "description": "Every other strip, so the cuts can be read."
+    },
+    {
+      "name": "buttonColor / buttonTextColor",
+      "type": "string",
+      "default": "theme foreground / background",
+      "description": "The button, and its text and icon."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "holdMs",
+      "type": "number",
+      "min": 600,
+      "max": 3000,
+      "step": 50,
+      "default": 1350
+    },
+    {
+      "prop": "strips",
+      "type": "number",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "prop": "undoMs",
+      "type": "number",
+      "min": 0,
+      "max": 5000,
+      "step": 500,
+      "default": 0
+    },
+    {
+      "prop": "cardColor",
+      "type": "color",
+      "default": "#262626"
+    },
+    {
+      "prop": "stripColor",
+      "type": "color",
+      "default": "#393939"
+    },
+    {
+      "prop": "buttonColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "buttonTextColor",
+      "type": "color",
+      "default": "#0b0b0c"
+    }
+  ],
+  "createdAt": "2026-12-23T01:02:32Z"
+}
