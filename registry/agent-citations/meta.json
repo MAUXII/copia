@@ -1,0 +1,100 @@
+{
+  "slug": "agent-citations",
+  "name": "Agent Citations",
+  "description": "An answer that shows where it comes from: point at a chip, a light runs over the words it backs, and a card opens with the passage. Copia made the card stay when pressed, flip when there is no room, and work with the keyboard.",
+  "category": "text",
+  "collection": "agents",
+  "tags": [
+    "ai",
+    "agents",
+    "citations",
+    "sources",
+    "popover",
+    "streaming"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "stoic",
+    "url": "https://x.com/stoicdesignn/status/2123466163103650004",
+    "handle": "stoicdesignn"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "sentences",
+      "type": "CitedSentence[]",
+      "default": "required",
+      "description": "The answer, sentence by sentence. It may keep growing."
+    },
+    {
+      "name": "sources",
+      "type": "CitationSource[]",
+      "default": "required",
+      "description": "Everything the agent read."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "22",
+      "description": "Words per second. 0 shows it all at once."
+    },
+    {
+      "name": "active",
+      "type": "number | null",
+      "default": "-",
+      "description": "The sentence whose card is open, when you control it."
+    },
+    {
+      "name": "onActiveChange",
+      "type": "(sentence: number | null) => void",
+      "default": "-",
+      "description": "Called with the sentence whose card opens, or null."
+    },
+    {
+      "name": "onDone",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called once the last word is there."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "#e8603c",
+      "description": "The caret, the light that runs over a claim and the mark in the passage."
+    },
+    {
+      "name": "sourcesLabel",
+      "type": "(count: number) => string",
+      "default": "(n)",
+      "description": "Words beside the pile of icons."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 22
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#e8603c"
+    }
+  ],
+  "createdAt": "2026-12-23T22:00:07Z"
+}

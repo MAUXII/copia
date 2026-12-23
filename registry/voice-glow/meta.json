@@ -1,0 +1,176 @@
+{
+  "slug": "voice-glow",
+  "name": "Voice Glow",
+  "description": "A prompt you can talk to: dots of light along its edge rise with the voice, lean towards the pointer, and run as a wave while it thinks. Copia can listen to the real microphone, and still lets you type.",
+  "category": "effects",
+  "collection": "agents",
+  "tags": [
+    "ai",
+    "voice",
+    "microphone",
+    "prompt",
+    "dots",
+    "canvas"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Jakub Antalik",
+    "url": "https://x.com/Jakubantalik/status/2123457524070273426",
+    "handle": "jakubantalik"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "state",
+      "type": "VoiceGlowState",
+      "default": "-",
+      "description": "What the agent is up to. Each one has its own sign."
+    },
+    {
+      "name": "onStateChange",
+      "type": "(state: VoiceGlowState) => void",
+      "default": "-",
+      "description": "Called when a button changes the state."
+    },
+    {
+      "name": "level",
+      "type": "number | (() => number)",
+      "default": "-",
+      "description": "How loud it is, from 0 to 1. A function is read on every frame. Left out, it makes up a voice."
+    },
+    {
+      "name": "microphone",
+      "type": "boolean",
+      "default": "false",
+      "description": "Uses the real microphone while it listens. The browser asks first."
+    },
+    {
+      "name": "onMicrophoneError",
+      "type": "(error: unknown) => void",
+      "default": "-",
+      "description": "Called when the microphone cannot be used."
+    },
+    {
+      "name": "transcript",
+      "type": "string",
+      "default": "",
+      "description": "What was heard so far."
+    },
+    {
+      "name": "onSubmit",
+      "type": "(text: string) => void",
+      "default": "-",
+      "description": "Called with typed words."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "Ask me anything…",
+      "description": "Words in the empty field."
+    },
+    {
+      "name": "listeningLabel",
+      "type": "string",
+      "default": "Listening…",
+      "description": "Shown while it listens and has heard nothing."
+    },
+    {
+      "name": "thinkingLabel",
+      "type": "string",
+      "default": "Thinking…",
+      "description": "Shown while it thinks."
+    },
+    {
+      "name": "pitch",
+      "type": "number",
+      "default": "6",
+      "description": "Space from one dot to the next, in px."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "default": "1",
+      "description": "How high the dots climb."
+    },
+    {
+      "name": "firstColor",
+      "type": "string",
+      "default": "#ff2f92",
+      "description": "The colours that drift along the edge."
+    },
+    {
+      "name": "secondColor",
+      "type": "string",
+      "default": "#ff8a1f",
+      "description": "Second colour of the grid."
+    },
+    {
+      "name": "thirdColor",
+      "type": "string",
+      "default": "#19d3a2",
+      "description": "Third colour of the grid."
+    },
+    {
+      "name": "fourthColor",
+      "type": "string",
+      "default": "#4c6fff",
+      "description": "Fourth colour."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "microphone",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "pitch",
+      "type": "number",
+      "min": 4,
+      "max": 12,
+      "step": 0.5,
+      "default": 6
+    },
+    {
+      "prop": "height",
+      "type": "number",
+      "min": 0.4,
+      "max": 1.8,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "firstColor",
+      "type": "color",
+      "default": "#ff2f92"
+    },
+    {
+      "prop": "secondColor",
+      "type": "color",
+      "default": "#ff8a1f"
+    },
+    {
+      "prop": "thirdColor",
+      "type": "color",
+      "default": "#19d3a2"
+    },
+    {
+      "prop": "fourthColor",
+      "type": "color",
+      "default": "#4c6fff"
+    }
+  ],
+  "createdAt": "2026-12-23T22:00:05Z"
+}

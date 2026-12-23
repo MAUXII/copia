@@ -1,0 +1,141 @@
+{
+  "slug": "agent-blob",
+  "name": "Agent Blob",
+  "description": "A liquid drop that counts your running agents, hangs from any edge, stretches when you pull it and swells into the list. Copia added a second drop that drips out when an agent waits for you, and arrow keys.",
+  "category": "navigation",
+  "collection": "agents",
+  "tags": [
+    "ai",
+    "agents",
+    "gooey",
+    "drag",
+    "floating",
+    "liquid"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Bryce",
+    "url": "https://x.com/_bryceking/status/2101065283712729168"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "agents",
+      "type": "BlobAgent[]",
+      "default": "required",
+      "description": "What runs, waits or is done."
+    },
+    {
+      "name": "side",
+      "type": "BlobSide",
+      "default": "right",
+      "description": "Where it hangs at first."
+    },
+    {
+      "name": "along",
+      "type": "number",
+      "default": "0.5",
+      "description": "How far along that side, from 0 to 1."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "-",
+      "description": "Opens the list. Leave it out and a press does."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "-",
+      "description": "Called when the list opens or closes."
+    },
+    {
+      "name": "onSelect",
+      "type": "(id: string) => void",
+      "default": "-",
+      "description": "Called with the agent that was pressed."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Agents",
+      "description": "Words above the map."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "40",
+      "description": "Height of the pill, in px."
+    },
+    {
+      "name": "reach",
+      "type": "number",
+      "default": "74",
+      "description": "How far it can be pulled before it lets go of the edge, in px."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "var(--foreground)",
+      "description": "The blob. The text colour of the theme when left out."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "var(--background)",
+      "description": "What is written on it."
+    },
+    {
+      "name": "waitingColor",
+      "type": "string",
+      "default": "#ff9d2e",
+      "description": "The drop that says an agent waits for you."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 28,
+      "max": 64,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "prop": "reach",
+      "type": "number",
+      "min": 30,
+      "max": 140,
+      "step": 2,
+      "default": 74
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#000000"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "waitingColor",
+      "type": "color",
+      "default": "#ff9d2e"
+    }
+  ],
+  "createdAt": "2026-12-23T22:00:02Z"
+}

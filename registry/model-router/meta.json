@@ -1,0 +1,180 @@
+{
+  "slug": "model-router",
+  "name": "Model Router",
+  "description": "Where an agent's requests go: pick cost, balance or quality, and packets take other lines while price and wait follow. Copia lets you take a model down, and its packets turn round to the next one that works.",
+  "category": "effects",
+  "collection": "agents",
+  "tags": [
+    "ai",
+    "models",
+    "routing",
+    "flow",
+    "canvas",
+    "data"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Maxim Kuznetsov",
+    "url": "https://x.com/disarto_max/status/2106420376548815238"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "routes",
+      "type": "ModelRoute[]",
+      "default": "required",
+      "description": "The models requests can go to."
+    },
+    {
+      "name": "modes",
+      "type": "RouterMode[]",
+      "default": "required",
+      "description": "The ways to split the traffic."
+    },
+    {
+      "name": "mode",
+      "type": "string",
+      "default": "-",
+      "description": "The mode that is picked, by name. Leave it out and the component keeps it."
+    },
+    {
+      "name": "liveMode",
+      "type": "string",
+      "default": "-",
+      "description": "The mode that runs now. Prices are compared with it."
+    },
+    {
+      "name": "onModeChange",
+      "type": "(mode: string) => void",
+      "default": "-",
+      "description": "Called when a mode is picked."
+    },
+    {
+      "name": "onDeploy",
+      "type": "(mode: string) => void",
+      "default": "-",
+      "description": "Called when the picked mode is made live."
+    },
+    {
+      "name": "down",
+      "type": "string[]",
+      "default": "-",
+      "description": "Ids of the routes that are down, when you control them."
+    },
+    {
+      "name": "onDownChange",
+      "type": "(down: string[]) => void",
+      "default": "-",
+      "description": "Called when a route goes down or comes back."
+    },
+    {
+      "name": "requests",
+      "type": "number",
+      "default": "332",
+      "description": "Requests per second, for the numbers on the right."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "How fast the packets travel."
+    },
+    {
+      "name": "density",
+      "type": "number",
+      "default": "18",
+      "description": "Packets that leave the gateway every second."
+    },
+    {
+      "name": "firstColor",
+      "type": "string",
+      "default": "#4a5ff0",
+      "description": "First colour."
+    },
+    {
+      "name": "secondColor",
+      "type": "string",
+      "default": "#1fa37a",
+      "description": "Second colour of the grid."
+    },
+    {
+      "name": "thirdColor",
+      "type": "string",
+      "default": "#8b45dd",
+      "description": "Third colour of the grid."
+    },
+    {
+      "name": "fourthColor",
+      "type": "string",
+      "default": "#c92a63",
+      "description": "Fourth colour."
+    },
+    {
+      "name": "downColor",
+      "type": "string",
+      "default": "#e5484d",
+      "description": "A route that is down."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Gateway",
+      "description": "The gateway's name."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": 0.3,
+      "max": 2.5,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "density",
+      "type": "number",
+      "min": 4,
+      "max": 50,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "prop": "firstColor",
+      "type": "color",
+      "default": "#4a5ff0"
+    },
+    {
+      "prop": "secondColor",
+      "type": "color",
+      "default": "#1fa37a"
+    },
+    {
+      "prop": "thirdColor",
+      "type": "color",
+      "default": "#8b45dd"
+    },
+    {
+      "prop": "fourthColor",
+      "type": "color",
+      "default": "#c92a63"
+    },
+    {
+      "prop": "downColor",
+      "type": "color",
+      "default": "#e5484d"
+    }
+  ],
+  "createdAt": "2026-12-23T22:00:06Z"
+}
