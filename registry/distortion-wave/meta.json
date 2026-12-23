@@ -1,0 +1,226 @@
+{
+  "slug": "distortion-wave",
+  "name": "Distortion Wave",
+  "description": "A wave that leaves the button you press and carries one view into the next: it pulls the screen in, bends and splits it on the way, and leaves its colour on the edges. Copia added any number of views, not just two, and sliders for every part of the wave.",
+  "category": "effects",
+  "tags": [
+    "transition",
+    "wave",
+    "webgl",
+    "distortion",
+    "modal",
+    "aberration"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Jakub Antalik (distortion-waves, MIT)",
+    "url": "https://libraries.dev/waves",
+    "handle": "jakubantalik"
+  },
+  "assets": [
+    {
+      "file": "maya.webp",
+      "author": "Zoish, drawn by DiceBear",
+      "source": "https://www.dicebear.com/styles/notionists/",
+      "license": "CC0 1.0"
+    }
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "view",
+      "type": "string",
+      "default": "-",
+      "description": "Which view shows. Changing it sends a wave across; going back to the view it just left makes the wave collapse."
+    },
+    {
+      "name": "children",
+      "type": "(view: string) => ReactNode",
+      "default": "-",
+      "description": "Draws a view by its name. Give the element an opaque background."
+    },
+    {
+      "name": "next",
+      "type": "string",
+      "default": "-",
+      "description": "The view that most likely comes next, mounted and pictured ahead."
+    },
+    {
+      "name": "overlay",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "Stays sharp and pressable above the wave: the button that starts it."
+    },
+    {
+      "name": "source",
+      "type": "RefObject<Element | null>",
+      "default": "the control just pressed",
+      "description": "Where the wave leaves from."
+    },
+    {
+      "name": "type",
+      "type": "\"vertical\" | \"horizontal\" | \"center\"",
+      "default": "\"vertical\"",
+      "description": "Up from a button, across from an edge, or a ring round a point."
+    },
+    {
+      "name": "palette",
+      "type": "\"auto\" | \"colorful\" | \"green\" | \"ocean\" | \"sunset\" | \"mono\" | \"single\"",
+      "default": "\"auto\"",
+      "description": "The colours. \"auto\" is the type's own; \"single\" is built from `color`."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#7c5cff\"",
+      "description": "The one colour of the \"single\" palette, as #rrggbb."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "How fast the wave runs."
+    },
+    {
+      "name": "distortion",
+      "type": "number",
+      "default": "1",
+      "description": "How far the view bends, splits and is pulled in."
+    },
+    {
+      "name": "blur",
+      "type": "number",
+      "default": "1",
+      "description": "Strength of the blur round the front."
+    },
+    {
+      "name": "glow",
+      "type": "number",
+      "default": "1",
+      "description": "Colour on the front of the wave."
+    },
+    {
+      "name": "edge",
+      "type": "number",
+      "default": "1",
+      "description": "Colour left on the edges."
+    },
+    {
+      "name": "particles",
+      "type": "number",
+      "default": "1",
+      "description": "How many dots fly with the wave."
+    },
+    {
+      "name": "lean",
+      "type": "number",
+      "default": "0.5",
+      "description": "How far the wave leans toward the point pressed, 0 to 1."
+    },
+    {
+      "name": "onFinish",
+      "type": "(view: string) => void",
+      "default": "-",
+      "description": "Called when a wave ends, with the view now showing."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "type",
+      "type": "select",
+      "options": [
+        "vertical",
+        "horizontal",
+        "center"
+      ],
+      "default": "vertical"
+    },
+    {
+      "prop": "palette",
+      "type": "select",
+      "options": [
+        "auto",
+        "colorful",
+        "green",
+        "ocean",
+        "sunset",
+        "mono",
+        "single"
+      ],
+      "default": "auto"
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#7c5cff"
+    },
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "distortion",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "blur",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "glow",
+      "type": "number",
+      "min": 0,
+      "max": 1.5,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "edge",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "particles",
+      "type": "number",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "lean",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    }
+  ],
+  "createdAt": "2026-12-23T12:07:26Z"
+}

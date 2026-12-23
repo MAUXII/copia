@@ -232,6 +232,23 @@ stagger children in after ~150 ms; reverse order on exit.
 **Seen in.** `type-frame`.
 **Pitfalls.** One long phrase in a small frame stretches visibly. Short phrases fit best.
 
+## Live DOM as a texture (screen waves)
+
+**Idea.** Bend, blur or split a real interface in WebGL while it stays live.
+**Mechanism.** Write the element out as XHTML with computed styles inline, wrap
+it in an SVG `<foreignObject>`, load that as an image and upload it. Lay a clear
+canvas over the element and give each pixel an "owned" share: 0 where the
+effect leaves the page alone, 1 where it moves or blurs it. Take the pictures
+before the press, and again when a MutationObserver reports a change.
+**Numbers.** Pull 0.5 s, travel 2.28 s on `cubic-bezier(.22, 1, .36, 1)`, hand
+over to the real view in 0.12 s. Two pre-blurred copies are enough for a
+progressive blur.
+**Seen in.** https://libraries.dev/waves, `distortion-wave`.
+**Pitfalls.** The image has no stylesheets and no network, so embed fonts and
+images as data URLs. Always write border widths of 0 when the style is `solid`
+(Tailwind's reset), and force `nowrap` on one-line text. Cross-origin images
+without CORS and iframes stay blank. Reduced motion gets a crossfade.
+
 ## Recording tip
 
 The preview recorder uses Chrome's screencast, which only sends frames when
