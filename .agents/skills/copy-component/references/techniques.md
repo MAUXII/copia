@@ -333,6 +333,25 @@ fields it has crossed.
 **Seen in.** [context-map](../../../../knowledge/case-studies/context-map.md).
 **Pitfalls.** Blocks are less square than in a sorted treemap, so hide labels by measured size.
 
+## Drawing with a distance field that compiles fast
+
+**Idea.** A shape that turns in space, drawn as dots, must be ready on the first visit.
+**Mechanism.** March the ray and read the surface normal in the same loop, with one call to the scene function in the
+loop body. Once the ray hits, the next four rounds sample around the hit and add up the normal.
+**Numbers.** One loop and one call compile in 0.6 s in a fresh profile on Windows.
+**Seen in.** [thought-drawing](../../../../knowledge/case-studies/thought-drawing.md).
+**Pitfalls.** Each extra call is copied into the shader by the compiler. Time the first visit, because later ones are cached.
+
+## Words you can pick up
+
+**Idea.** Marked words leave a message as tiles and land in the composer as a quote.
+**Mechanism.** Each word is its own element. The tiles are copies that start at the boxes of their words. The quote is
+already in the composer, invisible, and each tile flies to the measured box of its word there. Then the words take over.
+**Numbers.** The words in the message stay at 40% while their copies are in the air. One spring per tile, 210 to 390.
+**Seen in.** [word-pickup](../../../../knowledge/case-studies/word-pickup.md).
+**Pitfalls.** Put the handler on an outer span that includes the space, so the gap between two words also grabs. Set
+`touch-action: none` only on marked words, or the page no longer scrolls on a phone.
+
 ## Recording tip
 
 The preview recorder uses Chrome's screencast, which only sends frames when
@@ -345,6 +364,16 @@ On Windows, browsers unroll nested loops that write to local arrays in a
 fragment shader, and the page can freeze for seconds on the first visit.
 Recompute the value in a function instead. `glass-orb` went from 4.6 s to 0.3 s.
 Time the first visit in a fresh browser profile, because later ones are cached.
+
+## Reduced motion tip
+
+`useReducedMotion()` gives the reader's setting on the first client render, but the server never knows it. When the
+markup depends on it, React reports a hydration mismatch. Keep the value in a small hook that turns true after mount.
+
+## Clipped box tip
+
+A box with `overflow-hidden` can still scroll when a child gets focus or calls `scrollIntoView`, and an empty strip
+shows at one side. Use `overflow-clip` when nothing in the box should ever scroll.
 
 ## Template for new entries
 
