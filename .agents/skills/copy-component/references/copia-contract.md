@@ -21,7 +21,9 @@ public/demo/<slug>/*               demo images, each credited in meta.json → a
 - `slug`: kebab-case, unique, same as the folder name.
 - Imports: `react`, `motion`, `motion/react`, `lucide-react`, `@/lib/utils`,
   and `three` / `gsap` for WebGL pieces;
-  `demo.tsx` may also import `./<slug>`. Every npm package used must be listed
+  `demo.tsx` may also import `./<slug>`, and another component as
+  `../<other>/<other>` to show the two together. The component itself never does:
+  give it a prop that takes the other one. Every npm package used must be listed
   in `meta.json` → `dependencies` (`react` excluded).
 
 ## meta.json

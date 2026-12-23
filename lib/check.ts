@@ -93,6 +93,12 @@ function checkPreviews(slug: string, previewsDir: string): Problem[] {
   return problems
 }
 
+/** "../other/other": another component of the registry, which a demo may combine with its own. */
+function isSibling(dir: string, spec: string): boolean {
+  const slug = /^\.\.\/([a-z0-9-]+)\/\1$/.exec(spec)?.[1]
+  return !!slug && slug !== path.basename(dir) && existsSync(path.join(dir, "..", slug, `${slug}.tsx`))
+}
+
 export function checkComponent(dir: string, previewsDir: string, demoAssetsDir = path.join("public", "demo", path.basename(dir))): Problem[] {
   const folder = path.basename(dir)
   const problems: Problem[] = []
@@ -147,10 +153,9 @@ export function checkComponent(dir: string, previewsDir: string, demoAssetsDir =
     const full = path.join(dir, file)
     if (!existsSync(full)) continue
     for (const spec of importsOf(readFileSync(full, "utf8"))) {
-      const ownRelative = file === "demo.tsx" && spec === `./${folder}`
-      if (ownRelative) continue
+      if (file === "demo.tsx" && (spec === `./${folder}` || isSibling(dir, spec))) continue
       if (!ALLOWED_IMPORTS.includes(spec)) {
-        problems.push({ file: at(file), rule: `import "${spec}" is not allowed`, fix: `Allowed imports: ${ALLOWED_IMPORTS.join(", ")}${file === "demo.tsx" ? `, ./${folder}` : ""}.` })
+        problems.push({ file: at(file), rule: `import "${spec}" is not allowed`, fix: `Allowed imports: ${ALLOWED_IMPORTS.join(", ")}${file === "demo.tsx" ? `, ./${folder}, ../<slug>/<slug> of another component` : ""}.` })
         continue
       }
       if (!spec.startsWith("@/") && packageOf(spec) !== "react") used.add(packageOf(spec))

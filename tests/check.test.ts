@@ -102,6 +102,28 @@ describe("checkComponent", () => {
     })
   }
 
+  describe("another component", () => {
+    const withImport = (name: string, file: string, spec: string) =>
+      setup(name, (d) => {
+        mkdirSync(path.join(d, "..", "other"), { recursive: true })
+        writeFileSync(path.join(d, "..", "other", "other.tsx"), "export const Other = () => null\n")
+        const full = path.join(d, file)
+        writeFileSync(full, `import { Other } from "${spec}"\n` + readFileSync(full, "utf8"))
+      }).dir
+
+    it("may be imported by the demo", () => {
+      expect(checkComponent(withImport("sib-demo", "demo.tsx", "../other/other"), previews)).toEqual([])
+    })
+    it("may not be imported by the component itself", () => {
+      expect(rules(checkComponent(withImport("sib-own", "ok-button.tsx", "../other/other"), previews))).toMatch(/is not allowed/)
+    })
+    for (const spec of ["../missing/missing", "../other/demo", "../../lib/site"]) {
+      it(`rejects ${spec} in the demo`, () => {
+        expect(rules(checkComponent(withImport(`sib-${spec.replace(/\W/g, "")}`, "demo.tsx", spec), previews))).toMatch(/is not allowed/)
+      })
+    }
+  })
+
   it("rejects require() of a forbidden module", () => {
     const { dir } = setup("req", (d) => {
       const file = path.join(d, "ok-button.tsx")
