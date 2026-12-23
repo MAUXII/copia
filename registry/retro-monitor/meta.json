@@ -1,0 +1,104 @@
+{
+  "slug": "retro-monitor",
+  "name": "Retro Monitor",
+  "description": "A beige monitor you type into: the letters glow in scanlines, bend with the glass and change phosphor with a dot. Copia added a power button that drops the picture into a line and a dot, and letters that linger when erased.",
+  "category": "effects",
+  "tags": [
+    "crt",
+    "input",
+    "retro",
+    "webgl",
+    "scanlines",
+    "glow"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Emil Kowalski",
+    "url": "https://x.com/emilkowalski/status/2130351007544619146",
+    "handle": "emilkowalski"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "value / defaultValue / onValueChange",
+      "type": "string / string / (value) => void",
+      "default": "-",
+      "description": "Controlled or uncontrolled text."
+    },
+    {
+      "name": "phosphors",
+      "type": "string[]",
+      "default": "five colours",
+      "description": "Colours to choose from, one dot each. An empty list hides the dots."
+    },
+    {
+      "name": "color / onColorChange",
+      "type": "string / (color) => void",
+      "default": "first phosphor",
+      "description": "The phosphor in use, any colour."
+    },
+    {
+      "name": "on / onPowerChange",
+      "type": "boolean / (on) => void",
+      "default": "-",
+      "description": "Controlled or uncontrolled power."
+    },
+    {
+      "name": "caseColor",
+      "type": "string",
+      "default": "\"#cdc7ae\"",
+      "description": "Plastic of the case."
+    },
+    {
+      "name": "glassColor",
+      "type": "string",
+      "default": "\"#262626\"",
+      "description": "The tube with nothing on it."
+    },
+    {
+      "name": "maxLength",
+      "type": "number",
+      "default": "28",
+      "description": "Longest text it takes."
+    },
+    {
+      "name": "fontFamily",
+      "type": "string",
+      "default": "Rockwell, slab serifs",
+      "description": "Typeface of the letters."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Type on the screen\"",
+      "description": "What a screen reader calls the text field."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#3fa9f5"
+    },
+    {
+      "prop": "caseColor",
+      "type": "color",
+      "default": "#cdc7ae"
+    },
+    {
+      "prop": "glassColor",
+      "type": "color",
+      "default": "#262626"
+    }
+  ],
+  "createdAt": "2026-12-23T04:33:43Z"
+}

@@ -1,0 +1,134 @@
+{
+  "slug": "embossed-coin",
+  "name": "Embossed Coin",
+  "description": "A scalloped metal medal with a struck ring of words and a raised mark, light sliding over real relief. Drag or flick it round and it settles face on. Copia added striking: change the words, the mark or the metal and the design is pressed into blank metal again.",
+  "category": "effects",
+  "tags": [
+    "coin",
+    "medal",
+    "metal",
+    "emboss",
+    "three",
+    "3d",
+    "drag"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Harsh Sharma",
+    "url": "https://x.com/imharshin/status/2123811084603973725",
+    "handle": "imharshin"
+  },
+  "credits": [
+    {
+      "author": "DesignBookmark",
+      "url": "https://designbookmark.com/inspirations/motion/embossed-token-coin-in-3d-imharshin",
+      "handle": "designbookmark"
+    }
+  ],
+  "dependencies": [
+    "three"
+  ],
+  "props": [
+    {
+      "name": "ringText",
+      "type": "string",
+      "default": "-",
+      "description": "Words around the front. They repeat until the ring is full."
+    },
+    {
+      "name": "mark",
+      "type": "string",
+      "default": "-",
+      "description": "Raised mark in the middle: a letter or two, or the d of an SVG path."
+    },
+    {
+      "name": "backRingText",
+      "type": "string",
+      "default": "ringText",
+      "description": "Words around the back."
+    },
+    {
+      "name": "backLines",
+      "type": "string[]",
+      "default": "[]",
+      "description": "Up to three lines on the back, under a small copy of the mark."
+    },
+    {
+      "name": "metalColor",
+      "type": "string",
+      "default": "\"#e2a78f\"",
+      "description": "Metal of the coin."
+    },
+    {
+      "name": "relief",
+      "type": "number",
+      "default": "1",
+      "description": "How high the design stands out, 0 to 2."
+    },
+    {
+      "name": "roughness",
+      "type": "number",
+      "default": "0.3",
+      "description": "0 is a mirror, 1 is sandblasted."
+    },
+    {
+      "name": "sway",
+      "type": "number",
+      "default": "1",
+      "description": "How much it rocks by itself while nobody touches it, 0 to 1."
+    },
+    {
+      "name": "onSide",
+      "type": "(side: \"front\" | \"back\") => void",
+      "default": "-",
+      "description": "Called when the coin has settled on the other side."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<EmbossedCoinHandle>",
+      "default": "-",
+      "description": "flip(halfTurns) turns the coin over."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes. Give it a size; the coin fits itself in."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "metalColor",
+      "type": "color",
+      "default": "#e2a78f"
+    },
+    {
+      "prop": "relief",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "roughness",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.3
+    },
+    {
+      "prop": "sway",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 1
+    }
+  ],
+  "createdAt": "2026-12-23T04:32:34Z"
+}

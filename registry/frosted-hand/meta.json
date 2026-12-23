@@ -1,0 +1,115 @@
+{
+  "slug": "frosted-hand",
+  "name": "Frosted Hand",
+  "description": "A hand behind frosted glass, sharp where it touches and lost in blur where it does not. It walks after the pointer and presses on click. Copia added the print it leaves behind, which fades away.",
+  "category": "effects",
+  "tags": [
+    "frosted glass",
+    "blur",
+    "webgl",
+    "cursor",
+    "hand"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "nagasawa | ITEM | Web Developer",
+    "url": "https://x.com/nagasawa_item/status/2129172036773900725"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "handColor",
+      "type": "string",
+      "default": "\"#1c1210\"",
+      "description": "Colour of the hand where it touches the glass."
+    },
+    {
+      "name": "glassColor",
+      "type": "string",
+      "default": "pale in light, dim in dark",
+      "description": "Colour of the glass."
+    },
+    {
+      "name": "frost",
+      "type": "number",
+      "default": "1",
+      "description": "How fast things blur as they leave the glass."
+    },
+    {
+      "name": "printFade",
+      "type": "number",
+      "default": "2.4",
+      "description": "Seconds a print stays on the glass. 0 leaves none."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "1",
+      "description": "Size of the hand. 1 fills the height of the pane."
+    },
+    {
+      "name": "pressed / onPressedChange",
+      "type": "boolean / (pressed) => void",
+      "default": "-",
+      "description": "Controlled press, and a call when it presses or lets go."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"A hand behind frosted glass...\"",
+      "description": "What a screen reader calls it."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "Anything written on the front of the glass."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Give it a size here: it fills its box."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "handColor",
+      "type": "color",
+      "default": "#1c1210"
+    },
+    {
+      "prop": "glassColor",
+      "type": "color",
+      "default": "#f5f5f5"
+    },
+    {
+      "prop": "frost",
+      "type": "number",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "printFade",
+      "type": "number",
+      "min": 0,
+      "max": 6,
+      "step": 0.2,
+      "default": 2.4
+    },
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 0.6,
+      "max": 1.4,
+      "step": 0.05,
+      "default": 1
+    }
+  ],
+  "createdAt": "2026-12-23T04:33:43Z"
+}
