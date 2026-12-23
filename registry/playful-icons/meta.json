@@ -1,0 +1,144 @@
+{
+  "slug": "playful-icons",
+  "name": "Playful Icons",
+  "description": "Nine flat icons, each with a two-second joke: the fish leaps, the toast flips, the egg hatches. Copia added a press that sends the jokes across the grid in a wave.",
+  "category": "effects",
+  "tags": [
+    "icons",
+    "animation",
+    "svg",
+    "hover",
+    "grid"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Sunnyboss | UIUX",
+    "url": "https://x.com/Sunnyboss__/status/2112375923551170955"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "icons",
+      "type": "PlayfulIconName[]",
+      "default": "all nine",
+      "description": "Which icons to show, in order: fishbowl, letter, cactus, toaster, clock, camera, mushroom, egg, ufo."
+    },
+    {
+      "name": "columns",
+      "type": "number",
+      "default": "3",
+      "description": "Icons per row."
+    },
+    {
+      "name": "tile",
+      "type": "number",
+      "default": "96",
+      "description": "Side of one tile, in px."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "28",
+      "description": "Corner radius of the whole grid, in px."
+    },
+    {
+      "name": "colors",
+      "type": "Partial<Record<PlayfulIconName, string>>",
+      "default": "the nine grounds",
+      "description": "Background of each tile, by icon. The tones of the drawing are worked out from it."
+    },
+    {
+      "name": "playing",
+      "type": "boolean",
+      "default": "false",
+      "description": "Plays every joke in a loop, each at its own moment."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "2",
+      "description": "Seconds one joke takes."
+    },
+    {
+      "name": "onSelect",
+      "type": "(icon: PlayfulIconName) => void",
+      "default": "-",
+      "description": "Called with the icon that was pressed."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "radius",
+      "type": "number",
+      "min": 0,
+      "max": 48,
+      "step": 1,
+      "default": 28
+    },
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 1,
+      "max": 4,
+      "step": 0.1,
+      "default": 2
+    },
+    {
+      "prop": "fishbowl",
+      "type": "color",
+      "default": "#bfecfd"
+    },
+    {
+      "prop": "letter",
+      "type": "color",
+      "default": "#e61fa6"
+    },
+    {
+      "prop": "cactus",
+      "type": "color",
+      "default": "#d6ffce"
+    },
+    {
+      "prop": "toaster",
+      "type": "color",
+      "default": "#dc483d"
+    },
+    {
+      "prop": "clock",
+      "type": "color",
+      "default": "#fdebb0"
+    },
+    {
+      "prop": "camera",
+      "type": "color",
+      "default": "#2b87f0"
+    },
+    {
+      "prop": "mushroom",
+      "type": "color",
+      "default": "#fbcff1"
+    },
+    {
+      "prop": "egg",
+      "type": "color",
+      "default": "#3bc24c"
+    },
+    {
+      "prop": "ufo",
+      "type": "color",
+      "default": "#dccfff"
+    }
+  ],
+  "createdAt": "2026-12-23T04:43:52Z"
+}

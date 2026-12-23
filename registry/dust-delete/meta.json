@@ -1,0 +1,161 @@
+{
+  "slug": "dust-delete",
+  "name": "Dust Delete",
+  "description": "Deleting a message blows it away as dust made of its own pixels, and Undo brings every grain back, even in mid-air. Copia added a thin ring round Undo that runs out with the time left and waits while you point at it.",
+  "category": "effects",
+  "tags": [
+    "delete",
+    "undo",
+    "particles",
+    "webgl",
+    "toast",
+    "disintegrate"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/dust-delete",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "The message, or anything else: what is on screen is what turns to dust."
+    },
+    {
+      "name": "onDelete",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called once the time for Undo is over. Take the item out of your list here."
+    },
+    {
+      "name": "onDeletingChange",
+      "type": "(deleting: boolean) => void",
+      "default": "-",
+      "description": "Called on every press of Delete and Undo."
+    },
+    {
+      "name": "undoTime",
+      "type": "number",
+      "default": "5000",
+      "description": "How long Undo stays, in ms. It waits while the pointer or keyboard focus is on it."
+    },
+    {
+      "name": "grain",
+      "type": "number",
+      "default": "1.5",
+      "description": "Size of a grain in px. Smaller is finer."
+    },
+    {
+      "name": "from",
+      "type": "\"left\" | \"right\"",
+      "default": "\"right\"",
+      "description": "The side that crumbles first."
+    },
+    {
+      "name": "deleteLabel",
+      "type": "string",
+      "default": "\"Delete\"",
+      "description": "Text of the button."
+    },
+    {
+      "name": "deletedLabel",
+      "type": "string",
+      "default": "\"Message deleted\"",
+      "description": "Text next to Undo."
+    },
+    {
+      "name": "undoLabel",
+      "type": "string",
+      "default": "\"Undo\"",
+      "description": "Text of the Undo button."
+    },
+    {
+      "name": "cardColor",
+      "type": "string",
+      "default": "muted",
+      "description": "Surface of the card and the pill."
+    },
+    {
+      "name": "buttonColor",
+      "type": "string",
+      "default": "foreground",
+      "description": "Fill of the Undo button."
+    },
+    {
+      "name": "buttonTextColor",
+      "type": "string",
+      "default": "background",
+      "description": "Text of the Undo button."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<DustDeleteHandle>",
+      "default": "-",
+      "description": "remove() and undo() from code."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the wrapper."
+    },
+    {
+      "name": "cardClassName",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the card."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "grain",
+      "type": "number",
+      "min": 1,
+      "max": 5,
+      "step": 0.5,
+      "default": 1.5
+    },
+    {
+      "prop": "undoTime",
+      "type": "number",
+      "min": 1500,
+      "max": 10000,
+      "step": 500,
+      "default": 5000
+    },
+    {
+      "prop": "from",
+      "type": "select",
+      "options": [
+        "left",
+        "right"
+      ],
+      "default": "right"
+    },
+    {
+      "prop": "cardColor",
+      "type": "color",
+      "default": "#262626"
+    },
+    {
+      "prop": "buttonColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "buttonTextColor",
+      "type": "color",
+      "default": "#0b0b0c"
+    }
+  ],
+  "createdAt": "2026-12-23T04:30:31Z"
+}

@@ -1,0 +1,141 @@
+{
+  "slug": "letter-limit",
+  "name": "Letter Limit",
+  "description": "A text box with a hard limit you can see: letters past it fall out of the box and pile up below, and deleting lets them go again. Copia added a pile you can press, which sends as many letters back into the text as there is room for.",
+  "category": "text",
+  "tags": [
+    "textarea",
+    "character-limit",
+    "counter",
+    "physics",
+    "form"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/letter-limit",
+    "handle": "designbookmark"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "limit",
+      "type": "number",
+      "default": "60",
+      "description": "How many characters fit. An emoji counts once."
+    },
+    {
+      "name": "value / defaultValue",
+      "type": "string",
+      "default": "- / \"\"",
+      "description": "Controlled or uncontrolled text."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value) => void",
+      "default": "-",
+      "description": "Called with the text that fits."
+    },
+    {
+      "name": "onSubmit",
+      "type": "(value) => void",
+      "default": "-",
+      "description": "Called by the button, or by Ctrl or Command + Enter."
+    },
+    {
+      "name": "onOverflow",
+      "type": "(letters) => void",
+      "default": "-",
+      "description": "Called with the characters that fell out."
+    },
+    {
+      "name": "placeholder / label / submitLabel",
+      "type": "string",
+      "default": "\"What is happening?\" / \"Message\" / \"Post\"",
+      "description": "Texts of the box."
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "default": "3",
+      "description": "Lines of text the box shows."
+    },
+    {
+      "name": "warnAt",
+      "type": "number",
+      "default": "10",
+      "description": "Characters left from which the counter warns."
+    },
+    {
+      "name": "keepFallen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Keep the pile when text is deleted."
+    },
+    {
+      "name": "warnColor / overColor",
+      "type": "string",
+      "default": "\"#ff9f0a\" / \"#ff5a60\"",
+      "description": "Counter near the limit; counter at the limit and falling letters."
+    },
+    {
+      "name": "buttonColor / buttonTextColor",
+      "type": "string",
+      "default": "theme foreground / background",
+      "description": "Fill and text of the button."
+    },
+    {
+      "name": "ref",
+      "type": "LetterLimitHandle",
+      "default": "-",
+      "description": "`type(text)`, `erase(count)` and `putBack()`."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "limit",
+      "type": "number",
+      "min": 50,
+      "max": 80,
+      "step": 1,
+      "default": 60
+    },
+    {
+      "prop": "keepFallen",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "warnColor",
+      "type": "color",
+      "default": "#ff9f0a"
+    },
+    {
+      "prop": "overColor",
+      "type": "color",
+      "default": "#ff5a60"
+    },
+    {
+      "prop": "buttonColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "buttonTextColor",
+      "type": "color",
+      "default": "#0b0b0c"
+    }
+  ],
+  "createdAt": "2026-12-23T04:33:02Z"
+}

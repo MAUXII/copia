@@ -1,0 +1,126 @@
+{
+  "slug": "text-helix",
+  "name": "Text Helix",
+  "description": "A sentence wound around a turning 3D helix: drag to spin it, press it and it unwinds letter by letter into lines you can read. Copia added depth, so the far side fades, and a progress prop that ties the winding to scroll.",
+  "category": "text",
+  "tags": [
+    "text",
+    "helix",
+    "3d",
+    "letters",
+    "drag",
+    "scroll"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/text-helix",
+    "handle": "designbookmark"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "-",
+      "description": "The sentence. It wraps into lines by itself when unwound."
+    },
+    {
+      "name": "wound / defaultWound",
+      "type": "boolean",
+      "default": "- / true",
+      "description": "Whether it is wound up, controlled or not."
+    },
+    {
+      "name": "onWoundChange",
+      "type": "(wound: boolean) => void",
+      "default": "-",
+      "description": "Called when a press or a key asks for the other state."
+    },
+    {
+      "name": "progress",
+      "type": "number",
+      "default": "-",
+      "description": "Ties the winding to your own number, 0 (lines) to 1 (helix), such as scroll progress. Overrides wound."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "2.6",
+      "description": "Radius of the helix, in em."
+    },
+    {
+      "name": "pitch",
+      "type": "number",
+      "default": "2.75",
+      "description": "Height of one full turn, in em."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "26",
+      "description": "Degrees per second it turns by itself. Negative turns it the other way."
+    },
+    {
+      "name": "fade",
+      "type": "number",
+      "default": "0.72",
+      "description": "How far the letters at the back fade, 0 to 1."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "theme text colour",
+      "description": "Colour of the letters."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes. Set the font size here: everything else follows it."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": -90,
+      "max": 90,
+      "step": 1,
+      "default": 26
+    },
+    {
+      "prop": "radius",
+      "type": "number",
+      "min": 1.8,
+      "max": 4,
+      "step": 0.1,
+      "default": 2.6
+    },
+    {
+      "prop": "pitch",
+      "type": "number",
+      "min": 1.6,
+      "max": 3.4,
+      "step": 0.05,
+      "default": 2.75
+    },
+    {
+      "prop": "fade",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.02,
+      "default": 0.72
+    }
+  ],
+  "createdAt": "2026-12-23T04:35:34Z"
+}

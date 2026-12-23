@@ -1,0 +1,165 @@
+{
+  "slug": "type-frame",
+  "name": "Type Frame",
+  "description": "Thick foil letters that run round the inside of a frame and always close the ring: pull a corner and the words refit, letters bending round the bends. Copia added spinning the words along the border with a drag or a press, and room for content in the middle.",
+  "category": "text",
+  "tags": [
+    "typography",
+    "frame",
+    "resize",
+    "extruded",
+    "iridescent",
+    "three"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Zeh Fernandes",
+    "url": "https://x.com/zehf/status/2120937176938766346",
+    "handle": "zehf"
+  },
+  "credits": [
+    {
+      "author": "DesignBookmark",
+      "url": "https://designbookmark.com/inspirations/motion/responsive-type-frame-zehf",
+      "handle": "designbookmark"
+    }
+  ],
+  "dependencies": [
+    "three"
+  ],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "-",
+      "description": "The words that run round the frame. They repeat as often as they fit."
+    },
+    {
+      "name": "size / defaultSize",
+      "type": "[width, height]",
+      "default": "- / [1, 1]",
+      "description": "Size of the frame as shares of the room it has, controlled or not."
+    },
+    {
+      "name": "onSizeChange",
+      "type": "(size: TypeFrameSize) => void",
+      "default": "-",
+      "description": "Called while the frame is being resized."
+    },
+    {
+      "name": "letterSize",
+      "type": "number",
+      "default": "0.17",
+      "description": "Height of the letters, as a share of the frame's shorter side."
+    },
+    {
+      "name": "depth",
+      "type": "number",
+      "default": "0.36",
+      "description": "How deep the letters go, 0 to 1."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "14",
+      "description": "How fast the words drift round, in pixels per second. Negative goes the other way."
+    },
+    {
+      "name": "skyColor",
+      "type": "string",
+      "default": "\"#4fbbe0\"",
+      "description": "First colour of the foil."
+    },
+    {
+      "name": "mintColor",
+      "type": "string",
+      "default": "\"#a9e6c4\"",
+      "description": "Second colour of the foil."
+    },
+    {
+      "name": "goldColor",
+      "type": "string",
+      "default": "\"#f3d987\"",
+      "description": "Third colour of the foil."
+    },
+    {
+      "name": "roseColor",
+      "type": "string",
+      "default": "\"#ee8fb0\"",
+      "description": "Fourth colour of the foil."
+    },
+    {
+      "name": "violetColor",
+      "type": "string",
+      "default": "\"#8d7fdb\"",
+      "description": "Fifth colour of the foil."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "Something to put inside the frame."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes. Give it a size: that is the room the frame can grow into."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "skyColor",
+      "type": "color",
+      "default": "#4fbbe0"
+    },
+    {
+      "prop": "mintColor",
+      "type": "color",
+      "default": "#a9e6c4"
+    },
+    {
+      "prop": "goldColor",
+      "type": "color",
+      "default": "#f3d987"
+    },
+    {
+      "prop": "roseColor",
+      "type": "color",
+      "default": "#ee8fb0"
+    },
+    {
+      "prop": "violetColor",
+      "type": "color",
+      "default": "#8d7fdb"
+    },
+    {
+      "prop": "depth",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.02,
+      "default": 0.36
+    },
+    {
+      "prop": "letterSize",
+      "type": "number",
+      "min": 0.1,
+      "max": 0.26,
+      "step": 0.01,
+      "default": 0.17
+    },
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": -120,
+      "max": 120,
+      "step": 2,
+      "default": 14
+    }
+  ],
+  "createdAt": "2026-12-23T04:33:34Z"
+}

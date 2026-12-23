@@ -1,0 +1,138 @@
+{
+  "slug": "glass-orb",
+  "name": "Glass Orb",
+  "description": "A glass ball with soft drops of colour drifting inside, bent and mirrored by the glass. Copia added dragging: stir it, flick it and it spins on, with the arrow keys too.",
+  "category": "effects",
+  "tags": [
+    "glass",
+    "orb",
+    "webgl",
+    "refraction",
+    "blobs",
+    "3d"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Aditya Induraj",
+    "url": "https://x.com/indurajaditya/status/2123851350492721214",
+    "handle": "indurajaditya"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "size",
+      "type": "number",
+      "default": "240",
+      "description": "Diameter in px."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "How fast the blobs drift. 0 holds them still."
+    },
+    {
+      "name": "refraction",
+      "type": "number",
+      "default": "0.6",
+      "description": "How strongly the glass bends what is inside, from 0 to 1."
+    },
+    {
+      "name": "color1",
+      "type": "string",
+      "default": "\"#0c9a53\"",
+      "description": "Deep colour: the largest drop and two more."
+    },
+    {
+      "name": "color2",
+      "type": "string",
+      "default": "\"#1fcb5f\"",
+      "description": "Main colour: three drops and a vapour."
+    },
+    {
+      "name": "color3",
+      "type": "string",
+      "default": "\"#96ee00\"",
+      "description": "Bright colour: two drops and a vapour."
+    },
+    {
+      "name": "color4",
+      "type": "string",
+      "default": "\"#ffc900\"",
+      "description": "Warm colour: the small front drop, a vapour and the tint of the rim."
+    },
+    {
+      "name": "glassColor",
+      "type": "string",
+      "default": "near white / near black",
+      "description": "What fills the ball between the blobs. Follows the theme when unset."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Glass orb. Use the arrow keys to turn it.\"",
+      "description": "What a screen reader calls the orb."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 120,
+      "max": 260,
+      "step": 10,
+      "default": 240
+    },
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "refraction",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    {
+      "prop": "color1",
+      "type": "color",
+      "default": "#0c9a53"
+    },
+    {
+      "prop": "color2",
+      "type": "color",
+      "default": "#1fcb5f"
+    },
+    {
+      "prop": "color3",
+      "type": "color",
+      "default": "#96ee00"
+    },
+    {
+      "prop": "color4",
+      "type": "color",
+      "default": "#ffc900"
+    },
+    {
+      "prop": "glassColor",
+      "type": "color",
+      "default": "#fbfdf2"
+    }
+  ],
+  "createdAt": "2026-12-23T04:30:31Z"
+}

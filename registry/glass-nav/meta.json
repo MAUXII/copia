@@ -1,0 +1,154 @@
+{
+  "slug": "glass-nav",
+  "name": "Glass Nav",
+  "description": "A list of links with a piece of glass that runs to the one you point at, enlarging and bending every label it crosses, then settles into a flat highlight. Copia added arrow keys, a resting place on the current page and a lens that can stay glass.",
+  "category": "navigation",
+  "tags": [
+    "glass",
+    "refraction",
+    "menu",
+    "magnifier",
+    "svg-filter"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Edo",
+    "url": "https://x.com/edo_lunardi/status/2127379233714339896"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "links",
+      "type": "GlassNavLink[]",
+      "default": "-",
+      "description": "`label` and `href` of each link."
+    },
+    {
+      "name": "current",
+      "type": "string",
+      "default": "-",
+      "description": "`href` of the page you are on. The glass rests there."
+    },
+    {
+      "name": "onNavigate",
+      "type": "(link, event) => void",
+      "default": "-",
+      "description": "Called on a press. Prevent the default to route it yourself."
+    },
+    {
+      "name": "pointed",
+      "type": "string",
+      "default": "-",
+      "description": "`href` the glass goes to, as if it were pointed at."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Main\"",
+      "description": "Accessible name of the navigation."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "21",
+      "description": "Text size in px. Rows and glass follow it."
+    },
+    {
+      "name": "zoom",
+      "type": "number",
+      "default": "1.12",
+      "description": "How much the travelling glass enlarges."
+    },
+    {
+      "name": "refraction",
+      "type": "number",
+      "default": "0.36",
+      "description": "How far the rim bends the text, 0 to 1."
+    },
+    {
+      "name": "dispersion",
+      "type": "number",
+      "default": "0.45",
+      "description": "How far the rim splits light into colours, 0 to 1."
+    },
+    {
+      "name": "flatten",
+      "type": "boolean",
+      "default": "true",
+      "description": "Flatten into a highlight on arrival. Off: it stays a lens."
+    },
+    {
+      "name": "lightColor",
+      "type": "string",
+      "default": "\"#ffffff\"",
+      "description": "Colour of the light on the rim."
+    },
+    {
+      "name": "restColor",
+      "type": "string",
+      "default": "tint of the text colour",
+      "description": "Fill of the highlight at rest."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "default": 21
+    },
+    {
+      "prop": "zoom",
+      "type": "number",
+      "min": 1,
+      "max": 1.5,
+      "step": 0.01,
+      "default": 1.12
+    },
+    {
+      "prop": "refraction",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.02,
+      "default": 0.36
+    },
+    {
+      "prop": "dispersion",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.45
+    },
+    {
+      "prop": "flatten",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "prop": "lightColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "restColor",
+      "type": "color",
+      "default": "#232323"
+    }
+  ],
+  "createdAt": "2026-12-23T04:33:02Z"
+}
