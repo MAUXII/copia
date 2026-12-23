@@ -1,0 +1,185 @@
+{
+  "slug": "agent-notch",
+  "name": "Agent Notch",
+  "description": "A tab that hangs from the top edge and tells what an agent does, with a tiny grid of pixels that reshuffles while it works. Copia added the list of earlier steps, and signs for done, waiting and failed.",
+  "category": "navigation",
+  "collection": "agents",
+  "tags": [
+    "ai",
+    "agents",
+    "status",
+    "notch",
+    "pixels"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kevin Grajeda",
+    "url": "https://x.com/k_grajeda/status/2008640405886382541"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "required",
+      "description": "What the agent does now."
+    },
+    {
+      "name": "state",
+      "type": "\"working\" | \"waiting\" | \"done\" | \"failed\"",
+      "default": "working",
+      "description": "What the agent is up to. Each one has its own sign."
+    },
+    {
+      "name": "history",
+      "type": "AgentNotchStep[]",
+      "default": "[]",
+      "description": "Finished steps, oldest first. The last one stays above the label."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "-",
+      "description": "Shows the earlier steps too. Leave it out and a press toggles it."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "-",
+      "description": "Called when the list opens or closes."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "18",
+      "description": "Text size in px. Everything else follows it."
+    },
+    {
+      "name": "grid",
+      "type": "number",
+      "default": "4",
+      "description": "Pixels per side of the little grid."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "170",
+      "description": "Time between two patterns, in ms."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme",
+      "description": "The notch. Black on a light page and dark grey on a dark one when left out."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "#ffffff",
+      "description": "The words."
+    },
+    {
+      "name": "firstColor",
+      "type": "string",
+      "default": "#ffc08a",
+      "description": "The three colours the grid drifts through while it works."
+    },
+    {
+      "name": "secondColor",
+      "type": "string",
+      "default": "#ff8fa0",
+      "description": "Second colour of the grid."
+    },
+    {
+      "name": "thirdColor",
+      "type": "string",
+      "default": "#9ccfff",
+      "description": "Third colour of the grid."
+    },
+    {
+      "name": "doneColor",
+      "type": "string",
+      "default": "#7ee2a8",
+      "description": "What is finished."
+    },
+    {
+      "name": "failedColor",
+      "type": "string",
+      "default": "#ff7a70",
+      "description": "The sign for failed."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "prop": "grid",
+      "type": "number",
+      "min": 3,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": 80,
+      "max": 400,
+      "step": 10,
+      "default": 170
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#000000"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "firstColor",
+      "type": "color",
+      "default": "#ffc08a"
+    },
+    {
+      "prop": "secondColor",
+      "type": "color",
+      "default": "#ff8fa0"
+    },
+    {
+      "prop": "thirdColor",
+      "type": "color",
+      "default": "#9ccfff"
+    },
+    {
+      "prop": "doneColor",
+      "type": "color",
+      "default": "#7ee2a8"
+    },
+    {
+      "prop": "failedColor",
+      "type": "color",
+      "default": "#ff7a70"
+    }
+  ],
+  "createdAt": "2026-12-23T17:00:06Z"
+}

@@ -1,0 +1,92 @@
+{
+  "slug": "subagent-list",
+  "name": "Subagent List",
+  "description": "A plan an agent works through: the running step opens a branch with its subagents, then folds shut with a check. Copia made the locked step really ask you, and lets you reopen finished steps.",
+  "category": "cards",
+  "collection": "agents",
+  "tags": [
+    "ai",
+    "agents",
+    "subagents",
+    "tasks",
+    "steps",
+    "approval"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "nick",
+    "url": "https://x.com/n___vc/status/2115869056582795401"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "tasks",
+      "type": "AgentTask[]",
+      "default": "required",
+      "description": "The plan, in order."
+    },
+    {
+      "name": "onAnswer",
+      "type": "(id: string, approved: boolean) => void",
+      "default": "-",
+      "description": "Your answer to a task that asks first."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<typeof LABELS>",
+      "default": "-",
+      "description": "All the words."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "17",
+      "description": "Text size in px. Everything else follows it."
+    },
+    {
+      "name": "runningColor",
+      "type": "string",
+      "default": "#f5a524",
+      "description": "What is running."
+    },
+    {
+      "name": "doneColor",
+      "type": "string",
+      "default": "#2f7bf6",
+      "description": "What is finished."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 13,
+      "max": 26,
+      "step": 1,
+      "default": 17
+    },
+    {
+      "prop": "runningColor",
+      "type": "color",
+      "default": "#f5a524"
+    },
+    {
+      "prop": "doneColor",
+      "type": "color",
+      "default": "#2f7bf6"
+    }
+  ],
+  "createdAt": "2026-12-23T17:00:01Z"
+}

@@ -1,0 +1,164 @@
+{
+  "slug": "ai-autofill",
+  "name": "AI Autofill",
+  "description": "A form that fills itself as a rainbow washes up over it, and marks every field the AI wrote. Copia made the light wait for a real model, and lets you change a field and restore the suggestion.",
+  "category": "effects",
+  "collection": "agents",
+  "tags": [
+    "ai",
+    "form",
+    "autofill",
+    "shader",
+    "glow"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Noe",
+    "url": "https://x.com/noechague/status/2131826425632014566"
+  },
+  "assets": [
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "media",
+      "type": "ReactNode",
+      "default": "required",
+      "description": "What the form is about: a photo, a file, a preview. It comes up with the light."
+    },
+    {
+      "name": "fields",
+      "type": "AutofillField[]",
+      "default": "required",
+      "description": "The fields of the form."
+    },
+    {
+      "name": "suggest",
+      "type": "() => Promise<AutofillValues> | AutofillValues",
+      "default": "required",
+      "description": "Asks your model. The form waits in grey until it answers."
+    },
+    {
+      "name": "auto",
+      "type": "boolean",
+      "default": "false",
+      "description": "Starts by itself instead of waiting for the button."
+    },
+    {
+      "name": "onSave",
+      "type": "(values: AutofillValues) => void",
+      "default": "-",
+      "description": "Called with the values when the form is saved."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<typeof LABELS>",
+      "default": "-",
+      "description": "All the words."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "1500",
+      "description": "How long the light takes to cross, in ms."
+    },
+    {
+      "name": "spread",
+      "type": "number",
+      "default": "0.8",
+      "description": "Height of the light, in heights of the form."
+    },
+    {
+      "name": "color1",
+      "type": "string",
+      "default": "#d24bff",
+      "description": "The five colours of the light, from its front to its end."
+    },
+    {
+      "name": "color2",
+      "type": "string",
+      "default": "#ff4f7b",
+      "description": "Second colour of the light."
+    },
+    {
+      "name": "color3",
+      "type": "string",
+      "default": "#ffe95c",
+      "description": "Third colour of the light."
+    },
+    {
+      "name": "color4",
+      "type": "string",
+      "default": "#7dff9a",
+      "description": "Fourth colour of the light."
+    },
+    {
+      "name": "color5",
+      "type": "string",
+      "default": "#54f0ff",
+      "description": "Last colour of the light."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 600,
+      "max": 4000,
+      "step": 100,
+      "default": 1500
+    },
+    {
+      "prop": "spread",
+      "type": "number",
+      "min": 0.3,
+      "max": 1.4,
+      "step": 0.05,
+      "default": 0.8
+    },
+    {
+      "prop": "color1",
+      "type": "color",
+      "default": "#d24bff"
+    },
+    {
+      "prop": "color2",
+      "type": "color",
+      "default": "#ff4f7b"
+    },
+    {
+      "prop": "color3",
+      "type": "color",
+      "default": "#ffe95c"
+    },
+    {
+      "prop": "color4",
+      "type": "color",
+      "default": "#7dff9a"
+    },
+    {
+      "prop": "color5",
+      "type": "color",
+      "default": "#54f0ff"
+    }
+  ],
+  "createdAt": "2026-12-23T17:00:04Z"
+}

@@ -1,0 +1,162 @@
+{
+  "slug": "context-map",
+  "name": "Context Map",
+  "description": "An agent's context window drawn to size: every file, tool and chat is a block as large as its tokens. Copia lets you drop a block or compact the window, and keeps neighbours together while they grow.",
+  "category": "cards",
+  "collection": "agents",
+  "tags": [
+    "ai",
+    "agents",
+    "context",
+    "tokens",
+    "treemap"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Flo",
+    "url": "https://x.com/flohoeller/status/2113915401495351697",
+    "handle": "flohoeller"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "ContextItem[]",
+      "default": "required",
+      "description": "What is in the window, in order."
+    },
+    {
+      "name": "limit",
+      "type": "number",
+      "default": "required",
+      "description": "Size of the window, in tokens."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "default": "Context",
+      "description": "Words above the map."
+    },
+    {
+      "name": "onDrop",
+      "type": "(id: string) => void",
+      "default": "-",
+      "description": "Adds a way to drop a block from the window."
+    },
+    {
+      "name": "onCompact",
+      "type": "() => void",
+      "default": "-",
+      "description": "Adds a Compact button once the window is nearly full."
+    },
+    {
+      "name": "warnAt",
+      "type": "number",
+      "default": "0.75",
+      "description": "Share of the window at which it counts as nearly full."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "5",
+      "description": "Space between blocks, in px."
+    },
+    {
+      "name": "systemColor",
+      "type": "string",
+      "default": "#7d8590",
+      "description": "The system prompt."
+    },
+    {
+      "name": "toolsColor",
+      "type": "string",
+      "default": "#1f9ab8",
+      "description": "Tool definitions."
+    },
+    {
+      "name": "memoryColor",
+      "type": "string",
+      "default": "#6b5cf0",
+      "description": "Memory."
+    },
+    {
+      "name": "fileColor",
+      "type": "string",
+      "default": "#3b7bf6",
+      "description": "Files."
+    },
+    {
+      "name": "chatColor",
+      "type": "string",
+      "default": "#a855d8",
+      "description": "The chat."
+    },
+    {
+      "name": "resultColor",
+      "type": "string",
+      "default": "#ee8a2c",
+      "description": "Tool results, and the warning."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "warnAt",
+      "type": "number",
+      "min": 0.3,
+      "max": 0.95,
+      "step": 0.05,
+      "default": 0.75
+    },
+    {
+      "prop": "gap",
+      "type": "number",
+      "min": 0,
+      "max": 14,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "prop": "systemColor",
+      "type": "color",
+      "default": "#7d8590"
+    },
+    {
+      "prop": "toolsColor",
+      "type": "color",
+      "default": "#1f9ab8"
+    },
+    {
+      "prop": "memoryColor",
+      "type": "color",
+      "default": "#6b5cf0"
+    },
+    {
+      "prop": "fileColor",
+      "type": "color",
+      "default": "#3b7bf6"
+    },
+    {
+      "prop": "chatColor",
+      "type": "color",
+      "default": "#a855d8"
+    },
+    {
+      "prop": "resultColor",
+      "type": "color",
+      "default": "#ee8a2c"
+    }
+  ],
+  "createdAt": "2026-12-23T17:00:02Z"
+}
