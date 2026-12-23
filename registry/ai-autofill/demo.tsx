@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react"
 import { AiAutofill, type AiAutofillProps, type AutofillField } from "./ai-autofill"
+// Only for the wave. Its own install: npx shadcn@latest add @copia/distortion-wave
+import { DistortionWave } from "../distortion-wave/distortion-wave"
 
 const FIELDS: AutofillField[] = [
   { id: "title", label: "Title", placeholder: "Name this photo" },
@@ -15,7 +17,10 @@ const suggest = () =>
   )
 
 /** Fills itself in once. Change a field and its mark turns into a way back. */
-export default function Demo(props: Pick<AiAutofillProps, "duration" | "spread" | "color1" | "color2" | "color3" | "color4" | "color5">) {
+export default function Demo({
+  wave = false,
+  ...props
+}: Pick<AiAutofillProps, "duration" | "spread" | "color1" | "color2" | "color3" | "color4" | "color5"> & { wave?: boolean }) {
   const [auto, setAuto] = useState(false)
   useEffect(() => {
     const timer = setTimeout(() => setAuto(true), 1600)
@@ -25,6 +30,8 @@ export default function Demo(props: Pick<AiAutofillProps, "duration" | "spread" 
     <div className="flex min-h-80 flex-1">
       <AiAutofill
         {...props}
+        key={String(wave)}
+        wave={wave && DistortionWave}
         auto={auto}
         fields={FIELDS}
         suggest={suggest}

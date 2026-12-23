@@ -1,7 +1,7 @@
 "use client"
 
 // Rebuilt from the AI autofill glow by Noe (https://x.com/noechague/status/2131826425632014566). Only the video was used.
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react"
+import { useCallback, useEffect, useId, useRef, useState, type ComponentType, type CSSProperties, type ReactNode, type RefObject } from "react"
 import { ChevronDown, RotateCcw, Sparkles, X } from "lucide-react"
 import { useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
@@ -16,6 +16,16 @@ export type AutofillField = {
 }
 export type AutofillValues = Record<string, string | string[]>
 
+/** What a transition between two views needs, such as Copia's Distortion Wave. */
+export type AutofillWave = ComponentType<{
+  view: string
+  next?: string
+  source?: RefObject<Element | null>
+  onFinish?: (view: string) => void
+  className?: string
+  children: (view: string) => ReactNode
+}>
+
 export type AiAutofillProps = {
   /** What the form is about: a photo, a file, a preview. It comes up with the light. */
   media: ReactNode
@@ -26,6 +36,8 @@ export type AiAutofillProps = {
   auto?: boolean
   onSave?: (values: AutofillValues) => void
   labels?: Partial<typeof LABELS>
+  /** Fills the form with your own transition instead of the light. Distortion Wave fits as it is. */
+  wave?: AutofillWave | false
   /** How long the light takes to cross, in ms. */
   duration?: number
   /** Height of the light, in heights of the form. */
@@ -75,6 +87,7 @@ export function AiAutofill({
   auto = false,
   onSave,
   labels,
+  wave: Wave = false,
   duration = 1500,
   spread = 0.8,
   color1 = "#d24bff",
@@ -89,6 +102,7 @@ export function AiAutofill({
   const reduce = useReducedMotion()
   const root = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
+  const button = useRef<HTMLButtonElement>(null)
   const [phase, setPhase] = useState<"empty" | "thinking" | "sweeping" | "filled" | "failed" | "saved">("empty")
   const [suggested, setSuggested] = useState<AutofillValues>({})
   const [values, setValues] = useState<AutofillValues>({})
@@ -104,8 +118,8 @@ export function AiAutofill({
   /** Draws the light at one height. */
   const paint = useRef<(front: number, power: number, time: number) => void>(() => {})
   useEffect(() => {
-    const el = canvas.current!
-    const gl = el.getContext("webgl", { premultipliedAlpha: true })
+    const el = canvas.current
+    const gl = el?.getContext("webgl", { premultipliedAlpha: true })
     if (!gl) return
     const program = gl.createProgram()!
     for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
@@ -136,6 +150,7 @@ export function AiAutofill({
     }
   }, [spread])
 
+  const waved = !!Wave
   const fill = useCallback(async () => {
     const mine = ++run.current
     const el = root.current!
@@ -170,6 +185,11 @@ export function AiAutofill({
         setSuggested(answer)
         setValues(answer)
         setPhase("sweeping")
+        if (waved) {
+          // The other view is written at once, and the wave carries it in
+          setLit(new Set(Object.keys(answer)))
+          return
+        }
       }
       const t = reduce ? 1 : Math.min(1, (now - sweep) / duration)
       const at = front + (1.2 + spread - front) * (t * t * (3 - 2 * t))
@@ -190,11 +210,12 @@ export function AiAutofill({
       }
     }
     requestAnimationFrame(frame)
-  }, [suggest, duration, spread, reduce])
+  }, [suggest, duration, spread, reduce, waved])
 
   useEffect(() => {
     const el = root.current!
-    const c = canvas.current!
+    const c = canvas.current
+    if (!c) return
     // The light is soft, so a third of the pixels is plenty.
     const watch = new ResizeObserver(() => {
       c.width = Math.max(1, Math.round(el.offsetWidth / 3))
@@ -216,37 +237,42 @@ export function AiAutofill({
   const change = (field: string, value: string | string[]) => setValues((v) => ({ ...v, [field]: value }))
   const box = "w-full rounded-[.65em] bg-foreground/6 px-[.8em] text-foreground outline-ring transition-colors placeholder:text-muted-foreground/70 focus-visible:outline-2"
 
-  return (
-    <div ref={root} className={cn("relative isolate w-full overflow-hidden text-foreground [container-type:size]", className)} style={{ "--c1": color1, "--c2": color2, "--c5": color5 } as CSSProperties}>
+  /** The form as it stands. With a wave there are two: "asking" stays grey while "written" comes in. */
+  const form = (view?: string) => {
+    const asking = view === "asking"
+    const grey = asking && waiting
+    const thinking = asking ? waiting : phase === "thinking" && !view
+    const mine = view === "written" ? `${id}-written` : id
+    return (
       <form
         onSubmit={(e) => {
           e.preventDefault()
-          if (phase === "filled") {
+          if (phase === "filled" || (phase === "sweeping" && view === "written")) {
             setPhase("saved")
             onSave?.(values)
           } else if (!waiting) void fill()
         }}
-        className="mx-auto flex h-full max-w-[1080px] items-center justify-center gap-[clamp(20px,5cqw,72px)] p-[clamp(16px,4cqw,48px)] text-[length:clamp(11px,min(1.5cqw,2.3cqh),16px)] [@container(width<440px)]:flex-col [@container(width<440px)]:gap-5 [@container(width<440px)]:text-[13px]"
+        className="mx-auto flex h-full w-full max-w-[1080px] items-center justify-center gap-[clamp(20px,5cqw,72px)] p-[clamp(16px,4cqw,48px)] text-[length:clamp(11px,min(1.5cqw,2.3cqh),16px)] [@container(width<440px)]:flex-col [@container(width<440px)]:gap-5 [@container(width<440px)]:text-[13px]"
       >
         <div className="relative min-h-0 flex-[1.2] self-stretch overflow-hidden rounded-[1.4em] bg-foreground/6 [@container(width<440px)]:flex-1">
           <div
-            className={cn("absolute inset-0 [&>img]:size-full [&>img]:object-cover", phase === "thinking" && "invisible")}
-            style={phase === "sweeping" ? { maskImage: "linear-gradient(transparent calc(var(--line,100cqh) - 14cqh), black calc(var(--line,100cqh) + 6cqh))" } : phase === "empty" || phase === "failed" ? { opacity: 0.9, filter: "saturate(.9)" } : undefined}
+            className={cn("absolute inset-0 [&>img]:size-full [&>img]:object-cover", thinking && "invisible")}
+            style={phase === "sweeping" && !view ? { maskImage: "linear-gradient(transparent calc(var(--line,100cqh) - 14cqh), black calc(var(--line,100cqh) + 6cqh))" } : (phase === "empty" || phase === "failed") && !thinking ? { opacity: 0.9, filter: "saturate(.9)" } : undefined}
           >
             {media}
           </div>
-          {phase === "thinking" && <div className="absolute inset-0 animate-pulse bg-foreground/6" />}
+          {thinking && <div className="absolute inset-0 animate-pulse bg-foreground/6" />}
         </div>
         <div className="flex w-full max-w-[24em] flex-1 flex-col gap-[1em]">
           {fields.map((f) => {
-            const written = lit.has(f.id) || !waiting
+            const written = view ? !grey : lit.has(f.id) || !waiting
             const value = values[f.id] ?? (f.kind === "tags" ? [] : "")
-            const has = suggested[f.id] !== undefined && lit.has(f.id)
+            const has = !asking && suggested[f.id] !== undefined && lit.has(f.id)
             const same = JSON.stringify(value) === JSON.stringify(suggested[f.id])
             return (
               <div key={f.id} data-lit={f.id} className="grid gap-[.45em]">
                 <div className="flex h-[1.3em] items-center justify-between font-medium">
-                  <label htmlFor={f.kind === "tags" ? undefined : `${id}-${f.id}`}>{f.label}</label>
+                  <label htmlFor={f.kind === "tags" ? undefined : `${mine}-${f.id}`}>{f.label}</label>
                   {has &&
                     (same ? (
                       <span className="flex items-center gap-[.35em] text-[.86em] text-[var(--c1)] [animation:ai-autofill-in_.4s_ease-out_both]">
@@ -263,10 +289,10 @@ export function AiAutofill({
                 <div className="relative">
                   <div inert={!written} className={cn("transition-[opacity,filter] duration-500 motion-reduce:transition-none", !written && "opacity-0 blur-[5px] duration-0")}>
                     {f.kind === "area" ? (
-                      <textarea id={`${id}-${f.id}`} rows={3} value={value as string} placeholder={f.placeholder} onChange={(e) => change(f.id, e.target.value)} className={cn(box, "block resize-none py-[.6em] leading-[1.4]")} />
+                      <textarea id={`${mine}-${f.id}`} rows={3} value={value as string} placeholder={f.placeholder} onChange={(e) => change(f.id, e.target.value)} className={cn(box, "block resize-none py-[.6em] leading-[1.4]")} />
                     ) : f.kind === "select" ? (
                       <div className="relative">
-                        <select id={`${id}-${f.id}`} value={value as string} onChange={(e) => change(f.id, e.target.value)} className={cn(box, "h-[2.5em] cursor-pointer appearance-none")}>
+                        <select id={`${mine}-${f.id}`} value={value as string} onChange={(e) => change(f.id, e.target.value)} className={cn(box, "h-[2.5em] cursor-pointer appearance-none")}>
                           <option value="" disabled>
                             {f.placeholder}
                           </option>
@@ -304,7 +330,7 @@ export function AiAutofill({
                         />
                       </div>
                     ) : (
-                      <input id={`${id}-${f.id}`} value={value as string} placeholder={f.placeholder} onChange={(e) => change(f.id, e.target.value)} className={cn(box, "h-[2.5em]")} />
+                      <input id={`${mine}-${f.id}`} value={value as string} placeholder={f.placeholder} onChange={(e) => change(f.id, e.target.value)} className={cn(box, "h-[2.5em]")} />
                     )}
                   </div>
                   {!written && (
@@ -319,19 +345,34 @@ export function AiAutofill({
             )
           })}
           <button
+            ref={view === "written" ? undefined : button}
             type="submit"
-            disabled={waiting}
+            disabled={waiting && view !== "written"}
             className="relative mt-[.4em] flex h-[2.7em] cursor-pointer items-center justify-center gap-[.5em] rounded-full bg-foreground font-medium text-background outline-offset-2 outline-ring transition-[opacity,scale] focus-visible:outline-2 active:scale-[.98] disabled:cursor-default disabled:opacity-45"
           >
             {(phase === "empty" || phase === "failed") && <Sparkles className="size-[1.1em]" aria-hidden />}
-            {waiting ? words.thinking : phase === "filled" ? words.save : phase === "saved" ? words.saved : words.fill}
+            {waiting && view !== "written" ? words.thinking : phase === "filled" || (waiting && view === "written") ? words.save : phase === "saved" ? words.saved : words.fill}
           </button>
           <span role="status" className={cn("text-center text-[.9em] text-muted-foreground", phase !== "failed" && "sr-only")}>
             {phase === "failed" ? words.failed : phase === "filled" ? words.suggested : ""}
           </span>
         </div>
       </form>
-      <canvas ref={canvas} aria-hidden className="pointer-events-none absolute inset-0 size-full opacity-85 dark:opacity-75" />
+    )
+  }
+
+  return (
+    <div ref={root} className={cn("relative isolate w-full overflow-hidden text-foreground [container-type:size]", className)} style={{ "--c1": color1, "--c2": color2, "--c5": color5 } as CSSProperties}>
+      {Wave ? (
+        <Wave view={phase === "sweeping" || phase === "filled" || phase === "saved" ? "written" : "asking"} next="written" source={button} onFinish={(view) => view === "written" && setPhase((p) => (p === "sweeping" ? "filled" : p))} className="size-full">
+          {(view) => <div className="size-full bg-background">{form(view)}</div>}
+        </Wave>
+      ) : (
+        <>
+          {form()}
+          <canvas ref={canvas} aria-hidden className="pointer-events-none absolute inset-0 size-full opacity-85 dark:opacity-75" />
+        </>
+      )}
       <style>{"@keyframes ai-autofill-in{from{opacity:0;filter:blur(4px)}}"}</style>
     </div>
   )

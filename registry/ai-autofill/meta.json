@@ -69,6 +69,12 @@
       "description": "All the words."
     },
     {
+      "name": "wave",
+      "type": "AutofillWave | false",
+      "default": "false",
+      "description": "Fills the form with your own transition instead of the light. Distortion Wave fits as it is."
+    },
+    {
       "name": "duration",
       "type": "number",
       "default": "1500",
@@ -118,6 +124,11 @@
     }
   ],
   "controls": [
+    {
+      "prop": "wave",
+      "type": "boolean",
+      "default": false
+    },
     {
       "prop": "duration",
       "type": "number",

@@ -16,6 +16,9 @@
 - `suggest` is a real request. It may take any time, and a failure says so and lets you try again.
 - Every field keeps its "AI suggested" mark until you change it. Then the mark becomes a way back to the suggestion.
 - Fields are data: text, long text, tags and a select. Fields that wait cannot be reached with the keyboard.
+- `wave` swaps the light for another transition. It gets two live forms, one grey and one written, and carries one into
+  the other. Copia's [Distortion Wave](distortion-wave.md) fits as it is: `<AiAutofill wave={DistortionWave} … />`. The
+  two stay separate files, so only those who want the wave install it.
 - With reduced motion there is no light, and the fields just appear.
 
 ## Known differences from the original
