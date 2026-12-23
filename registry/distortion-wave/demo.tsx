@@ -35,7 +35,7 @@ export default function Demo(props: DemoProps) {
 
   useEffect(() => {
     if (touched) return
-    const timer = setTimeout(() => latest.current(), sent ? 4000 / speed + 300 : 1300 + (label === "Done" ? 1400 / speed : 0))
+    const timer = setTimeout(() => latest.current(), sent ? 2700 / speed : 1300 + (label === "Done" ? 1400 / speed : 0))
     return () => clearTimeout(timer)
     // `label` changes mid-wave and must not restart the wait.
     // eslint-disable-next-line react-hooks/exhaustive-deps
