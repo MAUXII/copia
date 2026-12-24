@@ -352,6 +352,15 @@ already in the composer, invisible, and each tile flies to the measured box of i
 **Pitfalls.** Put the handler on an outer span that includes the space, so the gap between two words also grabs. Set
 `touch-action: none` only on marked words, or the page no longer scrolls on a phone.
 
+## Paper that unfolds from its own slip
+
+**Idea.** A tiny folded note in a row grows into the full sheet, and nothing is swapped on the way.
+**Mechanism.** The slip is the sheet at 15% with both flaps closed. The middle third lies still, the others turn on its
+edges under one perspective. Flight and both flaps read parts of one progress value, so folding plays it backwards.
+**Numbers.** 850 ms. Flight 0 to 0.46, upper flap 0.36 to 0.76, lower flap 0.6 to 1. A face on edge is 30% darker.
+**Seen in.** [invoice-unfold](../../../../knowledge/case-studies/invoice-unfold.md).
+**Pitfalls.** Give the shadow to a box that grows with the flaps, or it shows where there is no paper yet.
+
 ## Recording tip
 
 The preview recorder uses Chrome's screencast, which only sends frames when
