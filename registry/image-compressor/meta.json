@@ -1,0 +1,165 @@
+{
+  "slug": "image-compressor",
+  "name": "Image Compressor",
+  "description": "A desktop machine that vacuum packs a picture: the bag wrinkles while the file gets smaller. Copia made it real: it compresses your own images in the browser, and the knob sets the quality while the bag breathes along.",
+  "category": "effects",
+  "tags": [
+    "image",
+    "compress",
+    "upload",
+    "drag and drop",
+    "webgl",
+    "skeuomorphic"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Gabriel Obholz",
+    "url": "https://x.com/gabriell_lab/status/2111073963719684163"
+  },
+  "assets": [
+    {
+      "file": "portrait.webp",
+      "author": "berryone",
+      "source": "https://www.lummi.ai/photo/vivid-portrait-of-woman-fc-mm",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "sample",
+      "type": "string",
+      "default": "-",
+      "description": "A picture that lies beside the machine, ready to be dragged in."
+    },
+    {
+      "name": "defaultQuality",
+      "type": "number",
+      "default": "45",
+      "description": "Where the knob stands at the start, 5 to 95. Lower is smaller."
+    },
+    {
+      "name": "format",
+      "type": "\"webp\" | \"jpeg\"",
+      "default": "webp",
+      "description": "File type that comes out."
+    },
+    {
+      "name": "maxSize",
+      "type": "number",
+      "default": "1600",
+      "description": "Longest side of the result, in pixels."
+    },
+    {
+      "name": "wrinkles",
+      "type": "number",
+      "default": "1",
+      "description": "How much the bag wrinkles, 0 to 2."
+    },
+    {
+      "name": "onCompress",
+      "type": "(file: File, before: number) => void",
+      "default": "-",
+      "description": "Called when the bag is sealed, with the smaller file."
+    },
+    {
+      "name": "onError",
+      "type": "(file: File | null) => void",
+      "default": "-",
+      "description": "Called when a file cannot be read as a picture."
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "default": "false",
+      "description": "Plays the whole thing once by itself, for a tour or a demo."
+    },
+    {
+      "name": "bodyColor",
+      "type": "string",
+      "default": "#dcdbd0",
+      "description": "Plastic of the machine."
+    },
+    {
+      "name": "knobColor",
+      "type": "string",
+      "default": "#2447b8",
+      "description": "The quality knob."
+    },
+    {
+      "name": "buttonColor",
+      "type": "string",
+      "default": "#ee5a35",
+      "description": "The round button."
+    },
+    {
+      "name": "heatColor",
+      "type": "string",
+      "default": "#ff7a2f",
+      "description": "The light in the slot while it seals."
+    },
+    {
+      "name": "screenColor",
+      "type": "string",
+      "default": "#b9d8d2",
+      "description": "Letters on the little screen."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "format",
+      "type": "select",
+      "options": [
+        "webp",
+        "jpeg"
+      ],
+      "default": "webp"
+    },
+    {
+      "prop": "wrinkles",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "bodyColor",
+      "type": "color",
+      "default": "#dcdbd0"
+    },
+    {
+      "prop": "knobColor",
+      "type": "color",
+      "default": "#2447b8"
+    },
+    {
+      "prop": "buttonColor",
+      "type": "color",
+      "default": "#ee5a35"
+    },
+    {
+      "prop": "heatColor",
+      "type": "color",
+      "default": "#ff7a2f"
+    },
+    {
+      "prop": "screenColor",
+      "type": "color",
+      "default": "#b9d8d2"
+    }
+  ],
+  "createdAt": "2026-12-23T21:30:02Z"
+}

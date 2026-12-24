@@ -1,0 +1,184 @@
+{
+  "slug": "day-streak",
+  "name": "Day Streak",
+  "description": "A streak pill: add a day and the flame blows apart, its pieces swing into a white star and a new flame jumps out of it. Copia added a flame that burns blue on milestones, and one that goes out when you miss a day.",
+  "category": "cards",
+  "tags": [
+    "streak",
+    "counter",
+    "flame",
+    "particles",
+    "habit",
+    "reward"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Caleb Wu",
+    "url": "https://x.com/calebwu_/status/2035377140024115308"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "count",
+      "type": "number",
+      "default": "required",
+      "description": "Days in a row. Raise it by one and the flame is made anew; set it to 0 and it goes out."
+    },
+    {
+      "name": "startDay",
+      "type": "number",
+      "default": "1",
+      "description": "Weekday of the first day of the streak. 0 is Sunday."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Day Streak",
+      "description": "Words under the number."
+    },
+    {
+      "name": "days",
+      "type": "number",
+      "default": "4",
+      "description": "Days in the little week. The later half is still to come."
+    },
+    {
+      "name": "milestone",
+      "type": "number",
+      "default": "10",
+      "description": "Every so many days the flame burns in the milestone colour."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "-",
+      "description": "Whether it is folded out. Leave it out and pointing or pressing opens it, and a new day does too."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Whether it starts open."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "-",
+      "description": "Called when it opens or closes."
+    },
+    {
+      "name": "weekdays",
+      "type": "string",
+      "default": "SMTWTFS",
+      "description": "Letters of the week, Sunday first."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme",
+      "description": "The pill. Black on a light page and dark grey on a dark one when left out."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "#ffffff",
+      "description": "The words."
+    },
+    {
+      "name": "flameColor",
+      "type": "string",
+      "default": "#f4560a",
+      "description": "The flame."
+    },
+    {
+      "name": "glowColor",
+      "type": "string",
+      "default": "#ffae62",
+      "description": "The bottom of the flame, and some of the embers."
+    },
+    {
+      "name": "coreColor",
+      "type": "string",
+      "default": "#ffe3d3",
+      "description": "The bright middle, and the cold ember."
+    },
+    {
+      "name": "milestoneColor",
+      "type": "string",
+      "default": "#2f6bff",
+      "description": "The flame on a milestone."
+    },
+    {
+      "name": "milestoneGlowColor",
+      "type": "string",
+      "default": "#7fe0ff",
+      "description": "The bottom of that flame."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "days",
+      "type": "number",
+      "min": 4,
+      "max": 7,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "prop": "milestone",
+      "type": "number",
+      "min": 2,
+      "max": 30,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#000000"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "flameColor",
+      "type": "color",
+      "default": "#f4560a"
+    },
+    {
+      "prop": "glowColor",
+      "type": "color",
+      "default": "#ffae62"
+    },
+    {
+      "prop": "coreColor",
+      "type": "color",
+      "default": "#ffe3d3"
+    },
+    {
+      "prop": "milestoneColor",
+      "type": "color",
+      "default": "#2f6bff"
+    },
+    {
+      "prop": "milestoneGlowColor",
+      "type": "color",
+      "default": "#7fe0ff"
+    }
+  ],
+  "createdAt": "2026-12-23T21:30:04Z"
+}

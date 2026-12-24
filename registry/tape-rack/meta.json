@@ -1,0 +1,178 @@
+{
+  "slug": "tape-rack",
+  "name": "Tape Rack",
+  "description": "A row of cassettes in perspective: drag through them and each one rises in turn. Copia made the player work, so a pressed tape leaves the row, turns to face you and drops into the deck, where its reels run.",
+  "category": "navigation",
+  "tags": [
+    "music",
+    "cassette",
+    "carousel",
+    "3d",
+    "player",
+    "picker"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Louis",
+    "url": "https://x.com/louis_bcqt/status/2103456252298953188"
+  },
+  "assets": [
+    {
+      "file": "pop-portrait.webp",
+      "author": "ms.designs.0711",
+      "source": "https://www.lummi.ai/photo/retro-pop-art-portrait-1a2by",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "noir-portrait.webp",
+      "author": "schwartzs2001",
+      "source": "https://www.lummi.ai/photo/vintage-hollywood-portrait-3yj3n",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "coast-road.webp",
+      "author": "cayetanogros",
+      "source": "https://www.lummi.ai/photo/coastal-sunset-road-qybum",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "red-silhouette.webp",
+      "author": "kubadesign",
+      "source": "https://www.lummi.ai/photo/dramatic-silhouette-portrait-zqaqg",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "two-palms.webp",
+      "author": "mariana",
+      "source": "https://www.lummi.ai/photo/three-palm-trees-in-a-row-with-an-ocean-in-the-backgr-77df30a0-8fe8-4fc1-9d76-2624cc07967d-Y7wHe",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "three"
+  ],
+  "props": [
+    {
+      "name": "tapes",
+      "type": "Tape[]",
+      "default": "required",
+      "description": "The tapes, in order."
+    },
+    {
+      "name": "index",
+      "type": "number",
+      "default": "-",
+      "description": "The tape that stands up. Leave it out and dragging or the arrow keys change it."
+    },
+    {
+      "name": "defaultIndex",
+      "type": "number",
+      "default": "0",
+      "description": "The tape that stands up at the start."
+    },
+    {
+      "name": "onIndexChange",
+      "type": "(index: number) => void",
+      "default": "-",
+      "description": "Called when another tape rises."
+    },
+    {
+      "name": "loaded",
+      "type": "number | null",
+      "default": "-",
+      "description": "The tape in the player, or null. Leave it out and pressing the raised tape loads it."
+    },
+    {
+      "name": "onLoadedChange",
+      "type": "(index: number | null) => void",
+      "default": "-",
+      "description": "Called when a tape goes in or out."
+    },
+    {
+      "name": "onPlay",
+      "type": "(index: number | null, playing: boolean) => void",
+      "default": "-",
+      "description": "Called when it starts, pauses or is taken out, so you can play the real sound."
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string",
+      "default": "Choose a tape",
+      "description": "Written on the empty player."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "4.1",
+      "description": "Space between two tapes."
+    },
+    {
+      "name": "lift",
+      "type": "number",
+      "default": "3.9",
+      "description": "How far the chosen tape rises."
+    },
+    {
+      "name": "shellColor",
+      "type": "string",
+      "default": "#1b1b1f",
+      "description": "Plastic of the cassettes."
+    },
+    {
+      "name": "hubColor",
+      "type": "string",
+      "default": "#efece4",
+      "description": "The two reels."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "default": "#ff5b2e",
+      "description": "Light on the player while it runs."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "gap",
+      "type": "number",
+      "min": 3,
+      "max": 6,
+      "step": 0.1,
+      "default": 4.1
+    },
+    {
+      "prop": "lift",
+      "type": "number",
+      "min": 1.5,
+      "max": 5.5,
+      "step": 0.1,
+      "default": 3.9
+    },
+    {
+      "prop": "shellColor",
+      "type": "color",
+      "default": "#1b1b1f"
+    },
+    {
+      "prop": "hubColor",
+      "type": "color",
+      "default": "#efece4"
+    },
+    {
+      "prop": "accentColor",
+      "type": "color",
+      "default": "#ff5b2e"
+    }
+  ],
+  "createdAt": "2026-12-23T21:30:05Z"
+}
