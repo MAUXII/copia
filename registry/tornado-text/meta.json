@@ -1,0 +1,134 @@
+{
+  "slug": "tornado-text",
+  "name": "Tornado Text",
+  "description": "A paragraph that arrives as a storm: its letters spin in a funnel that crosses the page and drops each one in its line. Copia lets you press the words and steer the storm through them yourself.",
+  "category": "text",
+  "tags": [
+    "text",
+    "reveal",
+    "particles",
+    "canvas",
+    "storm",
+    "drag"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "ozzy",
+    "url": "https://x.com/ozzyxs1a/status/2081519843161829644",
+    "handle": "ozzyxs1a"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "required",
+      "description": "The paragraph the storm is made of."
+    },
+    {
+      "name": "run",
+      "type": "number",
+      "default": "0",
+      "description": "Change this number and the storm comes back for another round."
+    },
+    {
+      "name": "onDone",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called when the last letter has landed."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "default": "true",
+      "description": "Press and drag to steer the storm through the words."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "5.6",
+      "description": "Seconds from the first gust to the last line."
+    },
+    {
+      "name": "spin",
+      "type": "number",
+      "default": "1",
+      "description": "How fast the letters turn."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "1",
+      "description": "Width of the funnel, as a share of the default."
+    },
+    {
+      "name": "debris",
+      "type": "number",
+      "default": "0.12",
+      "description": "How many letters skitter along the ground, from 0 to 1."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme",
+      "description": "The letters. The theme's text colour when left out."
+    },
+    {
+      "name": "textClassName",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the paragraph: its size, width and line height."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the area the storm moves in."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 3,
+      "max": 10,
+      "step": 0.2,
+      "default": 5.6
+    },
+    {
+      "prop": "spin",
+      "type": "number",
+      "min": 0.3,
+      "max": 2.5,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 0.5,
+      "max": 1.6,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "debris",
+      "type": "number",
+      "min": 0,
+      "max": 0.4,
+      "step": 0.02,
+      "default": 0.12
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#000000"
+    }
+  ],
+  "createdAt": "2026-12-23T21:40:04Z"
+}

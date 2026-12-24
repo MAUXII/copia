@@ -1,0 +1,183 @@
+{
+  "slug": "ink-bloom",
+  "name": "Ink Bloom",
+  "description": "A picture slider where the next photo spreads like spilled ink from where you press. Copia added a peek: hold, and a small wet hole follows your finger until you let go.",
+  "category": "cards",
+  "tags": [
+    "images",
+    "slider",
+    "carousel",
+    "ink",
+    "webgl",
+    "transition"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Lorenzo Cabra",
+    "url": "https://x.com/cabralorenzo/status/2114082220566860026",
+    "handle": "cabralorenzo"
+  },
+  "assets": [
+    {
+      "file": "green-cow.webp",
+      "author": "imaginary",
+      "source": "https://www.lummi.ai/photo/iridescent-cow-in-surreal-landscape-6pt5s",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "orange-dune.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "bright-door.webp",
+      "author": "Kuba",
+      "source": "https://www.lummi.ai/photo/pastoral-monolith-scene-mfds6",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "red-umbrella.webp",
+      "author": "Pablo Stanley",
+      "source": "https://www.lummi.ai/photo/solitude-at-the-beach-r4cwn",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "floating-cloud.webp",
+      "author": "Ricardo Matos",
+      "source": "https://www.lummi.ai/photo/surreal-floating-landscape-5h1ml",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "images",
+      "type": "InkBloomImage[]",
+      "default": "required",
+      "description": "The pictures, in order. They need CORS when they come from another site."
+    },
+    {
+      "name": "index",
+      "type": "number",
+      "default": "-",
+      "description": "The picture on show. Leave it out and the piece keeps its own place."
+    },
+    {
+      "name": "origin",
+      "type": "[x: number, y: number]",
+      "default": "[0.5, 0.5]",
+      "description": "Where a change of `index` starts, from 0 to 1 across and down."
+    },
+    {
+      "name": "onIndexChange",
+      "type": "(index: number, origin: [x: number, y: number]) => void",
+      "default": "-",
+      "description": "Called when a press or a key asks for another picture, and with the place it was pressed."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "1.15",
+      "description": "Seconds until the ink has covered the picture."
+    },
+    {
+      "name": "roughness",
+      "type": "number",
+      "default": "1",
+      "description": "How ragged the edge of the ink is, 0 to 2."
+    },
+    {
+      "name": "bend",
+      "type": "number",
+      "default": "1",
+      "description": "How strongly the wet edge bends the pictures, 0 to 2."
+    },
+    {
+      "name": "peek",
+      "type": "number",
+      "default": "0.2",
+      "description": "Size of the hole while you hold, as a share of the shorter side."
+    },
+    {
+      "name": "edgeColor",
+      "type": "string",
+      "default": "#140c06",
+      "description": "The wet line just outside the ink."
+    },
+    {
+      "name": "buttonColor",
+      "type": "string",
+      "default": "#ffffff",
+      "description": "The two arrow buttons."
+    },
+    {
+      "name": "arrowColor",
+      "type": "string",
+      "default": "#111111",
+      "description": "The arrows on them."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 0.4,
+      "max": 3,
+      "step": 0.05,
+      "default": 1.15
+    },
+    {
+      "prop": "roughness",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "bend",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "peek",
+      "type": "number",
+      "min": 0.08,
+      "max": 0.45,
+      "step": 0.01,
+      "default": 0.2
+    },
+    {
+      "prop": "edgeColor",
+      "type": "color",
+      "default": "#140c06"
+    },
+    {
+      "prop": "buttonColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "arrowColor",
+      "type": "color",
+      "default": "#111111"
+    }
+  ],
+  "createdAt": "2026-12-23T21:40:02Z"
+}

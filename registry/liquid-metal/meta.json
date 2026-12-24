@@ -1,0 +1,156 @@
+{
+  "slug": "liquid-metal",
+  "name": "Liquid Metal",
+  "description": "Liquid metal around a button and inside words: a lamp wanders round the ring, neighbours catch the light and the ring leans to your pointer. Copia lets the metal run in and fill the button when it is pressed.",
+  "category": "buttons",
+  "tags": [
+    "metal",
+    "chrome",
+    "shader",
+    "webgl",
+    "button",
+    "border"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Jakub Antalik",
+    "url": "https://libraries.dev/metal",
+    "handle": "jakubantalik"
+  },
+  "credits": [
+    {
+      "author": "Paper Design (Paper Shaders, Apache 2.0)",
+      "url": "https://github.com/paper-design/shaders"
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "required",
+      "description": "What the metal runs around: one button, chip or icon, without a background of its own."
+    },
+    {
+      "name": "preset",
+      "type": "\"chrome\" | \"silver\" | \"gold\"",
+      "default": "chrome",
+      "description": "Look of the metal. Your own `tintColor` wins over it."
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "default": "2",
+      "description": "Width of the ring, in px."
+    },
+    {
+      "name": "poured",
+      "type": "boolean",
+      "default": "false",
+      "description": "Lets the metal run in and fill the whole shape."
+    },
+    {
+      "name": "glow",
+      "type": "number",
+      "default": "1",
+      "description": "Light around the ring, 0 to 2."
+    },
+    {
+      "name": "bend",
+      "type": "number",
+      "default": "1",
+      "description": "How far the ring leans to the pointer, 0 to 2."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "How fast the metal flows."
+    },
+    {
+      "name": "neighbours",
+      "type": "RefObject<HTMLElement | null>[]",
+      "default": "-",
+      "description": "Elements close by that catch its light. They need `position: relative`."
+    },
+    {
+      "name": "tintColor",
+      "type": "string",
+      "default": "theme",
+      "description": "Colour burned into the metal. The preset's own when left out."
+    },
+    {
+      "name": "faceColor",
+      "type": "string",
+      "default": "theme",
+      "description": "What is inside the ring. The theme's muted surface when left out."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "preset",
+      "type": "select",
+      "options": [
+        "chrome",
+        "silver",
+        "gold"
+      ],
+      "default": "chrome"
+    },
+    {
+      "prop": "thickness",
+      "type": "number",
+      "min": 1,
+      "max": 8,
+      "step": 0.5,
+      "default": 2
+    },
+    {
+      "prop": "glow",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "bend",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "tintColor",
+      "type": "color",
+      "default": "#8fd0ff"
+    },
+    {
+      "prop": "faceColor",
+      "type": "color",
+      "default": "#000000"
+    }
+  ],
+  "createdAt": "2026-12-23T21:40:01Z"
+}
