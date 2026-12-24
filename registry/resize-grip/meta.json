@@ -1,0 +1,158 @@
+{
+  "slug": "resize-grip",
+  "name": "Resize Grip",
+  "description": "A box you resize by three dots in its corner: they melt into one drop while you hold it, and it stretches behind your hand. Copia added both directions, whole lines of text, and a corner that pulls out like taffy at the limit.",
+  "category": "effects",
+  "tags": [
+    "resize",
+    "textarea",
+    "drag",
+    "gooey",
+    "handle",
+    "form"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Aditya Sur",
+    "url": "https://x.com/AdityaSur11/status/2127757107567133163",
+    "handle": "adityasur11"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "What sits in the box: a text field, a picture, a panel."
+    },
+    {
+      "name": "axis",
+      "type": "\"both\" | \"y\" | \"x\"",
+      "default": "both",
+      "description": "Which ways the corner can go."
+    },
+    {
+      "name": "defaultWidth",
+      "type": "number",
+      "default": "-",
+      "description": "Width at the start, in px. Without one the box is as wide as its parent."
+    },
+    {
+      "name": "defaultHeight",
+      "type": "number",
+      "default": "160",
+      "description": "Height at the start, in px."
+    },
+    {
+      "name": "minWidth",
+      "type": "number",
+      "default": "180",
+      "description": "Smallest width, in px."
+    },
+    {
+      "name": "minHeight",
+      "type": "number",
+      "default": "80",
+      "description": "Smallest height, in px."
+    },
+    {
+      "name": "maxWidth",
+      "type": "number",
+      "default": "1200",
+      "description": "Largest width, in px. It never goes past the parent."
+    },
+    {
+      "name": "maxHeight",
+      "type": "number",
+      "default": "480",
+      "description": "Largest height, in px."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "1",
+      "description": "The height settles on whole steps of this many px, such as a line of text."
+    },
+    {
+      "name": "readout",
+      "type": "(size: ResizeGripSize) => string",
+      "default": "-",
+      "description": "Words beside the corner while you drag, such as \"6 lines\"."
+    },
+    {
+      "name": "onResize",
+      "type": "(size: ResizeGripSize) => void",
+      "default": "-",
+      "description": "Called when the box has a new size."
+    },
+    {
+      "name": "dot",
+      "type": "number",
+      "default": "7",
+      "description": "Width of one dot, in px."
+    },
+    {
+      "name": "stretch",
+      "type": "number",
+      "default": "1",
+      "description": "How far the drop trails behind a fast hand."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme",
+      "description": "Dots and drop. Follows the text colour when left out."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Resize",
+      "description": "Accessible name of the corner."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "axis",
+      "type": "select",
+      "options": [
+        "both",
+        "y",
+        "x"
+      ],
+      "default": "both"
+    },
+    {
+      "prop": "dot",
+      "type": "number",
+      "min": 4,
+      "max": 14,
+      "step": 1,
+      "default": 7
+    },
+    {
+      "prop": "stretch",
+      "type": "number",
+      "min": 0.3,
+      "max": 2.5,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#000000"
+    }
+  ],
+  "createdAt": "2026-12-23T21:20:05Z"
+}

@@ -1,0 +1,143 @@
+{
+  "slug": "gooey-filters",
+  "name": "Gooey Filters",
+  "description": "A result count that drinks the filter you press: ink reaches over, fills the chip and takes it in while the number rolls. Copia added a press on the count that lets everything go, and works from any list you give it.",
+  "category": "navigation",
+  "tags": [
+    "filters",
+    "chips",
+    "gooey",
+    "ink",
+    "count",
+    "canvas"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Albia Hossain",
+    "url": "https://x.com/AlbiaHossain/status/2119029653763674397",
+    "handle": "albiahossain"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "filters",
+      "type": "GooeyFilter[]",
+      "default": "required",
+      "description": "The chips, in order."
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "default": "required",
+      "description": "How many results the chosen filters leave."
+    },
+    {
+      "name": "value",
+      "type": "string[]",
+      "default": "-",
+      "description": "Ids of the filters that are on. Leave it out to let the bar keep them."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string[]",
+      "default": "[]",
+      "description": "What is chosen at first."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string[]) => void",
+      "default": "-",
+      "description": "Called with the new choice."
+    },
+    {
+      "name": "noun",
+      "type": "string",
+      "default": "results",
+      "description": "Word after the number."
+    },
+    {
+      "name": "clearLabel",
+      "type": "string",
+      "default": "clear",
+      "description": "The same word while you point at it with filters on. A press lets them all go."
+    },
+    {
+      "name": "reach",
+      "type": "number",
+      "default": "2.1",
+      "description": "How far the ink reaches for a chip, in em."
+    },
+    {
+      "name": "wobble",
+      "type": "number",
+      "default": "1",
+      "description": "How much the chips bend under the pointer. 0 keeps them stiff."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "Speed of the pour."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "theme",
+      "description": "The ink. Follows the text colour when left out."
+    },
+    {
+      "name": "paperColor",
+      "type": "string",
+      "default": "theme",
+      "description": "Inside the empty chips, and the words on the ink. The page colour when left out."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "reach",
+      "type": "number",
+      "min": 0.6,
+      "max": 3.4,
+      "step": 0.1,
+      "default": 2.1
+    },
+    {
+      "prop": "wobble",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": 0.3,
+      "max": 1.8,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#000000"
+    },
+    {
+      "prop": "paperColor",
+      "type": "color",
+      "default": "#ffffff"
+    }
+  ],
+  "createdAt": "2026-12-23T21:20:04Z"
+}

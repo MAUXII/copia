@@ -1,0 +1,174 @@
+{
+  "slug": "signed-badge",
+  "name": "Signed Badge",
+  "description": "A badge you sign with the pointer. Hold it still and a clear sleeve slides down over it like a conference pass. Copia hangs it on a strap afterwards, so it swings, spins when you throw it, and has a back.",
+  "category": "cards",
+  "tags": [
+    "badge",
+    "signature",
+    "sleeve",
+    "hold",
+    "lanyard",
+    "onboarding"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Caleb Wu",
+    "url": "https://x.com/saradu/status/2063037780239008179"
+  },
+  "assets": [
+    {
+      "file": "avatar.webp",
+      "author": "benginurhajjaj",
+      "source": "https://www.lummi.ai/photo/professional-portrait-0as51",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "name",
+      "type": "string",
+      "default": "required",
+      "description": "Name on the badge. It also makes the bar code."
+    },
+    {
+      "name": "avatar",
+      "type": "string",
+      "default": "-",
+      "description": "A portrait."
+    },
+    {
+      "name": "details",
+      "type": "string[]",
+      "default": "[]",
+      "description": "Under the name, such as a company and a role."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Badge",
+      "description": "Word at the top of the card."
+    },
+    {
+      "name": "field",
+      "type": "{ label: string; value: string }",
+      "default": "-",
+      "description": "What stands left of the signature."
+    },
+    {
+      "name": "notes",
+      "type": "string[]",
+      "default": "[]",
+      "description": "Small notes at the bottom of the card."
+    },
+    {
+      "name": "backText",
+      "type": "string",
+      "default": "Found it? Hand it in at the desk.",
+      "description": "What the back says."
+    },
+    {
+      "name": "holdDuration",
+      "type": "number",
+      "default": "1300",
+      "description": "How long to hold still, in ms."
+    },
+    {
+      "name": "lanyard",
+      "type": "boolean",
+      "default": "true",
+      "description": "Hangs the finished badge on a strap."
+    },
+    {
+      "name": "onSave",
+      "type": "(svg: string) => void",
+      "default": "-",
+      "description": "Called with the signature as SVG when the sleeve closes."
+    },
+    {
+      "name": "cardColor",
+      "type": "string",
+      "default": "theme",
+      "description": "Card. White on a light page and dark on a dark one when left out."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "theme",
+      "description": "The signature. Follows the words on the card when left out."
+    },
+    {
+      "name": "sleeveColor",
+      "type": "string",
+      "default": "#ffffff",
+      "description": "The sleeve."
+    },
+    {
+      "name": "strapColor",
+      "type": "string",
+      "default": "#2f7a48",
+      "description": "The strap."
+    },
+    {
+      "name": "statusColor",
+      "type": "string",
+      "default": "#22b35e",
+      "description": "The dot beside the portrait."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<SignedBadgeHandle>",
+      "default": "-",
+      "description": "Sign, hold and reset from code."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "holdDuration",
+      "type": "number",
+      "min": 500,
+      "max": 3000,
+      "step": 100,
+      "default": 1300
+    },
+    {
+      "prop": "cardColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#000000"
+    },
+    {
+      "prop": "sleeveColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "strapColor",
+      "type": "color",
+      "default": "#2f7a48"
+    },
+    {
+      "prop": "statusColor",
+      "type": "color",
+      "default": "#22b35e"
+    }
+  ],
+  "createdAt": "2026-12-23T21:20:01Z"
+}
