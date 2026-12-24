@@ -1,0 +1,144 @@
+{
+  "slug": "invoice-unfold",
+  "name": "Invoice Unfold",
+  "description": "A tiny folded slip in a settings row flies out and unfolds in thirds into the invoice, then a pen strikes the old price and rings the total. Copia lets you pull the paper to fold it again, and its button makes a real PDF.",
+  "category": "cards",
+  "tags": [
+    "invoice",
+    "paper",
+    "fold",
+    "3d",
+    "billing",
+    "settings"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "MovinDesign",
+    "url": "https://x.com/movindesign_/status/2101688131854483939"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "invoice",
+      "type": "Invoice",
+      "default": "required",
+      "description": "What is on the paper."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Membership",
+      "description": "Name of the list."
+    },
+    {
+      "name": "rows",
+      "type": "InvoiceRow[]",
+      "default": "[]",
+      "description": "The other rows of the list."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Get invoice",
+      "description": "The row that holds the slip."
+    },
+    {
+      "name": "position",
+      "type": "number",
+      "default": "3",
+      "description": "Where that row goes among the others."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "-",
+      "description": "Unfolds the slip. Leave it out and a press does."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "-",
+      "description": "Called when the invoice unfolds or folds."
+    },
+    {
+      "name": "onDownload",
+      "type": "(invoice: Invoice) => void",
+      "default": "-",
+      "description": "Called instead of making a PDF in the browser."
+    },
+    {
+      "name": "onEdit",
+      "type": "(to: Invoice[\"to\"]) => void",
+      "default": "-",
+      "description": "Called when the name or the email on the invoice was changed."
+    },
+    {
+      "name": "logo",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "Your mark in the corner of the paper."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "850",
+      "description": "Time to unfold, in ms."
+    },
+    {
+      "name": "paperColor",
+      "type": "string",
+      "default": "#f9f5ed",
+      "description": "The paper."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "#1c1a17",
+      "description": "What is printed on the paper."
+    },
+    {
+      "name": "penColor",
+      "type": "string",
+      "default": "#c8321f",
+      "description": "The pen that crosses out and rings."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 400,
+      "max": 2000,
+      "step": 50,
+      "default": 850
+    },
+    {
+      "prop": "paperColor",
+      "type": "color",
+      "default": "#f9f5ed"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#1c1a17"
+    },
+    {
+      "prop": "penColor",
+      "type": "color",
+      "default": "#c8321f"
+    }
+  ],
+  "createdAt": "2026-12-23T21:10:04Z"
+}

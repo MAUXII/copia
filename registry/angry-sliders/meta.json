@@ -1,0 +1,119 @@
+{
+  "slug": "angry-sliders",
+  "name": "Angry Sliders",
+  "description": "Sliders whose knobs are slings: pull one off its track, a dotted arc shows the value it will hit, let go and it flies there. Copia adds end walls that throw it back, knobs that jump when a neighbour lands, and leaps with the keyboard.",
+  "category": "effects",
+  "tags": [
+    "slider",
+    "slingshot",
+    "physics",
+    "drag",
+    "settings",
+    "playful"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "gsimone",
+    "url": "https://x.com/ggsimm/status/2099497518627184949",
+    "handle": "gsimone"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "sliders",
+      "type": "AngrySlider[]",
+      "default": "required",
+      "description": "The sliders, from top to bottom."
+    },
+    {
+      "name": "onChange",
+      "type": "(id: string, value: number) => void",
+      "default": "-",
+      "description": "Called with every value a knob settles on."
+    },
+    {
+      "name": "power",
+      "type": "number",
+      "default": "1",
+      "description": "How far a full pull shoots. 1 goes about the length of the track."
+    },
+    {
+      "name": "air",
+      "type": "number",
+      "default": "1",
+      "description": "Time in the air. 1 is quick, 2 is a slow lob."
+    },
+    {
+      "name": "walls",
+      "type": "boolean",
+      "default": "true",
+      "description": "A shot that is too long comes back off the end. Off, it stops there."
+    },
+    {
+      "name": "dots",
+      "type": "number",
+      "default": "22",
+      "description": "Dots along the arc."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme",
+      "description": "Bands, aim and the live number. Violet when left out, a little lighter on a dark page."
+    },
+    {
+      "name": "knobColor",
+      "type": "string",
+      "default": "theme",
+      "description": "Knobs and the filled part. The text colour of the theme when left out."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "power",
+      "type": "number",
+      "min": 0.4,
+      "max": 1.6,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "air",
+      "type": "number",
+      "min": 0.6,
+      "max": 2.5,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "dots",
+      "type": "number",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "default": 22
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#7466ff"
+    },
+    {
+      "prop": "knobColor",
+      "type": "color",
+      "default": "#000000"
+    }
+  ],
+  "createdAt": "2026-12-23T21:10:01Z"
+}

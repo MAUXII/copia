@@ -1,0 +1,139 @@
+{
+  "slug": "progress-button",
+  "name": "Progress Button",
+  "description": "A button that fills while it works and grows a stop button out of its side like a drop, which melts back in at the end. Copia runs your real task with it, pauses on a second press, and shakes and offers another try when it fails.",
+  "category": "buttons",
+  "tags": [
+    "progress",
+    "button",
+    "liquid",
+    "metaball",
+    "cancel",
+    "async"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Aviral",
+    "url": "https://x.com/aviralj02/status/2109600408251584896",
+    "handle": "aviralj02"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "task",
+      "type": "(report: (progress: number) => Promise<void>, signal: AbortSignal) => Promise<unknown>",
+      "default": "-",
+      "description": "The real work. Tell it how far you are, from 0 to 1. `await report(0.4)` also waits while it is paused."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "4000",
+      "description": "Without a task the fill just runs this long, in ms."
+    },
+    {
+      "name": "onPhaseChange",
+      "type": "(phase: ProgressPhase) => void",
+      "default": "-",
+      "description": "Called with every new phase."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<Record<ProgressPhase, string>>",
+      "default": "-",
+      "description": "The words of each phase. Letters that stay the same do not move."
+    },
+    {
+      "name": "pausable",
+      "type": "boolean",
+      "default": "true",
+      "description": "A press on the button while it runs makes it wait."
+    },
+    {
+      "name": "settle",
+      "type": "number",
+      "default": "1800",
+      "description": "Back to the start after this long, in ms. 0 keeps the last word."
+    },
+    {
+      "name": "stickiness",
+      "type": "number",
+      "default": "0.5",
+      "description": "How long the neck of the drop holds on, 0 to 1."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme",
+      "description": "The button and its drop. The text colour of the theme when left out."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "theme",
+      "description": "What is written on it."
+    },
+    {
+      "name": "fillColor",
+      "type": "string",
+      "default": "theme",
+      "description": "The part that is done. A little softer than the button when left out."
+    },
+    {
+      "name": "failedColor",
+      "type": "string",
+      "default": "#ff5c4d",
+      "description": "The button when the work failed."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 1500,
+      "max": 9000,
+      "step": 250,
+      "default": 4000
+    },
+    {
+      "prop": "stickiness",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#f8f8f8"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#0c0c0d"
+    },
+    {
+      "prop": "fillColor",
+      "type": "color",
+      "default": "#c3c3c3"
+    },
+    {
+      "prop": "failedColor",
+      "type": "color",
+      "default": "#ff5c4d"
+    }
+  ],
+  "createdAt": "2026-12-23T21:10:02Z"
+}

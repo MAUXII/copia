@@ -1,0 +1,166 @@
+{
+  "slug": "money-pull",
+  "name": "Money Pull",
+  "description": "Pay a friend by pulling a drop of money out of your own face: it hangs on a neck, breaks off and melts into theirs. Copia lets it split between two friends at once, and a press on what they got takes it back.",
+  "category": "effects",
+  "tags": [
+    "payment",
+    "drag",
+    "liquid",
+    "metaball",
+    "avatars",
+    "money"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Martin Strba",
+    "url": "https://x.com/m_strba/status/2103104160472129847"
+  },
+  "assets": [
+    {
+      "file": "surreal-face.webp",
+      "author": "SHIHO",
+      "source": "https://www.lummi.ai/photo/surreal-face-art-vl8nd",
+      "license": "Lummi License"
+    },
+    {
+      "file": "blue-portrait.webp",
+      "author": "existacial",
+      "source": "https://www.lummi.ai/photo/abstract-portrait-sqvo",
+      "license": "Lummi License"
+    },
+    {
+      "file": "red-portrait.webp",
+      "author": "Nika",
+      "source": "https://www.lummi.ai/photo/abstract-red-portrait-y6oi",
+      "license": "Lummi License"
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "me",
+      "type": "MoneyPerson",
+      "default": "required",
+      "description": "The person who pays."
+    },
+    {
+      "name": "people",
+      "type": "MoneyPerson[]",
+      "default": "required",
+      "description": "One to three people who can be paid."
+    },
+    {
+      "name": "amounts",
+      "type": "number[]",
+      "default": "[20, 56, 120, 300]",
+      "description": "The sums to choose from."
+    },
+    {
+      "name": "startAmount",
+      "type": "number",
+      "default": "56",
+      "description": "The sum that is picked at first."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "default": "$",
+      "description": "Sign in front of every sum."
+    },
+    {
+      "name": "split",
+      "type": "boolean",
+      "default": "true",
+      "description": "Let go between two people and the drop splits in two."
+    },
+    {
+      "name": "stretch",
+      "type": "number",
+      "default": "190",
+      "description": "How far the drop can be pulled before its neck breaks. 100 is where it rests."
+    },
+    {
+      "name": "reach",
+      "type": "number",
+      "default": "30",
+      "description": "How close to a face the drop has to be, on the same scale."
+    },
+    {
+      "name": "onSend",
+      "type": "(ids: string[], each: number) => void",
+      "default": "-",
+      "description": "Called when money lands: who got it, and how much each."
+    },
+    {
+      "name": "onUndo",
+      "type": "(id: string, amount: number) => void",
+      "default": "-",
+      "description": "Called when a payment is taken back."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme",
+      "description": "The liquid. Light grey on a light page and dark grey on a dark one when left out."
+    },
+    {
+      "name": "gotColor",
+      "type": "string",
+      "default": "theme",
+      "description": "The small sign with what somebody got. The text colour of the theme when left out."
+    },
+    {
+      "name": "errorColor",
+      "type": "string",
+      "default": "#ff5a4f",
+      "description": "The sum when you do not have that much."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "stretch",
+      "type": "number",
+      "min": 140,
+      "max": 240,
+      "step": 5,
+      "default": 190
+    },
+    {
+      "prop": "reach",
+      "type": "number",
+      "min": 8,
+      "max": 50,
+      "step": 2,
+      "default": 30
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#000000"
+    },
+    {
+      "prop": "gotColor",
+      "type": "color",
+      "default": "#000000"
+    },
+    {
+      "prop": "errorColor",
+      "type": "color",
+      "default": "#ff5a4f"
+    }
+  ],
+  "createdAt": "2026-12-23T21:10:06Z"
+}
