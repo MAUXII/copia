@@ -1,0 +1,121 @@
+{
+  "slug": "film-button",
+  "name": "Film Button",
+  "description": "A button under a clear protective film: pull the tab, peel it off along a real fold, then press. Copia added peeling by keyboard, a nudge that shows where to pull, a film that follows any size, and plastic that reads on dark pages.",
+  "category": "buttons",
+  "tags": [
+    "button",
+    "peel",
+    "plastic",
+    "drag",
+    "skeuomorphic",
+    "canvas"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "ozkan",
+    "url": "https://x.com/ozkanhancioglu/status/2129511665926361455",
+    "handle": "ozkanhancioglu"
+  },
+  "credits": [
+    {
+      "author": "Memorables",
+      "url": "https://memorabl.es/work/protective-film-button",
+      "handle": "memorables"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "required",
+      "description": "Text of the button."
+    },
+    {
+      "name": "doneLabel",
+      "type": "string",
+      "default": "\"Done\"",
+      "description": "Shown for a moment after a press."
+    },
+    {
+      "name": "onPress",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called when the button itself is pressed."
+    },
+    {
+      "name": "onPeel",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called when the film comes off."
+    },
+    {
+      "name": "resealAfter",
+      "type": "number",
+      "default": "2200",
+      "description": "Puts a new film on this many ms after a press. 0 never does."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#2f63f2\"",
+      "description": "Button."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "\"#ffffff\"",
+      "description": "Text."
+    },
+    {
+      "name": "filmColor",
+      "type": "string",
+      "default": "\"#e9f0f1\"",
+      "description": "Tint of the plastic."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<FilmButtonHandle>",
+      "default": "-",
+      "description": "peel(progress), release() and seal() move the film from code."
+    },
+    {
+      "name": "...props",
+      "type": "ButtonHTMLAttributes",
+      "default": "-",
+      "description": "Everything a button takes."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#2f63f2"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "filmColor",
+      "type": "color",
+      "default": "#e9f0f1"
+    },
+    {
+      "prop": "resealAfter",
+      "type": "number",
+      "min": 0,
+      "max": 5000,
+      "step": 100,
+      "default": 2200
+    }
+  ],
+  "createdAt": "2026-12-25T23:07:00Z"
+}

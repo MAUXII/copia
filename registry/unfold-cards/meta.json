@@ -1,0 +1,150 @@
+{
+  "slug": "unfold-cards",
+  "name": "Unfold Cards",
+  "description": "A pack of cards on one hinge: the front one falls towards you and hangs there while the next shows, then folds away behind the pack. Copia added pulling a card down by hand, both directions, keys and a shade that follows the fold.",
+  "category": "cards",
+  "tags": [
+    "cards",
+    "carousel",
+    "3d",
+    "fold",
+    "product",
+    "drag"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Made With GSAP",
+    "url": "https://madewithgsap.com/effects/effect074",
+    "handle": "made-with-gsap"
+  },
+  "assets": [
+    {
+      "file": "shell-chair.webp",
+      "author": "West Kast",
+      "source": "https://www.lummi.ai/photo/modern-stylish-chair-lncms",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "peach-chair.webp",
+      "author": "SHIHO",
+      "source": "https://www.lummi.ai/photo/modern-minimalist-chair-y-tlh",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "yellow-armchair.webp",
+      "author": "SHIHO",
+      "source": "https://www.lummi.ai/photo/elegant-yellow-armchair-t3crd",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "orange-lamp.webp",
+      "author": "SHIHO",
+      "source": "https://www.lummi.ai/photo/modern-orange-table-lamp-t_dzu",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "striped-armchair.webp",
+      "author": "Dona Mara",
+      "source": "https://www.lummi.ai/photo/modern-stylish-armchair-3nvby",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "white-chair.webp",
+      "author": "West Kast",
+      "source": "https://www.lummi.ai/photo/modern-artistic-chair-63gxi",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "lavender-armchair.webp",
+      "author": "SHIHO",
+      "source": "https://www.lummi.ai/photo/lavender-vintage-armchair-59k6w",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "cards",
+      "type": "{ label, front, back? }[]",
+      "default": "required",
+      "description": "The pack. `back` is the flap seen while a card hangs open."
+    },
+    {
+      "name": "index / defaultIndex / onIndexChange",
+      "type": "number / number / (index) => void",
+      "default": "- / 0 / -",
+      "description": "Front card, controlled or not."
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "default": "0",
+      "description": "Opens the next card by itself every so many ms. 0 waits for the reader."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "1000",
+      "description": "Time one card takes to fall, in ms."
+    },
+    {
+      "name": "distance",
+      "type": "number",
+      "default": "2.6",
+      "description": "How far the eye is, in card heights. Less is more perspective."
+    },
+    {
+      "name": "ratio",
+      "type": "number",
+      "default": "0.72",
+      "description": "Width divided by height."
+    },
+    {
+      "name": "shadeColor",
+      "type": "string",
+      "default": "\"#000000\"",
+      "description": "Shade on a card as it turns from the light."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes. Give it a size; the pack fits itself in."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "interval",
+      "type": "number",
+      "min": 0,
+      "max": 4000,
+      "step": 50,
+      "default": 1250
+    },
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 500,
+      "max": 2400,
+      "step": 50,
+      "default": 1000
+    },
+    {
+      "prop": "distance",
+      "type": "number",
+      "min": 1.2,
+      "max": 6,
+      "step": 0.1,
+      "default": 2.6
+    },
+    {
+      "prop": "shadeColor",
+      "type": "color",
+      "default": "#000000"
+    }
+  ],
+  "createdAt": "2026-12-25T23:05:00Z"
+}

@@ -1,0 +1,103 @@
+{
+  "slug": "next-word",
+  "name": "Next Word",
+  "description": "A sentence that writes itself and shows the words it nearly used, with their odds. Press a chosen word and pick another: the sentence takes that branch and writes on.",
+  "category": "text",
+  "collection": "agents",
+  "tags": [
+    "ai",
+    "text",
+    "typing",
+    "prediction",
+    "branching",
+    "tokens"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Osmo",
+      "url": "https://www.osmo.supply/resource/predictive-text",
+      "handle": "osmo"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "steps",
+      "type": "(string | { options: { word, chance, then? }[] })[]",
+      "default": "required",
+      "description": "Plain text, and the places where the model has to choose. `then` continues the sentence after that word only."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#0a84ff\"",
+      "description": "Chosen words and caret."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "How fast it writes. 2 is twice as fast."
+    },
+    {
+      "name": "showChances",
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows the odds beside each candidate."
+    },
+    {
+      "name": "explore",
+      "type": "boolean",
+      "default": "false",
+      "description": "When the sentence is done, goes back to one word and tries another. Stops when someone presses a word."
+    },
+    {
+      "name": "onComplete",
+      "type": "(sentence: string) => void",
+      "default": "-",
+      "description": "Called when a sentence is finished."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#0a84ff"
+    },
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": 0.5,
+      "max": 3,
+      "step": 0.25,
+      "default": 1
+    },
+    {
+      "prop": "showChances",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "prop": "explore",
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "createdAt": "2026-12-25T23:02:00Z"
+}

@@ -1,0 +1,115 @@
+{
+  "slug": "scribble-link",
+  "name": "Scribble Link",
+  "description": "A link that a pen marks when you point at it: it underlines, circles, strikes, boxes, highlights or scratches the word. No two marks are the same, and the ink keeps moving while it stays.",
+  "category": "navigation",
+  "collection": "craft",
+  "tags": [
+    "link",
+    "hover",
+    "hand drawn",
+    "svg",
+    "menu",
+    "underline"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Codrops (Distorted Link Effects)",
+      "url": "https://github.com/codrops/DistortedLinkEffects",
+      "handle": "codrops"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "mark",
+      "type": "\"underline\" | \"circle\" | \"strike\" | \"box\" | \"highlight\" | \"wave\" | \"scratch\" | \"burst\"",
+      "default": "\"underline\"",
+      "description": "What the pen does."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#ff3b30\"",
+      "description": "Ink."
+    },
+    {
+      "name": "nib",
+      "type": "number",
+      "default": "3",
+      "description": "Width of the pen, in px. The highlight uses the height of the text."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "380",
+      "description": "Time to draw the mark, in ms."
+    },
+    {
+      "name": "boil",
+      "type": "boolean",
+      "default": "true",
+      "description": "Redraws the mark by hand a few times a second while it shows."
+    },
+    {
+      "name": "shake",
+      "type": "boolean",
+      "default": "true",
+      "description": "The word trembles with the pen."
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "default": "false",
+      "description": "Keeps the mark on, for the current page."
+    },
+    {
+      "name": "...props",
+      "type": "AnchorHTMLAttributes",
+      "default": "-",
+      "description": "Everything a link takes."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#ff3b30"
+    },
+    {
+      "prop": "nib",
+      "type": "number",
+      "min": 1,
+      "max": 8,
+      "step": 0.5,
+      "default": 3
+    },
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 150,
+      "max": 1200,
+      "step": 10,
+      "default": 380
+    },
+    {
+      "prop": "boil",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "prop": "shake",
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "createdAt": "2026-12-25T23:03:00Z"
+}

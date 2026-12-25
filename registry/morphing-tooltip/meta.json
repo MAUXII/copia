@@ -1,0 +1,89 @@
+{
+  "slug": "morphing-tooltip",
+  "name": "Morphing Tooltip",
+  "description": "One tooltip that turns into whatever each button needs: a shortcut, a question, a list of switches, a gauge you can read by hand, a price range, steps or progress. Copia added the toolbar it travels along, keyboard and touch, and nine ready-made contents.",
+  "category": "navigation",
+  "tags": [
+    "tooltip",
+    "toolbar",
+    "morph",
+    "gauge",
+    "popover",
+    "shared layout"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kevin Dukkon",
+    "url": "https://x.com/keviduk/status/2127773371941478877",
+    "handle": "keviduk"
+  },
+  "credits": [
+    {
+      "author": "Memorables",
+      "url": "https://memorabl.es/work/morphing-tooltips",
+      "handle": "memorables"
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "{ id, label, icon, content }[]",
+      "default": "required",
+      "description": "One button each. `content` is any node, or one of the Tooltip parts below."
+    },
+    {
+      "name": "value / onValueChange",
+      "type": "string | null / (id) => void",
+      "default": "- / -",
+      "description": "Open item, controlled or not."
+    },
+    {
+      "name": "side",
+      "type": "\"top\" | \"bottom\"",
+      "default": "\"top\"",
+      "description": "Where the tooltip opens."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "default": "\"#34c77b\"",
+      "description": "Marks, switches and charts."
+    },
+    {
+      "name": "TooltipLabel, TooltipText, TooltipAsk, TooltipSwitches, TooltipGauge, TooltipRange, TooltipRating, TooltipSteps, TooltipProgress",
+      "type": "components",
+      "default": "-",
+      "description": "Contents exported from the same file."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "accentColor",
+      "type": "color",
+      "default": "#34c77b"
+    },
+    {
+      "prop": "side",
+      "type": "select",
+      "options": [
+        "top",
+        "bottom"
+      ],
+      "default": "top"
+    }
+  ],
+  "createdAt": "2026-12-25T23:08:00Z"
+}
