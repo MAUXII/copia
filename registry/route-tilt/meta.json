@@ -1,0 +1,142 @@
+{
+  "slug": "route-tilt",
+  "name": "Route Tilt",
+  "description": "A route card that leans back at a press: the climb rises out of the map as a curtain of light, and you can turn it. Copia added a readout that follows the line under your pointer, throw, and arrow keys.",
+  "category": "cards",
+  "tags": [
+    "map",
+    "route",
+    "elevation",
+    "3d",
+    "drag",
+    "canvas"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Erencan Arica",
+    "url": "https://x.com/imeronn/status/2132254734820274408",
+    "handle": "imeronn"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "route",
+      "type": "{ x, y, elevation }[]",
+      "default": "required",
+      "description": "The walk, start to finish. A smooth line is drawn through the points."
+    },
+    {
+      "name": "title / subtitle",
+      "type": "string",
+      "default": "-",
+      "description": "Name and place."
+    },
+    {
+      "name": "stats",
+      "type": "{ label, value }[]",
+      "default": "[]",
+      "description": "Figures under the map."
+    },
+    {
+      "name": "distance",
+      "type": "number",
+      "default": "-",
+      "description": "Length of the route, for the readout."
+    },
+    {
+      "name": "distanceUnit / elevationUnit",
+      "type": "string",
+      "default": "mi / ft",
+      "description": "Units."
+    },
+    {
+      "name": "tilted / defaultTilted",
+      "type": "boolean",
+      "default": "false",
+      "description": "Whether the climb is shown. Leave tilted out to let the button decide."
+    },
+    {
+      "name": "onTiltedChange",
+      "type": "(tilted: boolean) => void",
+      "default": "-",
+      "description": "Called by the button."
+    },
+    {
+      "name": "lean",
+      "type": "number",
+      "default": "52",
+      "description": "How far the map leans back, in degrees."
+    },
+    {
+      "name": "exaggeration",
+      "type": "number",
+      "default": "0.36",
+      "description": "Height of the climb against the width of the map."
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "default": "Detail",
+      "description": "Words on the button."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": "Drag to turn",
+      "description": "Shown while it can be turned."
+    },
+    {
+      "name": "lineColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "The line and its curtain."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "default": "#f59a1f",
+      "description": "The finish and the readout's dot."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "lean",
+      "type": "number",
+      "min": 20,
+      "max": 75,
+      "step": 1,
+      "default": 52
+    },
+    {
+      "prop": "exaggeration",
+      "type": "number",
+      "min": 0.1,
+      "max": 0.7,
+      "step": 0.02,
+      "default": 0.36
+    },
+    {
+      "prop": "lineColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "accentColor",
+      "type": "color",
+      "default": "#f59a1f"
+    }
+  ],
+  "createdAt": "2026-12-23T13:23:24Z"
+}

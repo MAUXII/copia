@@ -1,0 +1,180 @@
+{
+  "slug": "dot-field-image",
+  "name": "Dot Field Image",
+  "description": "A frame for a picture being made: waves with warm and cool edges roll through a field of dots, and one last wave leaves the picture behind. Copia added a light theme, a field that bulges under the pointer, and any two edge colours.",
+  "category": "effects",
+  "collection": "agents",
+  "tags": [
+    "image",
+    "loader",
+    "ai",
+    "dots",
+    "halftone",
+    "shader"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Yogi Suria",
+    "url": "https://uimaxx.ing/#image-gen-loader",
+    "handle": "suriadesign"
+  },
+  "assets": [
+    {
+      "file": "artistic-orchid.webp",
+      "author": "ms.designs.0711",
+      "source": "https://www.lummi.ai/photo/artistic-orchid-close-up-pv618",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "golden-lake.webp",
+      "author": "Tobias Reich",
+      "source": "https://unsplash.com/photos/JLl83G_pFpc",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "src",
+      "type": "string",
+      "default": "-",
+      "description": "The picture. Waves roll while it is missing."
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "default": "required",
+      "description": "What the picture shows."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "description": "Keep the waves rolling."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "-",
+      "description": "What is being made. Shimmers above the frame until the picture is there."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "5",
+      "description": "Distance between dots in px."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "Speed of the waves."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "1.5",
+      "description": "Seconds the last wave takes."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "default": "true",
+      "description": "The field bulges under the pointer."
+    },
+    {
+      "name": "warmColor",
+      "type": "string",
+      "default": "#f28a3a",
+      "description": "Inner edge of a wave."
+    },
+    {
+      "name": "coolColor",
+      "type": "string",
+      "default": "#3f8cff",
+      "description": "Outer edge of a wave."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "Crest of a wave."
+    },
+    {
+      "name": "background",
+      "type": "string",
+      "default": "theme muted",
+      "description": "Behind the dots."
+    },
+    {
+      "name": "onReveal",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called when the picture is complete."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "default": "-",
+      "description": "Styles for the root."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "gap",
+      "type": "number",
+      "min": 3,
+      "max": 12,
+      "step": 0.5,
+      "default": 5
+    },
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": 0.2,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 0.5,
+      "max": 4,
+      "step": 0.1,
+      "default": 1.5
+    },
+    {
+      "prop": "warmColor",
+      "type": "color",
+      "default": "#f28a3a"
+    },
+    {
+      "prop": "coolColor",
+      "type": "color",
+      "default": "#3f8cff"
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "background",
+      "type": "color",
+      "default": "#262626"
+    }
+  ],
+  "createdAt": "2026-12-23T13:44:27Z"
+}

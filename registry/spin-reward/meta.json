@@ -1,0 +1,141 @@
+{
+  "slug": "spin-reward",
+  "name": "Spin Reward",
+  "description": "A prize inside a cheerful planet: flick it, it spins and opens around you, blank cards race past, and the one that stops turns over. Copia made it fill the page, and added prizes drawn by your own server and keyboard use.",
+  "category": "effects",
+  "tags": [
+    "reward",
+    "prize",
+    "spin",
+    "game",
+    "foil",
+    "shader"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Yogi Suria",
+    "url": "https://memorabl.es/work/spin-to-reveal",
+    "handle": "suriadesign"
+  },
+  "assets": [
+    {
+      "file": "sea-of-clouds.webp",
+      "author": "Samuel Ferrara",
+      "source": "https://unsplash.com/photos/1527pjeb6jg",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "desert-bloom.webp",
+      "author": "milan-bundalo",
+      "source": "https://www.lummi.ai/photo/desert-bloom-serenity-uh2u7",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "draw",
+      "type": "() => Prize | Promise<Prize>",
+      "default": "required",
+      "description": "Picks the prize: { name, detail?, content }. The reels roll until it settles."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "default": "Give it a spin",
+      "description": "Words above the ball."
+    },
+    {
+      "name": "onClaim",
+      "type": "(prize) => void",
+      "default": "-",
+      "description": "Called by the main button."
+    },
+    {
+      "name": "claimLabel / againLabel",
+      "type": "string",
+      "default": "Claim / Spin again",
+      "description": "Words on the buttons."
+    },
+    {
+      "name": "again",
+      "type": "boolean",
+      "default": "true",
+      "description": "Let people draw again."
+    },
+    {
+      "name": "signs",
+      "type": "ReactNode[]",
+      "default": "star, moon, heart, bolt, gem",
+      "description": "Signs on the blank cards."
+    },
+    {
+      "name": "turns",
+      "type": "number",
+      "default": "5",
+      "description": "How long it spins before it opens."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "#1f7bff",
+      "description": "Main colour of the ball."
+    },
+    {
+      "name": "paleColor",
+      "type": "string",
+      "default": "#c4dcf2",
+      "description": "Second colour of the ball."
+    },
+    {
+      "name": "glowColor",
+      "type": "string",
+      "default": "#19b4ff",
+      "description": "Light around the ball."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "turns",
+      "type": "number",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#1f7bff"
+    },
+    {
+      "prop": "paleColor",
+      "type": "color",
+      "default": "#c4dcf2"
+    },
+    {
+      "prop": "glowColor",
+      "type": "color",
+      "default": "#19b4ff"
+    }
+  ],
+  "createdAt": "2026-12-23T13:44:23Z"
+}

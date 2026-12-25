@@ -249,6 +249,63 @@ images as data URLs. Always write border widths of 0 when the style is `solid`
 (Tailwind's reset), and force `nowrap` on one-line text. Cross-origin images
 without CORS and iframes stay blank. Reduced motion gets a crossfade.
 
+## A flat face that turns (eyes on a ball)
+
+Seen in Grok Bot; used in `bot-avatar`. The body is a flat shape and stays flat.
+Treat it as a ball as wide as the body is at the eye's height (`half`):
+
+- `rest = asin(x / half)`, `angle = rest + yaw`.
+- New position `half * sin(angle)`, width times `cos(angle) / cos(rest)`, hidden
+  when `cos(angle) < 0.02`. Clip the eyes to the body.
+- Things that circle the body are points on a tilted circle. Sort each piece by
+  `cos(angle)`: behind the body in a group under it, the rest in a group over it.
+- For a body of any shape, keep the outline as one radius per angle (120 is
+  enough). Any two outlines then morph point by point, and the same ring tells how
+  wide the body is at a height.
+
+## Ink that tints what it covers
+
+**Idea.** A colour spreads from one mark and stains its neighbours, but not the discs they sit on.
+**Mechanism.** One shader draws a blot: distance from the source, edge pushed by one noise read by direction (lobes) and one read by place (ripples). Copy that frame to a second canvas above the marks and blend it: `screen` over white discs, `multiply` over black ones. The discs keep their colour and only the marks change.
+**Numbers.** Lobes 0.95 and ripples 0.42 of the radius; spring 46/11.5 out, 64/15 back.
+**Seen in.** `agent-copy`.
+**Pitfalls.** Read the source's place from `offsetLeft`, not from a rect, or a scaled preview shifts it. Keep the core deep when white words sit on it.
+
+## Curtain under a line (height without 3D)
+
+**Idea.** A path on a leaning map drops a sheet of light to the ground.
+**Mechanism.** Stroke the same path many times, each copy lower and fainter. Quads between points show seams and double up where the path overlaps itself.
+**Numbers.** 68 copies, alpha `0.12 * (1 - f)^1.8`, stroke as wide as one step plus 0.45 px.
+**Seen in.** `route-tilt`.
+**Pitfalls.** 34 copies already show bands on a wide screen.
+
+## Theme colour in a canvas
+
+Give the canvas `text-foreground` and read `getComputedStyle(canvas).color` when drawing. If it only
+draws on demand, add `transition: color 1ms` and redraw on `transitionend`: a theme switch then
+announces itself, with no observer on the page's class. Used in `route-tilt`.
+
+## Rainbow-edged wave (one flat-topped band)
+
+**Idea.** A wave of light with a warm inner edge, a bright crest and a cool outer edge.
+**Mechanism.** `d` is the distance from the wave front. Strength is `exp(-(d / w)^4)`, and the colour runs from warm through bright to cool over the same `d`.
+**Numbers.** `w` from 0.17 to 0.32 of the short side as the wave grows.
+**Seen in.** `dot-field-image`.
+**Pitfalls.** A bell per colour leaves dark gaps between them. The flat top closes them.
+
+## Light on a light page (shaders)
+
+White light cannot be seen on white. Output premultiplied alpha, read whether the theme is dark, and let
+the hottest part go to white in dark but to a deeper version of its colour in light. Used in `swipe-to-send`.
+
+## A room painted on one canvas
+
+**Idea.** Walls that look lit without lights: battens or curtain folds, lamps and their pools.
+**Mechanism.** Paint the material at full brightness. On a second canvas fill 80% black, then punch radial holes with `destination-out` where the lamps are. Draw that on top, then the lamps with three blurs. Use it on a `MeshBasicMaterial`.
+**Numbers.** 2048 px along the wall, pools 2.6 m wide and 1.5 to 1.9 times as tall, blurs 90, 36 and 10.
+**Seen in.** `theater-seats`.
+**Pitfalls.** Both side walls need the same end at the front: mirror one with `repeat.x = -1`.
+
 ## Recording tip
 
 The preview recorder uses Chrome's screencast, which only sends frames when

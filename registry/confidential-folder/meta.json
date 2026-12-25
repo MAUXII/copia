@@ -1,0 +1,125 @@
+{
+  "slug": "confidential-folder",
+  "name": "Confidential Folder",
+  "description": "A folder that opens a crack when you point at it. Press it and the page slides out, turns over and shows what you were not meant to read. Copia added pulling the page out by hand.",
+  "category": "cards",
+  "tags": [
+    "folder",
+    "paper",
+    "3d",
+    "hover",
+    "drag",
+    "reveal"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Adi",
+    "url": "https://x.com/AdityaSur11/status/2113095498575810588",
+    "handle": "adityasur11"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "required",
+      "description": "What is printed on the page. Only reachable while the page is out."
+    },
+    {
+      "name": "title / subtitle",
+      "type": "string",
+      "default": "Confidential files / Internal use only",
+      "description": "Printed on the cover."
+    },
+    {
+      "name": "tab",
+      "type": "string",
+      "default": "Do not open",
+      "description": "Written up the edge of the page that peeks out."
+    },
+    {
+      "name": "mark",
+      "type": "ReactNode",
+      "default": "six petals",
+      "description": "Drawn in the corner of the cover."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "default": "190",
+      "description": "Width in px. The height follows."
+    },
+    {
+      "name": "coverColor",
+      "type": "string",
+      "default": "#2f5ed3",
+      "description": "Both boards of the folder."
+    },
+    {
+      "name": "coverText",
+      "type": "string",
+      "default": "#ffffff",
+      "description": "Text and mark on the cover."
+    },
+    {
+      "name": "paperColor",
+      "type": "string",
+      "default": "#ffffff",
+      "description": "The page."
+    },
+    {
+      "name": "paperText",
+      "type": "string",
+      "default": "#27272a",
+      "description": "Text on the page."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "-",
+      "description": "Called when the page comes out or goes back."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "width",
+      "type": "number",
+      "min": 120,
+      "max": 220,
+      "step": 2,
+      "default": 190
+    },
+    {
+      "prop": "coverColor",
+      "type": "color",
+      "default": "#2f5ed3"
+    },
+    {
+      "prop": "coverText",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "paperColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "paperText",
+      "type": "color",
+      "default": "#27272a"
+    }
+  ],
+  "createdAt": "2026-12-23T13:23:15Z"
+}

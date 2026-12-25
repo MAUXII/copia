@@ -1,0 +1,209 @@
+{
+  "slug": "bot-avatar",
+  "name": "Bot Avatar",
+  "description": "An avatar that shows what an agent is doing: it blinks and looks around, spins with ribbons while it works, slumps while it waits, and melts into dots or an exclamation mark. Copia added eleven reactions to a press, eyes that follow the pointer, and a body from any SVG: drawn by hand or made by your AI.",
+  "category": "effects",
+  "collection": "agents",
+  "tags": [
+    "avatar",
+    "agent",
+    "ai",
+    "status",
+    "mascot",
+    "svg"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "xAI (Grok Bot)",
+    "url": "https://grok.com/news/designing-grok-bot",
+    "handle": "xai-org"
+  },
+  "credits": [
+    {
+      "author": "Dominik Scholz (Open Bot Avatar)",
+      "url": "https://github.com/DominikScholz/open-bot-avatar",
+      "handle": "dominikscholz"
+    },
+    {
+      "author": "Jakub Antalik (bot-avatars)",
+      "url": "https://libraries.dev/bots",
+      "handle": "jakubantalik"
+    }
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "state",
+      "type": "\"idle\" | \"working\" | \"waiting\" | \"blocked\" | \"thinking\" | \"done\"",
+      "default": "\"idle\"",
+      "description": "What the bot is doing. Any state can cut into any other."
+    },
+    {
+      "name": "shape",
+      "type": "\"ball\" | \"pebble\" | \"squircle\" | \"hexagon\" | \"wedge\" | \"cloud\" | \"drop\" | \"tablet\" | \"flower\" | \"star\" | \"cat\" | \"ghost\"",
+      "default": "\"ball\"",
+      "description": "One of the ready bodies. Changing it morphs the bot."
+    },
+    {
+      "name": "path",
+      "type": "string",
+      "default": "-",
+      "description": "Your own body, as SVG path data of any size. It is centred, fitted and given a face."
+    },
+    {
+      "name": "face",
+      "type": "{ x: number; y: number }",
+      "default": "the best spot",
+      "description": "Where the face of `path` goes, in the path's own units."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"var(--foreground)\"",
+      "description": "Body colour."
+    },
+    {
+      "name": "eyeColor",
+      "type": "string",
+      "default": "\"var(--background)\"",
+      "description": "Eye colour."
+    },
+    {
+      "name": "gaze",
+      "type": "\"center\" | \"aside\"",
+      "default": "\"center\"",
+      "description": "Where the eyes rest: in the middle of the face, or off to one side like the original."
+    },
+    {
+      "name": "ribbons",
+      "type": "\"rainbow\" | \"body\" | \"none\"",
+      "default": "\"rainbow\"",
+      "description": "The ribbons a fast turn leaves: every colour, shades of the body colour, or none."
+    },
+    {
+      "name": "ribbonColor",
+      "type": "string",
+      "default": "-",
+      "description": "One colour of your own for the ribbons. It wins over \"rainbow\" and \"body\"."
+    },
+    {
+      "name": "size",
+      "type": "number | string",
+      "default": "128",
+      "description": "Width and height, in px or any CSS length."
+    },
+    {
+      "name": "eyeSize",
+      "type": "number",
+      "default": "1",
+      "description": "Size of the eyes."
+    },
+    {
+      "name": "eyeGap",
+      "type": "number",
+      "default": "1",
+      "description": "Space between the eyes."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "How fast everything runs."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "default": "false",
+      "description": "The eyes follow the pointer, and each press gets a different reaction: a turn, a hop, a flip, a nod, a wink…"
+    },
+    {
+      "name": "seed",
+      "type": "number",
+      "default": "1",
+      "description": "Bots with different seeds blink and look around at different times."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "the state",
+      "description": "Accessible name."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the SVG."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "eyeColor",
+      "type": "color",
+      "default": "#0a0a0a"
+    },
+    {
+      "prop": "ribbons",
+      "type": "select",
+      "options": [
+        "rainbow",
+        "body",
+        "none"
+      ],
+      "default": "rainbow"
+    },
+    {
+      "prop": "ribbonColor",
+      "type": "color",
+      "default": "#7c5cff"
+    },
+    {
+      "prop": "gaze",
+      "type": "select",
+      "options": [
+        "center",
+        "aside"
+      ],
+      "default": "center"
+    },
+    {
+      "prop": "eyeSize",
+      "type": "number",
+      "min": 0.5,
+      "max": 1.6,
+      "step": 0.05,
+      "default": 1
+    },
+    {
+      "prop": "eyeGap",
+      "type": "number",
+      "min": 0.6,
+      "max": 1.5,
+      "step": 0.05,
+      "default": 1
+    },
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": 0.4,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "interactive",
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "createdAt": "2026-12-23T12:36:58Z"
+}
