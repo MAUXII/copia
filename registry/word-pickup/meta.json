@@ -1,0 +1,93 @@
+{
+  "slug": "word-pickup",
+  "name": "Word Pickup",
+  "description": "Answer the exact words: mark some in a chat, pick them up as small tiles, and drop them in the box as a quote. Copia lets one reply hold several quotes, and a press or the keyboard does it without a drag.",
+  "category": "cards",
+  "tags": [
+    "chat",
+    "quote",
+    "drag",
+    "words",
+    "feedback"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Alim Joldaspayev",
+    "url": "https://x.com/alimdesigner_/status/2112076284172136933"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "messages",
+      "type": "PickupMessage[]",
+      "default": "required",
+      "description": "The chat, oldest first."
+    },
+    {
+      "name": "onSend",
+      "type": "(text: string, quotes: PickupQuote[]) => void",
+      "default": "-",
+      "description": "Called with the reply and what it quotes."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "Write a reply",
+      "description": "Words in the empty field."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "3",
+      "description": "Quotes one reply can hold."
+    },
+    {
+      "name": "tilt",
+      "type": "number",
+      "default": "5",
+      "description": "Degrees a tile leans at most."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "#1592e6",
+      "description": "The marked words, the dotted line and the box that waits for a drop."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "max",
+      "type": "number",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "prop": "tilt",
+      "type": "number",
+      "min": 0,
+      "max": 14,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#1592e6"
+    }
+  ],
+  "createdAt": "2026-12-23T22:00:04Z"
+}

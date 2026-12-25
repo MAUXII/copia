@@ -1,0 +1,124 @@
+{
+  "slug": "agent-toasts",
+  "name": "Agent Toasts",
+  "description": "Notices from a coding agent, each with a picture that draws what happened, in a pile that opens when you point at it. Copia made them live, so a failed deploy redraws itself on retry, and lets you swipe them away.",
+  "category": "cards",
+  "collection": "agents",
+  "tags": [
+    "ai",
+    "agents",
+    "toast",
+    "notifications",
+    "stack"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Phil Pitus",
+    "url": "https://x.com/pitus_/status/2125619571705196849"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "toasts",
+      "type": "AgentToast[]",
+      "default": "required",
+      "description": "Oldest first. Change a toast in place and its picture moves on to the new state."
+    },
+    {
+      "name": "onDismiss",
+      "type": "(id: string) => void",
+      "default": "-",
+      "description": "Called when one is closed or swiped away."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "-",
+      "description": "Spreads the pile. Leave it out and pointing at it, or focus, does."
+    },
+    {
+      "name": "peek",
+      "type": "number",
+      "default": "2",
+      "description": "Toasts that peek out behind the front one."
+    },
+    {
+      "name": "goodColor",
+      "type": "string",
+      "default": "#3ddc68",
+      "description": "What went well."
+    },
+    {
+      "name": "badColor",
+      "type": "string",
+      "default": "#d1294b",
+      "description": "What failed, and removed lines."
+    },
+    {
+      "name": "busyColor",
+      "type": "string",
+      "default": "#4a83ea",
+      "description": "What is on its way."
+    },
+    {
+      "name": "warnColor",
+      "type": "string",
+      "default": "#e0a21b",
+      "description": "A meter that is nearly full."
+    },
+    {
+      "name": "mergeColor",
+      "type": "string",
+      "default": "#7a3fe0",
+      "description": "A finished merge."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "peek",
+      "type": "number",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "prop": "goodColor",
+      "type": "color",
+      "default": "#3ddc68"
+    },
+    {
+      "prop": "badColor",
+      "type": "color",
+      "default": "#d1294b"
+    },
+    {
+      "prop": "busyColor",
+      "type": "color",
+      "default": "#4a83ea"
+    },
+    {
+      "prop": "warnColor",
+      "type": "color",
+      "default": "#e0a21b"
+    },
+    {
+      "prop": "mergeColor",
+      "type": "color",
+      "default": "#7a3fe0"
+    }
+  ],
+  "createdAt": "2026-12-23T22:00:01Z"
+}
