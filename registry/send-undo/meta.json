@@ -1,0 +1,170 @@
+{
+  "slug": "send-undo",
+  "name": "Send Undo",
+  "description": "A round send button that stretches into a pill with a clock and Undo, and shrinks to a green check when the time is over. Copia adds the message itself, which lifts off and drops back, and a clock that waits while you hover Undo.",
+  "category": "buttons",
+  "tags": [
+    "send",
+    "undo",
+    "countdown",
+    "message",
+    "pill",
+    "morph"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Dharmeesh Rathod",
+    "url": "https://x.com/Dharmeesh_dev/status/2119495164653932555"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "default": "-",
+      "description": "The message. Leave it out and the field keeps its own."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "",
+      "description": "The first message when you do not control it."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "default": "-",
+      "description": "Called while somebody types, and when the field is emptied after sending."
+    },
+    {
+      "name": "seconds",
+      "type": "number",
+      "default": "5",
+      "description": "Time to change your mind."
+    },
+    {
+      "name": "onDeliver",
+      "type": "(message: string) => void",
+      "default": "-",
+      "description": "Called when the time is over. Do the real sending here."
+    },
+    {
+      "name": "onUndo",
+      "type": "(message: string) => void",
+      "default": "-",
+      "description": "Called when a message is taken back in time."
+    },
+    {
+      "name": "onPhaseChange",
+      "type": "(phase: SendUndoPhase) => void",
+      "default": "-",
+      "description": "Called with draft, sent and delivered."
+    },
+    {
+      "name": "holdOnHover",
+      "type": "boolean",
+      "default": "true",
+      "description": "The clock waits while the pointer rests on Undo."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "Message",
+      "description": "Words in the empty field."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<typeof WORDS>",
+      "default": "-",
+      "description": "All the other words."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme",
+      "description": "The button. The text colour of the theme when left out."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "theme",
+      "description": "What is written on it."
+    },
+    {
+      "name": "undoColor",
+      "type": "string",
+      "default": "theme",
+      "description": "The word Undo. A light blue on a dark button and a deep one on a light button when left out."
+    },
+    {
+      "name": "doneColor",
+      "type": "string",
+      "default": "#1e9e62",
+      "description": "The button when the message is delivered."
+    },
+    {
+      "name": "bubbleColor",
+      "type": "string",
+      "default": "#0a84ff",
+      "description": "The message once it is sent."
+    },
+    {
+      "name": "bubbleTextColor",
+      "type": "string",
+      "default": "#ffffff",
+      "description": "The words of a sent message."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "seconds",
+      "type": "number",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#000000"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "undoColor",
+      "type": "color",
+      "default": "#9cc4ff"
+    },
+    {
+      "prop": "doneColor",
+      "type": "color",
+      "default": "#1e9e62"
+    },
+    {
+      "prop": "bubbleColor",
+      "type": "color",
+      "default": "#0a84ff"
+    },
+    {
+      "prop": "bubbleTextColor",
+      "type": "color",
+      "default": "#ffffff"
+    }
+  ],
+  "createdAt": "2026-12-23T21:10:03Z"
+}

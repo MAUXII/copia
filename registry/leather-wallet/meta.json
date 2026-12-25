@@ -1,0 +1,135 @@
+{
+  "slug": "leather-wallet",
+  "name": "Leather Wallet",
+  "description": "A stitched leather wallet with cards that look out of it: point at one and the others make room, press it and it slides out with its balance. Copia lets you pull a card by hand, and opens its last payments right on it.",
+  "category": "cards",
+  "tags": [
+    "wallet",
+    "cards",
+    "leather",
+    "drag",
+    "money",
+    "stack"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Chánh Đại",
+    "url": "https://x.com/iamncdai/status/2117279668240044542",
+    "handle": "iamncdai"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "cards",
+      "type": "WalletCard[]",
+      "default": "required",
+      "description": "From the back of the wallet to the front."
+    },
+    {
+      "name": "value",
+      "type": "string | null",
+      "default": "-",
+      "description": "The card that is pulled out. Leave it out and a press or a pull does it."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(id: string | null) => void",
+      "default": "-",
+      "description": "Called with the card that comes out, or null when it goes back."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "-",
+      "description": "Shows the tops of the cards. A press on the leather tucks them in."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "-",
+      "description": "Called when the cards are tucked in or come out."
+    },
+    {
+      "name": "brand",
+      "type": "ReactNode",
+      "default": "Wallet",
+      "description": "What is stamped on the leather."
+    },
+    {
+      "name": "peek",
+      "type": "number",
+      "default": "2.4",
+      "description": "How much of each card looks out, in em."
+    },
+    {
+      "name": "grain",
+      "type": "number",
+      "default": "0.5",
+      "description": "How rough the leather is, 0 to 1."
+    },
+    {
+      "name": "leatherColor",
+      "type": "string",
+      "default": "#232328",
+      "description": "The leather."
+    },
+    {
+      "name": "stitchColor",
+      "type": "string",
+      "default": "#8d8d94",
+      "description": "The thread along the edge."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "#ffffff",
+      "description": "The words on the cards."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "peek",
+      "type": "number",
+      "min": 1.6,
+      "max": 3,
+      "step": 0.1,
+      "default": 2.4
+    },
+    {
+      "prop": "grain",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    {
+      "prop": "leatherColor",
+      "type": "color",
+      "default": "#232328"
+    },
+    {
+      "prop": "stitchColor",
+      "type": "color",
+      "default": "#8d8d94"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#ffffff"
+    }
+  ],
+  "createdAt": "2026-12-23T21:10:05Z"
+}
