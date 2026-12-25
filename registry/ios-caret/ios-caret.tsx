@@ -62,19 +62,25 @@ function wordAt(text: string, i: number): [number, number] {
   return a === b ? [a, Math.min(text.length, a + 1)] : [a, b]
 }
 
-/** The picture that tells the glass how far to bend each point: more towards the rim. */
-function rim(w: number, h: number, push: number) {
-  const c = Object.assign(document.createElement("canvas"), { width: w, height: h })
+/** The picture that tells the glass where to look: straight through in the middle, ever further out along the rim. */
+function rim(w: number, h: number, pad: number, push: number) {
+  const [cw, ch] = [w + pad * 2, h + pad * 2]
+  const c = Object.assign(document.createElement("canvas"), { width: cw, height: ch })
   const g = c.getContext("2d")!
-  const img = g.createImageData(w, h)
-  for (let y = 0; y < h; y++)
-    for (let x = 0; x < w; x++) {
-      const [nx, ny] = [(x + 0.5) / w - 0.5, (y + 0.5) / h - 0.5]
-      const r = Math.min(1.25, Math.hypot(nx, ny) * 2)
-      const k = 0.5 * r ** 3.4
-      const i = (y * w + x) * 4
-      img.data[i] = 127.5 + ((nx * w * k) / push) * 255
-      img.data[i + 1] = 127.5 + ((ny * h * k) / push) * 255
+  const img = g.createImageData(cw, ch)
+  const r = h / 2
+  for (let y = 0; y < ch; y++)
+    for (let x = 0; x < cw; x++) {
+      // Distance from the spine of the capsule: 0 in the middle, 1 on the rim
+      const px = x + 0.5 - cw / 2
+      const dx = px - clamp(px, r - w / 2, w / 2 - r)
+      const dy = y + 0.5 - ch / 2
+      const far = Math.min(1, Math.hypot(dx, dy) / r)
+      const k = far > 0.5 ? ((far - 0.5) / 0.5) ** 2.6 * pad * 0.92 : 0
+      const n = Math.hypot(dx, dy) || 1
+      const i = (y * cw + x) * 4
+      img.data[i] = 127.5 + ((dx / n) * k * 255) / push
+      img.data[i + 1] = 127.5 + ((dy / n) * k * 255) / push
       img.data[i + 3] = 255
     }
   g.putImageData(img, 0, 0)
@@ -93,7 +99,7 @@ export function IosCaret({
   actions = [],
   menu = true,
   flat = false,
-  magnification = 1.5,
+  magnification = 1.25,
   readOnly = false,
   color = "#0a7cff",
   textColor,
@@ -171,14 +177,16 @@ export function IosCaret({
   const spring = { stiffness: 900, damping: 62, mass: 0.9 }
   const lx = useSpring(0, spring)
   const ly = useSpring(0, spring)
-  const W = Math.round(em * 6.2)
-  const H = Math.round(em * 3.7)
-  const lift = H * 0.5 + line * 0.62
+  const W = Math.round(line * 3.5)
+  const H = Math.round(line * 2.6)
+  // Words beyond the rim, for the glass to pull in
+  const pad = Math.round(H * 0.3)
+  const lift = line * 2.28
   const [bound, setBound] = useState(-1e4)
   const loupeX = useTransform(lx, (x) => x - W / 2)
   const loupeY = useTransform(ly, (y) => Math.max(bound, y - lift - H / 2))
-  const innerX = useTransform(lx, (x) => W / 2 - x * magnification)
-  const innerY = useTransform(ly, (y) => H / 2 - y * magnification)
+  const innerX = useTransform(lx, (x) => pad + W / 2 - x * magnification)
+  const innerY = useTransform(ly, (y) => pad + H / 2 - y * magnification)
   const looking = drag !== null && drag.mode !== "press"
   const look = (x: number, i: number, jump = false) => {
     const y = place(i).y
@@ -191,12 +199,12 @@ export function IosCaret({
     }
   }
   const [map, setMap] = useState("")
-  const push = em * 6
+  const push = pad * 2
   useEffect(() => {
     // Safari cannot use a picture inside this kind of filter, so its loupe stays flat.
     const safari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)
-    setMap(!flat && !safari && layout.width ? rim(W, H, push) : "")
-  }, [flat, W, H, push, layout.width])
+    setMap(!flat && !safari && layout.width ? rim(W, H, pad, push) : "")
+  }, [flat, W, H, pad, push, layout.width])
 
   const point = (e: { clientX: number; clientY: number }) => {
     const box = root.current!.getBoundingClientRect()
@@ -231,7 +239,7 @@ export function IosCaret({
       look(x + next.dx, next.mode === "start" ? start : end - 1, true)
     }
     clearTimeout(hold.current)
-    if (next.mode === "press" || next.mode === "caret") {
+    if (e.pointerType !== "mouse" && (next.mode === "press" || next.mode === "caret")) {
       // Rest the finger and the caret comes along with it.
       hold.current = setTimeout(() => {
         const i = nearest(x, y)
@@ -348,7 +356,7 @@ export function IosCaret({
       ]
     : [
         ["Select", () => select(...wordAt(value, start))],
-        ["Select all", () => select(0, value.length)],
+        ["Select All", () => select(0, value.length)],
         ...(readOnly ? [] : [["Paste", paste] as [string, () => void]]),
       ]
 
@@ -373,21 +381,19 @@ export function IosCaret({
     if (!showMenu || !menuBox.current) return
     const w = menuBox.current.offsetWidth
     const h = menuBox.current.offsetHeight
-    const gap = em * (range ? 0.85 : 0.4)
+    const gap = em * (range ? 0.45 : 0.3)
     const below = root.current!.getBoundingClientRect().top + top - gap - h < 4
     const x = clamp(mid - w / 2, 0, layout.width - w)
     const y = below ? bottom + gap : top - gap - h
     setSpot({ x, y, below })
   }, [showMenu, range, top, bottom, mid, em, layout.width])
 
-  const thick = Math.max(2, em * 0.09)
-  const ball = em * 0.42
+  const thick = Math.max(2, em * 0.085)
+  const ball = em * 0.365
+  const fill = on && blocks.map((b, i) => <i key={i} className="absolute opacity-20" style={{ background: color, left: b.l, width: b.r - b.l, top: b.y - line / 2, height: line }} />)
   const marks = (inLoupe: boolean) =>
     on && (
       <>
-        {blocks.map((b, i) => (
-          <i key={i} className="absolute rounded-[1px] opacity-22" style={{ background: color, left: b.l, width: b.r - b.l, top: b.y - line / 2, height: line }} />
-        ))}
         {range ? (
           (["start", "end"] as const).map((edge) => {
             const p = edge === "start" ? { x: first!.l, y: first!.y } : { x: lastBlock!.r, y: lastBlock!.y }
@@ -410,7 +416,7 @@ export function IosCaret({
   return (
     <div
       ref={root}
-      className={cn("relative cursor-text touch-pan-y text-[20px] leading-[1.6] text-foreground select-none [-webkit-touch-callout:none] [-webkit-user-select:none]", className)}
+      className={cn("relative cursor-text touch-pan-y text-[20px] leading-[1.48] text-foreground select-none [-webkit-touch-callout:none] [-webkit-user-select:none]", className)}
       style={{ color: textColor } as CSSProperties}
       onMouseDown={(e) => e.preventDefault()}
       onContextMenu={(e) => e.preventDefault()}
@@ -451,7 +457,10 @@ export function IosCaret({
         className={cn("pointer-events-none absolute inset-0 z-[-1] m-0 size-full resize-none overflow-hidden border-0 bg-transparent p-0 opacity-0 outline-none", type)}
       />
       <div aria-hidden>
-        <div className="absolute inset-0">{marks(false)}</div>
+        <div className="absolute inset-0">
+          {fill}
+          {marks(false)}
+        </div>
         {/* The empty letter at the end gives the caret a place after the last one */}
         <div ref={mirror} className={cn("relative", type)}>{`${value}\u200b`}</div>
       </div>
@@ -461,28 +470,34 @@ export function IosCaret({
           <motion.div
             aria-hidden
             key="loupe"
-            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.25 }}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.3 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.25, transition: { duration: 0.16 } }}
-            transition={reduce ? { duration: 0.1 } : POP}
-            className="pointer-events-none absolute top-0 left-0 z-20 overflow-clip bg-background shadow-[0_.35em_1.3em_rgb(0_0_0/.24),0_0_0_1px_color-mix(in_oklab,var(--foreground)_12%,transparent)]"
-            style={{ x: loupeX, y: loupeY, width: W, height: H, borderRadius: H * 0.48, transformOrigin: `50% ${100 + ((lift - H / 2) / H) * 100}%` }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.3, transition: { duration: 0.13, ease: "easeIn" } }}
+            transition={reduce ? { duration: 0.1 } : { scale: { type: "spring", stiffness: 420, damping: 30 }, opacity: { duration: 0.24, ease: "linear" } }}
+            className="pointer-events-none absolute top-0 left-0 z-20 overflow-clip bg-background shadow-[0_0_.5em_rgb(0_0_0/.05),0_0_0_1px_rgb(0_0_0/.035)] dark:shadow-[0_0_.9em_rgb(0_0_0/.5),0_0_0_1px_rgb(255_255_255/.13)]"
+            style={{ x: loupeX, y: loupeY, width: W, height: H, borderRadius: H / 2, transformOrigin: `50% ${100 + ((lift - H / 2) / H) * 100}%` }}
           >
             {map && (
               <svg className="absolute size-0">
-                <filter id={`${id}-glass`} x="0" y="0" width={W} height={H} filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
-                  <feImage href={map} x="0" y="0" width={W} height={H} preserveAspectRatio="none" result="rim" />
+                <filter id={`${id}-glass`} x="0" y="0" width={W + pad * 2} height={H + pad * 2} filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+                  <feImage href={map} x="0" y="0" width={W + pad * 2} height={H + pad * 2} preserveAspectRatio="none" result="rim" />
                   <feDisplacementMap in="SourceGraphic" in2="rim" scale={push} xChannelSelector="R" yChannelSelector="G" />
                 </filter>
               </svg>
             )}
-            <div className="absolute inset-0 overflow-clip" style={{ filter: map ? `url(#${id}-glass)` : undefined }}>
+            <div className="absolute overflow-clip" style={{ inset: -pad, filter: map ? `url(#${id}-glass)` : undefined }}>
               <motion.div className="absolute top-0 left-0" style={{ width: layout.width, x: innerX, y: innerY, scale: magnification, transformOrigin: "0 0" }}>
-                {marks(true)}
+                {fill}
                 <div className={cn("relative", type)}>{`${value}\u200b`}</div>
               </motion.div>
             </div>
-            <span className="absolute inset-0 rounded-[inherit] shadow-[inset_0_.12em_.35em_rgb(255_255_255/.35),inset_0_-.25em_.7em_rgb(0_0_0/.09)]" />
+            {/* The handles lie on the glass, so the rim does not squash them */}
+            <div className="absolute" style={{ inset: -pad }}>
+              <motion.div className="absolute top-0 left-0" style={{ width: layout.width, x: innerX, y: innerY, scale: magnification, transformOrigin: "0 0" }}>
+                {marks(true)}
+              </motion.div>
+            </div>
+            <span className="absolute inset-0 rounded-[inherit] shadow-[inset_0_0_.5em_rgb(0_0_0/.045)] dark:shadow-[inset_0_0_.5em_rgb(255_255_255/.07)]" />
           </motion.div>
         )}
       </AnimatePresence>
@@ -495,17 +510,19 @@ export function IosCaret({
             data-menu
             role="toolbar"
             aria-label="Edit"
-            initial={{ opacity: 0, scale: reduce ? 1 : 0.86 }}
+            initial={{ opacity: 0, scale: reduce ? 1 : 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: reduce ? 1 : 0.94, transition: { duration: 0.12 } }}
-            transition={reduce ? { duration: 0.1 } : { ...POP, opacity: { duration: 0.14 } }}
+            exit={{ opacity: 0, transition: { duration: 0.12 } }}
+            transition={reduce ? { duration: 0.1 } : { ...POP, opacity: { duration: 0.18, ease: "linear" } }}
             onPointerMove={(e) => e.stopPropagation()}
-            className="absolute z-30 flex w-max cursor-default items-center rounded-full bg-popover/72 px-[.35em] text-[clamp(13px,.72em,19px)] leading-none text-popover-foreground shadow-[0_.4em_1.8em_rgb(0_0_0/.2),0_0_0_1px_color-mix(in_oklab,var(--foreground)_9%,transparent)] backdrop-blur-xl backdrop-saturate-150"
+            className="absolute z-30 flex h-[2.95em] w-max cursor-default overflow-clip rounded-full bg-popover/74 text-[clamp(12px,.67em,20px)] leading-none text-popover-foreground shadow-[0_.5em_2em_rgb(0_0_0/.1),0_.1em_.4em_rgb(0_0_0/.05),0_0_0_1px_color-mix(in_oklab,var(--foreground)_9%,transparent)]"
             style={{ left: spot.x, top: spot.y, transformOrigin: spot.below ? "50% 0%" : "50% 100%" }}
           >
+            {/* Milk glass: thick in the middle, so the words below come through along the edges */}
+            <i aria-hidden className="absolute inset-0 bg-foreground/4 backdrop-blur-md [mask:linear-gradient(transparent,#000_34%,#000_62%,transparent)]" />
             {items.map(([name, run], i) => (
-              <span key={name} className="flex items-center">
-                {i > 0 && <i className="h-[1.1em] w-px bg-foreground/14" />}
+              <span key={name} className="relative flex items-center">
+                {i > 0 && <i className="h-[1.2em] w-px bg-foreground/14" />}
                 <button
                   type="button"
                   onClick={() => {
@@ -513,7 +530,7 @@ export function IosCaret({
                     // Choosing words leaves the menu there for the next step.
                     if (!name.startsWith("Select")) setOpen(false)
                   }}
-                  className="cursor-pointer rounded-full px-[.95em] py-[.85em] whitespace-nowrap outline-ring transition-[background-color,scale] duration-100 hover:bg-foreground/6 focus-visible:outline-2 active:scale-95 active:bg-foreground/12"
+                  className="h-full cursor-pointer px-[1.35em] whitespace-nowrap outline-ring transition-colors duration-100 hover:bg-foreground/5 focus-visible:outline-2 focus-visible:-outline-offset-4 active:bg-foreground/15"
                 >
                   {name}
                 </button>

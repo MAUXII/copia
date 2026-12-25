@@ -53,7 +53,7 @@ export type HoloBadgeProps = {
 const SPRING = { type: "spring", stiffness: 210, damping: 24 } as const
 /** The lines and small peaks that only show where the light falls. */
 const MARKS = `url("data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='84' viewBox='0 0 120 84' fill='none' stroke='black'><g stroke-width='.9'>${[0, 6, 12, 18, 24, 30, 36].map((y) => `<path d='M0 ${y + 4}C20 ${y - 10} 40 ${y + 18} 60 ${y + 4}S100 ${y - 10} 120 ${y + 4}'/>`).join("")}</g><g stroke-width='2.4' stroke-linejoin='round'><path d='M16 76l14-22 8 12 6-8 12 18z'/><path d='M76 76l14-22 8 12 6-8 12 18z'/></g></svg>`,
+  `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='84' viewBox='0 0 120 84' fill='none' stroke='black'><g stroke-width='.55'>${[0, 6, 12, 18, 24, 30, 36].map((y) => `<path d='M0 ${y + 4}C20 ${y - 10} 40 ${y + 18} 60 ${y + 4}S100 ${y - 10} 120 ${y + 4}'/>`).join("")}</g><g stroke-width='.8' stroke-linejoin='round'><path d='M16 76l14-22 8 12 6-8 12 18z'/><path d='M76 76l14-22 8 12 6-8 12 18z'/></g></svg>`,
 )}")`
 const RAINBOW = "linear-gradient(105deg,#ff5fa8,#ffb14d,#f6f45a,#5cf2a0,#45d4ff,#7d7bff,#ff5fd2,#ffb14d,#f6f45a,#5cf2a0,#45d4ff,#7d7bff)"
 
@@ -108,11 +108,11 @@ export function HoloBadge({
   sheen = 1,
   tilt = 13,
   sway = true,
-  leftColor = "#9fdcf5",
-  middleColor = "#dcf8ea",
-  rightColor = "#fac4d6",
-  inkColor = "#17191f",
-  labelColor = "#2b55cf",
+  leftColor = "#a6e0f3",
+  middleColor = "#dff5ea",
+  rightColor = "#f7c6da",
+  inkColor = "#12141a",
+  labelColor = "#3a57cc",
   accentColor = "#e2352b",
   goldColor = "#d3a024",
   sleeveColor = "#1f1d1b",
@@ -280,9 +280,15 @@ export function HoloBadge({
           className="absolute inset-0 cursor-grab touch-none overflow-hidden rounded-[1.15em] text-(--ink) shadow-[0_1.6em_3em_-1.2em_rgb(0_0_0/.45),0_0_0_1px_rgb(0_0_0/.05)] outline-offset-4 outline-ring [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 active:cursor-grabbing"
           style={{ rotateX: rx, rotateY: ry, x: cardX, y: cardY, background: `linear-gradient(100deg, ${leftColor}, ${middleColor} 52%, ${rightColor} 92%)` }}
         >
-          {backdrop && <div aria-hidden className="absolute inset-0 bg-cover bg-bottom opacity-50 mix-blend-soft-light" style={{ backgroundImage: `url(${backdrop})` }} />}
-          {backdrop && <div aria-hidden className="absolute inset-0 bg-cover bg-bottom opacity-[.34] mix-blend-multiply [mask-image:linear-gradient(transparent,#000_45%)]" style={{ backgroundImage: `linear-gradient(100deg, ${labelColor}, transparent 45%, ${accentColor}), url(${backdrop})`, backgroundBlendMode: "screen" }} />}
-          <div aria-hidden className="absolute inset-0 opacity-[.16] [background:repeating-linear-gradient(90deg,var(--ink)_0_1px,transparent_1px_5.33em),repeating-linear-gradient(var(--ink)_0_1px,transparent_1px_5.05em)]" />
+          {backdrop && <div aria-hidden className="absolute inset-0 bg-cover bg-bottom opacity-60 mix-blend-soft-light" style={{ backgroundImage: `url(${backdrop})` }} />}
+          {backdrop && <div aria-hidden className="absolute inset-0 bg-cover bg-bottom opacity-[.42] mix-blend-multiply [mask-image:linear-gradient(transparent,#000_40%)]" style={{ backgroundImage: `linear-gradient(100deg, color-mix(in oklab, ${leftColor}, ${labelColor} 45%), color-mix(in oklab, ${middleColor}, ${inkColor} 38%) 50%, color-mix(in oklab, ${rightColor}, ${labelColor} 34%)), url(${backdrop})`, backgroundBlendMode: "screen" }} />}
+          {/* Light lies under the ink, so the words stay black: a wash of colour, white foil inside a moving spot, a soft glare */}
+          <motion.div aria-hidden className="absolute inset-0 bg-[length:260%_100%] mix-blend-soft-light" style={{ backgroundImage: RAINBOW, backgroundPosition: slide, opacity: 0.3 * sheen }} />
+          <motion.div aria-hidden className="absolute inset-0" style={{ "--lx": lightX, "--ly": lightY, opacity: Math.min(1, 0.85 * sheen), maskImage: "radial-gradient(58% 80% at var(--lx) var(--ly), #000 20%, rgb(0 0 0 / .22))" } as unknown as CSSProperties}>
+            <motion.div className="absolute inset-0 bg-[length:180%_100%] [mask-size:9.6em_6.72em]" style={{ backgroundImage: `linear-gradient(rgb(255 255 255 / .72), rgb(255 255 255 / .72)), ${RAINBOW}`, backgroundPosition: slide, maskImage: MARKS }} />
+          </motion.div>
+          <motion.div aria-hidden className="absolute inset-0 bg-[length:300%_100%] mix-blend-soft-light [background-image:linear-gradient(112deg,transparent_38%,rgb(255_255_255/.9)_48%,rgb(255_255_255/.2)_53%,rgb(255_255_255/.6)_56%,transparent_64%)]" style={{ backgroundPosition: glareX, opacity: Math.min(1, 0.8 * sheen) }} />
+          <div aria-hidden className="absolute inset-0 opacity-[.07] [background:repeating-linear-gradient(90deg,var(--ink)_0_1px,transparent_1px_5.33em),repeating-linear-gradient(var(--ink)_0_1px,transparent_1px_5.05em)]" />
 
           <div className="absolute top-[1.35em] left-[1.6em] grid gap-[.42em] text-[.86em] font-medium tracking-[-.01em]">
             {issuer.slice(0, 3).map((line) => (
@@ -300,7 +306,7 @@ export function HoloBadge({
 
           <Print id={person.photo} className="absolute bottom-[4em] left-[1.3em] w-[9em]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={person.photo} alt="" draggable={false} className="block aspect-[5/6] w-full object-cover mix-blend-multiply grayscale [mask-image:linear-gradient(#000_72%,transparent_98%)]" />
+            <img src={person.photo} alt="" draggable={false} className="block aspect-[5/6] w-full object-cover mix-blend-multiply contrast-[1.12] grayscale [mask-image:linear-gradient(#000_72%,transparent_98%)]" />
           </Print>
           <div className="absolute top-[5.5em] left-[11.3em] grid w-[16em] grid-cols-2 gap-x-[.8em] gap-y-[1em]">
             {([["Member", person.name], ...person.fields.slice(0, 4)] as [string, string][]).map(([label, words], i) => (
@@ -334,12 +340,6 @@ export function HoloBadge({
             </span>
           </span>
 
-          {/* Light: a wide wash of colour, marks that show only inside a moving spot, and a hard glare */}
-          <motion.div aria-hidden className="absolute inset-0 bg-[length:260%_100%] mix-blend-soft-light" style={{ backgroundImage: RAINBOW, backgroundPosition: slide, opacity: 0.6 * sheen }} />
-          <motion.div aria-hidden className="absolute inset-0" style={{ "--lx": lightX, "--ly": lightY, opacity: 0.75 * sheen, maskImage: "radial-gradient(46% 62% at var(--lx) var(--ly), #000, transparent)" } as unknown as CSSProperties}>
-            <motion.div className="absolute inset-0 bg-[length:180%_100%] [mask-size:7.6em_5.3em]" style={{ backgroundImage: RAINBOW, backgroundPosition: slide, maskImage: MARKS, filter: "saturate(1.25) brightness(1.04)" }} />
-          </motion.div>
-          <motion.div aria-hidden className="absolute inset-0 bg-[length:300%_100%] mix-blend-overlay [background-image:linear-gradient(112deg,transparent_40%,rgb(255_255_255/.95)_48%,rgb(255_255_255/.2)_53%,rgb(255_255_255/.7)_56%,transparent_62%)]" style={{ backgroundPosition: glareX, opacity: Math.min(1, 0.85 * sheen) }} />
           <div aria-hidden className="absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_rgb(255_255_255/.5)]" />
         </motion.div>
 
