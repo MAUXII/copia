@@ -1,0 +1,184 @@
+{
+  "slug": "passport-book",
+  "name": "Passport Book",
+  "description": "A leather passport that swings open in 3D on paper whose bands of colour slide as it leans. Copia lets you pull the cover open by hand, drop it half way, and print your own sign.",
+  "category": "cards",
+  "tags": [
+    "passport",
+    "3d",
+    "leather",
+    "hologram",
+    "profile"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "vishal Bhardwaj",
+    "url": "https://www.spottedinprod.com/vishlbhardwaj",
+    "handle": "vishlbhardwaj"
+  },
+  "assets": [
+    {
+      "file": "portrait.webp",
+      "author": "berryone",
+      "source": "https://www.lummi.ai/photo/vivid-portrait-of-woman-fc-mm",
+      "license": "Lummi License"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "issuer",
+      "type": "string",
+      "default": "required",
+      "description": "Who gave it out, printed on both pages."
+    },
+    {
+      "name": "surname",
+      "type": "string",
+      "default": "required",
+      "description": "Family name."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "required",
+      "description": "First name."
+    },
+    {
+      "name": "number",
+      "type": "string",
+      "default": "required",
+      "description": "Number, printed on both pages."
+    },
+    {
+      "name": "portrait",
+      "type": "string",
+      "default": "required",
+      "description": "Address of the portrait."
+    },
+    {
+      "name": "fields",
+      "type": "{ label: string; value: string }[]",
+      "default": "[]",
+      "description": "Lines beside the portrait, up to four."
+    },
+    {
+      "name": "emblem",
+      "type": "ReactNode",
+      "default": "knot",
+      "description": "The sign on the cover and in the upper page. A woven knot by default."
+    },
+    {
+      "name": "signature",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "Written under the portrait, such as an SVG of a signature."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "-",
+      "description": "Called when it has been opened or closed."
+    },
+    {
+      "name": "tilt",
+      "type": "number",
+      "default": "7",
+      "description": "How far it leans to the pointer, in degrees."
+    },
+    {
+      "name": "coverColor",
+      "type": "string",
+      "default": "#23273f",
+      "description": "Leather of the cover."
+    },
+    {
+      "name": "foilColor",
+      "type": "string",
+      "default": "#e0c56e",
+      "description": "Stitches on the cover. The sign is a paler metal of the same colour."
+    },
+    {
+      "name": "firstColor",
+      "type": "string",
+      "default": "#a9cbec",
+      "description": "First colour of the shimmer in the paper."
+    },
+    {
+      "name": "secondColor",
+      "type": "string",
+      "default": "#efc2e4",
+      "description": "Second colour of the shimmer."
+    },
+    {
+      "name": "thirdColor",
+      "type": "string",
+      "default": "#c5c0e8",
+      "description": "Third colour of the shimmer, and the sign printed in the paper."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "#17181f",
+      "description": "Print on the pages."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<PassportBookHandle>",
+      "default": "-",
+      "description": "Handle to drive it from code."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "tilt",
+      "type": "number",
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "default": 7
+    },
+    {
+      "prop": "coverColor",
+      "type": "color",
+      "default": "#23273f"
+    },
+    {
+      "prop": "foilColor",
+      "type": "color",
+      "default": "#e0c56e"
+    },
+    {
+      "prop": "firstColor",
+      "type": "color",
+      "default": "#a9cbec"
+    },
+    {
+      "prop": "secondColor",
+      "type": "color",
+      "default": "#efc2e4"
+    },
+    {
+      "prop": "thirdColor",
+      "type": "color",
+      "default": "#c5c0e8"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#17181f"
+    }
+  ],
+  "createdAt": "2026-12-25T06:00:03Z"
+}

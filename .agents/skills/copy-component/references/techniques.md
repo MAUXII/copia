@@ -388,6 +388,16 @@ look the letters up at a shifted place, so they lean and sag. Far from it, show 
 **Seen in.** [melting-title](../../../../knowledge/case-studies/melting-title.md).
 **Pitfalls.** A distance field rounds thin strokes, so keep the sharp copy wherever nothing melts.
 
+## A lamp that only a line can catch
+
+**Idea.** One piece of a line lights up and glows while the rest stays dim.
+**Mechanism.** Draw the same path again on top and stroke it with a radial gradient in `userSpaceOnUse`. Move the centre
+of the gradient along the path: only the part of the line inside the circle shows. Blurred copies of it are the glow, and
+two more lamps that come later are the tail.
+**Numbers.** Radius 13% of the width, at most 64 px. The lamp is a spring of about 143 and 21.
+**Seen in.** [glow-chart](../../../../knowledge/case-studies/glow-chart.md).
+**Pitfalls.** White light cannot be seen on a light page, so give it a dark middle there.
+
 ## Recording tip
 
 The preview recorder uses Chrome's screencast, which only sends frames when

@@ -1,0 +1,164 @@
+{
+  "slug": "glow-chart",
+  "name": "Glow Chart",
+  "description": "A price line that goes dark under your finger, except for one bright spot that runs after it. Copia added a second line: hold still for a moment and read the change between two points.",
+  "category": "effects",
+  "tags": [
+    "chart",
+    "price",
+    "scrub",
+    "glow",
+    "finance",
+    "data"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Revolut",
+    "url": "https://60fps.design/shots/revolut-graph-glow-drag-interaction"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "required",
+      "description": "Name above the number."
+    },
+    {
+      "name": "ranges",
+      "type": "GlowChartRange[]",
+      "default": "required",
+      "description": "The spans of time to pick from, each with its points."
+    },
+    {
+      "name": "range",
+      "type": "number",
+      "default": "-",
+      "description": "The range on show. Leave it out and the piece keeps its own."
+    },
+    {
+      "name": "onRangeChange",
+      "type": "(range: number) => void",
+      "default": "-",
+      "description": "Called when a range is picked."
+    },
+    {
+      "name": "onScrub",
+      "type": "(point: { at: number; value: number } | null) => void",
+      "default": "-",
+      "description": "Called with the point under the finger, or null when it is let go."
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "default": "(v)",
+      "description": "Turns a value into words."
+    },
+    {
+      "name": "formatTime",
+      "type": "(at: number, range: GlowChartRange) => string",
+      "default": "(at)",
+      "description": "Turns a time into words."
+    },
+    {
+      "name": "glow",
+      "type": "number",
+      "default": "1",
+      "description": "How bright the light is, 0 to 2."
+    },
+    {
+      "name": "lag",
+      "type": "number",
+      "default": "1",
+      "description": "How late the light follows the finger, 0 to 2."
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "default": "2.5",
+      "description": "Width of the line, in px."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "#2ee6a6",
+      "description": "The line and its light."
+    },
+    {
+      "name": "hotColor",
+      "type": "string",
+      "default": "theme",
+      "description": "The middle of the light. White on dark, a deep `color` on light by default."
+    },
+    {
+      "name": "upColor",
+      "type": "string",
+      "default": "#18b67d",
+      "description": "A change upwards."
+    },
+    {
+      "name": "downColor",
+      "type": "string",
+      "default": "#f0405a",
+      "description": "A change downwards."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "glow",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "lag",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "thickness",
+      "type": "number",
+      "min": 1,
+      "max": 6,
+      "step": 0.5,
+      "default": 2.5
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#2ee6a6"
+    },
+    {
+      "prop": "hotColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "upColor",
+      "type": "color",
+      "default": "#18b67d"
+    },
+    {
+      "prop": "downColor",
+      "type": "color",
+      "default": "#f0405a"
+    }
+  ],
+  "createdAt": "2026-12-25T06:00:01Z"
+}

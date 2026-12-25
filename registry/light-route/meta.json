@@ -1,0 +1,134 @@
+{
+  "slug": "light-route",
+  "name": "Light Route",
+  "description": "A ride as a ribbon of light in the dark: scrub the line and its moments appear, drag to turn it. Copia made the numbers follow the light, and a press on a moment travels there.",
+  "category": "effects",
+  "tags": [
+    "route",
+    "3d",
+    "data",
+    "timeline",
+    "light",
+    "fitness"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kris Puckett",
+    "url": "https://www.spottedinprod.com/kris-p"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "route",
+      "type": "[x: number, y: number, height: number][]",
+      "default": "required",
+      "description": "The way, as points across, along and up. Any units: it is fitted to the stage."
+    },
+    {
+      "name": "metrics",
+      "type": "RouteMetric[]",
+      "default": "required",
+      "description": "What the light can show. The first one is on show at the start."
+    },
+    {
+      "name": "moments",
+      "type": "RouteMoment[]",
+      "default": "[]",
+      "description": "Things that happened on the way. Each one appears when the light gets there."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Route",
+      "description": "Name for screen readers."
+    },
+    {
+      "name": "onScrub",
+      "type": "(at: number) => void",
+      "default": "-",
+      "description": "Called with the place on the way, 0 to 1."
+    },
+    {
+      "name": "climb",
+      "type": "number",
+      "default": "1",
+      "description": "How high the hills are, 0 to 2."
+    },
+    {
+      "name": "fall",
+      "type": "number",
+      "default": "1",
+      "description": "How far the light falls under the line, 0 to 2."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "3.2",
+      "description": "Seconds to draw the whole way."
+    },
+    {
+      "name": "spin",
+      "type": "number",
+      "default": "3",
+      "description": "Degrees it turns by itself each second."
+    },
+    {
+      "name": "lineColor",
+      "type": "string",
+      "default": "theme",
+      "description": "The line, and what is hottest. White on dark, the text colour on light by default."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "climb",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "fall",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 1,
+      "max": 8,
+      "step": 0.2,
+      "default": 3.2
+    },
+    {
+      "prop": "spin",
+      "type": "number",
+      "min": -20,
+      "max": 20,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "prop": "lineColor",
+      "type": "color",
+      "default": "#ffffff"
+    }
+  ],
+  "createdAt": "2026-12-25T06:00:02Z"
+}
