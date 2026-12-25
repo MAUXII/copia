@@ -1,0 +1,144 @@
+{
+  "slug": "melting-title",
+  "name": "Melting Title",
+  "description": "A headline of wet ink: the letters swell as a drop comes near, throw strings to it and snap back. Copia made the drop follow your pointer, splash on a press and carry a colour of its own into the letters.",
+  "category": "text",
+  "tags": [
+    "text",
+    "gooey",
+    "metaballs",
+    "ink",
+    "webgl",
+    "cursor"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Dwayne",
+    "url": "https://x.com/dwayneferdib/status/2124505490000593150",
+    "handle": "dwayneferdib"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "required",
+      "description": "The headline. A line break in it is kept."
+    },
+    {
+      "name": "as",
+      "type": "\"h1\" | \"h2\" | \"h3\" | \"p\"",
+      "default": "h2",
+      "description": "Heading level, for the outline of the page."
+    },
+    {
+      "name": "still",
+      "type": "boolean",
+      "default": "false",
+      "description": "The drop waits beside the title. Without it, it travels over the words while nobody points."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "0.24",
+      "description": "Radius of the drop, in em."
+    },
+    {
+      "name": "melt",
+      "type": "number",
+      "default": "1",
+      "description": "How far the ink reaches for the letters, 0 to 2."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "How fast the drop wanders."
+    },
+    {
+      "name": "splash",
+      "type": "number",
+      "default": "7",
+      "description": "Drops that fly out of it on a press."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "theme",
+      "description": "The letters. The theme's text colour when left out."
+    },
+    {
+      "name": "dropColor",
+      "type": "string",
+      "default": "theme",
+      "description": "The drop. It mixes into the letters it touches. The colour of the letters when left out."
+    },
+    {
+      "name": "textClassName",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the title: its font and size."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Classes for the area the drop moves in."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "still",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 0.12,
+      "max": 0.5,
+      "step": 0.02,
+      "default": 0.24
+    },
+    {
+      "prop": "melt",
+      "type": "number",
+      "min": 0.2,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": 0.2,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "splash",
+      "type": "number",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 7
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#000000"
+    },
+    {
+      "prop": "dropColor",
+      "type": "color",
+      "default": "#000000"
+    }
+  ],
+  "createdAt": "2026-12-23T21:40:03Z"
+}

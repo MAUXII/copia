@@ -1,0 +1,181 @@
+{
+  "slug": "heartbeat-fire",
+  "name": "Heartbeat Fire",
+  "description": "A training screen where your heart is the fire: the flames climb with the pace and carry the calories. Copia makes them kick on every beat, flare under your finger, and mark laps.",
+  "category": "effects",
+  "tags": [
+    "fire",
+    "workout",
+    "health",
+    "webgl",
+    "shader",
+    "dots"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Anuar D.",
+    "url": "https://x.com/Anuar_DesignX/status/2120143554244686288"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "bpm",
+      "type": "number",
+      "default": "required",
+      "description": "Heartbeats a minute. The fire kicks on every one and burns higher when they come faster."
+    },
+    {
+      "name": "calories",
+      "type": "number",
+      "default": "required",
+      "description": "Burned so far. The number rides on the flames."
+    },
+    {
+      "name": "seconds",
+      "type": "number",
+      "default": "required",
+      "description": "Time on the clock, in seconds."
+    },
+    {
+      "name": "playing",
+      "type": "boolean",
+      "default": "true",
+      "description": "The fire burns while it is on, and dies down when it is not."
+    },
+    {
+      "name": "onPlayingChange",
+      "type": "(playing: boolean) => void",
+      "default": "-",
+      "description": "Called when pause or play is pressed."
+    },
+    {
+      "name": "onStop",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called when stop is pressed."
+    },
+    {
+      "name": "onLap",
+      "type": "(seconds: number) => void",
+      "default": "-",
+      "description": "Called when a lap is marked, with its length in seconds."
+    },
+    {
+      "name": "activities",
+      "type": "string[]",
+      "default": "[\"Walk\", \"Run\", \"Cycle\", \"Row\"]",
+      "description": "Kinds of training to pick from."
+    },
+    {
+      "name": "activity",
+      "type": "string",
+      "default": "activities[0]",
+      "description": "The one that is on."
+    },
+    {
+      "name": "onActivityChange",
+      "type": "(activity: string) => void",
+      "default": "-",
+      "description": "Called when another one is picked."
+    },
+    {
+      "name": "maxBpm",
+      "type": "number",
+      "default": "198",
+      "description": "The heart rate that counts as full effort. It sets the zones."
+    },
+    {
+      "name": "scale",
+      "type": "number",
+      "default": "600",
+      "description": "Top of the calorie scale on the right."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "default": "1",
+      "description": "Height of the flames, as a share of the default."
+    },
+    {
+      "name": "kick",
+      "type": "number",
+      "default": "1",
+      "description": "How hard each heartbeat kicks the fire, 0 to 2."
+    },
+    {
+      "name": "hotColor",
+      "type": "string",
+      "default": "#fff4ea",
+      "description": "The hottest part, at the bottom."
+    },
+    {
+      "name": "flameColor",
+      "type": "string",
+      "default": "#ff9a26",
+      "description": "The body of the flames."
+    },
+    {
+      "name": "tipColor",
+      "type": "string",
+      "default": "#f3210d",
+      "description": "The tips of the flames, and the heart."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "theme",
+      "description": "Numbers and words. The theme's text colour when left out."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "height",
+      "type": "number",
+      "min": 0.5,
+      "max": 1.8,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "kick",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "hotColor",
+      "type": "color",
+      "default": "#fff4ea"
+    },
+    {
+      "prop": "flameColor",
+      "type": "color",
+      "default": "#ff9a26"
+    },
+    {
+      "prop": "tipColor",
+      "type": "color",
+      "default": "#f3210d"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#000000"
+    }
+  ],
+  "createdAt": "2026-12-23T21:40:06Z"
+}

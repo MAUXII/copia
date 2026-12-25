@@ -1,0 +1,135 @@
+{
+  "slug": "liquid-storage",
+  "name": "Liquid Storage",
+  "description": "A storage bar full of liquid: shake it and the colours slosh, point at one and it swells, clean up and it drains away. Copia lets you empty and refill any part, stir the surface, and tilt it from code.",
+  "category": "effects",
+  "tags": [
+    "storage",
+    "liquid",
+    "physics",
+    "drag",
+    "data",
+    "canvas"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Alim Joldaspayev",
+    "url": "https://x.com/alimdesigner_/status/2111076529421635891"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "LiquidStorageItem[]",
+      "default": "required",
+      "description": "What is in there, from left to right."
+    },
+    {
+      "name": "total",
+      "type": "number",
+      "default": "required",
+      "description": "How much fits."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "default": "GB",
+      "description": "Written after the numbers."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Storage",
+      "description": "Name above the bar."
+    },
+    {
+      "name": "emptied",
+      "type": "string[]",
+      "default": "-",
+      "description": "Ids that are emptied. Leave it out and the piece keeps its own list."
+    },
+    {
+      "name": "onEmptiedChange",
+      "type": "(emptied: string[]) => void",
+      "default": "-",
+      "description": "Called when something is emptied or poured back."
+    },
+    {
+      "name": "active",
+      "type": "string | null",
+      "default": "-",
+      "description": "Id of the part that is lifted, as if the pointer were on it."
+    },
+    {
+      "name": "tilt",
+      "type": "number",
+      "default": "0",
+      "description": "Tilts the bar, from -1 to 1. Tie it to a scroll or a phone's lean."
+    },
+    {
+      "name": "slosh",
+      "type": "number",
+      "default": "1",
+      "description": "How much the liquid moves, 0 to 2."
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "default": "1",
+      "description": "How thick the liquid is. High stops the waves sooner."
+    },
+    {
+      "name": "freedColor",
+      "type": "string",
+      "default": "#22a55b",
+      "description": "Space that was won back."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "theme",
+      "description": "Words and lines. The theme's text colour when left out."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "slosh",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "thickness",
+      "type": "number",
+      "min": 0.3,
+      "max": 4,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "freedColor",
+      "type": "color",
+      "default": "#22a55b"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#000000"
+    }
+  ],
+  "createdAt": "2026-12-23T21:40:07Z"
+}

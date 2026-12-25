@@ -379,6 +379,15 @@ two sine waves. The slope of the wave sets how dark a slice is, and a change in 
 **Seen in.** [pass-scanner](../../../../knowledge/case-studies/pass-scanner.md).
 **Pitfalls.** Let the wave go flat where something holds the paper, such as a slot.
 
+## Letters that melt towards a drop
+
+**Idea.** A headline behaves like wet ink: letters swell, throw strings to a drop and snap back.
+**Mechanism.** Turn the drawn title into a distance field, and merge it with the drop by a smooth minimum. Near the drop,
+look the letters up at a shifted place, so they lean and sag. Far from it, show the sharp copy.
+**Numbers.** The merge reaches 0.27 em.
+**Seen in.** [melting-title](../../../../knowledge/case-studies/melting-title.md).
+**Pitfalls.** A distance field rounds thin strokes, so keep the sharp copy wherever nothing melts.
+
 ## Recording tip
 
 The preview recorder uses Chrome's screencast, which only sends frames when

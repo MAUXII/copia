@@ -1,0 +1,167 @@
+{
+  "slug": "caffeine-curve",
+  "name": "Caffeine Curve",
+  "description": "Caffeine through the day in dots: drag a cup and its spike travels with it, down to what is still in you at bedtime. Copia lets you drag bedtime too, add a cup anywhere and pull one off to throw it away.",
+  "category": "effects",
+  "tags": [
+    "chart",
+    "data",
+    "dots",
+    "drag",
+    "health",
+    "timeline"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Charles Postiaux",
+    "url": "https://x.com/PostiauxCharles/status/2119801461278146758",
+    "handle": "postiauxcharles"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "cups",
+      "type": "CaffeineCup[]",
+      "default": "-",
+      "description": "The cups of the day. Leave it out and the chart keeps its own."
+    },
+    {
+      "name": "defaultCups",
+      "type": "CaffeineCup[]",
+      "default": "[]",
+      "description": "Where it starts when you do not control the cups."
+    },
+    {
+      "name": "onCupsChange",
+      "type": "(cups: CaffeineCup[]) => void",
+      "default": "-",
+      "description": "Called when a cup is moved, added or thrown away."
+    },
+    {
+      "name": "selected",
+      "type": "CaffeineCup[\"id\"] | null",
+      "default": "-",
+      "description": "The cup that is lit."
+    },
+    {
+      "name": "onSelectedChange",
+      "type": "(id: CaffeineCup[\"id\"] | null) => void",
+      "default": "-",
+      "description": "Called when another cup is touched."
+    },
+    {
+      "name": "bedtime",
+      "type": "number",
+      "default": "-",
+      "description": "Bedtime, in minutes after midnight."
+    },
+    {
+      "name": "onBedtimeChange",
+      "type": "(time: number) => void",
+      "default": "-",
+      "description": "Called while the bedtime line is dragged."
+    },
+    {
+      "name": "halfLife",
+      "type": "number",
+      "default": "5",
+      "description": "Hours until half of the caffeine is gone."
+    },
+    {
+      "name": "limit",
+      "type": "number",
+      "default": "50",
+      "description": "The most you want in you at bedtime, in mg."
+    },
+    {
+      "name": "serving",
+      "type": "number",
+      "default": "95",
+      "description": "Caffeine in a cup you add, in mg."
+    },
+    {
+      "name": "startHour",
+      "type": "number",
+      "default": "6",
+      "description": "Hour the chart starts. It always shows 24."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "6.5",
+      "description": "Distance between two dots, in px."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "#3b82f6",
+      "description": "The cup you hold and what it adds."
+    },
+    {
+      "name": "warnColor",
+      "type": "string",
+      "default": "#ff6f3c",
+      "description": "Bedtime when there is more in you than the limit."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "theme",
+      "description": "Dots and words. The theme's text colour when left out."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "halfLife",
+      "type": "number",
+      "min": 2,
+      "max": 9,
+      "step": 0.5,
+      "default": 5
+    },
+    {
+      "prop": "limit",
+      "type": "number",
+      "min": 10,
+      "max": 150,
+      "step": 5,
+      "default": 50
+    },
+    {
+      "prop": "gap",
+      "type": "number",
+      "min": 4,
+      "max": 12,
+      "step": 0.5,
+      "default": 6.5
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#3b82f6"
+    },
+    {
+      "prop": "warnColor",
+      "type": "color",
+      "default": "#ff6f3c"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#000000"
+    }
+  ],
+  "createdAt": "2026-12-23T21:40:08Z"
+}
