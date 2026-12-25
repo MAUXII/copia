@@ -1,0 +1,173 @@
+{
+  "slug": "tracking-hud",
+  "name": "Tracking HUD",
+  "description": "The pointer looks for things in a picture: whatever stands out gets a box, a number and a line to the next one. The pixels are really searched, on a video too, and a press pins what you found.",
+  "category": "effects",
+  "collection": "craft",
+  "tags": [
+    "tracking",
+    "blob",
+    "cursor",
+    "hud",
+    "image",
+    "video"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "assets": [
+    {
+      "file": "twilight-city.webp",
+      "author": "steph",
+      "source": "https://www.lummi.ai/photo/twilight-urban-landscape-wzl5w",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "src",
+      "type": "string",
+      "default": "required",
+      "description": "A picture or a video. It needs CORS when it comes from another site, because its pixels are read."
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "default": "required",
+      "description": "What the picture shows, for screen readers."
+    },
+    {
+      "name": "video",
+      "type": "boolean",
+      "default": "false",
+      "description": "The source is a video. Every frame is read again."
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "default": "9",
+      "description": "How many things it follows at once."
+    },
+    {
+      "name": "reach",
+      "type": "number",
+      "default": "0.42",
+      "description": "How far it sees round the pointer, as a share of the shorter side."
+    },
+    {
+      "name": "sensitivity",
+      "type": "number",
+      "default": "0.6",
+      "description": "How little has to stand out to be seen, 0 to 1."
+    },
+    {
+      "name": "effect",
+      "type": "\"invert\" | \"mono\" | \"zoom\" | \"mosaic\" | \"none\"",
+      "default": "invert",
+      "description": "What the pixels inside a box turn into."
+    },
+    {
+      "name": "links",
+      "type": "boolean",
+      "default": "true",
+      "description": "Lines between the boxes."
+    },
+    {
+      "name": "wander",
+      "type": "boolean",
+      "default": "true",
+      "description": "It looks around by itself while nobody points."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "#ffffff",
+      "description": "Boxes, lines and numbers."
+    },
+    {
+      "name": "pinColor",
+      "type": "string",
+      "default": "#ff4f38",
+      "description": "What you have pinned."
+    },
+    {
+      "name": "onPin",
+      "type": "(pinned: TrackingEntity[]) => void",
+      "default": "-",
+      "description": "Called with everything that is pinned, after a press."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "count",
+      "type": "number",
+      "min": 1,
+      "max": 24,
+      "step": 1,
+      "default": 9
+    },
+    {
+      "prop": "reach",
+      "type": "number",
+      "min": 0.15,
+      "max": 0.9,
+      "step": 0.01,
+      "default": 0.42
+    },
+    {
+      "prop": "sensitivity",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    {
+      "prop": "effect",
+      "type": "select",
+      "options": [
+        "invert",
+        "mono",
+        "zoom",
+        "mosaic",
+        "none"
+      ],
+      "default": "invert"
+    },
+    {
+      "prop": "links",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "prop": "wander",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "pinColor",
+      "type": "color",
+      "default": "#ff4f38"
+    }
+  ],
+  "createdAt": "2026-12-25T06:30:02Z"
+}

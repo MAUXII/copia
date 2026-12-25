@@ -1,0 +1,107 @@
+{
+  "slug": "liquid-cursor",
+  "name": "Liquid Cursor",
+  "description": "Named cursors made of liquid: the name hangs on by a thread, comes late and swings to rest. Two people who meet melt into each other, and a slash lets you talk right at the cursor.",
+  "category": "effects",
+  "collection": "craft",
+  "tags": [
+    "cursor",
+    "multiplayer",
+    "presence",
+    "goo",
+    "chat",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "The board."
+    },
+    {
+      "name": "people",
+      "type": "LiquidPerson[]",
+      "default": "[]",
+      "description": "Everybody else. Pass new places as often as you get them, they are smoothed here."
+    },
+    {
+      "name": "me",
+      "type": "{ name: string; color: string; textColor?: string }",
+      "default": "-",
+      "description": "You. Leave it out to only watch the others."
+    },
+    {
+      "name": "onMove",
+      "type": "(place: { x: number; y: number } | null) => void",
+      "default": "-",
+      "description": "Your place, 0 to 1, or null when you leave. Send this to the others."
+    },
+    {
+      "name": "onMessage",
+      "type": "(message: string) => void",
+      "default": "-",
+      "description": "What you type after \"/\", letter by letter, and an empty text once it is gone."
+    },
+    {
+      "name": "onSplash",
+      "type": "(place: { x: number; y: number }) => void",
+      "default": "-",
+      "description": "Called when you press on the board."
+    },
+    {
+      "name": "lag",
+      "type": "number",
+      "default": "1",
+      "description": "How late the name tag comes after the cursor, 0 to 2."
+    },
+    {
+      "name": "goo",
+      "type": "number",
+      "default": "1",
+      "description": "How far the drops hold on to each other, 0 to 2."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<LiquidCursorHandle>",
+      "default": "-",
+      "description": "Handle to drive it from code."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "lag",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "goo",
+      "type": "number",
+      "min": 0.2,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    }
+  ],
+  "createdAt": "2026-12-25T06:30:01Z"
+}

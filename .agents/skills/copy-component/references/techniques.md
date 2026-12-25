@@ -398,6 +398,15 @@ two more lamps that come later are the tail.
 **Seen in.** [glow-chart](../../../../knowledge/case-studies/glow-chart.md).
 **Pitfalls.** White light cannot be seen on a light page, so give it a dark middle there.
 
+## Shapes that melt into their neighbours
+
+**Idea.** Things that come close run together like drops, and their colours mix.
+**Mechanism.** Put them all in one SVG group with a filter: blur, then a colour matrix that makes thick paint solid and
+thin paint nothing. Draw words and sharp edges again on top, outside the group.
+**Numbers.** Blur 0.36 em, alpha times 22 minus 9.5.
+**Seen in.** [liquid-cursor](../../../../knowledge/case-studies/liquid-cursor.md).
+**Pitfalls.** The blur eats thin parts, so make every drop of a thread wider than the blur.
+
 ## Recording tip
 
 The preview recorder uses Chrome's screencast, which only sends frames when
@@ -432,3 +441,15 @@ shows at one side. Use `overflow-clip` when nothing in the box should ever scrol
 **Seen in.** Links.
 **Pitfalls.** Performance, browser support, accessibility.
 ```
+
+## A land of thousands of boxes in one draw call
+
+Give every cell two places (calendar and land) and one height, as instance attributes on a single box in WebGL2. The vertex shader
+mixes them with one spring, so 3,710 columns fold, turn and rise without any work per cell in JavaScript. Work out the shade of
+valleys once per cell from its neighbours instead of using shadows. Skip the undersides: on a flat board they fight with the tops.
+See `commit-terrain`.
+
+## A ribbon that weaves over and under itself
+
+Sample a closed curve, cut it into short pieces, sort them by a height that follows the curve, and draw each piece with a wide
+outline and then its body. The outline of an upper piece cuts the lower one, and that is all the weaving there is. See `passport-book`.
