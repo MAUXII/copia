@@ -1,6 +1,7 @@
 "use client";
 
 // Based on Activity Terrain by Kokonut UI (https://kokonutui.com/docs/cards/activity-terrain), MIT, (c) 2025 kokonutUI. See licenses/kokonutui.md.
+// The strips that close into one land are after GitHub Terrain by Enzo Manuel Mangano (https://www.spottedinprod.com/reactiive).
 
 import {
   type CSSProperties,
@@ -46,6 +47,8 @@ const PADDING = 28;
 // One press of Shift and an arrow turns it this far.
 const KEY_TURN = 10 * DEG;
 const REST_EPSILON = 0.0005;
+// Cells of air between two strips of a flat board. It closes as the board rises.
+const SEAM = 1.7;
 const LABELS = ["Mon", "", "Wed", "", "Fri", "", ""];
 
 export interface ActivityTerrainProps {
@@ -57,6 +60,8 @@ export interface ActivityTerrainProps {
   label?: string;
   /** Show the Less to More key under the board. */
   legend?: boolean;
+  /** Weeks in one strip, such as 53. A longer history folds into strips, one under the other, that close up into one land. By default all weeks stand in one strip. */
+  wrap?: number;
   /** What is counted, in the singular. */
   unit?: string;
   /** The plural of `unit`. By default it adds an s. */
@@ -80,7 +85,9 @@ export interface ActivityTerrainProps {
 interface Cell {
   index: number;
   col: number;
+  /** Counted through all strips. */
   row: number;
+  strip: number;
   count: number;
   level: number;
   height: number;
@@ -130,7 +137,7 @@ function parseDay(value: string) {
   return new Date(Date.UTC(y, m - 1, d));
 }
 
-function buildCells(data: number[], endDate: string) {
+function buildCells(data: number[], endDate: string, wrap: number) {
   const end = parseDay(endDate);
   const start = new Date(end.getTime() - (data.length - 1) * 86_400_000);
   // Rows run Monday to Sunday.
@@ -139,10 +146,13 @@ function buildCells(data: number[], endDate: string) {
   return data.map((count, index): Cell => {
     const slot = index + offset;
     const norm = count / max;
+    const week = Math.floor(slot / DAYS);
+    const strip = Math.floor(week / wrap);
     return {
       index,
-      col: Math.floor(slot / DAYS),
-      row: slot % DAYS,
+      col: week % wrap,
+      row: (slot % DAYS) + strip * DAYS,
+      strip,
       count,
       level: count === 0 ? 0 : Math.ceil(norm * 4),
       height: 0.06 + norm ** 0.85 * MAX_HEIGHT,
@@ -261,11 +271,12 @@ function polygon(ctx: CanvasRenderingContext2D, points: number[][]) {
   ctx.closePath();
 }
 
-const formatDay = (date: Date) =>
+const formatDay = (date: Date, year: boolean) =>
   date.toLocaleDateString("en-US", {
     weekday: "short",
     month: "short",
     day: "numeric",
+    year: year ? "numeric" : undefined,
     timeZone: "UTC",
   });
 const formatMonth = (date: Date) =>
@@ -276,6 +287,7 @@ export function ActivityTerrain({
   endDate,
   label = "Activity",
   legend = true,
+  wrap = Number.POSITIVE_INFINITY,
   unit = "contribution",
   unitPlural = `${unit}s`,
   flat: flatProp,
@@ -286,8 +298,15 @@ export function ActivityTerrain({
   accentColor,
   className,
 }: ActivityTerrainProps) {
-  const cells = useMemo(() => buildCells(data, endDate), [data, endDate]);
-  const weeks = (cells.at(-1)?.col ?? 0) + 1;
+  const strip = Math.max(4, Math.round(wrap)) || 4;
+  const cells = useMemo(
+    () => buildCells(data, endDate, strip),
+    [data, endDate, strip]
+  );
+  const strips = (cells.at(-1)?.strip ?? 0) + 1;
+  const allWeeks = (strips > 1 ? (strips - 1) * strip : 0) + (cells.at(-1)?.col ?? 0) + 1;
+  const weeks = Math.min(strip, allWeeks);
+  const rows = strips * DAYS;
   const total = useMemo(() => data.reduce((sum, n) => sum + n, 0), [data]);
   const [internalFlat, setInternalFlat] = useState(defaultFlat);
   const flat = flatProp ?? internalFlat;
@@ -333,18 +352,31 @@ export function ActivityTerrain({
     sim.current.bumpSpeeds = new Float64Array(cells.length);
   }
 
+  // How deep the board is, and how far down it a cell lies. The seams close as it rises.
+  const depthOf = useCallback(
+    (lift: number) => rows + (strips - 1) * SEAM * (1 - clamp(lift, 0, 1)),
+    [rows, strips]
+  );
+  const zOf = useCallback(
+    (cell: Cell, lift: number) =>
+      cell.row +
+      cell.strip * SEAM * (1 - clamp(lift, 0, 1)) -
+      depthOf(lift) / 2,
+    [depthOf]
+  );
+
   // How tall each column stands right now: the rise travels as a wave out
   // from the origin, and each column overshoots a touch as it lands.
   const columnHeight = useCallback(
     (cell: Cell, lift: number) => {
       const s = sim.current;
-      const span = Math.hypot(weeks, DAYS) || 1;
+      const span = Math.hypot(weeks, rows) || 1;
       const d =
         Math.hypot(cell.col - s.origin.col, cell.row - s.origin.row) / span;
       const local = clamp(lift * (1 + WAVE) - d * WAVE, 0, 1);
       return cell.height * easeOutBack(local) + s.bumps[cell.index];
     },
-    [weeks]
+    [rows, weeks]
   );
 
   const pose = useCallback((): Pose & { lift: number } => {
@@ -352,11 +384,12 @@ export function ActivityTerrain({
     const lift = clamp(s.pitch / PITCH_TERRAIN, 0, 1.2);
     // Fit the whole board, at its current turn and tilt, into the canvas.
     const w = weeks;
+    const deep = depthOf(lift);
     const corners = [
       [0, 0],
       [w, 0],
-      [0, DAYS],
-      [w, DAYS],
+      [0, deep],
+      [w, deep],
     ];
     const probe: Pose = { yaw: s.yaw, pitch: s.pitch, scale: 1, cx: 0, cy: 0 };
     let minX = Number.POSITIVE_INFINITY;
@@ -365,7 +398,7 @@ export function ActivityTerrain({
     let maxY = Number.NEGATIVE_INFINITY;
     for (const [x, z] of corners) {
       for (const y of [0, MAX_HEIGHT * Math.min(lift, 1)]) {
-        const [px, py] = project(probe, x - w / 2, y, z - DAYS / 2);
+        const [px, py] = project(probe, x - w / 2, y, z - deep / 2);
         minX = Math.min(minX, px);
         maxX = Math.max(maxX, px);
         minY = Math.min(minY, py);
@@ -384,18 +417,18 @@ export function ActivityTerrain({
       cy: s.height / 2 - ((minY + maxY) / 2) * scale + 6,
       lift,
     };
-  }, [weeks]);
+  }, [depthOf, weeks]);
 
   // Back to front: the further a column's base, the earlier it's drawn.
   const ordered = useCallback(
-    (p: Pose) => {
+    (p: Pose & { lift: number }) => {
       const sin = Math.sin(p.yaw);
       const cos = Math.cos(p.yaw);
       const depth = (c: Cell) =>
-        (c.col + 0.5 - weeks / 2) * sin + (c.row + 0.5 - DAYS / 2) * cos;
+        (c.col + 0.5 - weeks / 2) * sin + (zOf(c, p.lift) + 0.5) * cos;
       return [...cellsRef.current].sort((a, b) => depth(a) - depth(b));
     },
-    [weeks]
+    [weeks, zOf]
   );
 
   const drawLabels = useCallback(
@@ -418,27 +451,46 @@ export function ActivityTerrain({
       ctx.textBaseline = "middle";
       ctx.textAlign = "left";
       let month = -1;
+      let end = Number.NEGATIVE_INFINITY;
       for (const cell of list) {
-        if (cell.row !== 0 && cell.index !== 0) {
+        if (cell.row % DAYS !== 0 && cell.index !== 0) {
+          continue;
+        }
+        const top = zOf({ ...cell, row: cell.strip * DAYS }, lift);
+        // Every strip starts with its year.
+        if (strips > 1 && cell.col === 0) {
+          const [x, y] = project(p, -weeks / 2, 0, top - 0.75);
+          // The first week can still lie in December, so the middle of the strip decides.
+          const middle = new Date(cell.date.getTime() + (weeks / 2) * 7 * 86_400_000);
+          const year = `${middle.getUTCFullYear()}`;
+          ctx.fillText(year, x, y);
+          end = x + ctx.measureText(year).width;
+          month = cell.date.getUTCMonth();
           continue;
         }
         const m = cell.date.getUTCMonth();
         if (m !== month && cell.col < weeks - 1) {
           month = m;
-          const [x, y] = project(p, cell.col - weeks / 2, 0, -0.75 - DAYS / 2);
+          const [x, y] = project(p, cell.col - weeks / 2, 0, top - 0.75);
+          // A small board has no room for all of them.
+          if (strips > 1 && x < end + 7) {
+            continue;
+          }
           ctx.fillText(formatMonth(cell.date), x, y);
+          end = x + ctx.measureText(formatMonth(cell.date)).width;
         }
       }
       ctx.textAlign = "right";
       for (let row = 0; row < DAYS; row++) {
-        if (LABELS[row]) {
+        // A folded board is too dense for the days of the week.
+        if (LABELS[row] && strips === 1) {
           const [x, y] = project(p, -0.35 - weeks / 2, 0, row + 0.4 - DAYS / 2);
           ctx.fillText(LABELS[row], x, y);
         }
       }
       ctx.globalAlpha = 1;
     },
-    [weeks]
+    [strips, weeks, zOf]
   );
 
   const draw = useCallback(() => {
@@ -463,7 +515,7 @@ export function ActivityTerrain({
       for (const face of visibleFaces(
         p,
         cell.col - weeks / 2,
-        cell.row - DAYS / 2,
+        zOf(cell, p.lift),
         h
       )) {
         polygon(ctx, face.points);
@@ -476,7 +528,7 @@ export function ActivityTerrain({
         ctx.stroke();
       }
     }
-  }, [columnHeight, drawLabels, ordered, pose, weeks]);
+  }, [columnHeight, drawLabels, ordered, pose, weeks, zOf]);
 
   const hitTest = useCallback(
     (x: number, y: number) => {
@@ -488,7 +540,7 @@ export function ActivityTerrain({
         for (const face of visibleFaces(
           p,
           cell.col - weeks / 2,
-          cell.row - DAYS / 2,
+          zOf(cell, p.lift),
           h
         )) {
           if (inside(face.points, x, y)) {
@@ -498,7 +550,7 @@ export function ActivityTerrain({
       }
       return null;
     },
-    [columnHeight, ordered, pose, weeks]
+    [columnHeight, ordered, pose, weeks, zOf]
   );
 
   const stepSprings = useCallback((dt: number) => {
@@ -880,9 +932,14 @@ export function ActivityTerrain({
 
   const counted = (n: number) =>
     `${n.toLocaleString("en-US")} ${n === 1 ? unit : unitPlural}`;
-  const span = weeks === 1 ? "week" : `${weeks} weeks`;
+  const span =
+    strips > 1 && strip >= 52
+      ? `${strips} years`
+      : allWeeks === 1
+        ? "week"
+        : `${allWeeks} weeks`;
   const shown = active ? active.count : total;
-  const when = active ? `on ${formatDay(active.date)}` : `in the last ${span}`;
+  const when = active ? `on ${formatDay(active.date, strips > 1)}` : `in the last ${span}`;
 
   const colors: Record<string, string> = {};
   if (color) {
@@ -920,7 +977,7 @@ export function ActivityTerrain({
           <span className="block font-semibold text-[28px] tabular-nums leading-8 tracking-[-0.03em]">
             {shown.toLocaleString("en-US")}
           </span>{" "}
-          <span className="block truncate text-[13px] text-muted-foreground">
+          <span className="block text-[13px] leading-[1.35] text-muted-foreground">
             {shown === 1 ? unit : unitPlural} {when}
           </span>
         </p>
