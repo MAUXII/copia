@@ -1,7 +1,7 @@
 "use client"
 
 // Rebuilt from Send Money by Yaël Bienenstock (https://www.spottedinprod.com/yael). Only the video was used.
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react"
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react"
 import { ArrowDown, ChevronLeft } from "lucide-react"
 import { useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
@@ -190,12 +190,14 @@ export function LightTransfer({
   const text = say(typed)
   const amount = +typed || 0
 
-  const settle = useCallback(() => {
+  // Before the browser paints again, or the numbers would flash up once more.
+  useLayoutEffect(() => {
+    if (phase !== "sent") return
     const w = wave.current
     wave.current = null
     for (const p of w?.parts ?? []) p.el.style.transform = p.el.style.opacity = ""
     for (const p of w?.plates ?? []) p.el.style.cssText = ""
-  }, [])
+  }, [phase])
 
   useEffect(() => {
     const el = canvas.current
@@ -265,11 +267,8 @@ export function LightTransfer({
           p.el.style.clipPath = outline(p.x, p.y, p.w, p.h, p.r, (x, y) => push(x, y).slice(0, 2) as [number, number])
           if (p.el.dataset.plate === "go") p.el.style.opacity = `${1 - smooth(0.35, 1.5, s)}`
         }
-        if (t >= 1) {
-          settle()
-          setPhase("sent")
-          front = 0
-        }
+        // Everything keeps the look the wave gave it until React has hidden it for good.
+        if (t >= 1) setPhase("sent")
       }
       gl.viewport(0, 0, el.width, el.height)
       gl.uniform2f(u.size, el.width, el.height)
@@ -306,7 +305,7 @@ export function LightTransfer({
       gl.deleteProgram(program)
       wake.current = () => {}
     }
-  }, [settle])
+  }, [])
 
   const glow = (el: Element, power = 1) => {
     if (latest.current.still) return
@@ -383,6 +382,8 @@ export function LightTransfer({
 
   const over = amount > balance
   const gone = phase === "sent"
+  // The wave has already taken them away, so only the return fades. Without a wave they fade out too.
+  const hide = cn(gone && "opacity-0", (!gone || still) && "transition-opacity duration-300")
   const busy = phase === "wait" || phase === "wave"
   const letters = (words: string, kind: string) =>
     [...words].map((c, i) => (
@@ -444,7 +445,7 @@ export function LightTransfer({
               {gone ? `Sent to ${to.name}. ${receipt ?? ""}` : failed ? "That did not go through. Try again." : over ? `Only ${currency}${balance.toLocaleString("en-US")} there` : ""}
             </p>
           </div>
-          <div inert={gone} className={cn("relative grid gap-[.45em] transition-opacity duration-300", gone && "opacity-0")}>
+          <div inert={gone} className={cn("relative grid gap-[.45em]", hide)}>
             {row(from)}
             {row(to)}
             <span data-part="go" aria-hidden className="absolute top-1/2 left-1/2 -mt-[.75em] -ml-[.75em] grid size-[1.5em] place-items-center rounded-full bg-background text-muted-foreground">
@@ -453,7 +454,7 @@ export function LightTransfer({
           </div>
         </div>
         <div>
-          <div inert={gone} className={cn("grid grid-cols-3 text-[1.28em] transition-opacity duration-300", gone && "opacity-0")}>
+          <div inert={gone} className={cn("grid grid-cols-3 text-[1.28em]", hide)}>
             {["1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "0", "back"].map((key) => (
               <button
                 key={key}
