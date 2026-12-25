@@ -257,7 +257,7 @@ export function PassportBook({
     setOpen(!open)
   }
 
-  const lit = "linear-gradient(96deg,var(--one),var(--pale)_11%,var(--pale)_17%,var(--three)_24%,var(--two)_32%,var(--pale)_41%,var(--one)_50%,var(--pale)_61%,var(--pale)_67%,var(--three)_74%,var(--two)_82%,var(--pale)_91%,var(--one))".replaceAll("_", " ")
+  const lit = "linear-gradient(90deg,var(--one),var(--pale)_11%,var(--pale)_17%,var(--three)_24%,var(--two)_32%,var(--pale)_41%,var(--one)_50%,var(--pale)_61%,var(--pale)_67%,var(--three)_74%,var(--two)_82%,var(--pale)_91%,var(--one))".replaceAll("_", " ")
   const paper = { backgroundImage: `${PAPER}, ${lit}`, backgroundSize: "4.6em 2.5em, 200% 100%", backgroundPosition: "0 0, var(--shine) 0" }
   const rows = [{ label: "Surname", value: surname, wide: true }, { label: "Name", value: name, wide: true }, ...fields.slice(0, 4).map((f) => ({ ...f, wide: false }))]
 
