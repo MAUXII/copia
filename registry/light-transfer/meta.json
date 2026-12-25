@@ -1,0 +1,165 @@
+{
+  "slug": "light-transfer",
+  "name": "Light Transfer",
+  "description": "A keypad over shallow water: keys leave light behind, and Send rises as a wave that bends the screen and leaves the receipt. Copia made the wave wait for your real request, and checks the balance.",
+  "category": "cards",
+  "tags": [
+    "money",
+    "keypad",
+    "webgl",
+    "light",
+    "wave",
+    "payment"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Yaël Bienenstock",
+    "url": "https://www.spottedinprod.com/yael"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "from",
+      "type": "TransferSide",
+      "default": "required",
+      "description": "Where the money leaves."
+    },
+    {
+      "name": "to",
+      "type": "TransferSide",
+      "default": "required",
+      "description": "Where it goes."
+    },
+    {
+      "name": "balance",
+      "type": "number",
+      "default": "Infinity",
+      "description": "The most that can be sent."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "default": "$",
+      "description": "Sign in front of the amount."
+    },
+    {
+      "name": "receipt",
+      "type": "string",
+      "default": "-",
+      "description": "Second line under the amount once it is sent."
+    },
+    {
+      "name": "onSend",
+      "type": "(amount: number) => void | Promise<unknown>",
+      "default": "-",
+      "description": "Does the sending. The wave waits for it, and does not come when it fails."
+    },
+    {
+      "name": "onReset",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called when the person starts another transfer."
+    },
+    {
+      "name": "light",
+      "type": "number",
+      "default": "1",
+      "description": "How bright the light under the keys is, 0 to 2."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "1.7",
+      "description": "Seconds the wave needs to cross the screen."
+    },
+    {
+      "name": "bend",
+      "type": "number",
+      "default": "1",
+      "description": "How far the wave bends what it passes, 0 to 2."
+    },
+    {
+      "name": "lightColor",
+      "type": "string",
+      "default": "#8fdcff",
+      "description": "First colour of the light."
+    },
+    {
+      "name": "secondColor",
+      "type": "string",
+      "default": "#b7b6ff",
+      "description": "Second colour of the light."
+    },
+    {
+      "name": "buttonColor",
+      "type": "string",
+      "default": "#1473ff",
+      "description": "The send button."
+    },
+    {
+      "name": "buttonTextColor",
+      "type": "string",
+      "default": "#ffffff",
+      "description": "Words on the button."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "light",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 0.8,
+      "max": 4,
+      "step": 0.1,
+      "default": 1.7
+    },
+    {
+      "prop": "bend",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "lightColor",
+      "type": "color",
+      "default": "#8fdcff"
+    },
+    {
+      "prop": "secondColor",
+      "type": "color",
+      "default": "#b7b6ff"
+    },
+    {
+      "prop": "buttonColor",
+      "type": "color",
+      "default": "#1473ff"
+    },
+    {
+      "prop": "buttonTextColor",
+      "type": "color",
+      "default": "#ffffff"
+    }
+  ],
+  "createdAt": "2026-12-25T06:00:05Z"
+}

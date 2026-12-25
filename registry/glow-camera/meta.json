@@ -1,0 +1,159 @@
+{
+  "slug": "glow-camera",
+  "name": "Glow Camera",
+  "description": "Pull a chat down and a camera grows out of the top edge, full of running light until you can see through it. Copia lets the picture you take drop back into the page, and can use the real camera.",
+  "category": "effects",
+  "tags": [
+    "camera",
+    "pull",
+    "webgl",
+    "light",
+    "chat",
+    "gesture"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Genie",
+    "url": "https://www.spottedinprod.com/apps/genie/793"
+  },
+  "assets": [
+    {
+      "file": "red-umbrella.webp",
+      "author": "Pablo Stanley",
+      "source": "https://www.lummi.ai/photo/solitude-at-the-beach-r4cwn",
+      "license": "Lummi License"
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "required",
+      "description": "What the camera covers, such as a chat."
+    },
+    {
+      "name": "view",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "What the camera sees while `live` is off: a picture or a video."
+    },
+    {
+      "name": "live",
+      "type": "boolean",
+      "default": "false",
+      "description": "Use the real camera. It asks for permission when it is first opened."
+    },
+    {
+      "name": "facing",
+      "type": "\"user\" | \"environment\"",
+      "default": "environment",
+      "description": "Which real camera to use."
+    },
+    {
+      "name": "onCapture",
+      "type": "(picture?: string) => void",
+      "default": "-",
+      "description": "Called with a picture as a data URL, or without one when `view` was on show."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "-",
+      "description": "Called when the camera has opened or closed."
+    },
+    {
+      "name": "distance",
+      "type": "number",
+      "default": "230",
+      "description": "How far you have to pull before it opens, in px."
+    },
+    {
+      "name": "glow",
+      "type": "number",
+      "default": "1",
+      "description": "How bright the light inside is, 0 to 2."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "How fast the light runs, 0 to 3."
+    },
+    {
+      "name": "coolColor",
+      "type": "string",
+      "default": "#3357ff",
+      "description": "First colour of the light."
+    },
+    {
+      "name": "warmColor",
+      "type": "string",
+      "default": "#f08a66",
+      "description": "Second colour of the light."
+    },
+    {
+      "name": "bodyColor",
+      "type": "string",
+      "default": "#000000",
+      "description": "The body of the camera."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<GlowCameraHandle>",
+      "default": "-",
+      "description": "Handle to drive it from code."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "live",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "glow",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "coolColor",
+      "type": "color",
+      "default": "#3357ff"
+    },
+    {
+      "prop": "warmColor",
+      "type": "color",
+      "default": "#f08a66"
+    },
+    {
+      "prop": "bodyColor",
+      "type": "color",
+      "default": "#000000"
+    }
+  ],
+  "createdAt": "2026-12-25T06:00:04Z"
+}

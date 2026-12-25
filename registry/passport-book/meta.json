@@ -1,0 +1,202 @@
+{
+  "slug": "passport-book",
+  "name": "Passport Book",
+  "description": "A leather passport that swings open in 3D on a page that shimmers as it leans. Copia lets you pull the cover by hand, and every press on the upper page leaves a stamp.",
+  "category": "cards",
+  "tags": [
+    "passport",
+    "3d",
+    "leather",
+    "hologram",
+    "stamp",
+    "profile"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "vishal Bhardwaj",
+    "url": "https://www.spottedinprod.com/vishlbhardwaj",
+    "handle": "vishlbhardwaj"
+  },
+  "assets": [
+    {
+      "file": "portrait.webp",
+      "author": "berryone",
+      "source": "https://www.lummi.ai/photo/vivid-portrait-of-woman-fc-mm",
+      "license": "Lummi License"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "issuer",
+      "type": "string",
+      "default": "required",
+      "description": "Who gave it out, printed on both pages."
+    },
+    {
+      "name": "surname",
+      "type": "string",
+      "default": "required",
+      "description": "Family name."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "required",
+      "description": "First name."
+    },
+    {
+      "name": "number",
+      "type": "string",
+      "default": "required",
+      "description": "Number, printed on both pages."
+    },
+    {
+      "name": "portrait",
+      "type": "string",
+      "default": "required",
+      "description": "Address of the portrait."
+    },
+    {
+      "name": "fields",
+      "type": "{ label: string; value: string }[]",
+      "default": "[]",
+      "description": "Lines beside the portrait, up to four."
+    },
+    {
+      "name": "stamps",
+      "type": "PassportStamp[]",
+      "default": "[]",
+      "description": "Stamps to press on the upper page, used in turn."
+    },
+    {
+      "name": "emblem",
+      "type": "ReactNode",
+      "default": "<Rosette",
+      "description": "The sign on the cover and in the upper page. A rosette by default."
+    },
+    {
+      "name": "signature",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "Written under the portrait, such as an SVG of a signature."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "-",
+      "description": "Called when it has been opened or closed."
+    },
+    {
+      "name": "tilt",
+      "type": "number",
+      "default": "7",
+      "description": "How far it leans to the pointer, in degrees."
+    },
+    {
+      "name": "coverColor",
+      "type": "string",
+      "default": "#20233a",
+      "description": "Leather of the cover."
+    },
+    {
+      "name": "foilColor",
+      "type": "string",
+      "default": "#d9c08c",
+      "description": "Stitches and the sign on the cover."
+    },
+    {
+      "name": "firstColor",
+      "type": "string",
+      "default": "#c5ddf5",
+      "description": "First colour of the shimmer in the paper."
+    },
+    {
+      "name": "secondColor",
+      "type": "string",
+      "default": "#f4cbe4",
+      "description": "Second colour of the shimmer."
+    },
+    {
+      "name": "thirdColor",
+      "type": "string",
+      "default": "#d9d2f3",
+      "description": "Third colour of the shimmer."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "#2a2740",
+      "description": "Print on the pages."
+    },
+    {
+      "name": "stampColor",
+      "type": "string",
+      "default": "#a4366d",
+      "description": "Ink of the stamps."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<PassportBookHandle>",
+      "default": "-",
+      "description": "Handle to drive it from code."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "tilt",
+      "type": "number",
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "default": 7
+    },
+    {
+      "prop": "coverColor",
+      "type": "color",
+      "default": "#20233a"
+    },
+    {
+      "prop": "foilColor",
+      "type": "color",
+      "default": "#d9c08c"
+    },
+    {
+      "prop": "firstColor",
+      "type": "color",
+      "default": "#c5ddf5"
+    },
+    {
+      "prop": "secondColor",
+      "type": "color",
+      "default": "#f4cbe4"
+    },
+    {
+      "prop": "thirdColor",
+      "type": "color",
+      "default": "#d9d2f3"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#2a2740"
+    },
+    {
+      "prop": "stampColor",
+      "type": "color",
+      "default": "#a4366d"
+    }
+  ],
+  "createdAt": "2026-12-25T06:00:03Z"
+}
