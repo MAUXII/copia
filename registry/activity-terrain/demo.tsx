@@ -6,7 +6,7 @@ import { ActivityTerrain, type ActivityTerrainProps } from "./activity-terrain"
 /** The pickers need a colour to start from; left alone, the board keeps its light and dark pairs. */
 const DEFAULTS = { color: "#18181b", emptyColor: "#e6e6e9", accentColor: "#10b981" }
 
-/** Busy weekdays, quiet weekends, a few streaks. Seeded, so every visit draws the same three years. */
+/** Busy weekdays, quiet weekends, a few streaks. Seeded, so every visit draws the same four months. */
 function demoData(weeks: number) {
   let seed = 7
   const random = () => {
@@ -15,19 +15,19 @@ function demoData(weeks: number) {
   }
   return Array.from({ length: weeks * 7 }, (_, i) => {
     const weekend = i % 7 >= 5
-    const season = 0.5 + 0.3 * Math.sin(i / 23) + 0.3 * Math.sin(i / 71 + 2)
+    const season = 0.55 + 0.45 * Math.sin(i / 23)
     const streak = random() > 0.82 ? 2.2 : 1
     const quiet = random() < (weekend ? 0.55 : 0.12)
-    return quiet ? 0 : Math.round((weekend ? 3 : 9) * Math.max(0.08, season) * streak * random())
+    return quiet ? 0 : Math.round((weekend ? 3 : 9) * season * streak * random())
   })
 }
-const DATA = demoData(3 * 53)
+const DATA = demoData(17)
 
 /** The scripted finger. The board follows one pointer at a time, so yours won't disturb it. */
 const FINGER = 99
 
 /** Folds flat, rises and turns by itself, until you press, scroll or type. */
-export default function Demo(props: Pick<ActivityTerrainProps, "wrap" | "color" | "emptyColor" | "accentColor">) {
+export default function Demo(props: Pick<ActivityTerrainProps, "color" | "emptyColor" | "accentColor">) {
   const root = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -104,13 +104,12 @@ export default function Demo(props: Pick<ActivityTerrainProps, "wrap" | "color" 
     <div ref={root} className="@container grid flex-1 place-items-center p-6">
       <ActivityTerrain
         data={DATA}
-        endDate="2026-12-20"
-        wrap={props.wrap ?? 53}
+        endDate="2026-10-11"
         color={own("color")}
         emptyColor={own("emptyColor")}
         accentColor={own("accentColor")}
         legend={false}
-        className="max-w-[470px] [&_canvas]:h-[196px] @xl:max-w-[640px] @xl:[&_canvas]:h-80 @4xl:max-w-[820px] @4xl:[&_canvas]:h-[400px]"
+        className="max-w-[440px] [&_canvas]:h-[200px] @xl:max-w-[560px] @xl:[&_canvas]:h-72"
       />
     </div>
   )

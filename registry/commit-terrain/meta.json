@@ -1,0 +1,157 @@
+{
+  "slug": "commit-terrain",
+  "name": "Commit Terrain",
+  "description": "Ten years of commits as a calendar that folds into a land: the strips close up, turn and rise under your finger. Copia added a second layer it melts into, a reading for every day, and quarter turns.",
+  "category": "effects",
+  "tags": [
+    "calendar",
+    "contributions",
+    "github",
+    "heatmap",
+    "isometric",
+    "webgl"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Enzo Manuel Mangano",
+    "url": "https://www.spottedinprod.com/reactiive",
+    "handle": "reactiive"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "data",
+      "type": "CommitYear[]",
+      "default": "required",
+      "description": "One strip per year, the first one on top."
+    },
+    {
+      "name": "other",
+      "type": "CommitYear[]",
+      "default": "-",
+      "description": "A second set of numbers for the same years. The switch melts one land into the other."
+    },
+    {
+      "name": "names",
+      "type": "[string, string]",
+      "default": "[\"Activity\", \"Other\"]",
+      "description": "Names of the two sets, for screen readers."
+    },
+    {
+      "name": "showOther",
+      "type": "boolean",
+      "default": "-",
+      "description": "Which set shows, when you control it."
+    },
+    {
+      "name": "onShowOtherChange",
+      "type": "(on: boolean) => void",
+      "default": "-",
+      "description": "Called when the switch is pressed."
+    },
+    {
+      "name": "flat",
+      "type": "boolean",
+      "default": "-",
+      "description": "Calendar or land, when you control it."
+    },
+    {
+      "name": "onFlatChange",
+      "type": "(flat: boolean) => void",
+      "default": "-",
+      "description": "Called when the board is folded or raised."
+    },
+    {
+      "name": "peak",
+      "type": "number",
+      "default": "3.2",
+      "description": "Height of the busiest day, in cells."
+    },
+    {
+      "name": "otherPeak",
+      "type": "number",
+      "default": "10",
+      "description": "The same for the second set."
+    },
+    {
+      "name": "unit",
+      "type": "[string, string]",
+      "default": "[\"commit\", \"commits\"]",
+      "description": "Counted things, one and many."
+    },
+    {
+      "name": "lowColor",
+      "type": "string",
+      "default": "#9be9b9",
+      "description": "Days with little. On a dark page the two colours trade places."
+    },
+    {
+      "name": "highColor",
+      "type": "string",
+      "default": "#1f8f58",
+      "description": "Days with a lot."
+    },
+    {
+      "name": "emptyColor",
+      "type": "string",
+      "default": "theme",
+      "description": "Days with nothing. Follows the theme when left out."
+    },
+    {
+      "name": "switchColor",
+      "type": "string",
+      "default": "#00e58c",
+      "description": "The switch when it is on."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes. It fills the box you give it."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "peak",
+      "type": "number",
+      "min": 0.5,
+      "max": 8,
+      "step": 0.1,
+      "default": 3.2
+    },
+    {
+      "prop": "otherPeak",
+      "type": "number",
+      "min": 2,
+      "max": 18,
+      "step": 0.5,
+      "default": 10
+    },
+    {
+      "prop": "lowColor",
+      "type": "color",
+      "default": "#9be9b9"
+    },
+    {
+      "prop": "highColor",
+      "type": "color",
+      "default": "#1f8f58"
+    },
+    {
+      "prop": "emptyColor",
+      "type": "color",
+      "default": "#ecf1ed"
+    },
+    {
+      "prop": "switchColor",
+      "type": "color",
+      "default": "#00e58c"
+    }
+  ],
+  "createdAt": "2026-12-25T06:30:00Z"
+}
