@@ -1,19 +1,12 @@
 "use client"
 
 // Rebuilt from Power User Passport by vishal Bhardwaj (https://www.spottedinprod.com/vishlbhardwaj). Only the video was used.
-import { useCallback, useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, type Ref } from "react"
+import { useCallback, useEffect, useId, useImperativeHandle, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, type Ref } from "react"
 import { useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 
-export type PassportStamp = {
-  place: string
-  date: string
-}
-
 export type PassportBookHandle = {
   setOpen: (open: boolean) => void
-  /** Press the next stamp on the upper page, at a share across and down. */
-  stamp: (x: number, y: number) => void
 }
 
 export type PassportBookProps = {
@@ -26,9 +19,7 @@ export type PassportBookProps = {
   portrait: string
   /** Lines beside the portrait, up to four. */
   fields?: { label: string; value: string }[]
-  /** Stamps to press on the upper page, used in turn. */
-  stamps?: PassportStamp[]
-  /** The sign on the cover and in the upper page. A rosette by default. */
+  /** The sign on the cover and in the upper page. A woven knot by default. */
   emblem?: ReactNode
   /** Written under the portrait, such as an SVG of a signature. */
   signature?: ReactNode
@@ -38,21 +29,22 @@ export type PassportBookProps = {
   tilt?: number
   /** Leather of the cover. */
   coverColor?: string
-  /** Stitches and the sign on the cover. */
+  /** Stitches on the cover. The sign is a paler metal of the same colour. */
   foilColor?: string
   /** First colour of the shimmer in the paper. */
   firstColor?: string
   /** Second colour of the shimmer. */
   secondColor?: string
-  /** Third colour of the shimmer. */
+  /** Third colour of the shimmer, and the sign printed in the paper. */
   thirdColor?: string
   /** Print on the pages. */
   inkColor?: string
-  /** Ink of the stamps. */
-  stampColor?: string
   ref?: Ref<PassportBookHandle>
   className?: string
 }
+
+/** How far the closed cover stands open, in degrees. */
+const CLOSED = 27
 
 /** Reduced motion, but only after the first paint, so the server and the browser agree on the markup. */
 function useStill() {
@@ -62,39 +54,71 @@ function useStill() {
   return ready && !!reduce
 }
 
-const ROSE = Array.from({ length: 12 }, (_, i) => i * 30)
-/** Fine waves, as on money: many lines of one sine, each a little later. */
-const LINES = Array.from({ length: 26 }, (_, n) => {
+/** The paper: groups of straight lines, and between them fine waves that cross each other. White on nothing. */
+const PAPER = (() => {
+  const [w, h] = [96, 52]
   let d = ""
-  for (let i = 0; i <= 52; i++) {
-    const x = (i / 52) * 260
-    d += `${i ? "L" : "M"}${x.toFixed(1)} ${(n * 7 - 4 + Math.sin(x * 0.075 + n * 0.55) * 3.4 + Math.sin(x * 0.19 - n * 0.3) * 1.5).toFixed(2)}`
+  for (let n = 0; n < 17; n++) {
+    const swell = 2.6 * Math.sin((n / 16) * Math.PI)
+    for (let x = 0; x <= w; x += 4) d += `${x ? "L" : "M"}${x} ${(9 + n * 2.6 + swell * Math.sin((x / w) * Math.PI * 4 + (n % 2) * Math.PI)).toFixed(2)}`
   }
-  return d
-})
-const GRAIN = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/><feDiffuseLighting lighting-color="#fff" surfaceScale="1.1"><feDistantLight azimuth="225" elevation="58"/></feDiffuseLighting></filter><rect width="180" height="180" filter="url(#n)"/></svg>')}")`
+  const lines = [1, 3, 5, 7].map((y) => `M0 ${y}H${w}`).join("")
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" stroke="#fff"><path d="${lines}" stroke-width=".95" stroke-opacity=".9"/><path d="${d}" stroke-width=".7" stroke-opacity=".62" stroke-dasharray="2.4 .8"/></svg>`)}")`
+})()
+/** Leather: soft noise lit from one side, grey on average, so it only adds grain. */
+const GRAIN = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220"><filter id="n" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="4" stitchTiles="stitch"/><feDiffuseLighting lighting-color="#fff" surfaceScale="1.5"><feDistantLight azimuth="235" elevation="25"/></feDiffuseLighting></filter><rect width="220" height="220" filter="url(#n)"/></svg>')}")`
+
+/** One ribbon that winds round and passes over and under itself, as short pieces from the lowest to the highest. */
+const KNOT = (() => {
+  const [turns, waves, steps, piece] = [3, 7, 504, 6]
+  const at = (i: number) => {
+    const t = (i / steps) * Math.PI * 2
+    const far = 27 + 13.5 * Math.cos(waves * t)
+    return [far * Math.cos(turns * t), far * Math.sin(turns * t)]
+  }
+  const line = (from: number, to: number, side: number) => {
+    let d = ""
+    for (let i = from; i <= to; i++) {
+      const [[x, y], [a, b], [c, e]] = [at(i), at(i - 1), at(i + 1)]
+      const long = Math.hypot(c - a, e - b)
+      d += `${i > from ? "L" : "M"}${(x - ((e - b) / long) * side).toFixed(2)} ${(y + ((c - a) / long) * side).toFixed(2)}`
+    }
+    return d
+  }
+  return Array.from({ length: steps / piece }, (_, n) => {
+    const i = n * piece
+    return { high: Math.sin(waves * ((i + piece / 2) / steps) * Math.PI * 2), body: line(i - 1, i + piece + 1, 0), hatch: [-2.7, -1.8, -0.9, 0, 0.9, 1.8, 2.7].map((side) => line(i - 1, i + piece + 1, side)).join("") }
+  }).sort((a, b) => a.high - b.high)
+})()
 
 const plain = (s: string) => s.normalize("NFD").replace(/[^a-z0-9]/gi, (c) => (c === " " || c === "-" ? "<" : "")).toUpperCase()
-const pad = (s: string) => s.padEnd(44, "<").slice(0, 44)
+const pad = (s: string) => s.padEnd(64, "<").slice(0, 64)
 
-function Rosette() {
+/** The default sign: solid metal on the cover, fine lines on the paper. */
+function Knot({ printed }: { printed?: boolean }) {
+  const id = useId()
   return (
-    <svg viewBox="-50 -50 100 100" fill="none" stroke="currentColor" strokeWidth={1.5} className="size-full">
-      {ROSE.map((a) => (
-        <g key={a} transform={`rotate(${a})`}>
-          <ellipse cy={-24} rx={11} ry={22} />
-          <ellipse cy={-17} rx={6} ry={13} strokeWidth={0.9} />
+    <svg viewBox="-50 -50 100 100" fill="none" className="size-full overflow-visible">
+      <linearGradient id={id} gradientUnits="userSpaceOnUse" x1={-40} y1={-26} x2={40} y2={26}>
+        <stop stopColor="color-mix(in oklab, var(--foil) 42%, #6d6662)" />
+        <stop offset=".45" stopColor="color-mix(in oklab, var(--foil) 14%, #e2dedb)" />
+        <stop offset=".7" stopColor="color-mix(in oklab, var(--foil) 22%, #a7a09b)" />
+        <stop offset="1" stopColor="color-mix(in oklab, var(--foil) 12%, #efecea)" />
+      </linearGradient>
+      {KNOT.map(({ body, hatch }, i) => (
+        <g key={i}>
+          <path d={body} strokeWidth={printed ? 8.1 : 7.6} stroke={printed ? "var(--print)" : "var(--cover)"} />
+          <path d={body} strokeWidth={printed ? 7.3 : 4.3} stroke={printed ? "color-mix(in oklab, var(--three), white 38%)" : `url(#${id})`} />
+          {printed && <path d={hatch} strokeWidth={0.24} stroke="var(--print)" />}
         </g>
       ))}
-      <circle r={7} strokeWidth={2} />
-      <circle r={47.5} strokeWidth={0.8} />
     </svg>
   )
 }
 
 /**
- * A passport you can open. Pull the cover up, or press it: the leather swings over, the paper shimmers as
- * it leans, and every press on the upper page leaves a stamp.
+ * A passport you can open. Pull the cover up, or press it: the leather swings over your head, and the bands of
+ * colour in the paper slide as it leans.
  */
 export function PassportBook({
   issuer,
@@ -103,28 +127,24 @@ export function PassportBook({
   number,
   portrait,
   fields = [],
-  stamps = [],
-  emblem = <Rosette />,
+  emblem,
   signature,
   onOpenChange,
   tilt = 7,
-  coverColor = "#20233a",
-  foilColor = "#d9c08c",
-  firstColor = "#c5ddf5",
-  secondColor = "#f4cbe4",
-  thirdColor = "#d9d2f3",
-  inkColor = "#2a2740",
-  stampColor = "#a4366d",
+  coverColor = "#23273f",
+  foilColor = "#e0c56e",
+  firstColor = "#a9cbec",
+  secondColor = "#efc2e4",
+  thirdColor = "#c5c0e8",
+  inkColor = "#17181f",
   ref,
   className,
 }: PassportBookProps) {
   const still = useStill()
   const [open, setOpenState] = useState(false)
-  const [marks, setMarks] = useState<(PassportStamp & { id: number; x: number; y: number; turn: number; round: boolean })[]>([])
   const root = useRef<HTMLDivElement>(null)
   const book = useRef<HTMLDivElement>(null)
-  const page = useRef<HTMLDivElement>(null)
-  const drag = useRef<{ id: number; y: number; from: number; on: boolean; at: number; time: number; speed: number; target: Element } | null>(null)
+  const drag = useRef<{ id: number; y: number; from: number; on: boolean; at: number; time: number; speed: number } | null>(null)
   const state = useRef({ open: 0, speed: 0, goal: 0, held: false, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 })
   const wake = useRef<() => void>(() => {})
   const latest = useRef({ tilt, still })
@@ -160,16 +180,17 @@ export function PassportBook({
       const calm = Math.abs(s.tx - s.x) + Math.abs(s.ty - s.y) + Math.abs(s.vx) + Math.abs(s.vy) < 0.004
       if (rest && !s.held) s.open = s.goal
       const p = s.open
+      const near = Math.min(1.02, Math.max(-0.04, p))
       const lift = Math.sin(Math.min(1, Math.max(0, p)) * Math.PI)
       const b = book.current
       if (b) {
-        b.style.transform = `translateY(${(-(1 - p) * 25).toFixed(2)}%) rotateX(${((1 - p) * 26 + lift * 9 - s.y * o.tilt).toFixed(2)}deg) rotateY(${(s.x * o.tilt).toFixed(2)}deg)`
-        b.style.setProperty("--turn", `${(Math.min(1.02, Math.max(0, p)) * 180).toFixed(2)}deg`)
-        b.style.setProperty("--shine", `${(50 + s.x * 26 + s.y * 14 + (1 - p) * 60).toFixed(1)}%`)
-        // The leaf is in shade while it stands, and shades the page below it.
-        b.style.setProperty("--shade", `${(lift * 0.42).toFixed(3)}`)
-        b.style.setProperty("--under", `${(Math.max(0, 1 - p * 1.5) * 0.5).toFixed(3)}`)
-        b.style.setProperty("--gleam", `${(30 + s.x * 40 + p * 60).toFixed(1)}%`)
+        b.style.transform = `translateY(${(-(1 - p) * 24).toFixed(2)}%) rotateX(${(-s.y * o.tilt).toFixed(2)}deg) rotateY(${(s.x * o.tilt).toFixed(2)}deg)`
+        // Closed is not flat: the cover stands a little open, so it is nearer than the page below it.
+        b.style.setProperty("--turn", `${(CLOSED + near * (180 - CLOSED)).toFixed(2)}deg`)
+        b.style.setProperty("--shine", `${(100 - s.x * 30 - s.y * 14 + (1 - p) * 40).toFixed(1)}%`)
+        b.style.setProperty("--shade", `${(lift * 0.5).toFixed(3)}`)
+        b.style.setProperty("--under", `${(Math.max(0, 1 - p * 1.6) * 0.42).toFixed(3)}`)
+        b.style.setProperty("--gleam", `${(50 + s.x * 34 + p * 60).toFixed(1)}%`)
       }
       frame = rest && calm ? 0 : requestAnimationFrame(step)
     }
@@ -197,22 +218,7 @@ export function PassportBook({
     },
     [onOpenChange],
   )
-  const stamp = useCallback(
-    (x: number, y: number) => {
-      if (!stamps.length) return
-      setMarks((all) => {
-        const n = all.length ? all[all.length - 1].id + 1 : 0
-        // The page holds nine. After that the oldest one fades out.
-        return [...all.slice(-8), { ...stamps[n % stamps.length], id: n, x: Math.min(0.87, Math.max(0.15, x)), y: Math.min(0.8, Math.max(0.2, y)), turn: ((n * 47) % 34) - 17, round: n % 2 === 0 }]
-      })
-      if (!latest.current.still) {
-        state.current.vy -= 2.2
-        wake.current()
-      }
-    },
-    [stamps],
-  )
-  useImperativeHandle(ref, () => ({ setOpen, stamp }), [setOpen, stamp])
+  useImperativeHandle(ref, () => ({ setOpen }), [setOpen])
 
   const lean = (e: PointerEvent) => {
     if (e.pointerType === "touch" && !drag.current) return
@@ -224,7 +230,7 @@ export function PassportBook({
   const down = (e: PointerEvent) => {
     if (e.button || drag.current) return
     state.current.held = false
-    drag.current = { id: e.pointerId, y: e.clientY, from: state.current.open, on: false, at: e.clientY, time: e.timeStamp, speed: 0, target: e.target as Element }
+    drag.current = { id: e.pointerId, y: e.clientY, from: state.current.open, on: false, at: e.clientY, time: e.timeStamp, speed: 0 }
     e.currentTarget.setPointerCapture(e.pointerId)
   }
   const move = (e: PointerEvent) => {
@@ -248,22 +254,12 @@ export function PassportBook({
     drag.current = null
     if (d.on) return setOpen(state.current.open - d.speed * 0.45 > 0.5)
     if (cancel) return
-    if (!open) return setOpen(true)
-    if (!page.current?.contains(d.target)) return setOpen(false)
-    // The page may lean, so the place is read from its own corners.
-    const r = page.current.getBoundingClientRect()
-    stamp((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height)
+    setOpen(!open)
   }
 
-  const paper = "bg-[linear-gradient(102deg,var(--one),var(--three)_22%,var(--two)_42%,var(--three)_60%,var(--one)_80%,var(--two))] [background-position:var(--shine)_0] [background-size:230%_100%]"
-  const print = (
-    <svg aria-hidden viewBox="0 0 260 170" preserveAspectRatio="none" fill="none" stroke="var(--ink)" strokeWidth={0.35} className="absolute inset-0 size-full opacity-[.3]">
-      {LINES.map((d, i) => (
-        <path key={i} d={d} />
-      ))}
-    </svg>
-  )
-  const leather = <span aria-hidden className="absolute inset-0 opacity-45 mix-blend-soft-light" style={{ backgroundImage: GRAIN, backgroundSize: "9em" }} />
+  const lit = "linear-gradient(96deg,var(--one),var(--pale)_11%,var(--pale)_17%,var(--three)_24%,var(--two)_32%,var(--pale)_41%,var(--one)_50%,var(--pale)_61%,var(--pale)_67%,var(--three)_74%,var(--two)_82%,var(--pale)_91%,var(--one))".replaceAll("_", " ")
+  const paper = { backgroundImage: `${PAPER}, ${lit}`, backgroundSize: "4.6em 2.5em, 200% 100%", backgroundPosition: "0 0, var(--shine) 0" }
+  const rows = [{ label: "Surname", value: surname, wide: true }, { label: "Name", value: name, wide: true }, ...fields.slice(0, 4).map((f) => ({ ...f, wide: false }))]
 
   return (
     <div
@@ -273,123 +269,96 @@ export function PassportBook({
         state.current.tx = state.current.ty = 0
         wake.current()
       }}
-      className={cn("grid place-items-center text-[14px] select-none [container-type:size] [perspective:1100px]", className)}
-      style={{ "--cover": coverColor, "--foil": foilColor, "--one": firstColor, "--two": secondColor, "--three": thirdColor, "--ink": inkColor, "--stamp": stampColor } as CSSProperties}
+      className={cn("grid place-items-center text-[14px] select-none [container-type:size]", className)}
+      style={{ "--cover": coverColor, "--foil": foilColor, "--one": firstColor, "--two": secondColor, "--three": thirdColor, "--ink": inkColor, "--pale": `color-mix(in oklab, ${firstColor} 34%, #f1f0fb)`, "--print": `color-mix(in oklab, ${thirdColor}, ${inkColor} 38%)` } as CSSProperties}
     >
-      <div
-        ref={book}
-        role="group"
-        aria-label={`Passport of ${name} ${surname}`}
-        onPointerDown={down}
-        onPointerMove={move}
-        onPointerUp={up}
-        onPointerCancel={(e) => up(e, true)}
-        onKeyDown={(e: KeyboardEvent) => {
-          if (e.key === "Escape" && open) {
-            e.stopPropagation()
-            setOpen(false)
-          }
-        }}
-        className="relative h-[34em] w-[25em] cursor-pointer touch-none text-[min(2.6cqh,3.35cqw)] text-(--ink) [transform-style:preserve-3d]"
-        style={{ transform: "translateY(-25%) rotateX(26deg)", "--turn": "0deg", "--shine": "110%", "--shade": 0, "--under": 0.5, "--gleam": "30%" } as CSSProperties}
-      >
-        {/* The page with the portrait, on the back cover */}
-        <div className="absolute inset-x-0 top-1/2 h-1/2 rounded-b-[1.1em] bg-(--cover) shadow-[0_2.2em_3.4em_-1.4em_rgb(0_0_0/.45),0_.3em_.8em_rgb(0_0_0/.18)]">
-          <div inert={!open} className={cn("absolute inset-x-[.22em] top-0 bottom-[.22em] overflow-clip rounded-b-[.95em]", paper)}>
-            {print}
-            <div className="relative flex h-full flex-col px-[1.5em] pt-[1.1em] pb-[1em] font-mono leading-tight">
-              <div className="flex justify-between border-b border-(--ink)/35 pb-[.55em] text-[.72em] font-medium tracking-[.06em] uppercase">
-                <span>{issuer}</span>
-                <span>{number}</span>
+      <div className="text-[min(2.7cqh,3.1cqw)] [perspective:80em]">
+        <div
+          ref={book}
+          role="group"
+          aria-label={`Passport of ${name} ${surname}`}
+          onPointerDown={down}
+          onPointerMove={move}
+          onPointerUp={up}
+          onPointerCancel={(e) => up(e, true)}
+          onKeyDown={(e: KeyboardEvent) => {
+            if (e.key === "Escape" && open) {
+              e.stopPropagation()
+              setOpen(false)
+            }
+          }}
+          className="relative h-[34em] w-[26.6em] cursor-pointer touch-none text-(--ink) [transform-style:preserve-3d]"
+          style={{ transform: "translateY(-24%)", "--turn": `${CLOSED}deg`, "--shine": "140%", "--shade": 0, "--under": 0.42, "--gleam": "50%" } as CSSProperties}
+        >
+          {/* The page with the portrait */}
+          <div className="absolute inset-x-0 top-1/2 h-1/2 rounded-b-[1em] shadow-[0_1.4em_3.4em_-.4em_rgb(52_48_96/.34),0_.2em_1.6em_rgb(52_48_96/.16)]">
+            <div inert={!open} className="absolute inset-0 overflow-clip rounded-b-[1em] font-mono leading-none" style={paper}>
+              <div className="absolute inset-x-0 top-0 flex h-[2.4em] items-end justify-between border-b-[.04em] border-(--ink)/60 px-[1.42em]">
+                <span className="pb-[1em] text-[.61em] uppercase">{issuer}</span>
+                <span className="pb-[1em] text-[.61em] uppercase">{number}</span>
               </div>
-              <div className="mt-[.95em] flex min-h-0 flex-1 gap-[1.35em]">
-                <div className="w-[6em] shrink-0">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={portrait} alt={`${name} ${surname}`} draggable={false} className="h-[7.3em] w-full rounded-[.35em] object-cover" />
-                  <div className="-mt-[.7em] h-[2.4em] text-(--ink)">{signature}</div>
-                </div>
-                <dl className="grid flex-1 grid-cols-2 content-start gap-x-[1em] gap-y-[.36em]">
-                  {[{ label: "Surname", value: surname, wide: true }, { label: "Name", value: name, wide: true }, ...fields.slice(0, 4).map((f) => ({ ...f, wide: false }))].map((f) => (
-                    <div key={f.label} className={cn("min-w-0 border-b border-(--ink)/25 pb-[.22em]", f.wide && "col-span-2")}>
-                      <dt className="text-[.5em] tracking-[.08em] uppercase opacity-65">{f.label}</dt>
-                      <dd className="mt-[.12em] truncate text-[.8em] font-semibold uppercase">{f.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-              <p aria-hidden className="text-[.82em] leading-[1.45] tracking-[.015em] whitespace-nowrap">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={portrait} alt={`${name} ${surname}`} draggable={false} className="absolute top-[3.3em] left-[1.4em] h-[6.75em] w-[6.75em] object-cover contrast-[.94] saturate-[.6]" />
+              <div className="absolute top-[9.6em] left-[1.5em] h-[2.5em] w-[6.4em]">{signature}</div>
+              <dl className="absolute top-[3.35em] right-[1.42em] left-[11em] grid grid-cols-[51%_49%]">
+                {rows.map((f, i) => (
+                  <div key={f.label} className={cn("h-[2.46em] min-w-0", f.wide && "col-span-2", i < rows.length - 2 && "border-b-[.04em] border-(--ink)/60")}>
+                    <dt className="pt-[.75em] text-[.44em] uppercase opacity-70">{f.label}</dt>
+                    <dd className="mt-[.38em] truncate text-[.7em] leading-[1.2] uppercase">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p aria-hidden className="absolute bottom-[1.1em] left-[2.3em] text-[.617em] leading-[1.75] whitespace-pre">
                 {pad(`P<${plain(issuer).slice(0, 3)}${plain(surname)}<<${plain(name)}`)}
                 <br />
-                {pad(`${plain(number)}<${fields.map((f) => plain(f.value)).join("<")}`)}
+                {pad(`${plain(number)}<<<<${fields.map((f) => plain(f.value)).join("<<")}`)}
               </p>
+              <span aria-hidden className="absolute inset-x-0 top-0 h-[1.1em] bg-[linear-gradient(rgb(40_36_80/.17),transparent)]" />
+              <span aria-hidden className="absolute inset-0 bg-[linear-gradient(rgb(30_26_60),rgb(30_26_60/.35))] opacity-(--under)" />
             </div>
-            <span aria-hidden className="absolute inset-0 bg-[linear-gradient(rgb(20_16_40),transparent_85%)] opacity-(--under)" />
-            <span aria-hidden className="absolute inset-x-0 top-0 h-[1.4em] bg-[linear-gradient(rgb(20_16_40/.28),transparent)]" />
           </div>
-        </div>
 
-        {/* The leaf: leather on one side, the page for stamps on the other */}
-        <div className="absolute inset-x-0 top-1/2 h-1/2 origin-top [transform:rotateX(var(--turn))] [transform-style:preserve-3d]">
-          <div className="absolute inset-0 overflow-clip rounded-b-[1.1em] bg-(--cover) text-(--foil) [backface-visibility:hidden]">
-            {leather}
-            <span aria-hidden className="absolute inset-0 bg-[linear-gradient(115deg,transparent_20%,rgb(255_255_255/.17)_42%,transparent_62%)] [background-position:var(--gleam)_0] [background-size:260%_100%]" />
-            <span aria-hidden className="absolute inset-x-0 top-0 h-[1.5em] bg-[linear-gradient(rgb(0_0_0/.4),rgb(255_255_255/.08)_70%,transparent)]" />
-            <span aria-hidden className="absolute inset-[.85em] rounded-[.55em] border-[.11em] border-dashed border-(--foil)/80" />
-            <button
-              type="button"
-              aria-expanded={open}
-              aria-label="Open the passport"
-              inert={open}
-              onKeyDown={(e) => {
-                if (e.key !== "Enter" && e.key !== " ") return
-                e.preventDefault()
-                setOpen(true)
-              }}
-              className="absolute inset-0 grid cursor-pointer place-items-center rounded-b-[1.1em] outline-offset-4 outline-ring focus-visible:outline-2"
-            >
-              <span className="size-[5.6em] drop-shadow-[0_.06em_0_rgb(0_0_0/.6)]">{emblem}</span>
-            </button>
-            <span aria-hidden className="absolute inset-0 bg-black opacity-(--shade)" />
-          </div>
-          <div className="absolute inset-0 rounded-t-[1.1em] bg-(--cover) [backface-visibility:hidden] [transform:rotateX(180deg)]">
-            <div ref={page} className={cn("absolute inset-x-[.22em] top-[.22em] bottom-0 overflow-clip rounded-t-[.95em]", paper)}>
-              {print}
-              <span aria-hidden className="absolute top-1/2 left-1/2 size-[9.4em] -translate-1/2 opacity-40">{emblem}</span>
-              <span className="absolute top-1/2 left-[1.5em] font-mono text-[1.15em] tracking-[.06em] [transform:translate(-50%,-50%)_translateX(.4em)_rotate(-90deg)]">{number}</span>
-              {marks.map((m) => (
-                <span key={m.id} aria-hidden className="absolute size-0 mix-blend-multiply" style={{ left: `${m.x * 100}%`, top: `${m.y * 100}%` }}>
-                  <span
-                    className={cn("absolute grid -translate-1/2 animate-[passport-stamp_.34s_cubic-bezier(.3,1.5,.5,1)_both] place-content-center border-[.16em] border-double border-(--stamp) text-center font-mono leading-[1.15] font-bold whitespace-nowrap text-(--stamp) uppercase opacity-80 motion-reduce:animate-none", m.round ? "size-[5.6em] rounded-full" : "h-[3.7em] rounded-[.4em] px-[.9em]")}
-                    style={{ rotate: `${m.turn}deg` }}
-                  >
-                    <span className="text-[.74em]">{m.place}</span>
-                    <span className="text-[.6em] opacity-85">{m.date}</span>
-                  </span>
-                </span>
-              ))}
-              {stamps.length > 0 && (
-                <button
-                  type="button"
-                  inert={!open}
-                  aria-label="Stamp this page"
-                  onKeyDown={(e) => {
-                    if (e.key !== "Enter" && e.key !== " ") return
-                    e.preventDefault()
-                    stamp(0.25 + ((marks.length * 0.37) % 0.6), 0.3 + ((marks.length * 0.23) % 0.45))
-                  }}
-                  className="absolute inset-0 cursor-pointer rounded-t-[.95em] outline-ring focus-visible:outline-2 focus-visible:-outline-offset-4"
-                />
-              )}
+          {/* The leaf: leather on one side, paper on the other */}
+          <div className="absolute inset-x-0 top-1/2 h-1/2 origin-top [transform:rotateX(var(--turn))] [transform-style:preserve-3d]">
+            <div className="absolute inset-0 overflow-clip rounded-b-[1em] bg-(--cover) [backface-visibility:hidden]">
+              <span aria-hidden className="absolute inset-0 opacity-90 mix-blend-soft-light" style={{ backgroundImage: GRAIN, backgroundSize: "9em" }} />
+              <span aria-hidden className="absolute inset-0 bg-[linear-gradient(104deg,transparent_36%,rgb(214_220_255/.12)_50%,rgb(214_220_255/.05)_60%,transparent_68%)] [background-position:var(--gleam)_0] [background-size:220%_100%]" />
+              <span aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_130%_at_50%_30%,transparent_52%,rgb(0_0_0/.34)),linear-gradient(rgb(0_0_0/.26),transparent_5%)]" />
+              <svg aria-hidden viewBox="0 0 266 170" fill="none" strokeLinecap="round" className="absolute inset-0 size-full">
+                <path d="M7.5 7.5H258.5V158Q258.5 162.5 254 162.500H12Q7.5 162.5 7.5 158Z" stroke="black" strokeOpacity=".5" strokeWidth={2.1} />
+                <path d="M7.5 8H258.5V158.500Q258.5 163 254 163H12Q7.5 163 7.5 158.500Z" stroke="black" strokeOpacity=".5" strokeWidth={1.2} strokeDasharray="3.1 2.5" />
+                <path d="M7.5 7.5H258.5V158Q258.5 162.5 254 162.500H12Q7.5 162.5 7.5 158Z" stroke="var(--foil)" strokeWidth={1.05} strokeDasharray="3.1 2.5" />
+              </svg>
+              <button
+                type="button"
+                aria-expanded={open}
+                aria-label="Open the passport"
+                inert={open}
+                onKeyDown={(e) => {
+                  if (e.key !== "Enter" && e.key !== " ") return
+                  e.preventDefault()
+                  setOpen(true)
+                }}
+                className="absolute inset-0 grid cursor-pointer place-items-center rounded-b-[1em] text-(--foil) outline-offset-4 outline-ring focus-visible:outline-2"
+              >
+                <span className="size-[4.7em] drop-shadow-[0_.05em_.03em_rgb(0_0_0/.55)]">{emblem ?? <Knot />}</span>
+              </button>
               <span aria-hidden className="pointer-events-none absolute inset-0 bg-black opacity-(--shade)" />
-              <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.4em] bg-[linear-gradient(transparent,rgb(20_16_40/.24))]" />
+            </div>
+            <div className="absolute inset-0 rounded-t-[1em] shadow-[0_-.2em_3em_rgb(52_48_96/.2)] [backface-visibility:hidden] [transform:rotateX(180deg)]">
+              <div className="absolute inset-0 overflow-clip rounded-t-[1em]" style={paper}>
+                <span aria-hidden className="absolute top-[44%] left-[52%] size-[8.6em] -translate-1/2 text-(--print)">{emblem ?? <Knot printed />}</span>
+                <span className="absolute top-1/2 left-[2.3em] font-mono leading-none [transform:translate(-50%,-50%)_rotate(-90deg)]"><span className="text-[1.56em]">{number}</span></span>
+                <span aria-hidden className="absolute inset-x-0 bottom-0 h-[1.3em] border-b-[.05em] border-(--ink)/45 bg-[linear-gradient(transparent,rgb(40_36_80/.13))]" />
+                <span aria-hidden className="absolute inset-0 bg-[rgb(70_72_96)] opacity-(--shade)" />
+              </div>
             </div>
           </div>
         </div>
       </div>
       <span role="status" className="sr-only">
-        {open ? (marks.length ? `${marks.length} stamps` : "Open") : "Closed"}
+        {open ? "Open" : "Closed"}
       </span>
-      <style>{"@keyframes passport-stamp{from{opacity:0;scale:1.9}}"}</style>
     </div>
   )
 }
