@@ -1,0 +1,154 @@
+{
+  "slug": "medal-case",
+  "name": "Medal Case",
+  "description": "A metal case that unlatches and opens, and gem-like medals tumble into their cut-outs one by one. Copia lets you take a medal out and turn it in the light while the lid tells its story, and leaves an empty place for the ones still to earn.",
+  "category": "cards",
+  "tags": [
+    "achievements",
+    "badges",
+    "3d",
+    "case",
+    "reward",
+    "collection"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "aron",
+    "url": "https://x.com/designbyaron/status/2115855159884698076",
+    "handle": "designbyaron"
+  },
+  "dependencies": [
+    "three"
+  ],
+  "props": [
+    {
+      "name": "medals",
+      "type": "Medal[]",
+      "default": "required",
+      "description": "Up to twelve medals, in the order of their places."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "required",
+      "description": "Printed on the lid."
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "default": "medals earned",
+      "description": "Second line inside the lid."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "-",
+      "description": "Whether the case is open. Leave it out and pressing the case opens it."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Whether it starts open."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "-",
+      "description": "Called when it opens or closes."
+    },
+    {
+      "name": "selected",
+      "type": "string | null",
+      "default": "-",
+      "description": "The medal in your hand, by id. Leave it out and pressing a medal takes it."
+    },
+    {
+      "name": "onSelect",
+      "type": "(id: string | null) => void",
+      "default": "-",
+      "description": "Called with the id of the medal that was taken, or null."
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": "210",
+      "description": "Time between two medals falling in, in ms."
+    },
+    {
+      "name": "metalColor",
+      "type": "string",
+      "default": "#c3c6ca",
+      "description": "Aluminium of the lid and the edges."
+    },
+    {
+      "name": "sideColor",
+      "type": "string",
+      "default": "#474b52",
+      "description": "The dark sides, and the words on the lid."
+    },
+    {
+      "name": "foamColor",
+      "type": "string",
+      "default": "#46444c",
+      "description": "The foam."
+    },
+    {
+      "name": "rimColor",
+      "type": "string",
+      "default": "#f1f0ea",
+      "description": "Setting around every stone."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "#ffffff",
+      "description": "The words."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "stagger",
+      "type": "number",
+      "min": 80,
+      "max": 600,
+      "step": 10,
+      "default": 210
+    },
+    {
+      "prop": "metalColor",
+      "type": "color",
+      "default": "#c3c6ca"
+    },
+    {
+      "prop": "sideColor",
+      "type": "color",
+      "default": "#474b52"
+    },
+    {
+      "prop": "foamColor",
+      "type": "color",
+      "default": "#46444c"
+    },
+    {
+      "prop": "rimColor",
+      "type": "color",
+      "default": "#f1f0ea"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#ffffff"
+    }
+  ],
+  "createdAt": "2026-12-23T21:30:06Z"
+}

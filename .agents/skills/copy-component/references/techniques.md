@@ -370,6 +370,15 @@ canvas and scale it up without smoothing. A landed cell shows one sample of the 
 **Seen in.** [pixel-select](../../../../knowledge/case-studies/pixel-select.md).
 **Pitfalls.** The real menu must take over last, or focus and screen readers have nothing to hold.
 
+## Paper that bends behind the hand
+
+**Idea.** A flat print waves like paper while you drag it, without 3D.
+**Mechanism.** Print it once on a canvas. Each frame, draw it again in thin upright slices, each moved up or down along
+two sine waves. The slope of the wave sets how dark a slice is, and a change in the hand's speed feeds the wave.
+**Numbers.** The hand is a spring of 780 and 44.
+**Seen in.** [pass-scanner](../../../../knowledge/case-studies/pass-scanner.md).
+**Pitfalls.** Let the wave go flat where something holds the paper, such as a slot.
+
 ## Recording tip
 
 The preview recorder uses Chrome's screencast, which only sends frames when

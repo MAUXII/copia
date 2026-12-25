@@ -1,0 +1,175 @@
+{
+  "slug": "standing-calendar",
+  "name": "Standing Calendar",
+  "description": "A year of days that stands up from a flat calendar into a skyline and lies down again. Copia added a third view, where the days sort themselves from the biggest to the smallest, and a legend that leaves only one level standing.",
+  "category": "effects",
+  "tags": [
+    "calendar",
+    "heatmap",
+    "chart",
+    "isometric",
+    "data",
+    "canvas"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Marcelo Design X",
+    "url": "https://x.com/MarceloDesignX/status/2110741031285109012",
+    "handle": "marcelodesignx"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "days",
+      "type": "StandingCalendarDay[]",
+      "default": "required",
+      "description": "One entry per day, in order."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "default": "in total",
+      "description": "What is counted, after the total: \"guests seated\"."
+    },
+    {
+      "name": "view",
+      "type": "StandingCalendarView",
+      "default": "-",
+      "description": "Flat, standing up, or standing up and sorted. Leave it out and the switch changes it."
+    },
+    {
+      "name": "defaultView",
+      "type": "StandingCalendarView",
+      "default": "calendar",
+      "description": "The view at the start."
+    },
+    {
+      "name": "onViewChange",
+      "type": "(view: StandingCalendarView) => void",
+      "default": "-",
+      "description": "Called when the view changes."
+    },
+    {
+      "name": "level",
+      "type": "number | null",
+      "default": "-",
+      "description": "Only this level stands, 0 (closed) to 4. Leave it out and the legend changes it."
+    },
+    {
+      "name": "onLevelChange",
+      "type": "(level: number | null) => void",
+      "default": "-",
+      "description": "Called with the level that was picked, or null."
+    },
+    {
+      "name": "stats",
+      "type": "StandingCalendarStat[]",
+      "default": "-",
+      "description": "A row of figures under the total."
+    },
+    {
+      "name": "thresholds",
+      "type": "[number, number, number]",
+      "default": "[80, 120, 170]",
+      "description": "Where the second, third and fourth level begin."
+    },
+    {
+      "name": "levelLabels",
+      "type": "[string, string, string, string, string]",
+      "default": "[\"Closed\", \"Quiet\", \"Steady\", \"Busy\", \"Full\"]",
+      "description": "Names of the closed days and the four levels."
+    },
+    {
+      "name": "viewLabels",
+      "type": "[string, string, string]",
+      "default": "[\"Calendar\", \"Skyline\", \"Ranked\"]",
+      "description": "Words on the switch."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "default": "9",
+      "description": "Height of the tallest day, counted in squares."
+    },
+    {
+      "name": "turn",
+      "type": "number",
+      "default": "26",
+      "description": "How far the calendar turns when it stands up, in degrees."
+    },
+    {
+      "name": "quietColor",
+      "type": "string",
+      "default": "#a9cdbd",
+      "description": "First level."
+    },
+    {
+      "name": "steadyColor",
+      "type": "string",
+      "default": "#5cb08c",
+      "description": "Second level."
+    },
+    {
+      "name": "busyColor",
+      "type": "string",
+      "default": "#1c8a60",
+      "description": "Third level."
+    },
+    {
+      "name": "fullColor",
+      "type": "string",
+      "default": "#d64f37",
+      "description": "Fourth level."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "height",
+      "type": "number",
+      "min": 4,
+      "max": 14,
+      "step": 0.5,
+      "default": 9
+    },
+    {
+      "prop": "turn",
+      "type": "number",
+      "min": 15,
+      "max": 45,
+      "step": 1,
+      "default": 26
+    },
+    {
+      "prop": "quietColor",
+      "type": "color",
+      "default": "#a9cdbd"
+    },
+    {
+      "prop": "steadyColor",
+      "type": "color",
+      "default": "#5cb08c"
+    },
+    {
+      "prop": "busyColor",
+      "type": "color",
+      "default": "#1c8a60"
+    },
+    {
+      "prop": "fullColor",
+      "type": "color",
+      "default": "#d64f37"
+    }
+  ],
+  "createdAt": "2026-12-23T21:30:01Z"
+}
