@@ -201,11 +201,49 @@ stagger children in after ~150 ms; reverse order on exit.
 **Seen in.** `shred-to-delete`.
 **Pitfalls.** Shade every other strip, or the cuts do not read. Make the fall a function of time, so undo plays it backwards.
 
+## One playhead for dust (disintegrate and undo)
+
+**Idea.** An element crumbles into grains that are made of it, and undo puts it back from wherever the grains are.
+**Mechanism.** Paint the element's own boxes, images and words to a canvas at their measured places, then upload it as a texture. One WebGL point per grain samples its own bit. A grain's place is a pure function of time and its number, so undo only runs the clock backwards.
+**Numbers.** 1.5 px grains, about 17,000 for a 352 px card; 0.62 s sweep with 0.14 s of raggedness; gone after 1.7 s, back at 1.55x.
+**Seen in.** `dust-delete`.
+**Pitfalls.** The painter must be taught every CSS feature you use (shadows, inline SVG and pseudo-elements are missing). Tint some grains towards the text colour, or a pale card vanishes on a white page.
+
+## Cloth on top of a pose (folding)
+
+**Idea.** A sheet that folds on cue and still feels soft in the hand.
+**Mechanism.** Compute the folded pose first. A small cloth then runs on top: every point is pulled to its pose and tied to its neighbours. Grabbing frees the points near the hand.
+**Numbers.** 120 steps a second; pull 0.8 while the layers are stacked, 0.34 for a single flap; free within 60 px of the hand, firm again at 250 px.
+**Seen in.** `folding-map`.
+**Pitfalls.** A regular grid stays too smooth: add a small upward push around the hand so it gathers in folds.
+
+## Relief from drawn text (embossing)
+
+**Idea.** Letters and marks that are really raised, from any font or SVG path.
+**Mechanism.** Draw the design on a canvas, take every texel's distance to the outline, and round it into a bevel. The heights move the mesh and give the normals and the shading in the hollows. Metal then only needs a small studio environment to reflect.
+**Numbers.** 1024 px canvas, about 70,000 points per face, 256 x 128 environment.
+**Seen in.** `embossed-coin`.
+**Pitfalls.** Cutting a face costs about 0.3 s of main thread, so cut one at a time. Fade fine texture to plain satin when it gets smaller than a pixel, or it shimmers.
+
+## Letters bend round a frame
+
+**Idea.** Thick type runs round a box of any size and always closes the ring.
+**Mechanism.** Trace the glyphs from the page's own font and extrude them. Map each point's distance along the text to a rounded-rectangle path, so letters bend at the corners. Fit a whole number of copies to the length.
+**Seen in.** `type-frame`.
+**Pitfalls.** One long phrase in a small frame stretches visibly. Short phrases fit best.
+
 ## Recording tip
 
 The preview recorder uses Chrome's screencast, which only sends frames when
 the page repaints. Components that pause while hovered (carousels, marquees)
 need a `pauseOnHover={false}` demo, or the preview freezes.
+
+## Shader compile tip
+
+On Windows, browsers unroll nested loops that write to local arrays in a
+fragment shader, and the page can freeze for seconds on the first visit.
+Recompute the value in a function instead. `glass-orb` went from 4.6 s to 0.3 s.
+Time the first visit in a fresh browser profile, because later ones are cached.
 
 ## Template for new entries
 

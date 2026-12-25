@@ -1,0 +1,132 @@
+{
+  "slug": "thinking-sphere",
+  "name": "Thinking Sphere",
+  "description": "A sphere of 1,600 dots that breathes while an AI thinks, then flies apart and writes the answer. Copia added answers of any length, on several lines, and dots that make way for the pointer.",
+  "category": "text",
+  "collection": "agents",
+  "tags": [
+    "ai",
+    "thinking",
+    "loading",
+    "particles",
+    "canvas",
+    "status"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "DesignBookmark",
+    "url": "https://designbookmark.com/motion/thinking-sphere",
+    "handle": "designbookmark"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "thinking",
+      "type": "boolean",
+      "default": "-",
+      "description": "True while the model works. False: the dots write the text."
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "default": "-",
+      "description": "What the dots write. Change it at any time; long lines wrap."
+    },
+    {
+      "name": "dots",
+      "type": "number",
+      "default": "1600",
+      "description": "How many dots there are, up to 6000. Long answers read better with more."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "200",
+      "description": "Width of the sphere in px."
+    },
+    {
+      "name": "fontSize",
+      "type": "number",
+      "default": "84",
+      "description": "Largest size of the text in px. It shrinks to fit."
+    },
+    {
+      "name": "energy",
+      "type": "number",
+      "default": "0.6",
+      "description": "How strongly the sphere swells and dents, from 0 to 1."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "default": "true",
+      "description": "Push dots aside with the pointer."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "foreground",
+      "description": "Colour of the dots."
+    },
+    {
+      "name": "thinkingLabel",
+      "type": "string",
+      "default": "\"Thinking\"",
+      "description": "What a screen reader hears while it thinks."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "dots",
+      "type": "number",
+      "min": 400,
+      "max": 5000,
+      "step": 100,
+      "default": 1600
+    },
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 100,
+      "max": 220,
+      "step": 10,
+      "default": 200
+    },
+    {
+      "prop": "fontSize",
+      "type": "number",
+      "min": 30,
+      "max": 110,
+      "step": 2,
+      "default": 84
+    },
+    {
+      "prop": "energy",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    {
+      "prop": "interactive",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#fafafa"
+    }
+  ],
+  "createdAt": "2026-12-23T04:30:31Z"
+}

@@ -6,8 +6,7 @@
     <mask id="m1"><rect width="68" height="56" fill="#fff"/><circle cx="4" cy="28" r="29.2" fill="#000"/></mask>
     <mask id="m2"><rect width="68" height="56" fill="#fff"/><circle cx="21" cy="28" r="29.2" fill="#000"/></mask>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#0b0b0c"/>
-  <g transform="translate(9 14) scale(0.66)" fill="url(#g)">
+  <g transform="translate(-2 4)" fill="url(#g)">
     <path d="M4 2 A26 26 0 0 1 4 54 Z"/>
     <circle cx="21" cy="28" r="26" mask="url(#m1)"/>
     <circle cx="38" cy="28" r="26" mask="url(#m2)"/>

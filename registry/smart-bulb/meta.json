@@ -1,0 +1,98 @@
+{
+  "slug": "smart-bulb",
+  "name": "Smart Bulb",
+  "description": "A line drawing of a bulb you screw into its holder until it lights, then slide from warm to cool. Copia added a dimmer and a loose contact: in the last part of the turn the light stutters before it holds.",
+  "category": "effects",
+  "tags": [
+    "line art",
+    "light",
+    "drag",
+    "slider",
+    "canvas",
+    "onboarding"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "eliza",
+    "url": "https://x.com/elizaognyanova1/status/2127497472540868790",
+    "handle": "elizaognyanova1"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "on / defaultOn / onChange",
+      "type": "boolean / boolean / (on) => void",
+      "default": "-",
+      "description": "Whether the bulb is screwed in. A controlled bulb turns by itself."
+    },
+    {
+      "name": "kelvin / defaultKelvin / onKelvinChange",
+      "type": "number / number / (kelvin) => void",
+      "default": "- / 2900 / -",
+      "description": "Colour temperature, 2700 to 6500."
+    },
+    {
+      "name": "brightness / defaultBrightness / onBrightnessChange",
+      "type": "number / number / (brightness) => void",
+      "default": "- / 100 / -",
+      "description": "Light output, 10 to 100."
+    },
+    {
+      "name": "print",
+      "type": "string[]",
+      "default": "four lines",
+      "description": "Lines printed on the neck. They turn with the bulb."
+    },
+    {
+      "name": "lineColor",
+      "type": "string",
+      "default": "theme grey",
+      "description": "Colour of the drawing's lines."
+    },
+    {
+      "name": "warmColor",
+      "type": "string",
+      "default": "\"#f7bd82\"",
+      "description": "Light at 2700 K."
+    },
+    {
+      "name": "coolColor",
+      "type": "string",
+      "default": "\"#b9d3ff\"",
+      "description": "Light at 6500 K."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Bulb\"",
+      "description": "What a screen reader calls the bulb."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "lineColor",
+      "type": "color",
+      "default": "#808080"
+    },
+    {
+      "prop": "warmColor",
+      "type": "color",
+      "default": "#f7bd82"
+    },
+    {
+      "prop": "coolColor",
+      "type": "color",
+      "default": "#b9d3ff"
+    }
+  ],
+  "createdAt": "2026-12-23T04:33:43Z"
+}

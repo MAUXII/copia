@@ -1,0 +1,166 @@
+{
+  "slug": "stripe-bubbles",
+  "name": "Stripe Bubbles",
+  "description": "Bubbles that fall over hard stripes, turn them inside out and split into red, green and blue as they speed up. Copia added a pointer that shoves them, and pressing to blow your own: hold for a bigger one.",
+  "category": "effects",
+  "tags": [
+    "stripes",
+    "op art",
+    "webgl",
+    "rgb split",
+    "bubbles",
+    "background"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "M:PY",
+    "url": "https://x.com/M_Pierini/status/2112494787383456124"
+  },
+  "dependencies": [],
+  "props": [
+    {
+      "name": "count",
+      "type": "number",
+      "default": "8",
+      "description": "How many bubbles keep falling by themselves, up to 22."
+    },
+    {
+      "name": "stripe",
+      "type": "number",
+      "default": "24",
+      "description": "Height of one stripe and its gap together, in px."
+    },
+    {
+      "name": "weight",
+      "type": "number",
+      "default": "0.48",
+      "description": "Share of that height the stripe takes, from 0 to 1."
+    },
+    {
+      "name": "angle",
+      "type": "number",
+      "default": "0",
+      "description": "Turns the stripes, in degrees."
+    },
+    {
+      "name": "bend",
+      "type": "number",
+      "default": "0.45",
+      "description": "How far a bubble bends the stripes behind it. 0 keeps them straight, as in the original."
+    },
+    {
+      "name": "split",
+      "type": "number",
+      "default": "1",
+      "description": "How far red, green and blue come apart as a bubble moves."
+    },
+    {
+      "name": "gravity",
+      "type": "number",
+      "default": "1",
+      "description": "How fast bubbles fall. Negative numbers make them rise."
+    },
+    {
+      "name": "stripeColor",
+      "type": "string",
+      "default": "ink / cream",
+      "description": "Colour of the stripes. Follows the theme when unset."
+    },
+    {
+      "name": "gapColor",
+      "type": "string",
+      "default": "cream / ink",
+      "description": "Colour between the stripes. Follows the theme when unset."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Blow a bubble\"",
+      "description": "What a screen reader calls the area."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<StripeBubblesHandle>",
+      "default": "-",
+      "description": "blow(x, y, radius) lets a bubble go at a point from 0,0 to 1,1."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes. Set the size here."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "count",
+      "type": "number",
+      "min": 0,
+      "max": 22,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "prop": "stripe",
+      "type": "number",
+      "min": 10,
+      "max": 60,
+      "step": 1,
+      "default": 24
+    },
+    {
+      "prop": "weight",
+      "type": "number",
+      "min": 0.1,
+      "max": 0.9,
+      "step": 0.02,
+      "default": 0.48
+    },
+    {
+      "prop": "angle",
+      "type": "number",
+      "min": -90,
+      "max": 90,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "prop": "bend",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.45
+    },
+    {
+      "prop": "split",
+      "type": "number",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "gravity",
+      "type": "number",
+      "min": -2,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "stripeColor",
+      "type": "color",
+      "default": "#f2efe6"
+    },
+    {
+      "prop": "gapColor",
+      "type": "color",
+      "default": "#131210"
+    }
+  ],
+  "createdAt": "2026-12-23T04:30:31Z"
+}

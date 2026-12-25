@@ -1,0 +1,173 @@
+{
+  "slug": "woven-curtain",
+  "name": "Woven Curtain",
+  "description": "A heavy woven textile with words in the weave, hung from a rail as really simulated cloth: lift a corner, or press it and it gathers into folds. Copia added the rail you can pull, folds that collect at either end, and room for something behind the curtain.",
+  "category": "effects",
+  "tags": [
+    "cloth",
+    "curtain",
+    "textile",
+    "simulation",
+    "three",
+    "drag"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Egor",
+    "url": "https://x.com/egorvert/status/2118372794568450289",
+    "handle": "egorvert"
+  },
+  "credits": [
+    {
+      "author": "DesignBookmark",
+      "url": "https://designbookmark.com/inspirations/web/homepage-hero-woven-into-a-rug-egorvert",
+      "handle": "designbookmark"
+    }
+  ],
+  "dependencies": [
+    "three"
+  ],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "-",
+      "description": "Words woven into the cloth. Use \\n for a new line."
+    },
+    {
+      "name": "caption",
+      "type": "string",
+      "default": "-",
+      "description": "One small line woven in at the bottom."
+    },
+    {
+      "name": "gathered / defaultGathered",
+      "type": "number",
+      "default": "- / 0",
+      "description": "0 hangs flat, 1 is fully gathered. Controlled or not."
+    },
+    {
+      "name": "onGatheredChange",
+      "type": "(gathered: number) => void",
+      "default": "-",
+      "description": "Called when a press, a key or a pull on the rail asks for another value."
+    },
+    {
+      "name": "side",
+      "type": "\"left\" | \"center\" | \"right\"",
+      "default": "\"center\"",
+      "description": "Where the folds collect."
+    },
+    {
+      "name": "groundColor",
+      "type": "string",
+      "default": "\"#33503f\"",
+      "description": "Deep ground yarn."
+    },
+    {
+      "name": "mossColor",
+      "type": "string",
+      "default": "\"#56663a\"",
+      "description": "Dark middle yarn."
+    },
+    {
+      "name": "oliveColor",
+      "type": "string",
+      "default": "\"#7b8045\"",
+      "description": "Light middle yarn."
+    },
+    {
+      "name": "sageColor",
+      "type": "string",
+      "default": "\"#98a067\"",
+      "description": "Pale green yarn."
+    },
+    {
+      "name": "sandColor",
+      "type": "string",
+      "default": "\"#b5ab83\"",
+      "description": "Light yarn of the ribs and outlines."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "\"#f4f0e2\"",
+      "description": "Yarn of the words."
+    },
+    {
+      "name": "railColor",
+      "type": "string",
+      "default": "\"#a98a58\"",
+      "description": "Rail and rings."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "Something behind the curtain, seen when it is drawn."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<WovenCurtainHandle>",
+      "default": "-",
+      "description": "tug(from, by, seconds, hold) takes the cloth at a point, carries it and lets go."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes. Give it a size; the curtain fits itself in."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "side",
+      "type": "select",
+      "options": [
+        "left",
+        "center",
+        "right"
+      ],
+      "default": "center"
+    },
+    {
+      "prop": "groundColor",
+      "type": "color",
+      "default": "#33503f"
+    },
+    {
+      "prop": "mossColor",
+      "type": "color",
+      "default": "#56663a"
+    },
+    {
+      "prop": "oliveColor",
+      "type": "color",
+      "default": "#7b8045"
+    },
+    {
+      "prop": "sageColor",
+      "type": "color",
+      "default": "#98a067"
+    },
+    {
+      "prop": "sandColor",
+      "type": "color",
+      "default": "#b5ab83"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#f4f0e2"
+    },
+    {
+      "prop": "railColor",
+      "type": "color",
+      "default": "#a98a58"
+    }
+  ],
+  "createdAt": "2026-12-23T04:34:34Z"
+}

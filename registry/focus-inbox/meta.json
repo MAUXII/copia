@@ -1,0 +1,82 @@
+{
+  "slug": "focus-inbox",
+  "name": "Focus Inbox",
+  "description": "An inbox with a Focus switch: turn it on and every face leaves its message and flies into the switch’s row, where a pill counts it; turn it off and they pour out again. Copia added a peek: press the pill to see what waits without leaving Focus.",
+  "category": "cards",
+  "tags": [
+    "notifications",
+    "focus",
+    "switch",
+    "inbox",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Gabriel Avédikian",
+    "url": "https://x.com/dimtri_G/status/2122411451453419950"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "messages",
+      "type": "FocusInboxMessage[]",
+      "default": "-",
+      "description": "Newest first: `id`, `name`, `text`, `time`, `color`, and optionally `shape`, `picture` and `allowed`. Add one while Focus is on and it shows for a moment, then joins the pill."
+    },
+    {
+      "name": "focus / defaultFocus",
+      "type": "boolean",
+      "default": "- / false",
+      "description": "Controlled or uncontrolled state of the switch."
+    },
+    {
+      "name": "onFocusChange",
+      "type": "(focus) => void",
+      "default": "-",
+      "description": "Called on every press of the switch."
+    },
+    {
+      "name": "label / silencedLabel / allowedLabel",
+      "type": "string",
+      "default": "\"Focus\" / \"Notifications silenced\" / \"Allowed\"",
+      "description": "Texts of the panel."
+    },
+    {
+      "name": "switchColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "Fill of the switch when it is on."
+    },
+    {
+      "name": "eyeColor",
+      "type": "string",
+      "default": "\"#151517\"",
+      "description": "Colour of the eyes."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "switchColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "eyeColor",
+      "type": "color",
+      "default": "#151517"
+    }
+  ],
+  "createdAt": "2026-12-23T04:33:02Z"
+}

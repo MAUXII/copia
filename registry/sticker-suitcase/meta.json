@@ -1,0 +1,114 @@
+{
+  "slug": "sticker-suitcase",
+  "name": "Sticker Suitcase",
+  "description": "A leather suitcase that collects travel stickers: each one slaps down, curls at a corner and rattles the clasps. Copia added sticking them by hand, anywhere, and peeling them off.",
+  "category": "cards",
+  "tags": [
+    "stickers",
+    "travel",
+    "rewards",
+    "collection",
+    "drag"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Dominik Tyka",
+    "url": "https://x.com/tyka_dominik/status/2127439471842918421"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "stickers",
+      "type": "{ id, label, art, size, shape, x, y, rotate?, curl?, points? }[]",
+      "default": "required",
+      "description": "Every sticker there is to collect, in the order they lie on the pile. art is any node; the paper, the curl and the shadow are drawn around it."
+    },
+    {
+      "name": "placed / defaultPlaced",
+      "type": "string[]",
+      "default": "[]",
+      "description": "Which stickers are on the case, by id, controlled or at first."
+    },
+    {
+      "name": "onPlacedChange",
+      "type": "(placed: string[]) => void",
+      "default": "-",
+      "description": "Called when a sticker is stuck on or peeled off."
+    },
+    {
+      "name": "noun",
+      "type": "string",
+      "default": "-",
+      "description": "Word under the count, such as \"places\"."
+    },
+    {
+      "name": "leatherColor",
+      "type": "string",
+      "default": "\"#a5672f\"",
+      "description": "The leather. Its grain, edges and stitching are worked out from it."
+    },
+    {
+      "name": "metalColor",
+      "type": "string",
+      "default": "\"#c4c6c8\"",
+      "description": "Clasps and handle fittings."
+    },
+    {
+      "name": "gripColor",
+      "type": "string",
+      "default": "\"#33393d\"",
+      "description": "The grip of the handle."
+    },
+    {
+      "name": "paperColor",
+      "type": "string",
+      "default": "\"#f6f6f6\"",
+      "description": "Paper of the stickers: the margin and the curled back."
+    },
+    {
+      "name": "coinColor",
+      "type": "string",
+      "default": "\"#f2a51d\"",
+      "description": "The coins on the points chip."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "leatherColor",
+      "type": "color",
+      "default": "#a5672f"
+    },
+    {
+      "prop": "metalColor",
+      "type": "color",
+      "default": "#c4c6c8"
+    },
+    {
+      "prop": "gripColor",
+      "type": "color",
+      "default": "#33393d"
+    },
+    {
+      "prop": "paperColor",
+      "type": "color",
+      "default": "#f6f6f6"
+    },
+    {
+      "prop": "coinColor",
+      "type": "color",
+      "default": "#f2a51d"
+    }
+  ],
+  "createdAt": "2026-12-23T04:43:50Z"
+}

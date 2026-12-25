@@ -1,0 +1,153 @@
+{
+  "slug": "folding-map",
+  "name": "Folding Map",
+  "description": "A pocket map on cloth that unfolds flap by flap, ripples under the pointer and lets you turn a corner over. Copia added pulling the folded map open by hand.",
+  "category": "cards",
+  "tags": [
+    "map",
+    "fold",
+    "cloth",
+    "fabric",
+    "3d",
+    "webgl",
+    "drag"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Adi",
+    "url": "https://x.com/AdityaSur11/status/2127319220728074315",
+    "handle": "adityasur11"
+  },
+  "dependencies": [
+    "motion",
+    "three",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "required",
+      "description": "Printed on the cover and in the corner of the map."
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "default": "-",
+      "description": "Small line under the title."
+    },
+    {
+      "name": "map",
+      "type": "{ land, hills?, bridges? }",
+      "default": "required",
+      "description": "What the map shows, on a 360 x 240 sheet: land outlines as SVG paths, hills as [x, y, radius, height], bridges as SVG paths. Keep it stable between renders."
+    },
+    {
+      "name": "places",
+      "type": "{ id, name, x, y, detail?, note?, side? }[]",
+      "default": "required",
+      "description": "Places with a dot and a name. Pressing one moves the pin there and opens its card."
+    },
+    {
+      "name": "route",
+      "type": "string[]",
+      "default": "-",
+      "description": "Ids of the places the dashed walk goes through, in order."
+    },
+    {
+      "name": "back",
+      "type": "[string[][], string[][]]",
+      "default": "-",
+      "description": "Texts printed on the back of the left and the right flap, each a list of [heading, ...lines]."
+    },
+    {
+      "name": "open / defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Whether the map is unfolded, controlled or at first."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "-",
+      "description": "Called when the map unfolds or folds."
+    },
+    {
+      "name": "selected",
+      "type": "string",
+      "default": "first stop",
+      "description": "Id of the place with the pin. Leave it out to let the component keep it."
+    },
+    {
+      "name": "onSelectedChange",
+      "type": "(id: string) => void",
+      "default": "-",
+      "description": "Called when a place is pressed."
+    },
+    {
+      "name": "ripple",
+      "type": "number",
+      "default": "1",
+      "description": "How easily the fabric ripples under the pointer, from 0 to 2."
+    },
+    {
+      "name": "paperColor",
+      "type": "string",
+      "default": "theme",
+      "description": "The fabric. Dark (#262626) on dark pages, pale (#f4f3f0) on light ones."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "theme",
+      "description": "Everything printed on it. White on dark pages, near black on light ones."
+    },
+    {
+      "name": "routeColor",
+      "type": "string",
+      "default": "inkColor",
+      "description": "The pin, the walk and its stops."
+    },
+    {
+      "name": "foldLabel",
+      "type": "string",
+      "default": "\"Fold\"",
+      "description": "Text of the button that folds the map."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "paperColor",
+      "type": "color",
+      "default": "#262626"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "routeColor",
+      "type": "color",
+      "default": "#fefefe"
+    },
+    {
+      "prop": "ripple",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    }
+  ],
+  "createdAt": "2026-12-23T04:43:49Z"
+}

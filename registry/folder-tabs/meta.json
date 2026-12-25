@@ -1,0 +1,111 @@
+{
+  "slug": "folder-tabs",
+  "name": "Folder Tabs",
+  "description": "Tabs whose active one grows out of the panel below it with true inverse corners, slides between places, and shows an arrow only on the side where tabs hide. Copia added dragging: carry the active tab along the row and it settles where you leave it.",
+  "category": "navigation",
+  "tags": [
+    "tabs",
+    "folder",
+    "inverse-corner",
+    "scroll",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Haz",
+    "url": "https://x.com/diegohaz/status/2122014119511703753",
+    "handle": "diegohaz"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "tabs",
+      "type": "FolderTab[]",
+      "default": "-",
+      "description": "`value`, `label` and the `content` of the panel."
+    },
+    {
+      "name": "value / defaultValue",
+      "type": "string",
+      "default": "- / first tab",
+      "description": "Controlled or uncontrolled tab."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value) => void",
+      "default": "-",
+      "description": "Called when another tab is picked."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Sections\"",
+      "description": "Accessible name of the row."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "16",
+      "description": "Radius in px of the outer and the inverse corners."
+    },
+    {
+      "name": "inset",
+      "type": "number",
+      "default": "0",
+      "description": "Space in px before the first tab. At 0 it stands flush on the corner."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "default": "a step above the background",
+      "description": "Fill of the active tab and the panel."
+    },
+    {
+      "name": "trackColor",
+      "type": "string",
+      "default": "a step below the surface",
+      "description": "Fill of the bar behind the tabs."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "radius",
+      "type": "number",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "prop": "inset",
+      "type": "number",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "prop": "surfaceColor",
+      "type": "color",
+      "default": "#232323"
+    },
+    {
+      "prop": "trackColor",
+      "type": "color",
+      "default": "#131313"
+    }
+  ],
+  "createdAt": "2026-12-23T04:33:02Z"
+}

@@ -1,0 +1,146 @@
+{
+  "slug": "pixel-focus",
+  "name": "Pixel Focus",
+  "description": "A picture shown as coarse pixels, with a square that brings what is under the pointer into focus. Copia added a press that brings the whole picture into focus.",
+  "category": "effects",
+  "tags": [
+    "image",
+    "pixels",
+    "hover",
+    "reveal",
+    "canvas"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Amin Ankward",
+    "url": "https://x.com/Amin_Ankward/status/1898061834747257167"
+  },
+  "assets": [
+    {
+      "file": "fern.webp",
+      "author": "Clemara Studio (background removed by Copia)",
+      "source": "https://www.lummi.ai/photo/lush-green-fern-xd15j",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "src",
+      "type": "string",
+      "default": "required",
+      "description": "The picture. A cut-out with a transparent background scatters best. It must be on the same origin, or served with CORS."
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "default": "required",
+      "description": "What the picture shows."
+    },
+    {
+      "name": "pixel",
+      "type": "number",
+      "default": "9",
+      "description": "Side of one coarse pixel, in px."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "104",
+      "description": "Side of the square in focus, in px."
+    },
+    {
+      "name": "scatter",
+      "type": "number",
+      "default": "1",
+      "description": "How far the blocks jump out while they break, from 0 to 2."
+    },
+    {
+      "name": "sway",
+      "type": "number",
+      "default": "0",
+      "description": "Wind: how far the top of the picture sways, in px."
+    },
+    {
+      "name": "still",
+      "type": "number",
+      "default": "0.38",
+      "description": "Part of the height, from the bottom, that the wind leaves alone, such as a pot."
+    },
+    {
+      "name": "frameColor",
+      "type": "string",
+      "default": "theme foreground",
+      "description": "The thin line around the square."
+    },
+    {
+      "name": "focused",
+      "type": "boolean",
+      "default": "-",
+      "description": "Whether the whole picture is in focus. Leave it out to let the component keep it."
+    },
+    {
+      "name": "onFocusedChange",
+      "type": "(focused: boolean) => void",
+      "default": "-",
+      "description": "Called when a press brings the whole picture into focus, or lets it go."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<{ moveTo(x, y) }>",
+      "default": "-",
+      "description": "Moves the square from code; x and y go from 0 to 1."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "frameColor",
+      "type": "color",
+      "default": "#fafafa"
+    },
+    {
+      "prop": "pixel",
+      "type": "number",
+      "min": 5,
+      "max": 18,
+      "step": 1,
+      "default": 9
+    },
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 60,
+      "max": 180,
+      "step": 4,
+      "default": 104
+    },
+    {
+      "prop": "scatter",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "sway",
+      "type": "number",
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "default": 7
+    }
+  ],
+  "createdAt": "2026-12-23T04:43:51Z"
+}
