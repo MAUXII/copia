@@ -1,7 +1,7 @@
 {
   "slug": "pass-scanner",
   "name": "Pass Scanner",
-  "description": "A boarding pass you pull through an old card reader, with paper that bends behind your hand. Copia made the reader judge the swipe, too fast, too slow or lifted, show how far it got, and stamp the pass when it worked.",
+  "description": "A boarding pass you pull through an old card reader. The paper bends behind your hand, the lamp turns yellow, red or green, and a good swipe throws the pass out while everything fades. Copia made every line of the pass yours to print, and added a keyboard swipe and beeps.",
   "category": "effects",
   "tags": [
     "boarding pass",
@@ -38,20 +38,26 @@
     {
       "name": "hint",
       "type": "string",
-      "default": "Swipe the boarding pass from left to right",
+      "default": "Swipe boarding pass to enter",
       "description": "Line under the reader."
     },
     {
       "name": "doneHint",
       "type": "string",
-      "default": "Welcome on board",
+      "default": "Access granted",
       "description": "The same line once the pass was read."
     },
     {
-      "name": "stampLabel",
-      "type": "string",
-      "default": "Boarded",
-      "description": "Printed over a pass that was read."
+      "name": "resetAfter",
+      "type": "number | null",
+      "default": "1500",
+      "description": "Milliseconds until the reader comes back after a good swipe. Null leaves it gone, for a login."
+    },
+    {
+      "name": "distance",
+      "type": "number",
+      "default": "12",
+      "description": "Room between the pass and the reader, in em."
     },
     {
       "name": "sound",
@@ -68,49 +74,49 @@
     {
       "name": "bodyColor",
       "type": "string",
-      "default": "#cabf9f",
+      "default": "#aba28c",
       "description": "Plastic of the machine."
     },
     {
       "name": "paperColor",
       "type": "string",
-      "default": "#ebebe6",
+      "default": "#e4e4de",
       "description": "Paper of the pass."
     },
     {
       "name": "inkColor",
       "type": "string",
-      "default": "#25262c",
+      "default": "#1e1f24",
       "description": "Print on the pass."
     },
     {
       "name": "accentColor",
       "type": "string",
-      "default": "#4b40d8",
+      "default": "#4a3fd6",
       "description": "Second print colour."
     },
     {
       "name": "readyColor",
       "type": "string",
-      "default": "#8d9a94",
+      "default": "#a3a59e",
       "description": "Letters while it waits."
     },
     {
       "name": "readingColor",
       "type": "string",
-      "default": "#ffb31a",
+      "default": "#ffd21a",
       "description": "Lamp and letters while it reads."
     },
     {
       "name": "errorColor",
       "type": "string",
-      "default": "#ff4438",
+      "default": "#ff3b30",
       "description": "The same after a bad swipe."
     },
     {
       "name": "successColor",
       "type": "string",
-      "default": "#2fdc7c",
+      "default": "#3ee07a",
       "description": "The same after a good one, and the stamp."
     },
     {
@@ -143,42 +149,42 @@
     {
       "prop": "bodyColor",
       "type": "color",
-      "default": "#cabf9f"
+      "default": "#aba28c"
     },
     {
       "prop": "paperColor",
       "type": "color",
-      "default": "#ebebe6"
+      "default": "#e4e4de"
     },
     {
       "prop": "inkColor",
       "type": "color",
-      "default": "#25262c"
+      "default": "#1e1f24"
     },
     {
       "prop": "accentColor",
       "type": "color",
-      "default": "#4b40d8"
+      "default": "#4a3fd6"
     },
     {
       "prop": "readyColor",
       "type": "color",
-      "default": "#8d9a94"
+      "default": "#a3a59e"
     },
     {
       "prop": "readingColor",
       "type": "color",
-      "default": "#ffb31a"
+      "default": "#ffd21a"
     },
     {
       "prop": "errorColor",
       "type": "color",
-      "default": "#ff4438"
+      "default": "#ff3b30"
     },
     {
       "prop": "successColor",
       "type": "color",
-      "default": "#2fdc7c"
+      "default": "#3ee07a"
     }
   ],
   "createdAt": "2026-12-23T21:30:03Z"
