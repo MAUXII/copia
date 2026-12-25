@@ -1,0 +1,124 @@
+{
+  "slug": "morph-sheet",
+  "name": "Morph Sheet",
+  "description": "A bottom sheet that never closes to show the next step: it takes the new size while the old words melt into the new ones. Copia lets a sign travel from the row you pressed into the new title.",
+  "category": "navigation",
+  "tags": [
+    "sheet",
+    "drawer",
+    "modal",
+    "morph",
+    "steps",
+    "mobile"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Family",
+    "url": "https://60fps.design/shots/family-dynamic-sheet-morph-interaction",
+    "handle": "family"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "required",
+      "description": "The page behind. It steps back while the sheet is open."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "required",
+      "description": "Whether the sheet is up."
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "default": "required",
+      "description": "Called when the sheet asks to close: a pull, a press beside it, or Escape on the first step."
+    },
+    {
+      "name": "steps",
+      "type": "{ id: string; label: string; content: ReactNode }[]",
+      "default": "required",
+      "description": "Every step the sheet can show. Put the ones that lie deeper later."
+    },
+    {
+      "name": "step",
+      "type": "string",
+      "default": "required",
+      "description": "The step on show."
+    },
+    {
+      "name": "onBack",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called by Escape, to walk back. Leave it out and Escape closes the sheet."
+    },
+    {
+      "name": "bounce",
+      "type": "number",
+      "default": "0.16",
+      "description": "How springy the change of size is, 0 to 1."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "0.42",
+      "description": "Seconds for a change."
+    },
+    {
+      "name": "sheetColor",
+      "type": "string",
+      "default": "var(--background)",
+      "description": "The sheet. The page background by default."
+    },
+    {
+      "name": "shadeColor",
+      "type": "string",
+      "default": "#000000",
+      "description": "The shade over the page. It is laid on thin."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "bounce",
+      "type": "number",
+      "min": 0,
+      "max": 0.6,
+      "step": 0.02,
+      "default": 0.16
+    },
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 0.2,
+      "max": 1.2,
+      "step": 0.02,
+      "default": 0.42
+    },
+    {
+      "prop": "sheetColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "shadeColor",
+      "type": "color",
+      "default": "#000000"
+    }
+  ],
+  "createdAt": "2026-12-25T06:30:03Z"
+}

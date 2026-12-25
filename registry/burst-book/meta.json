@@ -1,0 +1,198 @@
+{
+  "slug": "burst-book",
+  "name": "Burst Book",
+  "description": "A book that is open all the way round bursts out of a dot as pale paper, takes its colours and keeps turning. Copia lets you throw it to spin it, and press a page to take the picture out.",
+  "category": "effects",
+  "tags": [
+    "book",
+    "3d",
+    "three",
+    "photos",
+    "entrance",
+    "spin"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Vladislav Ivanov",
+    "url": "https://www.spottedinprod.com/vladislav-iv"
+  },
+  "assets": [
+    {
+      "file": "orange-dune.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "green-cow.webp",
+      "author": "imaginary",
+      "source": "https://www.lummi.ai/photo/iridescent-cow-in-surreal-landscape-6pt5s",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "red-silhouette.webp",
+      "author": "kubadesign",
+      "source": "https://www.lummi.ai/photo/dramatic-silhouette-portrait-zqaqg",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "red-umbrella.webp",
+      "author": "Pablo Stanley",
+      "source": "https://www.lummi.ai/photo/solitude-at-the-beach-r4cwn",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "monochromatic-staircase.webp",
+      "author": "cayetanogros",
+      "source": "https://www.lummi.ai/photo/monochromatic-staircase-in-light-and-shadow-ytmfu",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "two-palms.webp",
+      "author": "mariana",
+      "source": "https://www.lummi.ai/photo/three-palm-trees-in-a-row-with-an-ocean-in-the-backgr-77df30a0-8fe8-4fc1-9d76-2624cc07967d-Y7wHe",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "floating-cloud.webp",
+      "author": "Ricardo Matos",
+      "source": "https://www.lummi.ai/photo/surreal-floating-landscape-5h1ml",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "minimalist-geometric-composition.webp",
+      "author": "viridianagdz",
+      "source": "https://www.lummi.ai/photo/minimalist-geometric-composition-SBDGZ",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "bright-door.webp",
+      "author": "Kuba",
+      "source": "https://www.lummi.ai/photo/pastoral-monolith-scene-mfds6",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "coastal-ruins.webp",
+      "author": "mariana",
+      "source": "https://www.lummi.ai/photo/ancient-coastal-ruins-at-sunset-xvyJ1",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "three"
+  ],
+  "props": [
+    {
+      "name": "images",
+      "type": "BurstBookImage[]",
+      "default": "required",
+      "description": "The pictures, in order round the spine. They need CORS when they come from another site."
+    },
+    {
+      "name": "pages",
+      "type": "number",
+      "default": "16",
+      "description": "How many pages the book has. Pictures come back when there are fewer of them."
+    },
+    {
+      "name": "spin",
+      "type": "number",
+      "default": "14",
+      "description": "Turns by itself, in degrees a second."
+    },
+    {
+      "name": "curl",
+      "type": "number",
+      "default": "1",
+      "description": "How far the pages bend, 0 to 2."
+    },
+    {
+      "name": "haze",
+      "type": "number",
+      "default": "1",
+      "description": "How soon the pages at the back fade into the ground, 0 to 2."
+    },
+    {
+      "name": "ratio",
+      "type": "number",
+      "default": "0.82",
+      "description": "Width of a page against its height."
+    },
+    {
+      "name": "hazeColor",
+      "type": "string",
+      "default": "theme",
+      "description": "What the far pages fade into. The page background by default."
+    },
+    {
+      "name": "onSelect",
+      "type": "(index: number | null) => void",
+      "default": "-",
+      "description": "Called when a page is taken out, and with null when it goes back."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<BurstBookHandle>",
+      "default": "-",
+      "description": "Handle to drive it from code."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "pages",
+      "type": "number",
+      "min": 8,
+      "max": 28,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "prop": "spin",
+      "type": "number",
+      "min": -60,
+      "max": 60,
+      "step": 2,
+      "default": 14
+    },
+    {
+      "prop": "curl",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "haze",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "ratio",
+      "type": "number",
+      "min": 0.5,
+      "max": 1.3,
+      "step": 0.02,
+      "default": 0.82
+    },
+    {
+      "prop": "hazeColor",
+      "type": "color",
+      "default": "#ffffff"
+    }
+  ],
+  "createdAt": "2026-12-25T06:30:04Z"
+}
