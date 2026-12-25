@@ -306,6 +306,33 @@ the hottest part go to white in dark but to a deeper version of its colour in li
 **Seen in.** `theater-seats`.
 **Pitfalls.** Both side walls need the same end at the front: mirror one with `repeat.x = -1`.
 
+## A tail behind a playhead (streamed text)
+
+**Idea.** Do not animate letters one by one. Move one playhead, and let each letter's distance behind it decide its look.
+**Mechanism.** Give every letter its box from the start, with whole words that cannot break. Each frame, walk from the
+first letter that has not settled and stop at the first one the head has not reached.
+**Numbers.** 90 letters per second, a tail of 16 letters, 55 ms per stand-in glyph.
+**Seen in.** [stream-text](../../../../knowledge/case-studies/stream-text.md).
+**Pitfalls.** Hide the letters from screen readers and give them the plain text once. Keep the stand-in in `::after`, so
+it never changes the width of a line.
+
+## One line for light and content (reveal sweep)
+
+**Idea.** When a light "writes" what it passes, both must read the same number.
+**Mechanism.** One progress value places the shader's front, the CSS mask of the photo, and the test that says which
+fields it has crossed.
+**Numbers.** 1.5 s, a band 0.8 of the height, a canvas at a third of the pixels.
+**Seen in.** [ai-autofill](../../../../knowledge/case-studies/ai-autofill.md).
+**Pitfalls.** Let the front wait at the edge until the data is there. A sweep that starts before the answer has nothing to show.
+
+## Treemap that keeps its order
+
+**Idea.** Sizes that change all the time must not shuffle the blocks.
+**Mechanism.** Cut the list where its weight halves, across the longer side, and repeat in each half. Never sort.
+**Numbers.** Cut upright when the width is over 1.1 of the height. Springs of 260 and 32.
+**Seen in.** [context-map](../../../../knowledge/case-studies/context-map.md).
+**Pitfalls.** Blocks are less square than in a sorted treemap, so hide labels by measured size.
+
 ## Recording tip
 
 The preview recorder uses Chrome's screencast, which only sends frames when

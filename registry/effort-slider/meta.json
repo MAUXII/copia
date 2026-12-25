@@ -1,0 +1,163 @@
+{
+  "slug": "effort-slider",
+  "name": "Effort Slider",
+  "description": "A slider for how hard an AI should think: a face pops out of the track, leans into the drag, and the top level floods with colour and shakes. Copia drew one face that dozes, sweats and panics as you go, plus keys.",
+  "category": "buttons",
+  "collection": "agents",
+  "tags": [
+    "ai",
+    "slider",
+    "effort",
+    "gooey",
+    "face",
+    "drag"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Manu Arora",
+    "url": "https://x.com/mannupaaji/status/2122303638857228706",
+    "handle": "manuarora700"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "number",
+      "default": "-",
+      "description": "From 0 to 1. A little past either end pulls the track."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "default": "0.35",
+      "description": "Where it starts when you do not control it."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: number, level: number) => void",
+      "default": "-",
+      "description": "Called while it moves, with the level."
+    },
+    {
+      "name": "levels",
+      "type": "string[]",
+      "default": "[\"Low\", \"Medium\", \"High\", \"Extra high\"]",
+      "description": "Names of the levels, from least to most. The last one runs hot."
+    },
+    {
+      "name": "showFace",
+      "type": "\"drag\" | \"always\"",
+      "default": "drag",
+      "description": "\"drag\" shows the face while you hold, point at or focus the slider."
+    },
+    {
+      "name": "faces",
+      "type": "ReactNode[]",
+      "default": "-",
+      "description": "Your own pictures, one per level, in place of the drawn face."
+    },
+    {
+      "name": "ticks",
+      "type": "number",
+      "default": "9",
+      "description": "Marks along the track."
+    },
+    {
+      "name": "shake",
+      "type": "number",
+      "default": "1",
+      "description": "How hard the track shakes at the last level, 0 to 2."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "#1b45f5",
+      "description": "The hot track runs from this colour"
+    },
+    {
+      "name": "hotColor",
+      "type": "string",
+      "default": "#12c0ff",
+      "description": "…to this one."
+    },
+    {
+      "name": "faceColor",
+      "type": "string",
+      "default": "#ffd45e",
+      "description": "The face at rest, and at full effort."
+    },
+    {
+      "name": "hotFaceColor",
+      "type": "string",
+      "default": "#ff6b57",
+      "description": "The face at full effort."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "#3a2416",
+      "description": "Eyes, brows and mouth."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Effort",
+      "description": "Name for screen readers."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "ticks",
+      "type": "number",
+      "min": 3,
+      "max": 17,
+      "step": 1,
+      "default": 9
+    },
+    {
+      "prop": "shake",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#1b45f5"
+    },
+    {
+      "prop": "hotColor",
+      "type": "color",
+      "default": "#12c0ff"
+    },
+    {
+      "prop": "faceColor",
+      "type": "color",
+      "default": "#ffd45e"
+    },
+    {
+      "prop": "hotFaceColor",
+      "type": "color",
+      "default": "#ff6b57"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#3a2416"
+    }
+  ],
+  "createdAt": "2026-12-23T17:00:03Z"
+}

@@ -72,7 +72,8 @@ npm test                 # unit tests for the tooling
 `demo.tsx` and `meta.json`; the slug is kebab-case and matches `meta.slug`;
 `meta.json` is valid and has `inspiration`; imports are limited to `react`,
 `motion`, `motion/react`, `lucide-react`, `@/lib/utils`, plus `three` and
-`gsap` for WebGL pieces (and `./<slug>` in the demo), and used packages are
+`gsap` for WebGL pieces (and, in the demo only, `./<slug>` and another
+component as `../<other>/<other>`), and used packages are
 listed in `dependencies`; every colour the component uses is a prop
 (default: the reference's own colour, not Copia's orange) with a
 `{ "type": "color" }` control, so the viewer shows a colour picker, and no

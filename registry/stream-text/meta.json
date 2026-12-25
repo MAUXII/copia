@@ -1,0 +1,149 @@
+{
+  "slug": "stream-text",
+  "name": "Stream Text",
+  "description": "An AI reply that writes itself in five ways: a coloured soft edge, letters that decode, pixels that sharpen, a blur or a small rise. Copia made it take text that is still streaming, and lines never jump.",
+  "category": "text",
+  "collection": "agents",
+  "tags": [
+    "ai",
+    "streaming",
+    "text",
+    "typing",
+    "chat"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Kubai",
+    "url": "https://x.com/Kubai087/status/2132276886772269225",
+    "handle": "kubai087"
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "required",
+      "description": "The reply so far. It may keep growing: new words join the queue."
+    },
+    {
+      "name": "effect",
+      "type": "\"edge\" | \"decode\" | \"pixels\" | \"blur\" | \"rise\"",
+      "default": "edge",
+      "description": "How the letters arrive."
+    },
+    {
+      "name": "unit",
+      "type": "\"letter\" | \"word\" | \"phrase\"",
+      "default": "letter",
+      "description": "What arrives together."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "90",
+      "description": "Letters per second."
+    },
+    {
+      "name": "tail",
+      "type": "number",
+      "default": "16",
+      "description": "How many letters are still settling behind the newest one (edge, decode, pixels)."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "420",
+      "description": "How long one unit takes to settle, in ms (blur, rise)."
+    },
+    {
+      "name": "playing",
+      "type": "boolean",
+      "default": "true",
+      "description": "Pause and go on."
+    },
+    {
+      "name": "skip",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows everything at once, as a reader who does not want to wait."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "#6d4df2",
+      "description": "Colour next to the settled text."
+    },
+    {
+      "name": "frontColor",
+      "type": "string",
+      "default": "#ff8fb8",
+      "description": "Colour at the very front."
+    },
+    {
+      "name": "onDone",
+      "type": "() => void",
+      "default": "-",
+      "description": "Called when the last letter has settled."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "effect",
+      "type": "select",
+      "options": [
+        "edge",
+        "decode",
+        "pixels",
+        "blur",
+        "rise"
+      ],
+      "default": "edge"
+    },
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": 20,
+      "max": 240,
+      "step": 5,
+      "default": 90
+    },
+    {
+      "prop": "tail",
+      "type": "number",
+      "min": 4,
+      "max": 40,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 100,
+      "max": 1200,
+      "step": 20,
+      "default": 420
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#6d4df2"
+    },
+    {
+      "prop": "frontColor",
+      "type": "color",
+      "default": "#ff8fb8"
+    }
+  ],
+  "createdAt": "2026-12-23T17:00:05Z"
+}
