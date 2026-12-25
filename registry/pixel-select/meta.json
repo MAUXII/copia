@@ -1,0 +1,132 @@
+{
+  "slug": "pixel-select",
+  "name": "Pixel Select",
+  "description": "A select whose menu sprays out of the button as pixels in the colour of your choice, and is sucked back in when you pick. Copia lets every pixel turn round halfway, opens upwards when there is no room, and works from the keyboard.",
+  "category": "navigation",
+  "tags": [
+    "select",
+    "dropdown",
+    "pixels",
+    "particles",
+    "menu",
+    "canvas"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "vanjek",
+    "url": "https://x.com/vanjek/status/2107120208964116634",
+    "handle": "vanjek"
+  },
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "options",
+      "type": "PixelOption[]",
+      "default": "required",
+      "description": "The choices, each with its own two colours."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "-",
+      "description": "The chosen value. Leave it out to let the menu keep it."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "-",
+      "description": "What is chosen at first."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "default": "-",
+      "description": "Called with the new choice."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Mood",
+      "description": "Quiet word in front of the choice."
+    },
+    {
+      "name": "pixel",
+      "type": "number",
+      "default": "4",
+      "description": "Size of one pixel, in px."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "Speed of the spray."
+    },
+    {
+      "name": "scatter",
+      "type": "number",
+      "default": "1",
+      "description": "How far the pixels fly out of line."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "default": "theme",
+      "description": "Button and menu. Follows the theme when left out."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "theme",
+      "description": "The words. Follows the theme when left out."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "pixel",
+      "type": "number",
+      "min": 2,
+      "max": 9,
+      "step": 0.5,
+      "default": 4
+    },
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "scatter",
+      "type": "number",
+      "min": 0,
+      "max": 2.5,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "surfaceColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#000000"
+    }
+  ],
+  "createdAt": "2026-12-23T21:20:03Z"
+}

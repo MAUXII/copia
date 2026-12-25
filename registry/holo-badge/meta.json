@@ -1,0 +1,233 @@
+{
+  "slug": "holo-badge",
+  "name": "Holo Badge",
+  "description": "A membership card with light moving over it as it turns. Pick another person and a dark sleeve comes up, changes the print and lets it go. Copia added marks that only the light shows, and a card you pull out or push in by hand.",
+  "category": "cards",
+  "tags": [
+    "card",
+    "id",
+    "hologram",
+    "sleeve",
+    "tilt",
+    "badge"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Tobias Whetton",
+    "url": "https://x.com/TobiasWhetton/status/2112689798167269563",
+    "handle": "tobiaswhetton"
+  },
+  "assets": [
+    {
+      "file": "portrait-ines.webp",
+      "author": "amino",
+      "source": "https://www.lummi.ai/photo/blonde-portrait-xsh1v",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "portrait-ravi.webp",
+      "author": "granqvistsanna-xh1cz",
+      "source": "https://www.lummi.ai/photo/professional-portrait-b_uqp",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "portrait-mei.webp",
+      "author": "benginurhajjaj",
+      "source": "https://www.lummi.ai/photo/professional-portrait-qwkc9",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "mountains.webp",
+      "author": "viridianagdz",
+      "source": "https://www.lummi.ai/photo/a-cloudy-sky-that-covers-the-distance-of-mountains-in-01dd4c44-035b-4297-8591-46d5615f3181-rbbUt",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "people",
+      "type": "HoloBadgePerson[]",
+      "default": "required",
+      "description": "Everyone the card can show."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "default": "-",
+      "description": "Who is on the card. Leave it out to let the names below choose."
+    },
+    {
+      "name": "onChange",
+      "type": "(index: number) => void",
+      "default": "-",
+      "description": "Called with the new choice."
+    },
+    {
+      "name": "issuer",
+      "type": "string[]",
+      "default": "required",
+      "description": "Up to three short lines at the top left. The first one also names the sleeve."
+    },
+    {
+      "name": "code",
+      "type": "string",
+      "default": "MEMBER",
+      "description": "Letters punched down the right side, and the start of the coded lines."
+    },
+    {
+      "name": "backdrop",
+      "type": "string",
+      "default": "-",
+      "description": "A picture printed behind everything, in one colour."
+    },
+    {
+      "name": "tucked",
+      "type": "boolean",
+      "default": "-",
+      "description": "In the sleeve or out of it. Leave it out and a press or a pull changes it."
+    },
+    {
+      "name": "onTuckedChange",
+      "type": "(tucked: boolean) => void",
+      "default": "-",
+      "description": "Called when the card goes in or comes out."
+    },
+    {
+      "name": "sheen",
+      "type": "number",
+      "default": "1",
+      "description": "Strength of the coloured light."
+    },
+    {
+      "name": "tilt",
+      "type": "number",
+      "default": "13",
+      "description": "How far the card turns after the pointer, in degrees."
+    },
+    {
+      "name": "sway",
+      "type": "boolean",
+      "default": "true",
+      "description": "Turns slowly by itself until someone points at it."
+    },
+    {
+      "name": "leftColor",
+      "type": "string",
+      "default": "#a6e0f3",
+      "description": "Card, left to right."
+    },
+    {
+      "name": "middleColor",
+      "type": "string",
+      "default": "#dff5ea",
+      "description": "The middle of the card."
+    },
+    {
+      "name": "rightColor",
+      "type": "string",
+      "default": "#f7c6da",
+      "description": "The right side of the card."
+    },
+    {
+      "name": "inkColor",
+      "type": "string",
+      "default": "#12141a",
+      "description": "Printed words and the portrait."
+    },
+    {
+      "name": "labelColor",
+      "type": "string",
+      "default": "#3a57cc",
+      "description": "The small names of the fields."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "default": "#e2352b",
+      "description": "The emblem."
+    },
+    {
+      "name": "goldColor",
+      "type": "string",
+      "default": "#d3a024",
+      "description": "The small second portrait."
+    },
+    {
+      "name": "sleeveColor",
+      "type": "string",
+      "default": "#1f1d1b",
+      "description": "The sleeve."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "sheen",
+      "type": "number",
+      "min": 0,
+      "max": 1.6,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "tilt",
+      "type": "number",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": 13
+    },
+    {
+      "prop": "leftColor",
+      "type": "color",
+      "default": "#a6e0f3"
+    },
+    {
+      "prop": "middleColor",
+      "type": "color",
+      "default": "#dff5ea"
+    },
+    {
+      "prop": "rightColor",
+      "type": "color",
+      "default": "#f7c6da"
+    },
+    {
+      "prop": "inkColor",
+      "type": "color",
+      "default": "#12141a"
+    },
+    {
+      "prop": "labelColor",
+      "type": "color",
+      "default": "#3a57cc"
+    },
+    {
+      "prop": "accentColor",
+      "type": "color",
+      "default": "#e2352b"
+    },
+    {
+      "prop": "goldColor",
+      "type": "color",
+      "default": "#d3a024"
+    },
+    {
+      "prop": "sleeveColor",
+      "type": "color",
+      "default": "#1f1d1b"
+    }
+  ],
+  "createdAt": "2026-12-23T21:20:02Z"
+}

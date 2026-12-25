@@ -1,0 +1,162 @@
+{
+  "slug": "splitting-actions",
+  "name": "Splitting Actions",
+  "description": "Pay and Request split into their next choices in place, like drops, and the other button turns into the way back. Copia lets them split as many times as you like, and ends with an answer in the same liquid pill.",
+  "category": "buttons",
+  "tags": [
+    "buttons",
+    "gooey",
+    "split",
+    "payments",
+    "morph",
+    "menu"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Nitish Khagwal",
+    "url": "https://x.com/nitishkmrk/status/2104845688052031566",
+    "handle": "nitishkmrk"
+  },
+  "assets": [
+    {
+      "file": "noor.webp",
+      "author": "shaunduval",
+      "source": "https://www.lummi.ai/photo/portrait-of-a-woman-in-white-turtleneck-d61nm",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "ravi.webp",
+      "author": "granqvistsanna-xh1cz",
+      "source": "https://www.lummi.ai/photo/professional-portrait-b_uqp",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "greta.webp",
+      "author": "benginurhajjaj",
+      "source": "https://www.lummi.ai/photo/professional-portrait-v9hj0",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "actions",
+      "type": "SplitAction[]",
+      "default": "required",
+      "description": "The buttons at rest. One to three work best."
+    },
+    {
+      "name": "onSelect",
+      "type": "(path: SplitAction[]) => void",
+      "default": "-",
+      "description": "Called with every step that led to the choice, first to last."
+    },
+    {
+      "name": "doneDuration",
+      "type": "number",
+      "default": "1900",
+      "description": "How long the answer stays before the buttons come back, in ms."
+    },
+    {
+      "name": "bounce",
+      "type": "number",
+      "default": "0.35",
+      "description": "Springiness: 0 glides, 1 overshoots a lot."
+    },
+    {
+      "name": "goo",
+      "type": "number",
+      "default": "0.7",
+      "description": "How far two buttons still pull at each other, in em."
+    },
+    {
+      "name": "backLabel",
+      "type": "string",
+      "default": "Back",
+      "description": "Accessible name of the round button that goes one step back."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "theme",
+      "description": "The buttons. A light grey on a light page and a dark one on a dark page when left out."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "theme",
+      "description": "Words and icons. Follows the theme when left out."
+    },
+    {
+      "name": "iconColor",
+      "type": "string",
+      "default": "#0a0a0b",
+      "description": "Icons on a coloured disc."
+    },
+    {
+      "name": "doneColor",
+      "type": "string",
+      "default": "#1ee36b",
+      "description": "The disc behind the tick when something is picked."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "doneDuration",
+      "type": "number",
+      "min": 800,
+      "max": 4000,
+      "step": 100,
+      "default": 1900
+    },
+    {
+      "prop": "bounce",
+      "type": "number",
+      "min": 0,
+      "max": 0.8,
+      "step": 0.05,
+      "default": 0.35
+    },
+    {
+      "prop": "goo",
+      "type": "number",
+      "min": 0,
+      "max": 1.6,
+      "step": 0.1,
+      "default": 0.7
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#000000"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#000000"
+    },
+    {
+      "prop": "iconColor",
+      "type": "color",
+      "default": "#0a0a0b"
+    },
+    {
+      "prop": "doneColor",
+      "type": "color",
+      "default": "#1ee36b"
+    }
+  ],
+  "createdAt": "2026-12-23T21:20:06Z"
+}

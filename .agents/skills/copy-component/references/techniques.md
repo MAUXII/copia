@@ -361,6 +361,15 @@ edges under one perspective. Flight and both flaps read parts of one progress va
 **Seen in.** [invoice-unfold](../../../../knowledge/case-studies/invoice-unfold.md).
 **Pitfalls.** Give the shadow to a box that grows with the flaps, or it shows where there is no paper yet.
 
+## A menu made of flying pixels
+
+**Idea.** A menu sprays out of its button as coloured squares that land and turn into words.
+**Mechanism.** Cut the menu into cells, each with a home, a delay and a curve. Draw them rounded to the grid in a tiny
+canvas and scale it up without smoothing. A landed cell shows one sample of the menu drawn off screen, then the drawing.
+**Numbers.** Cells of 4 px. The middle leaves 170 ms before the ends.
+**Seen in.** [pixel-select](../../../../knowledge/case-studies/pixel-select.md).
+**Pitfalls.** The real menu must take over last, or focus and screen readers have nothing to hold.
+
 ## Recording tip
 
 The preview recorder uses Chrome's screencast, which only sends frames when
