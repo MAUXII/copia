@@ -1,14 +1,13 @@
 {
   "slug": "passport-book",
   "name": "Passport Book",
-  "description": "A leather passport that swings open in 3D on a page that shimmers as it leans. Copia lets you pull the cover by hand, and every press on the upper page leaves a stamp.",
+  "description": "A leather passport that swings open in 3D on paper whose bands of colour slide as it leans. Copia lets you pull the cover open by hand, drop it half way, and print your own sign.",
   "category": "cards",
   "tags": [
     "passport",
     "3d",
     "leather",
     "hologram",
-    "stamp",
     "profile"
   ],
   "author": {
@@ -69,16 +68,10 @@
       "description": "Lines beside the portrait, up to four."
     },
     {
-      "name": "stamps",
-      "type": "PassportStamp[]",
-      "default": "[]",
-      "description": "Stamps to press on the upper page, used in turn."
-    },
-    {
       "name": "emblem",
       "type": "ReactNode",
-      "default": "<Rosette",
-      "description": "The sign on the cover and in the upper page. A rosette by default."
+      "default": "knot",
+      "description": "The sign on the cover and in the upper page. A woven knot by default."
     },
     {
       "name": "signature",
@@ -101,44 +94,38 @@
     {
       "name": "coverColor",
       "type": "string",
-      "default": "#20233a",
+      "default": "#23273f",
       "description": "Leather of the cover."
     },
     {
       "name": "foilColor",
       "type": "string",
-      "default": "#d9c08c",
-      "description": "Stitches and the sign on the cover."
+      "default": "#e0c56e",
+      "description": "Stitches on the cover. The sign is a paler metal of the same colour."
     },
     {
       "name": "firstColor",
       "type": "string",
-      "default": "#c5ddf5",
+      "default": "#a9cbec",
       "description": "First colour of the shimmer in the paper."
     },
     {
       "name": "secondColor",
       "type": "string",
-      "default": "#f4cbe4",
+      "default": "#efc2e4",
       "description": "Second colour of the shimmer."
     },
     {
       "name": "thirdColor",
       "type": "string",
-      "default": "#d9d2f3",
-      "description": "Third colour of the shimmer."
+      "default": "#c5c0e8",
+      "description": "Third colour of the shimmer, and the sign printed in the paper."
     },
     {
       "name": "inkColor",
       "type": "string",
-      "default": "#2a2740",
+      "default": "#17181f",
       "description": "Print on the pages."
-    },
-    {
-      "name": "stampColor",
-      "type": "string",
-      "default": "#a4366d",
-      "description": "Ink of the stamps."
     },
     {
       "name": "ref",
@@ -165,37 +152,32 @@
     {
       "prop": "coverColor",
       "type": "color",
-      "default": "#20233a"
+      "default": "#23273f"
     },
     {
       "prop": "foilColor",
       "type": "color",
-      "default": "#d9c08c"
+      "default": "#e0c56e"
     },
     {
       "prop": "firstColor",
       "type": "color",
-      "default": "#c5ddf5"
+      "default": "#a9cbec"
     },
     {
       "prop": "secondColor",
       "type": "color",
-      "default": "#f4cbe4"
+      "default": "#efc2e4"
     },
     {
       "prop": "thirdColor",
       "type": "color",
-      "default": "#d9d2f3"
+      "default": "#c5c0e8"
     },
     {
       "prop": "inkColor",
       "type": "color",
-      "default": "#2a2740"
-    },
-    {
-      "prop": "stampColor",
-      "type": "color",
-      "default": "#a4366d"
+      "default": "#17181f"
     }
   ],
   "createdAt": "2026-12-25T06:00:03Z"

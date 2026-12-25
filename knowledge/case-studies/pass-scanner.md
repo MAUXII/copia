@@ -9,13 +9,19 @@
   up or down along two sine waves. The slope of the wave decides how dark that part is.
 - **Hand**: a stiff spring (780, 44) follows the pointer, and the change in speed feeds the wave, so a jerk runs through
   the paper. In the slot the paper lies flat and cannot turn or go deeper.
-- **Reader**: plain CSS in three layers: the far lip, the pass, the front. The pass really is between them.
-- **Letters**: fourteen strokes per letter, the unused ones left at 5 percent.
+- **Reader**: an SVG in two parts, the far lip and the front, with the pass really between them. Its corners, plates and
+  vents were measured on a frame of the video, in fortieths of an em. All shades are mixed from one body colour.
+- **Letters**: fourteen strokes per letter, the unused ones left at 4 percent.
+- **Good swipe**: the pass keeps the speed of the hand, falls and turns ever faster (420 degrees per second, each second),
+  and 240 ms later everything fades in 350 ms.
+- **Line below**: a dark band runs through the grey words every 2.3 s, clipped to the letters.
 
 ## What Copia changed or added
-- The reader judges the swipe: too fast (under 0.2 s), too slow, backwards or lifted out, and it says which.
-- Eight small lamps show how far the swipe got, and "GO LEFT" when you start in the middle.
-- A good swipe comes back with a stamp on it. Enter does a swipe from the keyboard, and beeps are a prop.
+- Every word on the pass comes from `ticket`, and the small lines are optional.
+- Enter does a swipe from the keyboard, `swipe()` does one from code, and beeps are a prop.
+- `onScan` says how it went: read, too fast, or lifted out.
+- `resetAfter` brings the reader back for the next pass. With `null` it stays gone, as in the original.
 
-## Known differences from the original
-- After a good swipe the original clears the screen. Here the pass returns, so you can do it again.
+## What we got wrong first
+- The first version had lamps, a stamp and extra messages on the display, and a flat reader. It looked busier and cheaper
+  than the original. All of that went away, and the time went into the plastic and the print instead.

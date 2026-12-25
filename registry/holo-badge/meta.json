@@ -119,31 +119,31 @@
     {
       "name": "leftColor",
       "type": "string",
-      "default": "#9fdcf5",
+      "default": "#a6e0f3",
       "description": "Card, left to right."
     },
     {
       "name": "middleColor",
       "type": "string",
-      "default": "#dcf8ea",
+      "default": "#dff5ea",
       "description": "The middle of the card."
     },
     {
       "name": "rightColor",
       "type": "string",
-      "default": "#fac4d6",
+      "default": "#f7c6da",
       "description": "The right side of the card."
     },
     {
       "name": "inkColor",
       "type": "string",
-      "default": "#17191f",
+      "default": "#12141a",
       "description": "Printed words and the portrait."
     },
     {
       "name": "labelColor",
       "type": "string",
-      "default": "#2b55cf",
+      "default": "#3a57cc",
       "description": "The small names of the fields."
     },
     {
@@ -191,27 +191,27 @@
     {
       "prop": "leftColor",
       "type": "color",
-      "default": "#9fdcf5"
+      "default": "#a6e0f3"
     },
     {
       "prop": "middleColor",
       "type": "color",
-      "default": "#dcf8ea"
+      "default": "#dff5ea"
     },
     {
       "prop": "rightColor",
       "type": "color",
-      "default": "#fac4d6"
+      "default": "#f7c6da"
     },
     {
       "prop": "inkColor",
       "type": "color",
-      "default": "#17191f"
+      "default": "#12141a"
     },
     {
       "prop": "labelColor",
       "type": "color",
-      "default": "#2b55cf"
+      "default": "#3a57cc"
     },
     {
       "prop": "accentColor",

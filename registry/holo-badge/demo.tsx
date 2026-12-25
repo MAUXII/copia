@@ -36,7 +36,7 @@ export default function Demo(props: Pick<HoloBadgeProps, "sheen" | "tilt" | "swa
   }, [])
 
   return (
-    <div className="grid flex-1 place-items-center overflow-clip text-[min(2.72vw,3.4vh,24px)] [@media(min-height:520px)]:pb-28 [@media(min-height:520px)]:text-[min(2.72vw,2.75vh,24px)]">
+    <div className="grid flex-1 place-items-center overflow-clip text-[min(2.72vw,3.15vh,24px)] [@media(min-height:520px)]:pb-28 [@media(min-height:520px)]:text-[min(2.72vw,2.75vh,24px)]">
       <HoloBadge people={PEOPLE} issuer={["Ridgeline", "Mountain Club", "Member card"]} code="RIDGE" backdrop="/demo/holo-badge/mountains.webp" value={at} onChange={setAt} {...props} className="text-[1em]" />
     </div>
   )

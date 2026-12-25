@@ -1,19 +1,25 @@
 # Passport Book
 
 ## Sources
-- Primary: [Power User Passport by vishal Bhardwaj](https://www.spottedinprod.com/vishlbhardwaj), found on Spotted in Prod. Only the video was used. The code is our own.
-- The portrait is by berryone, from Lummi, credited in `meta.json` and cropped by Copia.
+- Primary: [Power User Passport by vishal Bhardwaj](https://www.spottedinprod.com/vishlbhardwaj), found on Spotted in Prod. Only the
+  video was used. The code is our own.
+- The portrait is from [Lummi](https://www.lummi.ai).
 
 ## Mechanism
-- **Book**: CSS 3D under one perspective of 1100 px. The cover turns on the upper edge of the page, with leather on one side and paper on the other. The leaf is in shade while it stands, and shades the page below it.
-- **Paper**: three pale colours in a gradient that moves with the lean, under fine waves as on money: many lines of one sine, each a little later.
-- **Leather**: turbulence noise as grain, a soft shine and dashed stitches.
-- **Machine lines**: the two rows at the bottom are built from the name, the number and the fields.
+- **Two parts**: a page that lies flat, and a leaf that turns on its top edge. Closed, the leaf still stands 27 degrees open, so
+  perspective makes the cover wider than the page and the paper looks out below it. Open is 180 degrees.
+- **Middle**: the closed book is half as high, so it sits 24 percent higher and slides down while it opens.
+- **Paper**: soft upright bands of three colours over twice the width of the page. Leaning moves them sideways. On top, white
+  groups of four straight lines, and between them fine dotted waves that cross each other.
+- **Leather**: noise lit from one side, averaged to grey, in `soft-light`, so it adds grain and not light. Every stitch has a dark
+  groove below it.
+- **Knot**: one curve that winds round three times with seven waves. It is cut in 84 pieces, drawn from the lowest to the highest,
+  each with its own outline. That alone makes it pass over and under. On paper the pieces also carry seven thin lines.
 
 ## What Copia changed or added
-- Pull the cover by hand, and let go to let it fall open or shut.
-- A press on the upper page leaves a stamp exactly there. Nine fit, then the oldest one fades.
-- Every sign can be replaced: the emblem, the signature, the fields and the stamps.
+- The cover follows your finger, and falls open or shut when you let go.
+- Your own sign, signature, fields and colours. Enter opens it, Escape closes it.
+- The first version had stamps to press on the page. They covered the paper, which is the point of the piece, so they are gone.
 
 ## Known differences from the original
-- The original makes a passport for a user of an app. Copia's is for a made-up sailing club.
+- An invented league and an invented sign instead of a real company.
