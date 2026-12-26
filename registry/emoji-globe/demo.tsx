@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { EmojiGlobe, type EmojiGlobeProps } from "./emoji-globe"
+import { EmojiGlobe, EmojiText, type EmojiGlobeProps } from "./emoji-globe"
 
 type Hand = { to: (place: string | [number, number], ms?: number) => Promise<void>; press: (selector: string, ms?: number) => Promise<void>; down: () => void; up: () => void; type: (selector: string, text: string, ms?: number) => Promise<void>; wait: (ms: number) => Promise<void> }
 
@@ -145,7 +145,7 @@ export default function EmojiGlobeDemo({ size, ...props }: Partial<EmojiGlobePro
         <p className="w-fit rounded-[20px] bg-muted px-3.5 py-2 text-[15px] leading-5">Are you still coming?</p>
         <p className="w-fit rounded-[20px] bg-muted px-3.5 py-2 text-[15px] leading-5">We leave the car by the old pier and walk.</p>
         <p className="ml-auto w-fit rounded-[20px] bg-foreground px-3.5 py-2 text-[15px] leading-5 text-background">Of course, at ten</p>
-        {sent.map((s, i) => <p key={i} className="ml-auto w-fit max-w-[80%] rounded-[20px] bg-foreground px-3.5 py-2 text-[15px] leading-5 text-background">{s}</p>)}
+        {sent.map((s, i) => <p key={i} className="ml-auto w-fit max-w-[80%] rounded-[20px] bg-foreground px-3.5 py-2 text-[15px] leading-5 text-background"><EmojiText>{s}</EmojiText></p>)}
         <EmojiGlobe {...props} size={size ?? fit} value={text} onValueChange={setText} onSend={(s) => setSent([s])} className="mt-2 w-full" />
       </div>
       {cursor}

@@ -2,7 +2,7 @@
 
 import { AnimatePresence, animate, motion, MotionConfig, useMotionValue, useMotionValueEvent, useReducedMotion } from "motion/react"
 import { ArrowUp, ChevronDown, ChevronUp, Smile } from "lucide-react"
-import { type FormEvent, type PointerEvent, useEffect, useId, useMemo, useRef, useState } from "react"
+import { type FormEvent, type PointerEvent, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react"
 import { cn } from "@/lib/utils"
 
 export type GlobeEmoji = { char: string; words: string }
@@ -16,6 +16,8 @@ export type EmojiGlobeProps = {
   onOpenChange?: (open: boolean) => void
   emojis?: GlobeEmoji[]
   placeholder?: string
+  /** Address of the picture for an emoji. The default shows Apple's emojis on every system. `null` uses the emojis of the system. */
+  emojiUrl?: ((char: string) => string) | null
   /** Width of the globe. */
   size?: number
   /** Turns a minute while nobody touches it. */
@@ -45,10 +47,49 @@ const arc = (c: number, r: number, from: number, to: number) => {
   return `M${a[0].toFixed(2)} ${a[1].toFixed(2)} A${r} ${r} 0 ${to - from > 180 ? 1 : 0} 1 ${b[0].toFixed(2)} ${b[1].toFixed(2)}`
 }
 
+/** Pictures of Apple's emojis, from the open package `emoji-datasource-apple`. The art belongs to Apple. */
+export const appleEmoji = (char: string) => `https://cdn.jsdelivr.net/npm/emoji-datasource-apple@16.0.0/img/apple/64/${[...char].map((c) => c.codePointAt(0)?.toString(16)).join("-")}.png`
+
+const EMOJI = /(\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?)*)/u
+const never = () => () => {}
+// Apple's own systems have these emojis already, so nothing is loaded there.
+const needsPictures = () => !/Mac OS X|iPhone|iPad/.test(navigator.userAgent)
+
+const loaded = new Map<string, HTMLImageElement>()
+function load(src: string) {
+  let img = loaded.get(src)
+  if (!img || (img.complete && !img.naturalWidth)) {
+    img = new Image()
+    img.src = src
+    loaded.set(src, img)
+  }
+  return img
+}
+
+function EmojiPicture({ char, src }: { char: string; src: string }) {
+  const [ready, setReady] = useState(false)
+  // The letter stays in place, so the text keeps its width, and shows if the picture does not come.
+  return (
+    <span className="relative inline-block whitespace-pre">
+      <span className={cn(ready && "text-transparent")}>{char}</span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt="" aria-hidden draggable={false} onLoad={() => setReady(true)} className={cn("absolute top-1/2 left-1/2 size-[1.2em] max-w-none -translate-x-1/2 -translate-y-1/2", !ready && "opacity-0")} />
+    </span>
+  )
+}
+
+/** Text with the same emojis as the globe. For the messages that you show. */
+export function EmojiText({ children, emojiUrl = appleEmoji }: { children: string; emojiUrl?: EmojiGlobeProps["emojiUrl"] }) {
+  const pictures = useSyncExternalStore(never, needsPictures, () => false)
+  if (!pictures || !emojiUrl) return children
+  return children.split(EMOJI).map((part, i) => (i % 2 ? <EmojiPicture key={`${i}${part}`} char={part} src={emojiUrl(part)} /> : part))
+}
+
+const START = { yaw: 0.4, pitch: 0.25 }
 type Globe = { yaw: number; pitch: number; vy: number; vp: number; goal: { yaw: number; pitch: number } | null; hover: number; touched: number }
 
 /** A message field whose emojis live on a globe. Search bends around it, and the globe turns to what you mean. */
-export function EmojiGlobe({ value, defaultValue = "", onValueChange, onSend, open: given, onOpenChange, emojis = GLOBE_EMOJIS, placeholder = "Message", size = 240, spin = 1.6, className }: EmojiGlobeProps) {
+export function EmojiGlobe({ value, defaultValue = "", onValueChange, onSend, open: given, onOpenChange, emojis = GLOBE_EMOJIS, placeholder = "Message", emojiUrl = appleEmoji, size = 240, spin = 1.6, className }: EmojiGlobeProps) {
   const id = useId()
   const calm = useReducedMotion()
   const [ownText, setOwnText] = useState(defaultValue)
@@ -62,12 +103,22 @@ export function EmojiGlobe({ value, defaultValue = "", onValueChange, onSend, op
   const [flight, setFlight] = useState<{ char: string; from: [number, number]; to: [number, number]; key: number } | null>(null)
   const root = useRef<HTMLDivElement>(null)
   const message = useRef<HTMLInputElement>(null)
+  const mirror = useRef<HTMLSpanElement>(null)
   const search = useRef<HTMLInputElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const globe = useRef<Globe>({ yaw: 0.4, pitch: 0.25, vy: 0, vp: 0, goal: null, hover: -1, touched: 0 })
+  const globe = useRef<Globe>({ ...START, vy: 0, vp: 0, goal: null, hover: -1, touched: 0 })
   const held = useRef<{ x: number; y: number; moved: boolean; time: number } | null>(null)
   const flights = useRef(0)
   const seats = useMemo(() => spread(emojis.length), [emojis.length])
+  // The side that people see first also loads first, from the middle out.
+  const order = useMemo(() => {
+    const depth = seats.map((p) => p.y * Math.sin(START.pitch) + (p.z * Math.cos(START.yaw) - p.x * Math.sin(START.yaw)) * Math.cos(START.pitch))
+    return seats.map((_, i) => i).sort((a, b) => depth[b] - depth[a])
+  }, [seats])
+  // The pictures start on their way when somebody comes near, not with the page.
+  const warm = () => {
+    if (emojiUrl && needsPictures()) for (const i of order) load(emojiUrl(emojis[i].char))
+  }
 
   const found = useMemo(() => {
     const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean)
@@ -112,8 +163,10 @@ export function EmojiGlobe({ value, defaultValue = "", onValueChange, onSend, op
     const ctx = el?.getContext("2d")
     if (!open || !el || !ctx) return
     const ratio = Math.min(2, devicePixelRatio || 1)
-    // Every emoji is drawn once. After that only the small pictures move.
-    const pictures = emojis.map((e) => {
+    // Every emoji becomes one small picture. After that only the pictures move.
+    const url = needsPictures() ? emojiUrl : null
+    const pictures: (CanvasImageSource | null)[] = emojis.map(() => null)
+    const own = (char: string) => {
       const pic = document.createElement("canvas")
       pic.width = pic.height = 72
       const c = pic.getContext("2d")
@@ -121,11 +174,27 @@ export function EmojiGlobe({ value, defaultValue = "", onValueChange, onSend, op
         c.font = '54px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif'
         c.textAlign = "center"
         c.textBaseline = "middle"
-        c.fillText(e.char, 36, 40)
+        c.fillText(char, 36, 40)
       }
       return pic
-    })
-    const swell = new Float32Array(emojis.length).fill(1)
+    }
+    let live = true
+    for (const i of order) {
+      const { char } = emojis[i]
+      if (!url) {
+        pictures[i] = own(char)
+        continue
+      }
+      const img = load(url(char))
+      if (img.complete && img.naturalWidth) pictures[i] = img
+      else {
+        img.addEventListener("load", () => void (pictures[i] = img), { once: true })
+        // No network, or no such picture: the system draws it.
+        img.addEventListener("error", () => live && (pictures[i] = own(char)), { once: true })
+      }
+    }
+    // It grows in when its picture is there.
+    const swell = new Float32Array(emojis.length)
     const light = new Float32Array(emojis.length).fill(1)
     let frame = 0
     let last = performance.now()
@@ -154,6 +223,7 @@ export function EmojiGlobe({ value, defaultValue = "", onValueChange, onSend, op
       if (el.width !== px) el.width = el.height = px
       ctx.setTransform(ratio, 0, 0, ratio, (wide / 2) * ratio, (wide / 2) * ratio)
       ctx.clearRect(-wide / 2, -wide / 2, wide, wide)
+      ctx.imageSmoothingQuality = "high"
       const r = wide * 0.44
       const [sy, cy, sp, cp] = [Math.sin(g.yaw), Math.cos(g.yaw), Math.sin(g.pitch), Math.cos(g.pitch)]
       const drawn = seats.map((p, i) => {
@@ -167,19 +237,24 @@ export function EmojiGlobe({ value, defaultValue = "", onValueChange, onSend, op
       for (const d of drawn) {
         const hit = s.found.has(d.i)
         const wants = d.i === s.chosen ? 1.75 : d.i === g.hover ? 1.4 : s.searching && !hit ? 0.72 : 1
+        const picture = pictures[d.i]
+        if (!picture) continue
         swell[d.i] += (wants - swell[d.i]) * ease
         light[d.i] += ((s.searching && !hit ? 0.1 : 1) - light[d.i]) * ease
         if (d.z < -0.25) continue
         const side = base * (0.5 + 0.5 * Math.max(0, d.z)) * swell[d.i]
         ctx.globalAlpha = light[d.i] * Math.min(1, Math.max(0, (d.z + 0.25) * 1.5))
-        ctx.drawImage(pictures[d.i], d.x - side / 2, d.y - side / 2, side, side)
+        ctx.drawImage(picture, d.x - side / 2, d.y - side / 2, side, side)
       }
       ctx.globalAlpha = 1
       frame = requestAnimationFrame(paint)
     }
     frame = requestAnimationFrame(paint)
-    return () => cancelAnimationFrame(frame)
-  }, [open, emojis, seats])
+    return () => {
+      live = false
+      cancelAnimationFrame(frame)
+    }
+  }, [open, emojis, seats, order, emojiUrl])
 
   const under = (e: PointerEvent) => {
     const box = canvas.current?.getBoundingClientRect()
@@ -286,6 +361,8 @@ export function EmojiGlobe({ value, defaultValue = "", onValueChange, onSend, op
       <div
         ref={root}
         className={cn("relative w-[min(340px,100%)] text-foreground", className)}
+        onPointerEnter={warm}
+        onFocus={warm}
         onKeyDown={(e) => {
           if (e.key !== "Escape" || !open) return
           e.stopPropagation()
@@ -381,14 +458,22 @@ export function EmojiGlobe({ value, defaultValue = "", onValueChange, onSend, op
           <motion.button type="button" aria-label="Emojis" aria-expanded={open} whileTap={{ scale: 0.92 }} onClick={() => { setOpen(!open); if (!open) requestAnimationFrame(() => search.current?.focus({ preventScroll: true })) }} className={cn("grid size-9 shrink-0 place-items-center rounded-full transition-colors outline-none focus-visible:outline-2 focus-visible:outline-ring", open ? "bg-foreground text-background" : "text-muted-foreground hover:bg-foreground/8 hover:text-foreground")}>
             <Smile className="size-5" />
           </motion.button>
-          <input ref={message} type="text" aria-label={placeholder} placeholder={placeholder} value={text} onChange={(e) => setText(e.target.value)} className="h-full min-w-0 flex-1 bg-transparent px-1 text-[15px] outline-none placeholder:text-muted-foreground" />
+          <span className="relative h-full min-w-0 flex-1">
+            <input ref={message} type="text" aria-label={placeholder} placeholder={placeholder} value={text} onChange={(e) => setText(e.target.value)} onScroll={(e) => mirror.current && (mirror.current.style.transform = `translateX(${-e.currentTarget.scrollLeft}px)`)} className="size-full bg-transparent px-1 text-[15px] text-transparent caret-foreground outline-none placeholder:text-muted-foreground" />
+            {/* A field cannot show pictures. This copy lies exactly over its clear letters. */}
+            <span aria-hidden className="pointer-events-none absolute inset-x-1 inset-y-0 flex items-center overflow-hidden text-[15px]">
+              <span ref={mirror} className="whitespace-pre">
+                <EmojiText emojiUrl={emojiUrl}>{text}</EmojiText>
+              </span>
+            </span>
+          </span>
           <motion.button type="submit" aria-label="Send" whileTap={{ scale: 0.92 }} initial={false} animate={{ opacity: text.trim() ? 1 : 0.3 }} className="grid size-9 shrink-0 place-items-center rounded-full bg-foreground text-background outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
             <ArrowUp className="size-4.5" strokeWidth={2.5} />
           </motion.button>
         </form>
         {flight && (
           <motion.span key={flight.key} aria-hidden className="pointer-events-none absolute top-0 left-0 z-20 -mt-4 -ml-4 grid size-8 place-items-center text-[26px] leading-none" initial={{ x: flight.from[0], y: flight.from[1], scale: 1.3 }} animate={{ x: flight.to[0], y: flight.to[1], scale: 0.6 }} transition={{ x: { duration: 0.42, ease: "easeInOut" }, y: { duration: 0.42, ease: [0.5, -0.35, 0.8, 0.6] }, scale: { duration: 0.42 } }} onAnimationComplete={landed}>
-            {flight.char}
+            <EmojiText emojiUrl={emojiUrl}>{flight.char}</EmojiText>
           </motion.span>
         )}
         <span role="status" className="sr-only">{chosen >= 0 ? `${emojis[chosen].words.split(" ")[0]}, ${at + 1} of ${found.length}` : searching ? "No emoji found" : ""}</span>

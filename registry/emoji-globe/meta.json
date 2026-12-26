@@ -81,6 +81,12 @@
       "description": "Text in the empty field."
     },
     {
+      "name": "emojiUrl",
+      "type": "((char: string) => string) | null",
+      "default": "appleEmoji",
+      "description": "Address of the picture for an emoji. The default shows Apple's emojis on every system. null uses the emojis of the system."
+    },
+    {
       "name": "size",
       "type": "number",
       "default": "240",
