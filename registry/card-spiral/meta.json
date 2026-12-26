@@ -1,0 +1,178 @@
+{
+  "slug": "card-spiral",
+  "name": "Card Spiral",
+  "description": "Cards on a spiral around an empty middle. Scroll or drag, and it turns and climbs at once. It always stops with a card in front. Copia added a press on any card to bring it round, and props for the shape of the spiral.",
+  "category": "cards",
+  "tags": [
+    "spiral",
+    "3d",
+    "carousel",
+    "cards",
+    "helix",
+    "drag"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Osmo",
+    "url": "https://www.osmo.supply/resource/3d-cards-tornado",
+    "handle": "osmo"
+  },
+  "credits": [],
+  "assets": [
+    {
+      "file": "blue-portrait.webp",
+      "author": "existacial",
+      "source": "https://www.lummi.ai/photo/abstract-portrait-sqvo",
+      "license": "Lummi License"
+    },
+    {
+      "file": "orange-dune.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "fern.webp",
+      "author": "Clemara Studio (background removed by Copia)",
+      "source": "https://www.lummi.ai/photo/lush-green-fern-xd15j",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "red-silhouette.webp",
+      "author": "kubadesign",
+      "source": "https://www.lummi.ai/photo/dramatic-silhouette-portrait-zqaqg",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "artistic-orchid.webp",
+      "author": "ms.designs.0711",
+      "source": "https://www.lummi.ai/photo/artistic-orchid-close-up-pv618",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "kyoto.webp",
+      "author": "Lin Mei",
+      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "floating-cloud.webp",
+      "author": "Ricardo Matos",
+      "source": "https://www.lummi.ai/photo/surreal-floating-landscape-5h1ml",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "elegant-red-portrait.webp",
+      "author": "axelnascimentto",
+      "source": "https://www.lummi.ai/photo/elegant-red-portrait-lx5ig",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "two-palms.webp",
+      "author": "mariana",
+      "source": "https://www.lummi.ai/photo/three-palm-trees-in-a-row-with-an-ocean-in-the-backgr-77df30a0-8fe8-4fc1-9d76-2624cc07967d-Y7wHe",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "fuji.webp",
+      "author": "JJ Ying",
+      "source": "https://unsplash.com/photos/mt-fuji-japan-9Qwbfa_RM94",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "northern-lights.webp",
+      "author": "pablostanley",
+      "source": "https://www.lummi.ai/photo/majestic-snowy-mountains-and-northern-lights-5pag0",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "surreal-face.webp",
+      "author": "SHIHO",
+      "source": "https://www.lummi.ai/photo/surreal-face-art-vl8nd",
+      "license": "Lummi License"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "cards",
+      "type": "SpiralCard[]",
+      "default": "(required)",
+      "description": "Cards: { id, src, alt }. They repeat without an end."
+    },
+    {
+      "name": "turn",
+      "type": "number",
+      "default": "9",
+      "description": "Cards in one turn."
+    },
+    {
+      "name": "rise",
+      "type": "number",
+      "default": "1.75",
+      "description": "Height of one turn, in parts of a card."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "1.62",
+      "description": "Radius, in parts of the width of a card."
+    },
+    {
+      "name": "blur",
+      "type": "number",
+      "default": "2.5",
+      "description": "Blur of the far side, in px."
+    },
+    {
+      "name": "onChange",
+      "type": "(index: number) => void",
+      "default": "undefined",
+      "description": "Runs with the card that stands in front."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "turn",
+      "type": "number",
+      "min": 6,
+      "max": 14,
+      "step": 1,
+      "default": 9
+    },
+    {
+      "prop": "rise",
+      "type": "number",
+      "min": 0.8,
+      "max": 3,
+      "step": 0.05,
+      "default": 1.75
+    },
+    {
+      "prop": "radius",
+      "type": "number",
+      "min": 1,
+      "max": 2.6,
+      "step": 0.02,
+      "default": 1.62
+    },
+    {
+      "prop": "blur",
+      "type": "number",
+      "min": 0,
+      "max": 8,
+      "step": 0.5,
+      "default": 2.5
+    }
+  ],
+  "createdAt": "2026-12-26T18:30:00Z"
+}
