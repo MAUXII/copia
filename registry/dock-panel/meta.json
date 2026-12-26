@@ -1,0 +1,131 @@
+{
+  "slug": "dock-panel",
+  "name": "Dock Panel",
+  "description": "Pull a floating panel to an edge: the page makes room and shows its seat before you let go. Then it drops in at full height. One press lets it float again, back where it was. Works on both sides.",
+  "category": "navigation",
+  "collection": "craft",
+  "tags": [
+    "panel",
+    "dock",
+    "drag",
+    "sidebar",
+    "inspector",
+    "layout"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Arthur Monnet",
+      "url": "https://bencho.dev/finds/arthurmonnet-release-dock",
+      "handle": "arthurmonnet"
+    }
+  ],
+  "assets": [
+    {
+      "file": "fuji.webp",
+      "author": "JJ Ying",
+      "source": "https://unsplash.com/photos/mt-fuji-japan-9Qwbfa_RM94",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "(required)",
+      "description": "The page behind the panel."
+    },
+    {
+      "name": "panel",
+      "type": "ReactNode",
+      "default": "(required)",
+      "description": "What is in the panel."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "default": "(required)",
+      "description": "Title of the panel."
+    },
+    {
+      "name": "value",
+      "type": "\"left\" | \"right\" | null",
+      "default": "undefined",
+      "description": "Controlled side. Null floats."
+    },
+    {
+      "name": "defaultValue",
+      "type": "\"left\" | \"right\" | null",
+      "default": "null",
+      "description": "Side at the start."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(side: DockSide) => void",
+      "default": "undefined",
+      "description": "Runs when it docks or floats."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "default": "240",
+      "description": "Width of the panel."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "default": "300",
+      "description": "Height while it floats."
+    },
+    {
+      "name": "reach",
+      "type": "number",
+      "default": "56",
+      "description": "Distance from the edge where the page begins to make room."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "8",
+      "description": "Space around the docked panel."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "width",
+      "type": "number",
+      "min": 180,
+      "max": 320,
+      "step": 4,
+      "default": 212
+    },
+    {
+      "prop": "reach",
+      "type": "number",
+      "min": 20,
+      "max": 160,
+      "step": 4,
+      "default": 56
+    },
+    {
+      "prop": "gap",
+      "type": "number",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": 8
+    }
+  ],
+  "createdAt": "2026-12-26T22:20:00Z"
+}

@@ -1,0 +1,108 @@
+{
+  "slug": "ai-view",
+  "name": "AI View",
+  "description": "One page for people and for machines. A sweep of green noise turns the text into its Markdown, in the same place, and back. Both views come from one text, and a button copies it.",
+  "category": "text",
+  "collection": "craft",
+  "tags": [
+    "markdown",
+    "docs",
+    "ai",
+    "toggle",
+    "transition",
+    "glitch"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Robert Pavlinić",
+      "url": "https://x.com/rpavlini/status/2089857783537524980",
+      "handle": "rpavlini"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "markdown",
+      "type": "string",
+      "default": "(required)",
+      "description": "The page. Titles, text, lists, tables, code, links and bold."
+    },
+    {
+      "name": "value",
+      "type": "\"human\" | \"machine\"",
+      "default": "undefined",
+      "description": "Controlled view."
+    },
+    {
+      "name": "defaultValue",
+      "type": "\"human\" | \"machine\"",
+      "default": "\"human\"",
+      "description": "View at the start."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(reader: Reader) => void",
+      "default": "undefined",
+      "description": "Runs when the view changes."
+    },
+    {
+      "name": "labels",
+      "type": "{ human, machine }",
+      "default": "Human, Machine",
+      "description": "Words of the switch."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#22c55e\"",
+      "description": "Colour of the sweep."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "1.1",
+      "description": "Seconds for the sweep."
+    },
+    {
+      "name": "noise",
+      "type": "number",
+      "default": "90",
+      "description": "Width of the noise around the sweep, in px."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#22c55e"
+    },
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 0.4,
+      "max": 3,
+      "step": 0.1,
+      "default": 1.1
+    },
+    {
+      "prop": "noise",
+      "type": "number",
+      "min": 20,
+      "max": 240,
+      "step": 5,
+      "default": 90
+    }
+  ],
+  "createdAt": "2026-12-26T22:10:00Z"
+}
