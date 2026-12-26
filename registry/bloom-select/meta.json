@@ -1,0 +1,108 @@
+{
+  "slug": "bloom-select",
+  "name": "Bloom Select",
+  "description": "Select a few words and flowers grow out from behind the line, petal by petal. Let go, and they fold back into it. Works on any text, and the words stay selected for copy.",
+  "category": "text",
+  "collection": "craft",
+  "tags": [
+    "selection",
+    "flowers",
+    "text",
+    "canvas",
+    "highlight"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Omerico",
+      "url": "https://x.com/omer_assa/status/2083862523640496179",
+      "handle": "omer-assa"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "(required)",
+      "description": "Any text."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#2fc45a\"",
+      "description": "Background of the selected words."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "\"#ffffff\"",
+      "description": "Colour of the selected words."
+    },
+    {
+      "name": "petals",
+      "type": "string[]",
+      "default": "seven colours",
+      "description": "Colours of the petals."
+    },
+    {
+      "name": "density",
+      "type": "number",
+      "default": "5",
+      "description": "Flowers for each hundred pixels of a line, above and below."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "1",
+      "description": "Size of the flowers."
+    },
+    {
+      "name": "stay",
+      "type": "boolean",
+      "default": "false",
+      "description": "Keep the flowers as long as the words are selected."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#2fc45a"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "density",
+      "type": "number",
+      "min": 1,
+      "max": 10,
+      "step": 0.5,
+      "default": 5
+    },
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 0.6,
+      "max": 1.8,
+      "step": 0.05,
+      "default": 1
+    },
+    {
+      "prop": "stay",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "createdAt": "2026-12-26T21:00:00Z"
+}
