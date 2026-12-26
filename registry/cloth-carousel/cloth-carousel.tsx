@@ -40,7 +40,7 @@ const NY = 24
 const COUNT = NX * NY
 const SHOWN = 9 // posters alive at once
 const BEHIND = 2 // how many of them are to the left of the front one
-const STEP = 0.86 // distance between posters
+const STEP = 1.07 // distance between posters: a little more than one is wide, so they never lie on each other
 const FOV = 30
 
 const wrap = (v: number, n: number) => ((v % n) + n) % n
@@ -71,9 +71,24 @@ const LINKS = (() => {
 
 type Sheet = {
   slot: number
+  /** Place in the pile, from the front. */
+  layer: { value: number }
   mesh: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshStandardMaterial>
   at: Float32Array
   was: Float32Array
+}
+
+/** Gives every poster its own slice of the depth range, so loose cloth never cuts through the poster next to it. */
+function layered(material: THREE.MeshStandardMaterial, layer: { value: number }) {
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.layer = layer
+    shader.vertexShader = `uniform float layer;\n${shader.vertexShader}`.replace(
+      "#include <project_vertex>",
+      `#include <project_vertex>
+      gl_Position.z = (-1.0 + (layer + 0.5 + 0.5 * gl_Position.z / gl_Position.w) * ${(2 / (SHOWN + 1)).toFixed(4)}) * gl_Position.w;`,
+    )
+  }
+  return material
 }
 
 type World = {
@@ -151,11 +166,12 @@ function build(root: HTMLElement, canvas: HTMLCanvasElement, look: Look, start: 
 
   const spare = new Float32Array(3)
   const sheets: Sheet[] = Array.from({ length: SHOWN }, (_, i) => {
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(W, H, NX - 1, NY - 1), new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.78 }))
+    const layer = { value: i }
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(W, H, NX - 1, NY - 1), layered(new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.78 }), layer))
     mesh.castShadow = mesh.receiveShadow = true
     mesh.frustumCulled = false
     line.add(mesh)
-    return { slot: Math.round(at) - BEHIND + i, mesh, at: mesh.geometry.attributes.position.array as Float32Array, was: new Float32Array(COUNT * 3) }
+    return { slot: Math.round(at) - BEHIND + i, layer, mesh, at: mesh.geometry.attributes.position.array as Float32Array, was: new Float32Array(COUNT * 3) }
   })
   const reset = (sheet: Sheet) => {
     sheet.mesh.material.map = maps[wrap(sheet.slot, n)]
@@ -247,6 +263,7 @@ function build(root: HTMLElement, canvas: HTMLCanvasElement, look: Look, start: 
         // A poster that leaves on one side comes back on the other as the next one.
         const first = Math.round(at) - BEHIND
         const slot = first + wrap(sheet.slot - first, SHOWN)
+        sheet.layer.value = slot - first
         if (slot !== sheet.slot || calm) {
           sheet.slot = slot
           reset(sheet)

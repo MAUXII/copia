@@ -24,6 +24,8 @@ export type NextWordProps = {
   color?: string
   /** How fast it writes. 2 is twice as fast. */
   speed?: number
+  /** Wait before the first word, in ms. */
+  delay?: number
   /** Shows the odds beside each candidate. */
   showChances?: boolean
   /** When the sentence is done, goes back to one word and tries another. Stops when someone presses it. */
@@ -71,7 +73,7 @@ function useCalm() {
 }
 
 /** A sentence that writes itself and shows the words it nearly used. Press a chosen word to send it another way. */
-export function NextWord({ steps, color = "#0a84ff", speed = 1, showChances = true, explore = false, onComplete, className }: NextWordProps) {
+export function NextWord({ steps, color = "#0a84ff", speed = 1, delay = 130, showChances = true, explore = false, onComplete, className }: NextWordProps) {
   const [picks, setPicks] = useState<Picks>({})
   // How many tokens are on the page. The last one, when it is a choice, may still be open.
   const [shown, setShown] = useState(0)
@@ -107,18 +109,18 @@ export function NextWord({ steps, color = "#0a84ff", speed = 1, showChances = tr
       const path = [0, ...(token.picked ? [token.picked] : [])]
       const at = path.indexOf(open.look)
       const last = at === path.length - 1
-      wait = last ? 620 : 420
+      wait = last ? 1050 : 560
       next = () => (last ? setOpen(null) : setOpen({ ...open, look: path[at + 1] }))
     } else if (shown < tokens.length) {
       const token = tokens[shown]
       const before = tokens[shown - 1]
-      wait = before && "text" in before ? 60 + before.text.length * 16 : 130
+      wait = !before ? delay : "text" in before ? 60 + before.text.length * 16 : 130
       next = () => {
         setShown(shown + 1)
         if (!("text" in token)) setOpen({ id: token.id, by: "model", look: 0 })
       }
     } else if (explore && !touched) {
-      wait = 1500
+      wait = 1100
       next = () => {
         // The last places first, then back to the start, so each pass shows another ending.
         const choices = tokens.flatMap((t, i) => ("text" in t ? [] : [{ t, i }]))
@@ -131,7 +133,7 @@ export function NextWord({ steps, color = "#0a84ff", speed = 1, showChances = tr
     } else return
     const timer = setTimeout(next, wait * pace)
     return () => clearTimeout(timer)
-  }, [open, shown, tokens, speed, explore, touched, calm])
+  }, [open, shown, tokens, speed, delay, explore, touched, calm])
 
   const reopen = (id: string, index: number, picked: number) => {
     setTouched(true)

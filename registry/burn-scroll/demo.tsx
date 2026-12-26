@@ -5,10 +5,12 @@ import { BurnScroll, type BurnScrollProps } from "./burn-scroll"
 
 /** Where the page goes by itself, in sections, and how long each move and rest takes (ms). */
 const TOUR = [
-  { to: 1, move: 2500, rest: 500 },
-  { to: 2, move: 2500, rest: 900 },
-  { to: 0, move: 1500, rest: 700 },
+  { to: 1, move: 1900, rest: 250 },
+  { to: 2, move: 1900, rest: 1000 },
+  { to: 0, move: 1500, rest: 1600 },
 ]
+/** Time to read the first line before anything burns (ms). */
+const LEAD = 1600
 
 /** Scrolls through the sections until someone takes over. */
 export default function Demo(props: Omit<BurnScrollProps, "children" | "className">) {
@@ -21,13 +23,13 @@ export default function Demo(props: Omit<BurnScrollProps, "children" | "classNam
     const scroller = node ?? document.scrollingElement ?? document.documentElement
     let frame = 0
     let step = 0
-    let start = 0
+    let start = performance.now() + LEAD
     let from = 0
     const run = (now: number) => {
       start ||= now
       const { to, move, rest } = TOUR[step]
-      const t = Math.min(1, (now - start) / move)
-      scroller.scrollTop = (from + (to - from) * (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2)) * scroller.clientHeight
+      const t = Math.max(0, Math.min(1, (now - start) / move))
+      scroller.scrollTop = (from + (to - from) * (t * 0.6 + t * t * (3 - 2 * t) * 0.4)) * scroller.clientHeight
       if (now - start > move + rest) {
         from = to
         step = (step + 1) % TOUR.length

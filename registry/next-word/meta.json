@@ -50,6 +50,12 @@
       "description": "How fast it writes. 2 is twice as fast."
     },
     {
+      "name": "delay",
+      "type": "number",
+      "default": "130",
+      "description": "Wait before the first word, in ms."
+    },
+    {
       "name": "showChances",
       "type": "boolean",
       "default": "true",

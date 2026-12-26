@@ -22,7 +22,7 @@ const SENTENCE: NextWordStep[] = [
 export default function Demo(props: Pick<NextWordProps, "color" | "speed" | "showChances" | "explore">) {
   return (
     <div className="grid flex-1 place-items-center overflow-hidden px-8 pt-6 pb-20">
-      <NextWord explore {...props} steps={SENTENCE} className="w-full max-w-[13em] text-[clamp(2rem,8.4vw,5rem)] leading-[1.08] font-medium tracking-[-0.045em]" />
+      <NextWord explore delay={1400} {...props} steps={SENTENCE} className="w-full max-w-[13em] text-[clamp(2rem,8.4vw,5rem)] leading-[1.08] font-medium tracking-[-0.045em]" />
     </div>
   )
 }
