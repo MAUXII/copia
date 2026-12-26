@@ -2,7 +2,7 @@ import Link from "next/link"
 import { Bot, Copy, LayoutGrid, Sparkles } from "lucide-react"
 import { ComponentGrid } from "@/components/site/component-grid"
 import { newestSlugs } from "@/lib/filter"
-import { getComponents } from "@/lib/registry"
+import { getLibrary } from "@/lib/library"
 
 export type Collection = "all" | "craft" | "copies" | "agents"
 
@@ -11,7 +11,7 @@ export const COLLECTIONS: Record<Collection, { label: string; href: string; titl
     label: "All",
     href: "/components",
     title: "Components",
-    intro: "Everything in Copia: our own crafted pieces and credited copies of the best interfaces on the web. One file each, free and open source.",
+    intro: "Everything in Copia: our own crafted pieces and credited copies of the best interfaces on the web. One file each. Every copy is free and open source.",
     icon: LayoutGrid,
   },
   craft: { label: "Craft", href: "/components/craft", title: "Craft", intro: "Copia's own pieces: small, clean interactions that morph and settle, made here from scratch.", icon: Sparkles },
@@ -33,7 +33,7 @@ export const COLLECTIONS: Record<Collection, { label: string; href: string; titl
 
 /** The main column of /components, /components/craft and /components/copies; the sidebar lives in their layout. */
 export function Library({ collection }: { collection: Collection }) {
-  const all = getComponents()
+  const all = getLibrary()
   const items = collection === "all" ? all : all.filter((m) => m.collection === collection)
   const meta = COLLECTIONS[collection]
   return (
@@ -49,7 +49,7 @@ export function Library({ collection }: { collection: Collection }) {
             </Link>
           ))}
         </div>
-        {items.length ? <ComponentGrid items={items} fresh={newestSlugs(all)} /> : <p className="border-t border-border pt-10 text-sm text-muted-foreground">Nothing here yet.</p>}
+        {items.length ? <ComponentGrid items={items} fresh={newestSlugs(all.filter((m) => !m.original))} /> : <p className="border-t border-border pt-10 text-sm text-muted-foreground">Nothing here yet.</p>}
     </div>
   )
 }

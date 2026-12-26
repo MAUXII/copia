@@ -3,6 +3,8 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowUpRight, ChevronLeft, ChevronRight, Mail } from "lucide-react"
 import { CopyButton } from "@/components/site/copy-button"
+import { OriginalBadge } from "@/components/site/original/original-badge"
+import { LockedCode, LockedInstall, LockedPrompt, UnlockProvider } from "@/components/site/original/unlock"
 import { PropsTable } from "@/components/site/props-table"
 import { CodeBlock } from "@/components/site/viewer/code-block"
 import { ComponentViewer } from "@/components/site/viewer/component-viewer"
@@ -11,7 +13,8 @@ import { demos } from "@/lib/demos"
 import { buildPrompt } from "@/lib/prompt"
 import { highlightCode } from "@/lib/highlight"
 import { componentName } from "@/lib/jsx"
-import { getComponent, getComponents, readSource } from "@/lib/registry"
+import { getLibrary, getPiece, usageFromProps } from "@/lib/library"
+import { readSource } from "@/lib/registry"
 import { NAMESPACE, REPO_URL, SITE_URL } from "@/lib/site"
 
 type Params = { params: Promise<{ slug: string }> }
@@ -19,13 +22,13 @@ type Params = { params: Promise<{ slug: string }> }
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return getComponents().map((meta) => ({ slug: meta.slug }))
+  return getLibrary().map((meta) => ({ slug: meta.slug }))
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const meta = getComponent((await params).slug)
+  const meta = getPiece((await params).slug)
   if (!meta) return {}
-  const image = { url: `/previews/${meta.slug}.webp`, width: 1280, height: 800, alt: meta.name }
+  const image = { url: `${meta.original ?? ""}/previews/${meta.slug}.webp`, width: 1280, height: 800, alt: meta.name }
   return {
     title: meta.name,
     description: meta.description,
@@ -75,29 +78,33 @@ function Credit({ author, url, handle }: { author: string; url: string; handle?:
 
 export default async function ComponentPage({ params }: Params) {
   const { slug } = await params
-  const meta = getComponent(slug)
-  const load = demos[slug]
-  if (!meta || !load) notFound()
+  const meta = getPiece(slug)
+  if (!meta || (!meta.original && !demos[slug])) notFound()
+  const { original } = meta
 
-  const all = getComponents()
+  const all = getLibrary()
   const index = all.findIndex((m) => m.slug === slug)
   const previous = all[(index - 1 + all.length) % all.length]
   const next = all[(index + 1) % all.length]
 
   const registryUrl = `${SITE_URL}/r/${slug}.json`
-  const usage = readSource(slug, "demo")
-  const source = readSource(slug, "component")
+  // The code of a Copia Original piece is not in this repository, so it cannot reach this page.
+  const usage = original ? usageFromProps(meta) : readSource(slug, "demo")
+  const source = original ? null : readSource(slug, "component")
   const interaction = meta.tags.filter((t) => INTERACTIONS.includes(t.toLowerCase()))
-  const [usageHtml, sourceHtml] = await Promise.all([highlightCode(usage), highlightCode(source)])
+  const [usageHtml, sourceHtml] = await Promise.all([highlightCode(usage), source && highlightCode(source)])
 
   const info = (
     <div className="flex flex-col">
-      <h1 className="text-3xl font-medium tracking-tight">{meta.name}</h1>
+      <h1 className="flex flex-wrap items-center gap-3 text-3xl font-medium tracking-tight">
+        {meta.name}
+        {original && <OriginalBadge />}
+      </h1>
       <p className="mt-3 text-[15px] leading-relaxed text-neutral-400">{meta.description}</p>
       <div className="mt-4 mb-10 flex flex-wrap gap-2">
-        <CopyButton value={buildPrompt(meta, registryUrl, usage)} label="Copy prompt for your AI editor" className="h-8 w-auto gap-1.5 rounded-lg bg-[#ff4d1c]/15 px-3 text-xs text-[#ffc48a] hover:bg-[#ff4d1c]/25 hover:text-[#ffd9b3]">
+        {original ? <LockedPrompt /> : <CopyButton value={buildPrompt(meta, registryUrl, usage)} label="Copy prompt for your AI editor" className="h-8 w-auto gap-1.5 rounded-lg bg-[#ff4d1c]/15 px-3 text-xs text-[#ffc48a] hover:bg-[#ff4d1c]/25 hover:text-[#ffd9b3]">
           Copy prompt
-        </CopyButton>
+        </CopyButton>}
         <span className="self-center text-xs text-neutral-500">Copy a ready prompt for Claude Code, Codex or Cursor</span>
       </div>
 
@@ -126,14 +133,16 @@ export default async function ComponentPage({ params }: Params) {
       </Section>
 
       <Section title="Install via CLI">
+        {original ? <LockedInstall className="bg-white/[0.04]" /> : <>
         <InstallTabs target={`${NAMESPACE}/${slug}`} />
         <p className="mt-2 text-xs text-neutral-500">
           Without the namespace: <code className="font-mono text-neutral-400">npx shadcn@latest add <span className="text-[#ffc48a]">{registryUrl}</span></code>
         </p>
+        </>}
       </Section>
 
       <Section title="How to use">
-        <CodeBlock code={usage} html={usageHtml} label="demo.tsx" />
+        <CodeBlock code={usage} html={usageHtml} label={original ? "example.tsx" : "demo.tsx"} />
       </Section>
 
       {meta.controls && meta.controls.length > 0 && (
@@ -158,13 +167,13 @@ export default async function ComponentPage({ params }: Params) {
           ) : (
             "Original component"
           )}
-          {meta.credits?.map((credit) => (
+          {meta.credits?.map((credit, i) => (
             <span key={credit.url}>
-              {", "}
+              {original && i === 0 ? ", with thanks to " : ", "}
               <Credit {...credit} />
             </span>
           ))}
-          . Recreated by{" "}
+          . {original ? "Made by" : "Recreated by"}{" "}
           <Link href={`/@${meta.author.github.toLowerCase()}`} className="text-white underline-offset-4 hover:underline">
             {meta.author.name}
           </Link>
@@ -191,21 +200,21 @@ export default async function ComponentPage({ params }: Params) {
             <code className="font-mono text-[13px] text-[#ffc48a]">{meta.skill.install}</code>
           </p>
         )}
-        <p className="mt-2 text-sm">
+        {!original && <p className="mt-2 text-sm">
           <a href={`${REPO_URL}/blob/main/knowledge/case-studies/${slug}.md`} className="text-neutral-400 underline-offset-4 hover:text-white hover:underline">
             Read how it was reverse engineered
           </a>
-        </p>
+        </p>}
       </Section>
 
       <Section title="Source code">
-        <CodeBlock code={source} html={sourceHtml} label={`${slug}.tsx`} collapsible />
+        {source === null ? <LockedCode label={`${slug}.tsx`} /> : <CodeBlock code={source} html={sourceHtml ?? undefined} label={`${slug}.tsx`} collapsible />}
       </Section>
 
-      <Section title="Keep in mind">
+      {!original && <Section title="Keep in mind">
         Most components here are recreations of the best interfaces out there. We don&apos;t claim to be the original creators: this is our attempt to reverse engineer, replicate and often add a
         few features. We credit everyone we can; if we missed someone, let us know.
-      </Section>
+      </Section>}
 
       <Section title="Contact">
         Found a bug or a missing credit?{" "}
@@ -215,11 +224,15 @@ export default async function ComponentPage({ params }: Params) {
       </Section>
 
       <Section title="License & usage">
-        <ul className="flex flex-col gap-1.5">
+        {original ? <ul className="flex flex-col gap-1.5">
+          <li>— One person, unlimited projects, your own and your clients&apos;.</li>
+          <li>— Change it as much as you like. Do not resell or publish the code itself.</li>
+          <li>— Demo images are not part of the license; replace them with your own.</li>
+        </ul> : <ul className="flex flex-col gap-1.5">
           <li>— Free to use and modify in personal and commercial projects (MIT).</li>
           <li>— No attribution required, but a link back to Copia is appreciated.</li>
           <li>— Demo images are not part of the license; replace them with your own.</li>
-        </ul>
+        </ul>}
       </Section>
 
       <nav className="mt-8 flex justify-between text-sm">
@@ -239,8 +252,9 @@ export default async function ComponentPage({ params }: Params) {
     </div>
   )
 
-  return (
+  const viewer = (
     <ComponentViewer
+      original={original}
       name={meta.name}
       installTarget={`${NAMESPACE}/${slug}`}
       slug={slug}
@@ -250,4 +264,5 @@ export default async function ComponentPage({ params }: Params) {
       section={{ craft: { label: "Craft", href: "/components/craft" }, copies: { label: "Copies", href: "/components/copies" }, agents: { label: "Agents", href: "/components/agents" } }[meta.collection]}
     />
   )
+  return original ? <UnlockProvider name={meta.name}>{viewer}</UnlockProvider> : viewer
 }

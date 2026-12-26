@@ -4,8 +4,10 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { CollectionSwitch } from "@/components/site/collection-switch"
 import { NewBadge } from "@/components/site/new-badge"
+import { OriginalLock } from "@/components/site/original/original-badge"
 import { newestSlugs } from "@/lib/filter"
-import { CATEGORIES, type Meta } from "@/lib/schema"
+import type { Piece } from "@/lib/library"
+import { CATEGORIES } from "@/lib/schema"
 import { cn } from "@/lib/utils"
 
 type Collection = "all" | "craft" | "copies" | "agents"
@@ -13,7 +15,7 @@ type Collection = "all" | "craft" | "copies" | "agents"
 const CATEGORY_LABELS: Record<string, string> = { buttons: "Buttons", text: "Text", cards: "Cards", navigation: "Navigation", effects: "Effects" }
 
 /** Sidebar links: 14px, 4×10 padding, 8px corners, the active one on a 6% foreground wash. */
-function SidebarLink({ href, active, isNew, children }: { href: string; active?: boolean; isNew?: boolean; children: React.ReactNode }) {
+function SidebarLink({ href, active, isNew, locked, children }: { href: string; active?: boolean; isNew?: boolean; locked?: boolean; children: React.ReactNode }) {
   return (
     <Link
       href={href}
@@ -25,6 +27,7 @@ function SidebarLink({ href, active, isNew, children }: { href: string; active?:
     >
       <span className="truncate">{children}</span>
       {isNew && <NewBadge />}
+      {locked && <OriginalLock />}
     </Link>
   )
 }
@@ -40,14 +43,14 @@ function SectionLabel({ children, count }: { children: React.ReactNode; count: n
 }
 
 /** Left column, pinned to the edge: collection switch, then the components by category. */
-export function LibrarySidebar({ all }: { all: Meta[] }) {
+export function LibrarySidebar({ all }: { all: Piece[] }) {
   // Lives in the shared layout, so it stays mounted between collections and the switch animates.
   const pathname = usePathname()
   const active = ((["craft", "copies", "agents"] as const).find((c) => pathname.endsWith(`/${c}`)) ?? "all") as Collection
   const items = active === "all" ? all : all.filter((m) => m.collection === active)
   const counts = { all: all.length, craft: 0, copies: 0, agents: 0 }
   for (const m of all) counts[m.collection]++
-  const newest = newestSlugs(all)
+  const newest = newestSlugs(all.filter((m) => !m.original))
   return (
     <div className="hidden md:block">
       <div className="sticky top-14 h-[calc(100dvh-3.5rem)] w-60 overflow-y-auto py-6 pr-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -60,7 +63,7 @@ export function LibrarySidebar({ all }: { all: Meta[] }) {
               <div key={category} className="flex flex-col">
                 <SectionLabel count={list.length}>{CATEGORY_LABELS[category]}</SectionLabel>
                 {list.map((m) => (
-                  <SidebarLink key={m.slug} href={`/c/${m.slug}`} isNew={newest.has(m.slug)}>
+                  <SidebarLink key={m.slug} href={`/c/${m.slug}`} isNew={newest.has(m.slug)} locked={Boolean(m.original)}>
                     {m.name}
                   </SidebarLink>
                 ))}

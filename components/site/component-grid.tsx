@@ -3,17 +3,18 @@
 import Link from "next/link"
 import { Search } from "lucide-react"
 import { useState } from "react"
-import { filterComponents, sortComponents, type SortOrder } from "@/lib/filter"
-import type { Meta } from "@/lib/schema"
+import { filterComponents, sortComponents, spreadOriginals, type SortOrder } from "@/lib/filter"
+import type { Piece } from "@/lib/library"
 import { CategoryTabs } from "./category-tabs"
 import { ComponentCard } from "./component-card"
 import { SortSwitch } from "./sort-switch"
 
-export function ComponentGrid({ items, fresh }: { items: Meta[]; fresh?: Set<string> }) {
+export function ComponentGrid({ items, fresh }: { items: Piece[]; fresh?: Set<string> }) {
   const [category, setCategory] = useState("all")
   const [query, setQuery] = useState("")
   const [order, setOrder] = useState<SortOrder>("newest")
-  const visible = sortComponents(filterComponents(items, category, query), order)
+  const sorted = sortComponents(filterComponents(items, category, query), order)
+  const visible = order === "newest" ? spreadOriginals(sorted) : sorted
 
   return (
     <section id="components" className="scroll-mt-16">
