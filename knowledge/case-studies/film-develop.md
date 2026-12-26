@@ -1,7 +1,7 @@
 # Film Develop
 
 ## Sources
-- Started from: [post](https://x.com/dev_ya/status/2118030724955852945) by Ya, found on Memorables. Only the clip was used.
+- Started from: [post](https://x.com/dev_ya/status/2118030724955852945) by Yanis Lebzar, found on Memorables. Only the clip was used.
 
 ## Mechanism
 - A WebGL shader draws the photo. Each point has its own time: progress x 1.75, minus slow noise. When that time passes the brightness of the point, it appears, so dark parts come first.

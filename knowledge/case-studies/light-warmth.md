@@ -1,7 +1,7 @@
 # Light Warmth
 
 ## Sources
-- Primary: [post](https://x.com/fabiuix/status/2101678957271654695) by Fabian. No code was found, so this is rebuilt from the clip.
+- Primary: [post](https://x.com/fabiuix/status/2101678957271654695) by Fabian Albert. No code was found, so this is rebuilt from the clip.
 - Found on: [Bencho](https://bencho.dev/finds/fabian-warmth-slider)
 
 ## Mechanism

@@ -1,7 +1,7 @@
 # Fingerprint Button
 
 ## Sources
-- Primary: [post](https://x.com/unrootdesign/status/2095546630313304351) by Unroot Design. No code was found, so this is rebuilt from the clip.
+- Primary: [post](https://x.com/unrootdesign/status/2095546630313304351) by Adam Kowalski (@unrootdesign). No code was found, so this is rebuilt from the clip.
 - Found on: [Memorables](https://memorabl.es/work/realistic-button)
 
 ## Mechanism
