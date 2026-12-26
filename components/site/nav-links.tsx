@@ -3,8 +3,10 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { BookOpen, Bot, ChevronDown, LayoutGrid, Lightbulb, Upload, Users } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { useEffect, useState } from "react"
 import { cn } from "@/lib/utils"
+import { LiquidMenu, LiquidRows } from "./liquid-menu"
 
 const LINKS = [
   { href: "/components", label: "Components", icon: LayoutGrid, active: (p: string) => (p.startsWith("/components") && !p.endsWith("/agents")) || p.startsWith("/c/") },
@@ -19,75 +21,71 @@ const COMMUNITY = [
   { href: "/authors", label: "Authors", hint: "Everyone we credit", icon: Users },
 ]
 
-const linkClass = (active: boolean) => cn("flex items-center gap-1.5 text-sm font-medium transition-colors", active ? "text-foreground" : "text-foreground/50 hover:text-foreground")
+const linkClass = (active: boolean) => cn("relative flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors", active ? "text-foreground" : "text-foreground/50 hover:text-foreground")
 
-/** Community: a small menu, opened by hover or click, closed by Escape, a click outside or navigating. */
-function CommunityMenu() {
-  const [open, setOpen] = useState(false)
-  const root = useRef<HTMLDivElement>(null)
+/** Community: a small liquid menu, opened by hover or click, closed by Escape, a click outside or navigating. */
+function CommunityMenu({ onOpen }: { onOpen: () => void }) {
   const pathname = usePathname()
   const active = COMMUNITY.some((c) => pathname === c.href) || pathname.startsWith("/@") || pathname.startsWith("/u/")
-
-  useEffect(() => setOpen(false), [pathname])
-  useEffect(() => {
-    if (!open) return
-    const close = (e: PointerEvent) => !root.current?.contains(e.target as Node) && setOpen(false)
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
-    window.addEventListener("pointerdown", close)
-    window.addEventListener("keydown", esc)
-    return () => {
-      window.removeEventListener("pointerdown", close)
-      window.removeEventListener("keydown", esc)
-    }
-  }, [open])
-
   return (
-    <div ref={root} className="relative" onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)} onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}>
-      <button type="button" aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen((o) => !o)} className={linkClass(active || open)}>
-        <Users className="size-4" aria-hidden />
-        Community
-        <ChevronDown className={cn("size-3.5 transition-transform duration-200", open && "rotate-180")} aria-hidden />
-      </button>
-      {open && (
-        // The padding bridges the gap so the pointer can travel from the button to the menu.
-        <div className="absolute top-full -left-3 pt-3">
-          <div role="menu" className="flex w-60 flex-col rounded-2xl bg-popover p-1.5 text-popover-foreground shadow-xl ring-1 ring-border">
-            {COMMUNITY.map(({ href, label, hint, icon: Icon }) => (
-              <Link
-                key={href}
-                role="menuitem"
-                href={href}
-                aria-current={pathname === href ? "page" : undefined}
-                className="flex h-14 items-center gap-3 rounded-xl px-3 transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
-              >
-                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground">
-                  <Icon className="size-4" aria-hidden />
-                </span>
-                <span className="flex min-w-0 flex-col">
-                  <span className="text-sm font-medium">{label}</span>
-                  <span className="truncate text-xs text-muted-foreground">{hint}</span>
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
+    <LiquidMenu
+      key={pathname}
+      kind="menu"
+      hover
+      width={256}
+      onOpenChange={(open) => open && onOpen()}
+      trigger={(open) => (
+        <span className={linkClass(active || open)}>
+          <Users className="size-4" aria-hidden />
+          Community
+          <ChevronDown className={cn("size-3.5 transition-transform duration-300", open && "rotate-180")} aria-hidden />
+        </span>
       )}
-    </div>
+    >
+      <LiquidRows className="py-1.5">
+        {COMMUNITY.map(({ href, label, hint, icon: Icon }) => (
+          <Link key={href} data-row role="menuitem" tabIndex={-1} href={href} aria-current={pathname === href ? "page" : undefined} className="group relative flex h-14 items-center gap-3 px-4 outline-none">
+            <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-foreground/[0.06] text-muted-foreground transition-[color,scale] duration-300 group-hover:scale-105 group-hover:text-foreground group-focus-visible:text-foreground">
+              <Icon className="size-4" aria-hidden />
+            </span>
+            <span className="flex min-w-0 flex-col">
+              <span className="text-sm font-medium">{label}</span>
+              <span className="truncate text-xs text-muted-foreground">{hint}</span>
+            </span>
+          </Link>
+        ))}
+      </LiquidRows>
+    </LiquidMenu>
   )
 }
 
-/** Text links: small icon + label, dim until active or hovered. */
+/** Text links: small icon + label, dim until active or hovered. One pill follows the pointer between them. */
 export function NavLinks() {
   const pathname = usePathname()
+  const [over, setOver] = useState<string | null>(null)
+  const calm = useReducedMotion()
   return (
-    <div className="hidden items-center gap-5 sm:flex">
+    <div className="hidden items-center sm:flex" onPointerLeave={() => setOver(null)}>
       {LINKS.map(({ href, label, icon: Icon, active }) => (
-        <Link key={label} href={href} aria-current={active(pathname) ? "page" : undefined} className={linkClass(active(pathname))}>
-          <Icon className="size-4" aria-hidden />
-          {label}
+        <Link key={label} href={href} aria-current={active(pathname) ? "page" : undefined} onPointerEnter={(e) => e.pointerType === "mouse" && setOver(label)} className={linkClass(active(pathname))}>
+          <AnimatePresence>
+            {over === label && (
+              <motion.span
+                aria-hidden
+                layoutId="nav-pill"
+                className="absolute inset-0 rounded-full bg-foreground/[0.07]"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={calm ? { duration: 0 } : { type: "spring", bounce: 0.2, duration: 0.4, opacity: { duration: 0.15 } }}
+              />
+            )}
+          </AnimatePresence>
+          <Icon className="relative size-4" aria-hidden />
+          <span className="relative">{label}</span>
         </Link>
       ))}
-      <CommunityMenu />
+      <CommunityMenu onOpen={() => setOver(null)} />
     </div>
   )
 }

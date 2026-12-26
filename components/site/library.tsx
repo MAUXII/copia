@@ -1,8 +1,10 @@
 import Link from "next/link"
 import { Bot, Copy, LayoutGrid, Sparkles } from "lucide-react"
 import { ComponentGrid } from "@/components/site/component-grid"
+import { avatarUrl, getPeople } from "@/lib/authors"
 import { newestSlugs } from "@/lib/filter"
 import { getComponents } from "@/lib/registry"
+import { getSources } from "@/lib/sources"
 
 export type Collection = "all" | "craft" | "copies" | "agents"
 
@@ -36,6 +38,7 @@ export function Library({ collection }: { collection: Collection }) {
   const all = getComponents()
   const items = collection === "all" ? all : all.filter((m) => m.collection === collection)
   const meta = COLLECTIONS[collection]
+  const sources = getSources(items, getPeople().map((p) => ({ handle: p.handle, name: p.name, logo: avatarUrl(p) })))
   return (
     <div className="min-w-0 pt-10 pb-24">
         <p className="text-sm font-medium">{collection === "all" ? "Library" : "Components"}</p>
@@ -49,7 +52,7 @@ export function Library({ collection }: { collection: Collection }) {
             </Link>
           ))}
         </div>
-        {items.length ? <ComponentGrid items={items} fresh={newestSlugs(all)} /> : <p className="border-t border-border pt-10 text-sm text-muted-foreground">Nothing here yet.</p>}
+        {items.length ? <ComponentGrid items={items} fresh={newestSlugs(all)} sources={sources} /> : <p className="border-t border-border pt-10 text-sm text-muted-foreground">Nothing here yet.</p>}
     </div>
   )
 }
