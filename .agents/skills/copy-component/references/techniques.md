@@ -470,3 +470,10 @@ shape, and the tab flows round the corner. The title is a `textPath` on the same
 
 Start the edge at minus its softness and end it at the width plus its softness. Otherwise grain stays at 0% and holes stay at 100%.
 See `texture-progress`.
+
+## Real page text inside a shader
+
+Walk the text nodes, take the rectangle of every word from a `Range`, and draw it on a canvas with the computed font at its baseline.
+The canvas is a texture that lies exactly over the page. Cut the real page away only where the shader draws, and let the effect be zero
+at that edge, so nobody sees the change. Keep surfaces in a second texture, so a glow made from the ink does not light up whole boxes.
+See `ai-view`.
