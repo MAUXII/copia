@@ -1,0 +1,70 @@
+{
+  "slug": "arc-sections",
+  "name": "Arc Sections",
+  "description": "The next section comes in with a round top that gets flat the moment it arrives. Copia added sections that leave with an arc, a curve that can bend down, and a page that needs no scroll library.",
+  "category": "effects",
+  "tags": [
+    "scroll",
+    "section",
+    "transition",
+    "curve",
+    "landing",
+    "clip path"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Osmo",
+    "url": "https://www.osmo.supply/resource/arc-scroll-transition",
+    "handle": "osmo"
+  },
+  "credits": [],
+  "assets": [
+    {
+      "file": "orange-dune.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "(required)",
+      "description": "Content of the section."
+    },
+    {
+      "name": "mode",
+      "type": "\"cover\" | \"reveal\" | \"both\" | \"none\"",
+      "default": "\"cover\"",
+      "description": "Which edge bends: the top, the bottom, both or none."
+    },
+    {
+      "name": "curve",
+      "type": "number",
+      "default": "0.16",
+      "description": "How steep the arc is, in parts of the width. Below 0 it bends the other way."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "curve",
+      "type": "number",
+      "min": 0.04,
+      "max": 0.34,
+      "step": 0.01,
+      "default": 0.16
+    }
+  ],
+  "createdAt": "2026-12-26T17:20:00Z"
+}

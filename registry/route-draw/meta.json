@@ -1,0 +1,98 @@
+{
+  "slug": "route-draw",
+  "name": "Route Draw",
+  "description": "Choose a city and its route draws itself on the map, in time with the line below it. Copia added a line that you can run over: the point goes along the way, and the number tells how far you were.",
+  "category": "cards",
+  "tags": [
+    "map",
+    "route",
+    "chart",
+    "running",
+    "svg",
+    "tabs"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Any Distance",
+    "url": "https://www.anydistance.club",
+    "handle": "any-distance"
+  },
+  "credits": [
+    {
+      "author": "Spotted in Prod (found there)",
+      "url": "https://www.spottedinprod.com/staff-picks/32"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "trips",
+      "type": "RouteTrip[]",
+      "default": "(required)",
+      "description": "Places: { id, label, map, route, distance, progress }. Map and route are SVG paths in a box of 360 x 300."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "undefined",
+      "description": "Controlled place."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "first place",
+      "description": "Place at the start."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(id: string) => void",
+      "default": "undefined",
+      "description": "Runs when a place is chosen."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "\"This month\"",
+      "description": "Over the number."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "default": "\"km\"",
+      "description": "Unit of the distance."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#8bd80a\"",
+      "description": "Colour of the chart and of the point."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "1.7",
+      "description": "Seconds that the drawing takes."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#8bd80a"
+    },
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 0.5,
+      "max": 4,
+      "step": 0.1,
+      "default": 1.7
+    }
+  ],
+  "createdAt": "2026-12-26T19:20:00Z"
+}

@@ -1,0 +1,97 @@
+{
+  "slug": "clock-menu",
+  "name": "Clock Menu",
+  "description": "A small bar with a menu and the time. Press it: the bar gets wider, a page grows out from under it, and the bar stays as its head. Copia added words that roll letter by letter, the time of any city, and the keyboard.",
+  "category": "navigation",
+  "tags": [
+    "menu",
+    "navbar",
+    "navigation",
+    "morph",
+    "theme toggle",
+    "clock"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Matthias Oel",
+    "url": "https://x.com/Matthias_Oel/status/2108211031432695852",
+    "handle": "matthias-oel"
+  },
+  "credits": [
+    {
+      "author": "Bencho (found there)",
+      "url": "https://bencho.dev/finds/matthias-oel-expanding-nav"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "groups",
+      "type": "ClockMenuGroup[]",
+      "default": "(required)",
+      "description": "Groups of links: { title, links, look }."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Controlled state."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "undefined",
+      "description": "Runs when it opens or closes."
+    },
+    {
+      "name": "dark",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "State of the theme button."
+    },
+    {
+      "name": "onDarkChange",
+      "type": "(dark: boolean) => void",
+      "default": "undefined",
+      "description": "Adds the button for light and dark."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#e5432d\"",
+      "description": "Colour of the word under the pointer."
+    },
+    {
+      "name": "timeZone",
+      "type": "string",
+      "default": "undefined",
+      "description": "Shows the time of a place, for example \"Asia/Tokyo\"."
+    },
+    {
+      "name": "pointed",
+      "type": "string | null",
+      "default": "undefined",
+      "description": "Rolls a word from outside, as \"0-1\"."
+    },
+    {
+      "name": "onSelect",
+      "type": "(link: ClockMenuLink) => void",
+      "default": "undefined",
+      "description": "Runs when a link is pressed."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#e5432d"
+    }
+  ],
+  "createdAt": "2026-12-26T19:00:00Z"
+}
