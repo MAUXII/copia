@@ -135,7 +135,7 @@ function Original() {
         </p>
         <Whole name="ORIGINAL" progress={progress} className="absolute inset-0" />
         <div className={cn("absolute inset-x-4 bottom-6 flex flex-col justify-between gap-2 text-[15px] leading-snug tracking-[-0.015em] transition-opacity duration-700 sm:inset-x-5 sm:flex-row sm:items-end", !closed && "opacity-0")}>
-          <p className="max-w-[23em] text-foreground/55"><span className="font-medium text-foreground">Copia Original.</span> Finished screens, put together from these pieces and ready to ship. Every single piece stays free.</p>
+          <p className="max-w-[23em] text-foreground/55"><span className="font-medium text-foreground">Copia Original.</span> Finished screens, put together from these pieces and ready to ship. Every copy stays free.</p>
           <p className="font-medium">In the making</p>
         </div>
       </div>
