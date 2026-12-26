@@ -2,5 +2,6 @@
   "handle": "family",
   "name": "Family",
   "site": "https://family.co",
+  "avatar": "https://family.co/favicon.png",
   "claimed": false
 }
