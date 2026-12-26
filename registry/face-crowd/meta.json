@@ -1,0 +1,184 @@
+{
+  "slug": "face-crowd",
+  "name": "Face Crowd",
+  "description": "People arrive one by one, find a place, and one coloured shape stretches around them to take them in. Copia added faces that make room for the pointer, can be dragged, and say who they are.",
+  "category": "effects",
+  "tags": [
+    "avatars",
+    "community",
+    "team",
+    "physics",
+    "social proof",
+    "crowd"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Jerry",
+    "url": "https://x.com/Jerrythe2d/status/2104968027062296613",
+    "handle": "jerrythe2d"
+  },
+  "credits": [
+    {
+      "author": "Bencho (found there)",
+      "url": "https://bencho.dev/finds/jerry-avatar-circle"
+    }
+  ],
+  "assets": [
+    {
+      "file": "greta.webp",
+      "author": "benginurhajjaj",
+      "source": "https://www.lummi.ai/photo/professional-portrait-v9hj0",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "noor.webp",
+      "author": "shaunduval",
+      "source": "https://www.lummi.ai/photo/portrait-of-a-woman-in-white-turtleneck-d61nm",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "ravi.webp",
+      "author": "granqvistsanna-xh1cz",
+      "source": "https://www.lummi.ai/photo/professional-portrait-b_uqp",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "lena.webp",
+      "author": "Zoish, drawn by DiceBear",
+      "source": "https://www.dicebear.com/styles/notionists/",
+      "license": "CC0 1.0"
+    },
+    {
+      "file": "maya.webp",
+      "author": "Zoish, drawn by DiceBear",
+      "source": "https://www.dicebear.com/styles/notionists/",
+      "license": "CC0 1.0"
+    },
+    {
+      "file": "portrait-ines.webp",
+      "author": "amino",
+      "source": "https://www.lummi.ai/photo/blonde-portrait-xsh1v",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "portrait-mei.webp",
+      "author": "benginurhajjaj",
+      "source": "https://www.lummi.ai/photo/professional-portrait-qwkc9",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "portrait-ravi.webp",
+      "author": "granqvistsanna-xh1cz",
+      "source": "https://www.lummi.ai/photo/professional-portrait-b_uqp",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "blue-portrait.webp",
+      "author": "existacial",
+      "source": "https://www.lummi.ai/photo/abstract-portrait-sqvo",
+      "license": "Lummi License"
+    },
+    {
+      "file": "red-portrait.webp",
+      "author": "Nika",
+      "source": "https://www.lummi.ai/photo/abstract-red-portrait-y6oi",
+      "license": "Lummi License"
+    },
+    {
+      "file": "avatar.webp",
+      "author": "benginurhajjaj",
+      "source": "https://www.lummi.ai/photo/professional-portrait-0as51",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "red-hair.webp",
+      "author": "berryone",
+      "source": "https://www.lummi.ai/photo/vivid-portrait-of-woman-fc-mm",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "turtleneck.webp",
+      "author": "rena",
+      "source": "https://www.lummi.ai/photo/blurred-monochrome-portrait-noadq",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "pop-portrait.webp",
+      "author": "ms.designs.0711",
+      "source": "https://www.lummi.ai/photo/retro-pop-art-portrait-1a2by",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "noir-portrait.webp",
+      "author": "schwartzs2001",
+      "source": "https://www.lummi.ai/photo/vintage-hollywood-portrait-3yj3n",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "crimson-contemplation.webp",
+      "author": "pablostanley",
+      "source": "https://www.lummi.ai/photo/crimson-contemplation-5sozs",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "people",
+      "type": "CrowdFace[]",
+      "default": "(required)",
+      "description": "People: { id, name, src, color }. Add one and it joins."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#4f8cff\"",
+      "description": "Colour of the shape."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "58",
+      "description": "Largest size of a face, in px."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "3",
+      "description": "Space between the faces, in px."
+    },
+    {
+      "name": "onSelect",
+      "type": "(person: CrowdFace) => void",
+      "default": "undefined",
+      "description": "Runs when a face is pressed."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#4f8cff"
+    },
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 36,
+      "max": 90,
+      "step": 1,
+      "default": 58
+    },
+    {
+      "prop": "gap",
+      "type": "number",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 3
+    }
+  ],
+  "createdAt": "2026-12-26T13:00:00Z"
+}

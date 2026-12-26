@@ -1,0 +1,284 @@
+{
+  "slug": "color-search",
+  "name": "Colour Search",
+  "description": "Pick a colour, not a word. The grid empties, takes the colour of each photo, and comes back with the photos that have it. Copia added reading the colours in the browser, with no tags, and pressing a photo to search its own colour.",
+  "category": "cards",
+  "tags": [
+    "search",
+    "colour picker",
+    "gallery",
+    "grid",
+    "photos",
+    "filter"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Cosmos",
+    "url": "https://www.cosmos.so",
+    "handle": "cosmos-so"
+  },
+  "credits": [
+    {
+      "author": "Spotted in Prod (found there)",
+      "url": "https://www.spottedinprod.com/apps/cosmos"
+    }
+  ],
+  "assets": [
+    {
+      "file": "orange-dune.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "red-umbrella.webp",
+      "author": "Pablo Stanley",
+      "source": "https://www.lummi.ai/photo/solitude-at-the-beach-r4cwn",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "northern-lights.webp",
+      "author": "pablostanley",
+      "source": "https://www.lummi.ai/photo/majestic-snowy-mountains-and-northern-lights-5pag0",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "green-cow.webp",
+      "author": "imaginary",
+      "source": "https://www.lummi.ai/photo/iridescent-cow-in-surreal-landscape-6pt5s",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "two-palms.webp",
+      "author": "mariana",
+      "source": "https://www.lummi.ai/photo/three-palm-trees-in-a-row-with-an-ocean-in-the-backgr-77df30a0-8fe8-4fc1-9d76-2624cc07967d-Y7wHe",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "kyoto.webp",
+      "author": "Lin Mei",
+      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "artistic-orchid.webp",
+      "author": "ms.designs.0711",
+      "source": "https://www.lummi.ai/photo/artistic-orchid-close-up-pv618",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "floating-cloud.webp",
+      "author": "Ricardo Matos",
+      "source": "https://www.lummi.ai/photo/surreal-floating-landscape-5h1ml",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "night-desert.webp",
+      "author": "steph",
+      "source": "https://www.lummi.ai/photo/nighttime-desert-scene-pszfg",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "red-silhouette.webp",
+      "author": "kubadesign",
+      "source": "https://www.lummi.ai/photo/dramatic-silhouette-portrait-zqaqg",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "fuji.webp",
+      "author": "JJ Ying",
+      "source": "https://unsplash.com/photos/mt-fuji-japan-9Qwbfa_RM94",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "coast-road.webp",
+      "author": "cayetanogros",
+      "source": "https://www.lummi.ai/photo/coastal-sunset-road-qybum",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "sea-of-clouds.webp",
+      "author": "Samuel Ferrara",
+      "source": "https://unsplash.com/photos/1527pjeb6jg",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "bright-door.webp",
+      "author": "Kuba",
+      "source": "https://www.lummi.ai/photo/pastoral-monolith-scene-mfds6",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "golden-lake.webp",
+      "author": "Tobias Reich",
+      "source": "https://unsplash.com/photos/JLl83G_pFpc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "twilight-city.webp",
+      "author": "steph",
+      "source": "https://www.lummi.ai/photo/twilight-urban-landscape-wzl5w",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "coastal-ruins.webp",
+      "author": "mariana",
+      "source": "https://www.lummi.ai/photo/ancient-coastal-ruins-at-sunset-xvyJ1",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "mountains.webp",
+      "author": "viridianagdz",
+      "source": "https://www.lummi.ai/photo/a-cloudy-sky-that-covers-the-distance-of-mountains-in-01dd4c44-035b-4297-8591-46d5615f3181-rbbUt",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "minimalist-geometric-composition.webp",
+      "author": "viridianagdz",
+      "source": "https://www.lummi.ai/photo/minimalist-geometric-composition-SBDGZ",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "desert-bloom.webp",
+      "author": "milan-bundalo",
+      "source": "https://www.lummi.ai/photo/desert-bloom-serenity-uh2u7",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "spiral-glow-abstract.webp",
+      "author": "kubadesign",
+      "source": "https://www.lummi.ai/photo/spiral-glow-abstract-jbwko",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "shibuya.webp",
+      "author": "Jezael Melgoza",
+      "source": "https://unsplash.com/photos/alY6_OpdwRQ",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "elegant-red-portrait.webp",
+      "author": "axelnascimentto",
+      "source": "https://www.lummi.ai/photo/elegant-red-portrait-lx5ig",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "fiery-profile.webp",
+      "author": "ibis_design",
+      "source": "https://www.lummi.ai/photo/fiery-profile-portrait-fatsu",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "surreal-face.webp",
+      "author": "SHIHO",
+      "source": "https://www.lummi.ai/photo/surreal-face-art-vl8nd",
+      "license": "Lummi License"
+    },
+    {
+      "file": "blue-portrait.webp",
+      "author": "existacial",
+      "source": "https://www.lummi.ai/photo/abstract-portrait-sqvo",
+      "license": "Lummi License"
+    },
+    {
+      "file": "fern.webp",
+      "author": "Clemara Studio (background removed by Copia)",
+      "source": "https://www.lummi.ai/photo/lush-green-fern-xd15j",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "photos",
+      "type": "ColorPhoto[]",
+      "default": "(required)",
+      "description": "Photos: { id, src, alt }."
+    },
+    {
+      "name": "value",
+      "type": "string | null",
+      "default": "undefined",
+      "description": "Colour that the grid shows, as #rrggbb."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | null",
+      "default": "null",
+      "description": "Colour at the start."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(color: string | null) => void",
+      "default": "undefined",
+      "description": "Runs on Search and Clear."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Picker state."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "undefined",
+      "description": "Runs when the picker opens or closes."
+    },
+    {
+      "name": "draft",
+      "type": "string",
+      "default": "undefined",
+      "description": "Moves the handle of the picker from outside."
+    },
+    {
+      "name": "limit",
+      "type": "number",
+      "default": "9",
+      "description": "Most photos in one answer."
+    },
+    {
+      "name": "column",
+      "type": "number",
+      "default": "150",
+      "description": "Column width to aim for, in px."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "\"Search by colour\"",
+      "description": "Text in the empty field."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "limit",
+      "type": "number",
+      "min": 3,
+      "max": 16,
+      "step": 1,
+      "default": 9
+    },
+    {
+      "prop": "column",
+      "type": "number",
+      "min": 90,
+      "max": 240,
+      "step": 10,
+      "default": 150
+    }
+  ],
+  "createdAt": "2026-12-26T13:10:00Z"
+}
