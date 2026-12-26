@@ -1,7 +1,7 @@
 {
   "slug": "bloom-select",
   "name": "Bloom Select",
-  "description": "Select a few words and flowers grow out from behind the line, petal by petal. Let go, and they fold back into it. Works on any text, and the words stay selected for copy.",
+  "description": "Select a few words and flowers grow out from behind the line: a stem, a bud, then petal by petal. Each flower waits a moment and folds back the same way. Works on any text, and the words stay selected for copy.",
   "category": "text",
   "collection": "craft",
   "tags": [
@@ -37,7 +37,7 @@
     {
       "name": "color",
       "type": "string",
-      "default": "\"#2fc45a\"",
+      "default": "\"#32cd5a\"",
       "description": "Background of the selected words."
     },
     {
@@ -49,8 +49,8 @@
     {
       "name": "petals",
       "type": "string[]",
-      "default": "seven colours",
-      "description": "Colours of the petals."
+      "default": "eight colours",
+      "description": "Colours of the petals. The place in the list also picks the shape of the flower."
     },
     {
       "name": "density",
@@ -62,7 +62,13 @@
       "name": "size",
       "type": "number",
       "default": "1",
-      "description": "Size of the flowers."
+      "description": "Size of the flowers. They already follow the height of the text."
+    },
+    {
+      "name": "life",
+      "type": "number",
+      "default": "0.7",
+      "description": "Seconds that a flower stays open before it folds."
     },
     {
       "name": "stay",
@@ -75,7 +81,7 @@
     {
       "prop": "color",
       "type": "color",
-      "default": "#2fc45a"
+      "default": "#32cd5a"
     },
     {
       "prop": "textColor",
@@ -97,6 +103,14 @@
       "max": 1.8,
       "step": 0.05,
       "default": 1
+    },
+    {
+      "prop": "life",
+      "type": "number",
+      "min": 0.2,
+      "max": 4,
+      "step": 0.1,
+      "default": 0.7
     },
     {
       "prop": "stay",

@@ -59,8 +59,8 @@ export default function BloomSelectDemo(props: Partial<BloomSelectProps>) {
   return (
     <div className="relative grid min-h-80 flex-1 grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden px-6 py-8">
       <div ref={root} className="w-full max-w-[430px]">
-        <BloomSelect {...props} className="font-serif text-[19px] leading-[42px]">
-          <h2 className="mb-3 text-[26px] leading-9" data-line="">A garden in the margin</h2>
+        <BloomSelect {...props} className="font-serif text-[19px] leading-[31px]">
+          <h2 className="mb-4 text-[34px] leading-[38px] tracking-tight" data-line="">A garden in the margin</h2>
           <p>
             <span data-line="">Nobody planted it. One morning in April the words </span>
             <span data-line="">were warm, a hand went over them, and something </span>
