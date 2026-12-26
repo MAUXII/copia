@@ -1,0 +1,245 @@
+{
+  "slug": "photo-timeline",
+  "name": "Photo Timeline",
+  "description": "Every work is a small name around one line. Move along the line: the name of that time lights up, the rest steps back, and its photo stands in the middle.",
+  "category": "navigation",
+  "tags": [
+    "timeline",
+    "portfolio",
+    "hover",
+    "photos",
+    "archive",
+    "index"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Tejas Nishad",
+    "url": "https://x.com/brinjalmafia/status/2120192179184476178",
+    "handle": "brinjalmafia"
+  },
+  "credits": [
+    {
+      "author": "Recent",
+      "url": "https://recent.design/i/e9pm41m-portfolio-timeline-with-previews"
+    }
+  ],
+  "assets": [
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "fuji.webp",
+      "author": "JJ Ying",
+      "source": "https://unsplash.com/photos/mt-fuji-japan-9Qwbfa_RM94",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "coast-road.webp",
+      "author": "cayetanogros",
+      "source": "https://www.lummi.ai/photo/coastal-sunset-road-qybum",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "desert-bloom.webp",
+      "author": "milan-bundalo",
+      "source": "https://www.lummi.ai/photo/desert-bloom-serenity-uh2u7",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "violet-dancer.webp",
+      "author": "studiomiklus",
+      "source": "https://www.lummi.ai/photo/ethereal-dancer-motion-br7um",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "orange-dune.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "shibuya.webp",
+      "author": "Jezael Melgoza",
+      "source": "https://unsplash.com/photos/alY6_OpdwRQ",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "dune-flowers.webp",
+      "author": "milan-bundalo",
+      "source": "https://www.lummi.ai/photo/desert-bloom-serenity-uh2u7",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "golden-lake.webp",
+      "author": "Tobias Reich",
+      "source": "https://unsplash.com/photos/JLl83G_pFpc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "dune-walker.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "torii.webp",
+      "author": "Lin Mei",
+      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "coastal-ruins.webp",
+      "author": "mariana",
+      "source": "https://www.lummi.ai/photo/ancient-coastal-ruins-at-sunset-xvyJ1",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "kyoto.webp",
+      "author": "Lin Mei",
+      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "twilight-city.webp",
+      "author": "steph",
+      "source": "https://www.lummi.ai/photo/twilight-urban-landscape-wzl5w",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "red-umbrella.webp",
+      "author": "Pablo Stanley",
+      "source": "https://www.lummi.ai/photo/solitude-at-the-beach-r4cwn",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "night-desert.webp",
+      "author": "steph",
+      "source": "https://www.lummi.ai/photo/nighttime-desert-scene-pszfg",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "staircase.webp",
+      "author": "cayetanogros",
+      "source": "https://www.lummi.ai/photo/monochromatic-staircase-in-light-and-shadow-ytmfu",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "red-silhouette.webp",
+      "author": "kubadesign",
+      "source": "https://www.lummi.ai/photo/dramatic-silhouette-portrait-zqaqg",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "cloud-valley.webp",
+      "author": "Samuel Ferrara",
+      "source": "https://unsplash.com/photos/1527pjeb6jg",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "white-flowers-on-black.webp",
+      "author": "clemara_studio",
+      "source": "https://www.lummi.ai/photo/white-flowers-on-black-1byya",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "northern-lights.webp",
+      "author": "pablostanley",
+      "source": "https://www.lummi.ai/photo/majestic-snowy-mountains-and-northern-lights-5pag0",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "bright-door.webp",
+      "author": "Kuba",
+      "source": "https://www.lummi.ai/photo/pastoral-monolith-scene-mfds6",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "works",
+      "type": "TimelineWork[]",
+      "default": "(required)",
+      "description": "Items: { id, title, src, alt, at, ratio }. `at` is a year with parts, such as 2024.5."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#3350e8\"",
+      "description": "Colour of the chosen name."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "\"#ffffff\"",
+      "description": "Colour of the text on it."
+    },
+    {
+      "name": "run",
+      "type": "number",
+      "default": "6",
+      "description": "Names in one slope, before the next goes to the other side."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "0.36",
+      "description": "Longest side of the photo, in parts of the height."
+    },
+    {
+      "name": "value",
+      "type": "string | null",
+      "default": "undefined",
+      "description": "Controlled value."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(id: string | null) => void",
+      "default": "undefined",
+      "description": "Runs on every change."
+    },
+    {
+      "name": "onSelect",
+      "type": "(id: string) => void",
+      "default": "undefined",
+      "description": "Runs when the item in front is pressed."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#3350e8"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "run",
+      "type": "number",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 0.2,
+      "max": 0.6,
+      "step": 0.02,
+      "default": 0.36
+    }
+  ],
+  "createdAt": "2026-12-26T23:10:00Z"
+}

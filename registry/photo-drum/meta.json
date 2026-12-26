@@ -1,0 +1,161 @@
+{
+  "slug": "photo-drum",
+  "name": "Photo Drum",
+  "description": "Photos on the outside of a drum, seen from below. Turn it with your hand, let go, and it runs out and stops with a photo in front. Copia added a press that brings a photo round, arrow keys, and a view that leans to your pointer.",
+  "category": "cards",
+  "tags": [
+    "carousel",
+    "3d",
+    "cylinder",
+    "photos",
+    "drag",
+    "three"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Gabriel",
+    "url": "https://x.com/gabriell_lab/status/2080660215037415927",
+    "handle": "gabriell-lab"
+  },
+  "credits": [
+    {
+      "author": "Bencho (found there)",
+      "url": "https://bencho.dev/finds/gabriel-image-drum"
+    }
+  ],
+  "assets": [
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "elegant-red-portrait.webp",
+      "author": "axelnascimentto",
+      "source": "https://www.lummi.ai/photo/elegant-red-portrait-lx5ig",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "orange-dune.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "blue-portrait.webp",
+      "author": "existacial",
+      "source": "https://www.lummi.ai/photo/abstract-portrait-sqvo",
+      "license": "Lummi License"
+    },
+    {
+      "file": "kyoto.webp",
+      "author": "Lin Mei",
+      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "artistic-orchid.webp",
+      "author": "ms.designs.0711",
+      "source": "https://www.lummi.ai/photo/artistic-orchid-close-up-pv618",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "red-umbrella.webp",
+      "author": "Pablo Stanley",
+      "source": "https://www.lummi.ai/photo/solitude-at-the-beach-r4cwn",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "northern-lights.webp",
+      "author": "pablostanley",
+      "source": "https://www.lummi.ai/photo/majestic-snowy-mountains-and-northern-lights-5pag0",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "two-palms.webp",
+      "author": "mariana",
+      "source": "https://www.lummi.ai/photo/three-palm-trees-in-a-row-with-an-ocean-in-the-backgr-77df30a0-8fe8-4fc1-9d76-2624cc07967d-Y7wHe",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "three"
+  ],
+  "props": [
+    {
+      "name": "photos",
+      "type": "DrumPhoto[]",
+      "default": "(required)",
+      "description": "Six to twelve work best: { src, alt }."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "3.2",
+      "description": "Space between photos, in degrees."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1.6",
+      "description": "Turns a minute while nobody touches it."
+    },
+    {
+      "name": "tilt",
+      "type": "number",
+      "default": "21",
+      "description": "How far you look from below, in degrees."
+    },
+    {
+      "name": "shade",
+      "type": "number",
+      "default": "0.55",
+      "description": "How dark the inside is, 0 to 1."
+    },
+    {
+      "name": "onChange",
+      "type": "(index: number) => void",
+      "default": "undefined",
+      "description": "Runs with the photo in front."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "gap",
+      "type": "number",
+      "min": 0,
+      "max": 10,
+      "step": 0.2,
+      "default": 3.2
+    },
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": 0,
+      "max": 8,
+      "step": 0.1,
+      "default": 1.6
+    },
+    {
+      "prop": "tilt",
+      "type": "number",
+      "min": -30,
+      "max": 34,
+      "step": 1,
+      "default": 21
+    },
+    {
+      "prop": "shade",
+      "type": "number",
+      "min": 0,
+      "max": 0.9,
+      "step": 0.05,
+      "default": 0.55
+    }
+  ],
+  "createdAt": "2026-12-26T18:50:00Z"
+}

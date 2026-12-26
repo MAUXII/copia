@@ -1,0 +1,77 @@
+{
+  "slug": "spec-inspector",
+  "name": "Spec Inspector",
+  "description": "Pull a frame over any interface and it turns into its own plan, with every size and every space. Nothing is typed in: it measures the real boxes, live, also while they change.",
+  "category": "effects",
+  "tags": [
+    "inspector",
+    "measure",
+    "blueprint",
+    "design",
+    "spacing",
+    "marquee"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Sven",
+    "url": "https://x.com/svenma3/status/2108632759765737494",
+    "handle": "svenma3"
+  },
+  "credits": [
+    {
+      "author": "Bencho",
+      "url": "https://bencho.dev/finds/svenma3-spec-inspector"
+    }
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "(required)",
+      "description": "Any interface. It is measured as it stands on the page."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#1e9bf0\"",
+      "description": "Colour of the plan."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Turns it off, so the interface under it can be used."
+    },
+    {
+      "name": "value",
+      "type": "SpecArea | null",
+      "default": "undefined",
+      "description": "Controlled area, in px from the top left."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(area: SpecArea | null) => void",
+      "default": "undefined",
+      "description": "Runs on every change."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#1e9bf0"
+    },
+    {
+      "prop": "disabled",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "createdAt": "2026-12-26T23:00:00Z"
+}

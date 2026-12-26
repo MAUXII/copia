@@ -1,0 +1,104 @@
+{
+  "slug": "window-shade",
+  "name": "Window Shade",
+  "description": "The theme switch is the window of a plane. Pull the shade down and the page goes dark with it, push it up and it is day again. Half way, everything is grey.",
+  "category": "buttons",
+  "tags": [
+    "theme",
+    "toggle",
+    "drag",
+    "dark mode",
+    "window",
+    "switch"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Mikey Barton",
+    "url": "https://x.com/mjbarton_",
+    "handle": "mjbarton"
+  },
+  "credits": [
+    {
+      "author": "Cameron Moll (post)",
+      "url": "https://x.com/cameronmoll/status/2093381356566749569"
+    },
+    {
+      "author": "Recent",
+      "url": "https://recent.design/i/4qrfoic-designer-portfolio-theme-toggle"
+    }
+  ],
+  "assets": [
+    {
+      "file": "sea-of-clouds.webp",
+      "author": "Samuel Ferrara",
+      "source": "https://unsplash.com/photos/1527pjeb6jg",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "boolean",
+      "default": "(required)",
+      "description": "True when the shade is down and it is night."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(dark: boolean) => void",
+      "default": "(required)",
+      "description": "Runs on every change."
+    },
+    {
+      "name": "src",
+      "type": "string",
+      "default": "(required)",
+      "description": "What you see outside."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Dark mode\"",
+      "description": "Name for screen readers."
+    },
+    {
+      "name": "onPull",
+      "type": "(part: number) => void",
+      "default": "undefined",
+      "description": "Runs while the shade moves, 0 (open) to 1 (closed). Mix your page colours with it."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "120",
+      "description": "Width of the window in px."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#e9e4dd\"",
+      "description": "Colour of the plastic."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 70,
+      "max": 200,
+      "step": 2,
+      "default": 138
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#e9e4dd"
+    }
+  ],
+  "createdAt": "2026-12-26T22:30:00Z"
+}

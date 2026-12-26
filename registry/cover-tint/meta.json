@@ -1,0 +1,119 @@
+{
+  "slug": "cover-tint",
+  "name": "Cover Tint",
+  "description": "Change the cover and the whole page takes its colour, starting at the picture. Text stays readable in light and dark. People can bring a photo of their own.",
+  "category": "cards",
+  "collection": "craft",
+  "tags": [
+    "cover",
+    "event",
+    "form",
+    "gradient",
+    "colour",
+    "upload"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Luma (via Spotted in Prod)",
+      "url": "https://www.spottedinprod.com/apps/luma"
+    }
+  ],
+  "assets": [
+    {
+      "file": "orange-dune.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "northern-lights.webp",
+      "author": "pablostanley",
+      "source": "https://www.lummi.ai/photo/majestic-snowy-mountains-and-northern-lights-5pag0",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "red-umbrella.webp",
+      "author": "Pablo Stanley",
+      "source": "https://www.lummi.ai/photo/solitude-at-the-beach-r4cwn",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "artistic-orchid.webp",
+      "author": "ms.designs.0711",
+      "source": "https://www.lummi.ai/photo/artistic-orchid-close-up-pv618",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "covers",
+      "type": "Cover[]",
+      "default": "(required)",
+      "description": "Covers: { id, src, alt }."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "undefined",
+      "description": "Controlled cover."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "first cover",
+      "description": "Cover at the start."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(id: string) => void",
+      "default": "undefined",
+      "description": "Runs when a cover is chosen."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "(required)",
+      "description": "Your form or page."
+    },
+    {
+      "name": "strength",
+      "type": "number",
+      "default": "0.62",
+      "description": "How much colour the page takes, 0 to 1."
+    },
+    {
+      "name": "upload",
+      "type": "boolean",
+      "default": "true",
+      "description": "Lets people use a photo of their own."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "strength",
+      "type": "number",
+      "min": 0.2,
+      "max": 1,
+      "step": 0.02,
+      "default": 0.62
+    },
+    {
+      "prop": "upload",
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "createdAt": "2026-12-26T13:40:00Z"
+}

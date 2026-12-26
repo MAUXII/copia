@@ -1,0 +1,185 @@
+{
+  "slug": "photo-lift",
+  "name": "Photo Lift",
+  "description": "Press a photo and it comes to the front. The others step back, away from it. Pull it and let go, and it goes home to its place in the grid. The arrow keys bring the next one.",
+  "category": "cards",
+  "collection": "craft",
+  "tags": [
+    "gallery",
+    "grid",
+    "lightbox",
+    "zoom",
+    "photos",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Raul Dronca (via Bencho)",
+      "url": "https://x.com/raul_dronca/status/2097689128561172775"
+    }
+  ],
+  "assets": [
+    {
+      "file": "red-umbrella.webp",
+      "author": "Pablo Stanley",
+      "source": "https://www.lummi.ai/photo/solitude-at-the-beach-r4cwn",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "kyoto.webp",
+      "author": "Lin Mei",
+      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "orange-dune.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "blue-portrait.webp",
+      "author": "existacial",
+      "source": "https://www.lummi.ai/photo/abstract-portrait-sqvo",
+      "license": "Lummi License"
+    },
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "red-silhouette.webp",
+      "author": "kubadesign",
+      "source": "https://www.lummi.ai/photo/dramatic-silhouette-portrait-zqaqg",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "two-palms.webp",
+      "author": "mariana",
+      "source": "https://www.lummi.ai/photo/three-palm-trees-in-a-row-with-an-ocean-in-the-backgr-77df30a0-8fe8-4fc1-9d76-2624cc07967d-Y7wHe",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "artistic-orchid.webp",
+      "author": "ms.designs.0711",
+      "source": "https://www.lummi.ai/photo/artistic-orchid-close-up-pv618",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "northern-lights.webp",
+      "author": "pablostanley",
+      "source": "https://www.lummi.ai/photo/majestic-snowy-mountains-and-northern-lights-5pag0",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "floating-cloud.webp",
+      "author": "Ricardo Matos",
+      "source": "https://www.lummi.ai/photo/surreal-floating-landscape-5h1ml",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "fern.webp",
+      "author": "Clemara Studio (background removed by Copia)",
+      "source": "https://www.lummi.ai/photo/lush-green-fern-xd15j",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "coast-road.webp",
+      "author": "cayetanogros",
+      "source": "https://www.lummi.ai/photo/coastal-sunset-road-qybum",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "photos",
+      "type": "LiftPhoto[]",
+      "default": "(required)",
+      "description": "Photos: { id, src, alt }."
+    },
+    {
+      "name": "columns",
+      "type": "number",
+      "default": "4",
+      "description": "Columns of the grid."
+    },
+    {
+      "name": "value",
+      "type": "string | null",
+      "default": "undefined",
+      "description": "Id of the photo in front."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(id: string | null) => void",
+      "default": "undefined",
+      "description": "Runs when a photo comes or goes."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "0.62",
+      "description": "Width of the photo in front, in parts of the grid."
+    },
+    {
+      "name": "push",
+      "type": "number",
+      "default": "14",
+      "description": "How far the others move out of the way, in px."
+    },
+    {
+      "name": "dim",
+      "type": "number",
+      "default": "0.62",
+      "description": "How dark the others get, 0 to 1."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "columns",
+      "type": "number",
+      "min": 3,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 0.4,
+      "max": 0.9,
+      "step": 0.02,
+      "default": 0.62
+    },
+    {
+      "prop": "push",
+      "type": "number",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "prop": "dim",
+      "type": "number",
+      "min": 0,
+      "max": 0.9,
+      "step": 0.02,
+      "default": 0.62
+    }
+  ],
+  "createdAt": "2026-12-26T16:10:00Z"
+}
