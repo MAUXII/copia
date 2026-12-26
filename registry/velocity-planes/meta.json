@@ -1,0 +1,164 @@
+{
+  "slug": "velocity-planes",
+  "name": "Velocity Planes",
+  "description": "Photos stand behind each other in a long row. Scroll and they come at you, and the faster you go, the more the row bends. Copia added drag with a throw, arrow keys, and names that rise with the photo under your pointer.",
+  "category": "effects",
+  "tags": [
+    "scroll",
+    "velocity",
+    "3d",
+    "photos",
+    "perspective",
+    "gallery"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Motion",
+    "url": "https://motion.dev/examples/vue-scroll-velocity-linked-offset",
+    "handle": "motiondivision"
+  },
+  "credits": [],
+  "assets": [
+    {
+      "file": "elegant-red-portrait.webp",
+      "author": "axelnascimentto",
+      "source": "https://www.lummi.ai/photo/elegant-red-portrait-lx5ig",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "orange-dune.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "blue-portrait.webp",
+      "author": "existacial",
+      "source": "https://www.lummi.ai/photo/abstract-portrait-sqvo",
+      "license": "Lummi License"
+    },
+    {
+      "file": "kyoto.webp",
+      "author": "Lin Mei",
+      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "artistic-orchid.webp",
+      "author": "ms.designs.0711",
+      "source": "https://www.lummi.ai/photo/artistic-orchid-close-up-pv618",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "red-silhouette.webp",
+      "author": "kubadesign",
+      "source": "https://www.lummi.ai/photo/dramatic-silhouette-portrait-zqaqg",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "fiery-profile.webp",
+      "author": "ibis_design",
+      "source": "https://www.lummi.ai/photo/fiery-profile-portrait-fatsu",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "two-palms.webp",
+      "author": "mariana",
+      "source": "https://www.lummi.ai/photo/three-palm-trees-in-a-row-with-an-ocean-in-the-backgr-77df30a0-8fe8-4fc1-9d76-2624cc07967d-Y7wHe",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "northern-lights.webp",
+      "author": "pablostanley",
+      "source": "https://www.lummi.ai/photo/majestic-snowy-mountains-and-northern-lights-5pag0",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "surreal-face.webp",
+      "author": "SHIHO",
+      "source": "https://www.lummi.ai/photo/surreal-face-art-vl8nd",
+      "license": "Lummi License"
+    },
+    {
+      "file": "floating-cloud.webp",
+      "author": "Ricardo Matos",
+      "source": "https://www.lummi.ai/photo/surreal-floating-landscape-5h1ml",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "photos",
+      "type": "PlanePhoto[]",
+      "default": "(required)",
+      "description": "At least eight: { id, src, alt }."
+    },
+    {
+      "name": "bend",
+      "type": "number",
+      "default": "0.6",
+      "description": "How much the row bends with the speed, 0 to 1."
+    },
+    {
+      "name": "angle",
+      "type": "number",
+      "default": "32",
+      "description": "Turn of the photos, in degrees."
+    },
+    {
+      "name": "drift",
+      "type": "number",
+      "default": "0.22",
+      "description": "Photos a second while nobody touches it."
+    },
+    {
+      "name": "onSelect",
+      "type": "(photo: PlanePhoto) => void",
+      "default": "undefined",
+      "description": "Runs when a photo is pressed."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "undefined",
+      "description": "Over the photos, for example a title."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "bend",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    {
+      "prop": "angle",
+      "type": "number",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 32
+    },
+    {
+      "prop": "drift",
+      "type": "number",
+      "min": 0,
+      "max": 1.5,
+      "step": 0.02,
+      "default": 0.22
+    }
+  ],
+  "createdAt": "2026-12-26T18:20:00Z"
+}

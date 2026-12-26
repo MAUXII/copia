@@ -1,0 +1,125 @@
+{
+  "slug": "link-card",
+  "name": "Link Card",
+  "description": "One button opens into a field, waits with a shimmer, and becomes a card of the page you linked. Fold it into a pill, or pull the pill away to remove it. You have five seconds to undo.",
+  "category": "buttons",
+  "collection": "craft",
+  "tags": [
+    "link",
+    "preview",
+    "morph",
+    "drag",
+    "undo",
+    "paste"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Malay",
+      "url": "https://x.com/pmalay694/status/2132884757394718768",
+      "handle": "pmalay694"
+    }
+  ],
+  "assets": [
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "coast-road.webp",
+      "author": "cayetanogros",
+      "source": "https://www.lummi.ai/photo/coastal-sunset-road-qybum",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "load",
+      "type": "(url: string) => Promise<LinkPreview>",
+      "default": "(required)",
+      "description": "Gets { url, title, text, image, icon } of an address."
+    },
+    {
+      "name": "value",
+      "type": "LinkPreview | null",
+      "default": "undefined",
+      "description": "Controlled link."
+    },
+    {
+      "name": "defaultValue",
+      "type": "LinkPreview | null",
+      "default": "null",
+      "description": "Link at the start."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(link: LinkPreview | null) => void",
+      "default": "undefined",
+      "description": "Runs when a link is added or removed."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Add link\"",
+      "description": "Text of the button."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "\"Paste a link\"",
+      "description": "Text in the empty field."
+    },
+    {
+      "name": "undo",
+      "type": "number",
+      "default": "5",
+      "description": "Seconds to take a removed link back."
+    },
+    {
+      "name": "removeColor",
+      "type": "string",
+      "default": "\"#ff3b30\"",
+      "description": "Colour while you pull the link away."
+    },
+    {
+      "name": "doneColor",
+      "type": "string",
+      "default": "\"#34c759\"",
+      "description": "Colour of the tick after a copy."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "removeColor",
+      "type": "color",
+      "default": "#ff3b30"
+    },
+    {
+      "prop": "doneColor",
+      "type": "color",
+      "default": "#34c759"
+    },
+    {
+      "prop": "undo",
+      "type": "number",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 5
+    }
+  ],
+  "createdAt": "2026-12-26T21:10:00Z"
+}

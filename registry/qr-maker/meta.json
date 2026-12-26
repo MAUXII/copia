@@ -1,0 +1,91 @@
+{
+  "slug": "qr-maker",
+  "name": "QR Maker",
+  "description": "A QR code that you dress up: colour, dots, eyes and a picture in the middle. Each change runs through the code as a ripple from the centre. It is a real code, made in the file with no library, and it still scans. Save gives you an SVG.",
+  "category": "effects",
+  "collection": "craft",
+  "tags": [
+    "qr",
+    "qr code",
+    "generator",
+    "svg",
+    "share",
+    "customise"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Family (via Spotted in Prod)",
+      "url": "https://www.spottedinprod.com/apps/family"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "default": "(required)",
+      "description": "What the code opens. Up to 119 letters."
+    },
+    {
+      "name": "centers",
+      "type": "QrCenter[]",
+      "default": "[]",
+      "description": "Pictures for the middle: { id, label, icon }."
+    },
+    {
+      "name": "look",
+      "type": "QrLook",
+      "default": "undefined",
+      "description": "Controlled look: { color, dots, eyes, center }."
+    },
+    {
+      "name": "defaultLook",
+      "type": "QrLook",
+      "default": "black squares",
+      "description": "Look at the start."
+    },
+    {
+      "name": "onLookChange",
+      "type": "(look: QrLook) => void",
+      "default": "undefined",
+      "description": "Runs on every change."
+    },
+    {
+      "name": "colors",
+      "type": "string[]",
+      "default": "five colours",
+      "description": "Swatches to choose from."
+    },
+    {
+      "name": "paper",
+      "type": "string",
+      "default": "\"#ffffff\"",
+      "description": "Paper behind the code."
+    },
+    {
+      "name": "onSave",
+      "type": "(svg: string) => void",
+      "default": "undefined",
+      "description": "Gets the SVG. Without it, Save downloads the file."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "paper",
+      "type": "color",
+      "default": "#ffffff"
+    }
+  ],
+  "createdAt": "2026-12-26T12:00:00Z"
+}

@@ -1,0 +1,164 @@
+{
+  "slug": "grid-slideshow",
+  "name": "Grid Slideshow",
+  "description": "Press a photo of the grid and all of them move: they line up in one column, and yours is the slide. Close it, and each goes home. Copia added the wheel, the arrow keys and a layout for narrow boxes.",
+  "category": "cards",
+  "tags": [
+    "grid",
+    "slideshow",
+    "gallery",
+    "flip",
+    "photos",
+    "layout"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Codrops",
+    "url": "https://tympanus.net/codrops/?p=71899",
+    "handle": "codrops"
+  },
+  "credits": [
+    {
+      "author": "Demo and open code (MIT)",
+      "url": "https://github.com/codrops/GridToSlider"
+    }
+  ],
+  "assets": [
+    {
+      "file": "orange-dune.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "kyoto.webp",
+      "author": "Lin Mei",
+      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "northern-lights.webp",
+      "author": "pablostanley",
+      "source": "https://www.lummi.ai/photo/majestic-snowy-mountains-and-northern-lights-5pag0",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "red-umbrella.webp",
+      "author": "Pablo Stanley",
+      "source": "https://www.lummi.ai/photo/solitude-at-the-beach-r4cwn",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "sea-of-clouds.webp",
+      "author": "Samuel Ferrara",
+      "source": "https://unsplash.com/photos/1527pjeb6jg",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "coast-road.webp",
+      "author": "cayetanogros",
+      "source": "https://www.lummi.ai/photo/coastal-sunset-road-qybum",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "bright-door.webp",
+      "author": "Kuba",
+      "source": "https://www.lummi.ai/photo/pastoral-monolith-scene-mfds6",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "fuji.webp",
+      "author": "JJ Ying",
+      "source": "https://unsplash.com/photos/mt-fuji-japan-9Qwbfa_RM94",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "two-palms.webp",
+      "author": "mariana",
+      "source": "https://www.lummi.ai/photo/three-palm-trees-in-a-row-with-an-ocean-in-the-backgr-77df30a0-8fe8-4fc1-9d76-2624cc07967d-Y7wHe",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "night-desert.webp",
+      "author": "steph",
+      "source": "https://www.lummi.ai/photo/nighttime-desert-scene-pszfg",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "floating-cloud.webp",
+      "author": "Ricardo Matos",
+      "source": "https://www.lummi.ai/photo/surreal-floating-landscape-5h1ml",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "SlideshowItem[]",
+      "default": "(required)",
+      "description": "Photos: { id, src, alt, title, text }."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "(required)",
+      "description": "Big title over the grid."
+    },
+    {
+      "name": "columns",
+      "type": "number",
+      "default": "4",
+      "description": "Columns of the grid."
+    },
+    {
+      "name": "value",
+      "type": "string | null",
+      "default": "undefined",
+      "description": "Item that is open. Null shows the grid."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(id: string | null) => void",
+      "default": "undefined",
+      "description": "Runs when a photo opens or closes."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "0.95",
+      "description": "Seconds that the change takes."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "columns",
+      "type": "number",
+      "min": 3,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 0.4,
+      "max": 2,
+      "step": 0.05,
+      "default": 0.95
+    }
+  ],
+  "createdAt": "2026-12-26T18:10:00Z"
+}

@@ -1,0 +1,135 @@
+{
+  "slug": "ai-view",
+  "name": "AI View",
+  "description": "One page for people and for machines. A sweep breaks the letters, makes them glow green, and leaves the Markdown of the same page behind. Both views come from one text, and a button copies it.",
+  "category": "text",
+  "collection": "craft",
+  "tags": [
+    "markdown",
+    "docs",
+    "ai",
+    "toggle",
+    "transition",
+    "glitch",
+    "webgl",
+    "glitch"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Robert Pavlinić",
+      "url": "https://x.com/rpavlini/status/2089857783537524980",
+      "handle": "rpavlini"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "markdown",
+      "type": "string",
+      "default": "(required)",
+      "description": "The page. Titles, text, lists, tables, code, links and bold."
+    },
+    {
+      "name": "value",
+      "type": "\"human\" | \"machine\"",
+      "default": "undefined",
+      "description": "Controlled view."
+    },
+    {
+      "name": "defaultValue",
+      "type": "\"human\" | \"machine\"",
+      "default": "\"human\"",
+      "description": "View at the start."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(reader: Reader) => void",
+      "default": "undefined",
+      "description": "Runs when the view changes."
+    },
+    {
+      "name": "labels",
+      "type": "{ human, machine }",
+      "default": "Human, Machine",
+      "description": "Words of the switch."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#1fd655\"",
+      "description": "Colour of the glow."
+    },
+    {
+      "name": "ghost",
+      "type": "string",
+      "default": "\"#a144f0\"",
+      "description": "Colour of the ghost on the other side of the letters."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "1.5",
+      "description": "Seconds for the sweep."
+    },
+    {
+      "name": "noise",
+      "type": "number",
+      "default": "140",
+      "description": "Reach of the broken text on each side of the sweep, in px."
+    },
+    {
+      "name": "force",
+      "type": "number",
+      "default": "1",
+      "description": "How far the text breaks, 0 to 2."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#1fd655"
+    },
+    {
+      "prop": "ghost",
+      "type": "color",
+      "default": "#a144f0"
+    },
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 0.4,
+      "max": 4,
+      "step": 0.1,
+      "default": 1.5
+    },
+    {
+      "prop": "noise",
+      "type": "number",
+      "min": 20,
+      "max": 240,
+      "step": 5,
+      "default": 140
+    },
+    {
+      "prop": "force",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    }
+  ],
+  "createdAt": "2026-12-26T22:10:00Z"
+}

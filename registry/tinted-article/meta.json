@@ -1,0 +1,106 @@
+{
+  "slug": "tinted-article",
+  "name": "Tinted Article",
+  "description": "The page takes a breath of the photo that you look at, and changes slowly to the next one. It reads the colours by itself and gives you the colour as a CSS variable for titles and links.",
+  "category": "effects",
+  "collection": "craft",
+  "tags": [
+    "article",
+    "blog",
+    "background",
+    "scroll",
+    "tint",
+    "reading"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "René Wang (via Detail)",
+      "url": "https://detail.design/detail/tinted-background-based-on-active-media"
+    }
+  ],
+  "assets": [
+    {
+      "file": "orange-dune.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "red-umbrella.webp",
+      "author": "Pablo Stanley",
+      "source": "https://www.lummi.ai/photo/solitude-at-the-beach-r4cwn",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "northern-lights.webp",
+      "author": "pablostanley",
+      "source": "https://www.lummi.ai/photo/majestic-snowy-mountains-and-northern-lights-5pag0",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "(required)",
+      "description": "Your article. Add data-no-tint to an image that must not count."
+    },
+    {
+      "name": "strength",
+      "type": "number",
+      "default": "0.4",
+      "description": "How strong the colour is, 0 to 1."
+    },
+    {
+      "name": "blur",
+      "type": "number",
+      "default": "60",
+      "description": "Blur of the colour, in px."
+    },
+    {
+      "name": "progress",
+      "type": "boolean",
+      "default": "true",
+      "description": "Line at the top that fills while you read."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "strength",
+      "type": "number",
+      "min": 0.1,
+      "max": 0.9,
+      "step": 0.05,
+      "default": 0.4
+    },
+    {
+      "prop": "blur",
+      "type": "number",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "prop": "progress",
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "createdAt": "2026-12-26T13:30:00Z"
+}

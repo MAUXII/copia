@@ -453,3 +453,27 @@ See `commit-terrain`.
 
 Sample a closed curve, cut it into short pieces, sort them by a height that follows the curve, and draw each piece with a wide
 outline and then its body. The outline of an upper piece cuts the lower one, and that is all the weaving there is. See `passport-book`.
+
+## A wire pulled out of a photo's own pixels
+
+Draw round boxes as distances in one shader and join them to a thin line with a smooth minimum. For colour, sample the photo with
+its coordinates clamped to the edge, so outside the box the last pixels go on. Give the line the clamped colour of both ends and mix
+them along the way. Put all photos on one canvas texture: one sampler, one draw call. See `wire-carousel`.
+
+## A tab that bends round a corner
+
+Treat the edge as one length: flat, quarter circle, down. A function gives the point for a length and a side offset. The outline of a
+tab is that function at both sides, with the half width shrinking on a circle in the last 13 px. Animate the two lengths, not the
+shape, and the tab flows round the corner. The title is a `textPath` on the same function. See `curved-tabs`.
+
+## Progress with a soft edge that is really empty and really full
+
+Start the edge at minus its softness and end it at the width plus its softness. Otherwise grain stays at 0% and holes stay at 100%.
+See `texture-progress`.
+
+## Real page text inside a shader
+
+Walk the text nodes, take the rectangle of every word from a `Range`, and draw it on a canvas with the computed font at its baseline.
+The canvas is a texture that lies exactly over the page. Cut the real page away only where the shader draws, and let the effect be zero
+at that edge, so nobody sees the change. Keep surfaces in a second texture, so a glow made from the ink does not light up whole boxes.
+See `ai-view`.
