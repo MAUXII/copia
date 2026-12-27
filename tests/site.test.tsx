@@ -61,7 +61,7 @@ describe("sortComponents", () => {
 })
 
 describe("ComponentCard", () => {
-  it("renders a muted inline looping video with the webp poster", () => {
+  it("renders a muted inline looping video over its lazy webp picture", () => {
     const { container } = render(<ComponentCard meta={base} />)
     const video = container.querySelector("video")!
     expect(video).not.toBeNull()
@@ -69,7 +69,11 @@ describe("ComponentCard", () => {
     expect(video.hasAttribute("playsinline")).toBe(true)
     expect(video.loop).toBe(true)
     expect(video.getAttribute("preload")).toBe("none")
-    expect(video.getAttribute("poster")).toBe("/previews/magnetic-button.webp")
+    // A lazy image, so a page with hundreds of cards loads only the pictures near the screen.
+    const image = container.querySelector("img")!
+    expect(video.hasAttribute("poster")).toBe(false)
+    expect(image.getAttribute("src")).toBe("/previews/magnetic-button.webp")
+    expect(image.getAttribute("loading")).toBe("lazy")
     expect(container.querySelector("a")!.getAttribute("href")).toBe("/c/magnetic-button")
   })
 })

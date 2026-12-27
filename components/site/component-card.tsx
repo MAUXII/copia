@@ -46,11 +46,12 @@ export function ComponentCard({ meta, isNew }: CardProps) {
 function VideoCard({ meta, isNew }: CardProps) {
   // One take per theme; CSS shows the one that matches the page and only that one plays.
   const videos = useRef<(HTMLVideoElement | null)[]>([])
+  const frame = useRef<HTMLDivElement>(null)
   const shown = () => videos.current.find((v) => v && v.offsetParent !== null) ?? null
 
   // Touch screens have no hover: play while the card is on screen instead.
   useEffect(() => {
-    const el = videos.current[0]?.parentElement
+    const el = frame.current
     if (!el || !window.matchMedia?.("(hover: none)").matches || !("IntersectionObserver" in window)) return
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -77,22 +78,25 @@ function VideoCard({ meta, isNew }: CardProps) {
         })
       }}
     >
-      <div className="aspect-[16/10] overflow-hidden rounded-xl bg-background">
+      <div ref={frame} className="aspect-[16/10] overflow-hidden rounded-xl bg-background">
         {PREVIEW_THEMES.map(({ suffix }, i) => (
-          <video
-            key={suffix}
-            ref={(el) => {
-              videos.current[i] = el
-            }}
-            src={`${meta.original ?? ""}/previews/${meta.slug}${suffix}.mp4`}
-            poster={`${meta.original ?? ""}/previews/${meta.slug}${suffix}.webp`}
-            muted
-            playsInline
-            loop
-            preload="none"
-            className={cn("size-full object-cover", suffix ? "dark:hidden" : "hidden dark:block")}
-            aria-hidden
-          />
+          <div key={suffix} className={cn("relative size-full", suffix ? "dark:hidden" : "hidden dark:block")}>
+            {/* An image and not `poster`: a poster loads at once, also far down the page and in the other theme. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${meta.original ?? ""}/previews/${meta.slug}${suffix}.webp`} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+            <video
+              ref={(el) => {
+                videos.current[i] = el
+              }}
+              src={`${meta.original ?? ""}/previews/${meta.slug}${suffix}.mp4`}
+              muted
+              playsInline
+              loop
+              preload="none"
+              className="absolute inset-0 size-full object-cover"
+              aria-hidden
+            />
+          </div>
         ))}
       </div>
       <div className="flex flex-col gap-0.5 px-2 pt-3 pb-1">
