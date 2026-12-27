@@ -58,6 +58,7 @@ export function ComponentGrid({ items, fresh, sources = [] }: { items: Piece[]; 
           source={source}
           onSource={pickSource}
           total={items.length}
+          kinds={new Set(items.map((m) => m.category)).size > 1}
         />
       </div>
       {family && (

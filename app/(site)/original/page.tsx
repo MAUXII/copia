@@ -18,6 +18,10 @@ const HERO = "theme-peel"
 
 export default function OriginalPage() {
   const pieces = getOriginals()
+  const groups = [
+    { title: "Templates", pieces: pieces.filter((p) => p.collection === "templates") },
+    { title: "The pieces", pieces: pieces.filter((p) => p.collection !== "templates") },
+  ].filter((group) => group.pieces.length)
   const hero = pieces.find((p) => p.slug === HERO) ?? pieces[0]
   if (!hero?.original) notFound()
 
@@ -48,14 +52,14 @@ export default function OriginalPage() {
         </Link>
       </p>
 
-      <section className="px-4 pt-20 md:px-8">
-        <h2 className="mb-6 text-2xl font-medium tracking-tight">The pieces</h2>
+      {groups.map((group) => <section key={group.title} className="px-4 pt-20 md:px-8">
+        <h2 className="mb-6 text-2xl font-medium tracking-tight">{group.title}</h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          {pieces.map((piece) => (
+          {group.pieces.map((piece) => (
             <ComponentCard key={piece.slug} meta={piece} />
           ))}
         </div>
-      </section>
+      </section>)}
 
       <section className="grid gap-12 px-4 pt-24 md:grid-cols-2 md:px-8">
         <div>

@@ -10,7 +10,7 @@ import type { Piece } from "@/lib/library"
 import { CATEGORIES } from "@/lib/schema"
 import { cn } from "@/lib/utils"
 
-type Collection = "all" | "craft" | "copies" | "agents"
+type Collection = "all" | "craft" | "copies" | "agents" | "templates"
 
 const CATEGORY_LABELS: Record<string, string> = { buttons: "Buttons", text: "Text", cards: "Cards", navigation: "Navigation", effects: "Effects" }
 
@@ -46,9 +46,9 @@ function SectionLabel({ children, count }: { children: React.ReactNode; count: n
 export function LibrarySidebar({ all }: { all: Piece[] }) {
   // Lives in the shared layout, so it stays mounted between collections and the switch animates.
   const pathname = usePathname()
-  const active = ((["craft", "copies", "agents"] as const).find((c) => pathname.endsWith(`/${c}`)) ?? "all") as Collection
+  const active = ((["craft", "copies", "agents", "templates"] as const).find((c) => pathname.endsWith(`/${c}`)) ?? "all") as Collection
   const items = active === "all" ? all : all.filter((m) => m.collection === active)
-  const counts = { all: all.length, craft: 0, copies: 0, agents: 0 }
+  const counts = { all: all.length, craft: 0, copies: 0, agents: 0, templates: 0 }
   for (const m of all) counts[m.collection]++
   const newest = newestSlugs(all.filter((m) => !m.original))
   return (
@@ -61,7 +61,7 @@ export function LibrarySidebar({ all }: { all: Piece[] }) {
             if (!list.length) return null
             return (
               <div key={category} className="flex flex-col">
-                <SectionLabel count={list.length}>{CATEGORY_LABELS[category]}</SectionLabel>
+                <SectionLabel count={list.length}>{active === "templates" ? "Pages" : CATEGORY_LABELS[category]}</SectionLabel>
                 {list.map((m) => (
                   <SidebarLink key={m.slug} href={`/c/${m.slug}`} isNew={newest.has(m.slug)} locked={Boolean(m.original)}>
                     {m.name}

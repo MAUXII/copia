@@ -34,7 +34,8 @@ export function getSources(items: Piece[], people: Known[], min = 2): Source[] {
     else if (count >= min) sources.push({ id, name: known.get(id)?.name ?? id, logo: known.get(id)?.logo ?? null, count })
     else rest += count
   }
-  sources.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+  // The paid family comes first, then the biggest.
+  sources.sort((a, b) => Number(b.id === ORIGINAL) - Number(a.id === ORIGINAL) || b.count - a.count || a.name.localeCompare(b.name))
   if (rest) sources.push({ id: OTHERS, name: "Other authors", logo: null, count: rest })
   return sources
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowUpRight, ChevronLeft, ChevronRight, Mail } from "lucide-react"
+import { ArrowUpRight, ChevronLeft, ChevronRight, Lock, Mail } from "lucide-react"
 import { CopyButton } from "@/components/site/copy-button"
 import { OriginalBadge } from "@/components/site/original/original-badge"
 import { LockedCode, LockedInstall, LockedPrompt, UnlockProvider } from "@/components/site/original/unlock"
@@ -141,6 +141,21 @@ export default async function ComponentPage({ params }: Params) {
         </>}
       </Section>
 
+      {meta.uses && meta.uses.length > 0 && (
+        <Section title="Pieces inside">
+          <ul className="flex flex-wrap gap-2">
+            {meta.uses.map((part) => (
+              <li key={part.slug}>
+                <Link href={`/c/${part.slug}`} className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white/[0.06] px-3 text-xs text-neutral-300 hover:bg-white/10 hover:text-white">
+                  {part.name}
+                  {part.free ? <span className="text-neutral-500">Free</span> : <Lock className="size-3 text-[#ff7a45]" aria-label="Copia Original" />}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
       <Section title="How to use">
         <CodeBlock code={usage} html={usageHtml} label={original ? "example.tsx" : "demo.tsx"} />
       </Section>
@@ -261,7 +276,7 @@ export default async function ComponentPage({ params }: Params) {
       componentName={componentName(slug)}
       controls={meta.controls ?? []}
       info={info}
-      section={{ craft: { label: "Craft", href: "/components/craft" }, copies: { label: "Copies", href: "/components/copies" }, agents: { label: "Agents", href: "/components/agents" } }[meta.collection]}
+      section={{ craft: { label: "Craft", href: "/components/craft" }, copies: { label: "Copies", href: "/components/copies" }, agents: { label: "Agents", href: "/components/agents" }, templates: { label: "Templates", href: "/components/templates" } }[meta.collection]}
     />
   )
   return original ? <UnlockProvider name={meta.name}>{viewer}</UnlockProvider> : viewer
