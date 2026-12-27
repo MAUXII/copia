@@ -48,24 +48,27 @@ const GRAD = HEAD + `uniform sampler2D prs, vel;
 void main(){ float l=texture(prs,uv-vec2(px.x,0)).x,r=texture(prs,uv+vec2(px.x,0)).x,b=texture(prs,uv-vec2(0,px.y)).x,t=texture(prs,uv+vec2(0,px.y)).x;
  o=vec4(texture(vel,uv).xy-.5*vec2(r-l,t-b),0,1); }`
 
-const HEAT = HEAD + `uniform sampler2D heat; uniform float level;
+const HEAT = HEAD + `uniform sampler2D heat; uniform float level, lean;
 void main(){
   float h=texture(heat,uv).x; float x=uv.x*aspect;
-  float top=level*(.55+.95*fbm(vec2(x*1.25-time*.04,time*.07+4.)));
+  float tall=level*mix(1.,.3+1.9*pow(1.-uv.x,2.2),lean);
+  float top=tall*(.55+.95*fbm(vec2(x*1.25-time*.04,time*.07+4.)));
   float want=smoothstep(top+.16,top-.14,uv.y);
-  float near=smoothstep(level*1.5,0.,uv.y);
+  float near=smoothstep(tall*1.5,0.,uv.y);
   h+=(want-h)*min(1.,dt*(.12+2.4*near*near));
-  h-=dt*.16*smoothstep(level*.9,.95,uv.y);
+  h-=dt*.16*smoothstep(tall*.9,.95,uv.y);
   o=vec4(clamp(h,0.,1.),0,0,1);
 }`
 
-const DRAW = HEAD + `uniform sampler2D heat; uniform vec3 c0,c1,c2,c3,c4; uniform float foot, lid;
+const DRAW = HEAD + `uniform sampler2D heat; uniform vec3 c0,c1,c2,c3,c4; uniform float foot, lid, lean;
 vec4 w(float v){ vec4 n=vec4(1,2,3,4)-v; vec4 s=n*n*n; float x=s.x,y=s.y-4.*s.x,z=s.z-4.*s.y+6.*s.x; return vec4(x,y,z,6.-x-y-z)/6.; }
 float soft(vec2 u){ vec2 sz=1./px; u=u*sz-.5; vec2 f=fract(u); u-=f; vec4 xc=w(f.x),yc=w(f.y); vec4 c=u.xxyy+vec2(-.5,1.5).xyxy;
  vec4 s=vec4(xc.xz+xc.yw,yc.xz+yc.yw); vec4 q=(c+vec4(xc.yw,yc.yw)/s)*px.xxyy; float sx=s.x/(s.x+s.y),sy=s.z/(s.z+s.w);
  return mix(mix(texture(heat,q.yw).x,texture(heat,q.xw).x,sx),mix(texture(heat,q.yz).x,texture(heat,q.xz).x,sx),sy); }
 void main(){
   float h=soft(uv); float edge=foot*(.25+1.1*fbm(vec2(uv.x*aspect*1.3+time*.04,time*.06+9.))); h*=smoothstep(edge*.25,edge,uv.y)*smoothstep(0.,.13,lid-uv.y);
+  // Leaning fire has text over it: bright at the foot, only embers where it climbs.
+  h*=mix(1.,mix(1.,.4,smoothstep(.16,.44,uv.y))*smoothstep(.92,.5,uv.y),lean);
   vec3 c=mix(c0,c1,smoothstep(0.02,.3,h)); c=mix(c,c2,smoothstep(.22,.55,h)); c=mix(c,c3,smoothstep(.48,.8,h)); c=mix(c,c4,smoothstep(.78,1.,h));
   o=vec4(c+(hash(gl_FragCoord.xy+fract(time)*61.)-.5)/160.,1.);
 }`
@@ -78,8 +81,11 @@ const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) 
 
 type Target = { tex: WebGLTexture; fbo: WebGLFramebuffer; w: number; h: number }
 
-/** `foot`: share of the height, from the bottom, over which the fire dissolves into the page. `level`: where the front sits. */
-export function EmberFluid({ level = 0.52, foot = 0.2, className }: { level?: number; foot?: number; className?: string }) {
+/**
+ * `foot`: share of the height, from the bottom, over which the fire dissolves into the page. `level`: where the front sits.
+ * `lean`: 0 is even, 1 climbs the left side. `ground`: the colour behind the fire on a dark surface that ignores the theme.
+ */
+export function EmberFluid({ level = 0.52, foot = 0.2, lean = 0, ground, className }: { level?: number; foot?: number; lean?: number; ground?: string; className?: string }) {
   const canvas = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -167,15 +173,15 @@ export function EmberFluid({ level = 0.52, foot = 0.2, className }: { level?: nu
       run(P.grad, vel[1], { prs: prs[0], vel: vel[0] })
       vel.reverse()
       run(P.advect, heat[1], { src: heat[0], vel: vel[0] }, { fade: 0 }, dt)
-      run(P.heat, heat[0], { heat: heat[1] }, { level }, dt)
+      run(P.heat, heat[0], { heat: heat[1] }, { level, lean }, dt)
     }
 
     const draw = () => {
       // The fire goes out before it reaches the top of the window, where the navigation is.
       const box = el.getBoundingClientRect()
       const lid = 1 - (Math.max(0, -box.top) + 34) / box.height
-      const ramp = RAMP[document.documentElement.classList.contains("dark") ? "dark" : "light"].map(rgb)
-      run(P.draw, null, { heat: heat[0] }, { c0: ramp[0], c1: ramp[1], c2: ramp[2], c3: ramp[3], c4: ramp[4], foot, lid })
+      const ramp = (ground ? [ground, ...RAMP.dark.slice(1)] : RAMP[document.documentElement.classList.contains("dark") ? "dark" : "light"]).map(rgb)
+      run(P.draw, null, { heat: heat[0] }, { c0: ramp[0], c1: ramp[1], c2: ramp[2], c3: ramp[3], c4: ramp[4], foot, lid, lean })
     }
 
     const free = () => [...vel, ...heat, ...prs, ...(dvg ? [dvg] : [])].forEach((t) => (gl.deleteTexture(t.tex), gl.deleteFramebuffer(t.fbo)))
@@ -238,7 +244,7 @@ export function EmberFluid({ level = 0.52, foot = 0.2, className }: { level?: nu
       mo.disconnect()
       free()
     }
-  }, [level, foot])
+  }, [level, foot, lean, ground])
 
   return <canvas ref={canvas} aria-hidden className={cn("block size-full", className)} />
 }
