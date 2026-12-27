@@ -28,12 +28,13 @@
 
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="./.github/readme/machine-light.png">
-    <img src="./.github/readme/machine.png" alt="How the machine works: you ask for a copy, the agent finds the original, studies it, rebuilds it as one file, adds something the original lacks and credits the maker." width="840">
+    <img src="./.github/readme/machine.png" alt="How the machine works: you ask for a copy of the Passport Book by Vishal Bhardwaj, the agent finds the original, studies it, rebuilds it as one file, adds something the original lacks and credits the maker." width="840">
   </picture>
 
   <p>
     Commit Terrain was first made by <a href="https://www.spottedinprod.com/reactiive"><b>Enzo Manuel Mangano</b></a>,
-    and Leather Wallet by <a href="https://x.com/iamncdai/status/2117279668240044542"><b>Chánh Đại</b></a>.
+    Leather Wallet by <a href="https://x.com/iamncdai/status/2117279668240044542"><b>Chánh Đại</b></a>
+    and Passport Book by <a href="https://www.spottedinprod.com/vishlbhardwaj"><b>Vishal Bhardwaj</b></a>.
     <br>The ideas belong to the people who made the originals. Every copy names them and links to their work.
   </p>
 
