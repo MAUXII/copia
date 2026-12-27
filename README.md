@@ -6,24 +6,36 @@
 
   <p><b>A copying machine for UI components.</b></p>
 
-  <p>
-    <a href="https://github.com/MAUXII/copia/actions/workflows/check.yml"><img src="https://github.com/MAUXII/copia/actions/workflows/check.yml/badge.svg?branch=main" alt="Check workflow status"></a>
-    <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-FF4D1C" alt="MIT license"></a>
-  </p>
-
-  <p>Point your AI agent at an interface you love. It finds the original, works out how it moves, rebuilds it as one React file and credits the person who made it.</p>
-
-  <p>The ideas belong to the people who made the originals. <b>Every copy names them and links to their work.</b></p>
+  <p>258 free React components, and the open source machine that makes them: it teaches your AI agent to study an interface, rebuild it, improve it and credit its maker.</p>
 
   <p>
     <a href="https://www.copiaui.dev">Website</a> ·
-    <a href="#copy-something-new">Copy something</a> ·
-    <a href="#use-a-component">Install</a> ·
+    <a href="https://www.copiaui.dev/components">Browse components</a> ·
+    <a href="#copy-something-new">Copy something new</a> ·
     <a href="https://www.copiaui.dev/requests">Request a copy</a> ·
     <a href="#credit-and-removal">Credit and removal</a>
   </p>
 
-  <img src="./.github/readme/machine.webp" alt="Illustration of the machine: a request to copy a component, the five steps the agent follows, and the finished copy with its original creator named" width="840">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./.github/readme/commit-terrain-study-light.png">
+    <img src="./.github/readme/commit-terrain-study.png" alt="Commit Terrain cut in half by a line. Left, what Copia studies: a line drawing with notes on its spring and camera. Right, what you download: the finished green land. First made by Enzo Manuel Mangano." width="840">
+  </picture>
+
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./.github/readme/leather-wallet-study-light.png">
+    <img src="./.github/readme/leather-wallet-study.png" alt="Leather Wallet cut in half by a line. Left, what Copia studies: an outline with notes on its springs and grain. Right, what you download: the finished wallet, with cards you can pull by hand. First made by Chánh Đại." width="840">
+  </picture>
+
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./.github/readme/machine-light.png">
+    <img src="./.github/readme/machine.png" alt="How the machine works: you ask for a copy, the agent finds the original, studies it, rebuilds it as one file, adds something the original lacks and credits the maker." width="840">
+  </picture>
+
+  <p>
+    Commit Terrain was first made by <a href="https://www.spottedinprod.com/reactiive"><b>Enzo Manuel Mangano</b></a>,
+    and Leather Wallet by <a href="https://x.com/iamncdai/status/2117279668240044542"><b>Chánh Đại</b></a>.
+    <br>The ideas belong to the people who made the originals. Every copy names them and links to their work.
+  </p>
 
 </div>
 
@@ -46,10 +58,10 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://www.copiaui.dev/c/leather-wallet"><picture><source media="(prefers-color-scheme: light)" srcset=".github/readme/leather-wallet-light.webp"><img src=".github/readme/leather-wallet.webp" alt="Leather Wallet, animated preview" width="400"></picture></a>
-      <br><b><a href="https://www.copiaui.dev/c/leather-wallet">Leather Wallet</a></b>
-      <br>Original by <a href="https://x.com/iamncdai/status/2117279668240044542"><b>Chánh Đại</b></a>
-      <br>Copia added cards you pull out by hand.
+      <a href="https://www.copiaui.dev/c/embossed-coin"><picture><source media="(prefers-color-scheme: light)" srcset=".github/readme/embossed-coin-light.webp"><img src=".github/readme/embossed-coin.webp" alt="Embossed Coin, animated preview" width="400"></picture></a>
+      <br><b><a href="https://www.copiaui.dev/c/embossed-coin">Embossed Coin</a></b>
+      <br>Original by <a href="https://x.com/imharshin/status/2123811084603973725"><b>Harsh Sharma</b></a>
+      <br>Copia added striking it again with your own words, mark or metal.
     </td>
     <td width="50%" valign="top">
       <a href="https://www.copiaui.dev/c/receipt-printer"><picture><source media="(prefers-color-scheme: light)" srcset=".github/readme/receipt-printer-light.webp"><img src=".github/readme/receipt-printer.webp" alt="Receipt Printer, animated preview" width="400"></picture></a>
