@@ -1,7 +1,7 @@
 {
   "slug": "cutout-carousel",
   "name": "Cutout Carousel",
-  "description": "A carousel of cut paper, played at a few pictures a second. The cards at the sides are torn and tremble. The one in the middle is clean, in a frame drawn by hand with its own colour.",
+  "description": "A carousel of cut paper. The cards at the sides are torn, and they are cut again a few times a second while they move. The one in the middle is clean, in a frame drawn by hand with its own colour.",
   "category": "cards",
   "tags": [
     "carousel",
@@ -40,7 +40,7 @@
       "name": "fps",
       "type": "number",
       "default": "9",
-      "description": "Pictures a second. Low is the point."
+      "description": "How many times a second the paper is cut again while it moves."
     },
     {
       "name": "rough",
