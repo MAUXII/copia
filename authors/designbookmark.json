@@ -3,5 +3,6 @@
   "name": "DesignBookmark",
   "site": "https://designbookmark.com",
   "bio": "A directory of design tools with Motion, a library of animated UI components.",
+  "avatar": "https://designbookmark.com/apple-icon.png",
   "claimed": false
 }
