@@ -19,7 +19,7 @@ const DIGITS = "0123456789"
 /** One column: a strip of 0–9 that rolls to the digit, like an odometer. */
 function Digit({ digit, delay, reduced }: { digit: number; delay: number; reduced: boolean }) {
   return (
-    <span className="relative inline-block h-[1lh] overflow-hidden">
+    <span className="relative inline-block h-[1lh] overflow-y-clip">
       {/* Invisible copy of the widest digit keeps the column width stable. */}
       <span className="invisible">0</span>
       <motion.span
