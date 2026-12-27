@@ -1,0 +1,108 @@
+{
+  "slug": "light-warmth",
+  "name": "Light Warmth",
+  "description": "The warmth of a lamp, painted with the light that it gives. Push the handle against the end and it bends like the wall. Copia added a power switch, the keyboard and a scale that follows the eye.",
+  "category": "effects",
+  "tags": [
+    "slider",
+    "light",
+    "temperature",
+    "brightness",
+    "smart home",
+    "control"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Fabian Albert",
+    "url": "https://x.com/fabiuix/status/2101678957271654695",
+    "handle": "fabiuix"
+  },
+  "credits": [
+    {
+      "author": "Bencho (found there)",
+      "url": "https://bencho.dev/finds/fabian-warmth-slider"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "(required)",
+      "description": "Name of the lamp."
+    },
+    {
+      "name": "value",
+      "type": "LightValue",
+      "default": "undefined",
+      "description": "Controlled value: { kelvin, brightness, on }."
+    },
+    {
+      "name": "defaultValue",
+      "type": "LightValue",
+      "default": "2600 K, 40%, on",
+      "description": "Value at the start."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: LightValue) => void",
+      "default": "undefined",
+      "description": "Runs while you drag."
+    },
+    {
+      "name": "open",
+      "type": "\"warmth\" | \"brightness\"",
+      "default": "undefined",
+      "description": "Side that is open."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: \"warmth\" | \"brightness\") => void",
+      "default": "undefined",
+      "description": "Runs when the other side opens."
+    },
+    {
+      "name": "cold",
+      "type": "number",
+      "default": "6500",
+      "description": "Coldest light, in kelvin."
+    },
+    {
+      "name": "warm",
+      "type": "number",
+      "default": "1000",
+      "description": "Warmest light, in kelvin."
+    },
+    {
+      "name": "coldColor",
+      "type": "string",
+      "default": "\"#a9c1ff\"",
+      "description": "Colour of the cold end."
+    },
+    {
+      "name": "warmColor",
+      "type": "string",
+      "default": "\"#ff3d1f\"",
+      "description": "Colour of the warm end."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "coldColor",
+      "type": "color",
+      "default": "#a9c1ff"
+    },
+    {
+      "prop": "warmColor",
+      "type": "color",
+      "default": "#ff3d1f"
+    }
+  ],
+  "createdAt": "2026-12-26T16:50:00Z"
+}

@@ -1,0 +1,125 @@
+{
+  "slug": "cube-transition",
+  "name": "Cube Transition",
+  "description": "Pages on the sides of a cube. The page steps back into a coloured room, the cube turns, and the next one is in front. Or take the page and turn it by hand.",
+  "category": "effects",
+  "tags": [
+    "page transition",
+    "3d",
+    "cube",
+    "route",
+    "drag"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Osmo",
+    "url": "https://www.osmo.supply/resource/3d-cube-page-transition",
+    "handle": "osmo"
+  },
+  "credits": [],
+  "assets": [
+    {
+      "file": "coastal-ruins.webp",
+      "author": "mariana",
+      "source": "https://www.lummi.ai/photo/ancient-coastal-ruins-at-sunset-xvyJ1",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "aconcagua-camp.webp",
+      "author": "Slava Auchynnikau",
+      "source": "https://unsplash.com/photos/a-group-of-tents-sitting-on-top-of-a-mountain-6-XmefpXK3k",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "page",
+      "type": "string",
+      "default": "(required)",
+      "description": "Id of the page on screen. Change it to turn the cube."
+    },
+    {
+      "name": "children",
+      "type": "(page: string) => ReactNode",
+      "default": "(required)",
+      "description": "Draws a page. It gets the id."
+    },
+    {
+      "name": "direction",
+      "type": "CubeSide",
+      "default": "\"up\"",
+      "description": "Way the cube turns. \"up\" brings the next page from above."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "1.3",
+      "description": "Seconds for the whole turn."
+    },
+    {
+      "name": "depth",
+      "type": "number",
+      "default": "0.5",
+      "description": "How far the cube goes back while it turns, 0 to 1."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#9dbfd2\"",
+      "description": "Colour of the room behind the cube."
+    },
+    {
+      "name": "order",
+      "type": "string[]",
+      "default": "undefined",
+      "description": "Pages in order. With it, a pull at the edge of the page turns the cube by hand."
+    },
+    {
+      "name": "onPageChange",
+      "type": "(page: string) => void",
+      "default": "undefined",
+      "description": "Runs when a page is turned by hand."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "direction",
+      "type": "select",
+      "options": [
+        "up",
+        "down",
+        "left",
+        "right"
+      ],
+      "default": "up"
+    },
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 0.5,
+      "max": 4,
+      "step": 0.1,
+      "default": 1.3
+    },
+    {
+      "prop": "depth",
+      "type": "number",
+      "min": 0,
+      "max": 1.5,
+      "step": 0.05,
+      "default": 0.5
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#9dbfd2"
+    }
+  ],
+  "createdAt": "2026-12-26T23:20:00Z"
+}

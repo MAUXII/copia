@@ -1,0 +1,178 @@
+{
+  "slug": "wire-carousel",
+  "name": "Wire Carousel",
+  "description": "Photos hang under each other on an elastic wire, and the wire is drawn out of their own pixels. It snaps when you move fast, grows back when you stop, and gives way to your pointer. It opens as a ring of all photos.",
+  "category": "cards",
+  "tags": [
+    "carousel",
+    "webgl",
+    "gooey",
+    "portfolio",
+    "photos",
+    "scroll"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Yousuf",
+    "url": "https://x.com/YousufSoomroDev/status/2088657289410687111",
+    "handle": "yousufsoomrodev"
+  },
+  "credits": [
+    {
+      "author": "Recent",
+      "url": "https://recent.design/i/rih5dm6-portfolio-carousel-component"
+    }
+  ],
+  "assets": [
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "red-silhouette.webp",
+      "author": "kubadesign",
+      "source": "https://www.lummi.ai/photo/dramatic-silhouette-portrait-zqaqg",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "cloud-valley.webp",
+      "author": "Samuel Ferrara",
+      "source": "https://unsplash.com/photos/1527pjeb6jg",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "desert-bloom.webp",
+      "author": "milan-bundalo",
+      "source": "https://www.lummi.ai/photo/desert-bloom-serenity-uh2u7",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "violet-dancer.webp",
+      "author": "studiomiklus",
+      "source": "https://www.lummi.ai/photo/ethereal-dancer-motion-br7um",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "orange-dune.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "white-flowers-on-black.webp",
+      "author": "clemara_studio",
+      "source": "https://www.lummi.ai/photo/white-flowers-on-black-1byya",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "shibuya.webp",
+      "author": "Jezael Melgoza",
+      "source": "https://unsplash.com/photos/alY6_OpdwRQ",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "golden-lake.webp",
+      "author": "Tobias Reich",
+      "source": "https://unsplash.com/photos/JLl83G_pFpc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "torii.webp",
+      "author": "Lin Mei",
+      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "three"
+  ],
+  "props": [
+    {
+      "name": "photos",
+      "type": "WirePhoto[]",
+      "default": "(required)",
+      "description": "Three to sixteen. They repeat without an end."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "undefined",
+      "description": "Words in the ring at the start. Without them there is no ring."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "0.3",
+      "description": "Width of the photo in the middle, in parts of the box."
+    },
+    {
+      "name": "wire",
+      "type": "number",
+      "default": "1",
+      "description": "Thickness of the wire. 0 takes it away."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "0.16",
+      "description": "Round corners, 0 to 1."
+    },
+    {
+      "name": "wheel",
+      "type": "boolean",
+      "default": "true",
+      "description": "The wheel goes from photo to photo."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "default": "\"View\"",
+      "description": "Text of the small label at the pointer."
+    },
+    {
+      "name": "onChange",
+      "type": "(index: number) => void",
+      "default": "undefined",
+      "description": "Runs with the number of the item in front."
+    },
+    {
+      "name": "onSelect",
+      "type": "(index: number) => void",
+      "default": "undefined",
+      "description": "Runs when the item in front is pressed."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 0.18,
+      "max": 0.5,
+      "step": 0.01,
+      "default": 0.3
+    },
+    {
+      "prop": "wire",
+      "type": "number",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "radius",
+      "type": "number",
+      "min": 0,
+      "max": 0.5,
+      "step": 0.02,
+      "default": 0.16
+    }
+  ],
+  "createdAt": "2026-12-26T22:35:00Z"
+}

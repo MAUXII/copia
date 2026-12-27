@@ -1,0 +1,122 @@
+{
+  "slug": "bloom-select",
+  "name": "Bloom Select",
+  "description": "Select a few words and flowers grow out from behind the line: a stem, a bud, then petal by petal. Each flower waits a moment and folds back the same way. Works on any text, and the words stay selected for copy.",
+  "category": "text",
+  "collection": "craft",
+  "tags": [
+    "selection",
+    "flowers",
+    "text",
+    "canvas",
+    "highlight"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Omerico",
+      "url": "https://x.com/omer_assa/status/2083862523640496179",
+      "handle": "omer-assa"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "(required)",
+      "description": "Any text."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#32cd5a\"",
+      "description": "Background of the selected words."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "\"#ffffff\"",
+      "description": "Colour of the selected words."
+    },
+    {
+      "name": "petals",
+      "type": "string[]",
+      "default": "eight colours",
+      "description": "Colours of the petals. The place in the list also picks the shape of the flower."
+    },
+    {
+      "name": "density",
+      "type": "number",
+      "default": "5",
+      "description": "Flowers for each hundred pixels of a line, above and below."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "1",
+      "description": "Size of the flowers. They already follow the height of the text."
+    },
+    {
+      "name": "life",
+      "type": "number",
+      "default": "0.7",
+      "description": "Seconds that a flower stays open before it folds."
+    },
+    {
+      "name": "stay",
+      "type": "boolean",
+      "default": "false",
+      "description": "Keep the flowers as long as the words are selected."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#32cd5a"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "density",
+      "type": "number",
+      "min": 1,
+      "max": 10,
+      "step": 0.5,
+      "default": 5
+    },
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 0.6,
+      "max": 1.8,
+      "step": 0.05,
+      "default": 1
+    },
+    {
+      "prop": "life",
+      "type": "number",
+      "min": 0.2,
+      "max": 4,
+      "step": 0.1,
+      "default": 0.7
+    },
+    {
+      "prop": "stay",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "createdAt": "2026-12-26T21:00:00Z"
+}

@@ -1,0 +1,159 @@
+{
+  "slug": "timeline-scrubber",
+  "name": "Timeline Scrubber",
+  "description": "A scroll bar that knows the date. One tick for each day, longer where a month starts, and it swells under your pointer. Copia added an optional click for each day, the keyboard, and any list you like above it.",
+  "category": "navigation",
+  "tags": [
+    "timeline",
+    "scrollbar",
+    "date",
+    "calendar",
+    "slider",
+    "ticks"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Peng Zheng",
+    "url": "https://x.com/pengzheng_/status/2111568835316969732",
+    "handle": "pengzheng"
+  },
+  "credits": [
+    {
+      "author": "Memorables (found there)",
+      "url": "https://memorabl.es/work/timeline-scrollbar"
+    }
+  ],
+  "assets": [
+    {
+      "file": "red-umbrella.webp",
+      "author": "Pablo Stanley",
+      "source": "https://www.lummi.ai/photo/solitude-at-the-beach-r4cwn",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "coast-road.webp",
+      "author": "cayetanogros",
+      "source": "https://www.lummi.ai/photo/coastal-sunset-road-qybum",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "two-palms.webp",
+      "author": "mariana",
+      "source": "https://www.lummi.ai/photo/three-palm-trees-in-a-row-with-an-ocean-in-the-backgr-77df30a0-8fe8-4fc1-9d76-2624cc07967d-Y7wHe",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "sea-of-clouds.webp",
+      "author": "Samuel Ferrara",
+      "source": "https://unsplash.com/photos/1527pjeb6jg",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "kyoto.webp",
+      "author": "Lin Mei",
+      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "fuji.webp",
+      "author": "JJ Ying",
+      "source": "https://unsplash.com/photos/mt-fuji-japan-9Qwbfa_RM94",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "shibuya.webp",
+      "author": "Jezael Melgoza",
+      "source": "https://unsplash.com/photos/alY6_OpdwRQ",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "orange-dune.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "night-desert.webp",
+      "author": "steph",
+      "source": "https://www.lummi.ai/photo/nighttime-desert-scene-pszfg",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "coastal-ruins.webp",
+      "author": "mariana",
+      "source": "https://www.lummi.ai/photo/ancient-coastal-ruins-at-sunset-xvyJ1",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "northern-lights.webp",
+      "author": "pablostanley",
+      "source": "https://www.lummi.ai/photo/majestic-snowy-mountains-and-northern-lights-5pag0",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "TimelineItem[]",
+      "default": "(required)",
+      "description": "In order of time: { id, date, content }."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#ff9f0a\"",
+      "description": "Colour of the day that you are on."
+    },
+    {
+      "name": "sound",
+      "type": "boolean",
+      "default": "false",
+      "description": "A soft click for each day."
+    },
+    {
+      "name": "itemWidth",
+      "type": "number",
+      "default": "168",
+      "description": "Width of one item, in px."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "default": "\"en\"",
+      "description": "Language of the dates."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#ff9f0a"
+    },
+    {
+      "prop": "sound",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "prop": "itemWidth",
+      "type": "number",
+      "min": 120,
+      "max": 260,
+      "step": 4,
+      "default": 168
+    }
+  ],
+  "createdAt": "2026-12-26T17:00:00Z"
+}

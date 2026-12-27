@@ -1,0 +1,113 @@
+{
+  "slug": "emoji-globe",
+  "name": "Emoji Globe",
+  "description": "The emojis of a message field live on a globe. Turn it by hand, or write in the band that bends around it: the rest goes dim and the globe turns to your match. Pick one and it flies into the message.",
+  "category": "cards",
+  "collection": "craft",
+  "tags": [
+    "emoji",
+    "picker",
+    "globe",
+    "search",
+    "chat",
+    "canvas"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Jhey",
+      "url": "https://x.com/jh3yy/status/2116321049851908266",
+      "handle": "jh3yy"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "default": "undefined",
+      "description": "Controlled message."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "\"\"",
+      "description": "Message at the start."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(text: string) => void",
+      "default": "undefined",
+      "description": "Runs on every change."
+    },
+    {
+      "name": "onSend",
+      "type": "(text: string) => void",
+      "default": "undefined",
+      "description": "Runs when the message is sent."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Controlled state of the globe."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "undefined",
+      "description": "Runs when it opens or closes."
+    },
+    {
+      "name": "emojis",
+      "type": "GlobeEmoji[]",
+      "default": "about 150",
+      "description": "Emojis: { char, words }. The words are for the search."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "\"Message\"",
+      "description": "Text in the empty field."
+    },
+    {
+      "name": "emojiUrl",
+      "type": "((char: string) => string) | null",
+      "default": "appleEmoji",
+      "description": "Address of the picture for an emoji. The default shows Apple's emojis on every system. null uses the emojis of the system."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "240",
+      "description": "Width of the globe."
+    },
+    {
+      "name": "spin",
+      "type": "number",
+      "default": "1.6",
+      "description": "Turns a minute while nobody touches it."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "spin",
+      "type": "number",
+      "min": 0,
+      "max": 8,
+      "step": 0.2,
+      "default": 1.6
+    }
+  ],
+  "createdAt": "2026-12-26T22:00:00Z"
+}

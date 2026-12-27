@@ -1,0 +1,89 @@
+{
+  "slug": "chat-minimap",
+  "name": "Chat Minimap",
+  "description": "Go to the edge of a long chat and your questions leave their places to stand in a list. Press one and it takes you there. Copia added a tick for each question, a longer one for where you are, and the keyboard.",
+  "category": "navigation",
+  "collection": "agents",
+  "tags": [
+    "chat",
+    "ai",
+    "minimap",
+    "navigation",
+    "history",
+    "jump"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Rauno Freiberg",
+    "url": "https://x.com/raunofreiberg/status/2031794945896378820",
+    "handle": "raunofreiberg"
+  },
+  "credits": [
+    {
+      "author": "Detail (found there)",
+      "url": "https://detail.design/detail/chat-minimap"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "messages",
+      "type": "ChatMessage[]",
+      "default": "(required)",
+      "description": "Conversation: { id, from, content, title }."
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "default": "undefined",
+      "description": "Under the conversation, for example your input."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Map state."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "undefined",
+      "description": "Runs when the map opens or closes."
+    },
+    {
+      "name": "pointed",
+      "type": "string | null",
+      "default": "undefined",
+      "description": "Question that is pointed at from outside."
+    },
+    {
+      "name": "onJump",
+      "type": "(id: string) => void",
+      "default": "undefined",
+      "description": "Runs when somebody jumps."
+    },
+    {
+      "name": "blur",
+      "type": "number",
+      "default": "7",
+      "description": "Blur of the conversation, in px."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "blur",
+      "type": "number",
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "default": 7
+    }
+  ],
+  "createdAt": "2026-12-26T13:20:00Z"
+}

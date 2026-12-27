@@ -1,0 +1,78 @@
+{
+  "slug": "texture-progress",
+  "name": "Texture Progress",
+  "description": "Progress that fills a card with a texture: grain, bands, threads, diamonds, dust or liquid. The edge lives while it waits, the number rolls, and a full card shines once.",
+  "category": "effects",
+  "tags": [
+    "progress",
+    "texture",
+    "canvas",
+    "upload",
+    "loading",
+    "noise"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Abu",
+    "url": "https://x.com/abu_uiuxdesign/status/2131007582081040889",
+    "handle": "abu-uiuxdesign"
+  },
+  "credits": [
+    {
+      "author": "Recent",
+      "url": "https://recent.design/i/nfyesaf-texture-progress-animations"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "number",
+      "default": "(required)",
+      "description": "0 to 1. It runs there by itself."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "(required)",
+      "description": "Name for screen readers."
+    },
+    {
+      "name": "detail",
+      "type": "string",
+      "default": "undefined",
+      "description": "Small line under the label."
+    },
+    {
+      "name": "doneText",
+      "type": "string",
+      "default": "\"Complete\"",
+      "description": "Takes the place of the detail when it is full."
+    },
+    {
+      "name": "texture",
+      "type": "ProgressTexture",
+      "default": "\"drops\"",
+      "description": "drops, bands, threads, diamond, grain or liquid."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "undefined",
+      "description": "Colour of the texture. Without it, the colour of the texture itself."
+    },
+    {
+      "name": "onDone",
+      "type": "() => void",
+      "default": "undefined",
+      "description": "Runs when it is done."
+    }
+  ],
+  "createdAt": "2026-12-26T23:05:00Z"
+}

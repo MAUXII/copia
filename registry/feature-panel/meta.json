@@ -1,0 +1,108 @@
+{
+  "slug": "feature-panel",
+  "name": "Feature Panel",
+  "description": "A list of features that walks by itself. The open one has a thin line as its clock, and the panel beside it changes colour while its dots scatter and meet at other edges. The clock stops under your pointer.",
+  "category": "cards",
+  "collection": "craft",
+  "tags": [
+    "features",
+    "tabs",
+    "autoplay",
+    "landing",
+    "dots",
+    "marketing"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Shlok Negi",
+      "url": "https://x.com/shlok776/status/2118702944694509637",
+      "handle": "shlok776"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "features",
+      "type": "Feature[]",
+      "default": "(required)",
+      "description": "Items: { id, title, text, color, example }."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "default": "undefined",
+      "description": "Title over the list."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "undefined",
+      "description": "Controlled feature."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "first feature",
+      "description": "Feature at the start."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(id: string) => void",
+      "default": "undefined",
+      "description": "Runs when another feature opens."
+    },
+    {
+      "name": "seconds",
+      "type": "number",
+      "default": "5",
+      "description": "Seconds on each feature. 0 stops the walk."
+    },
+    {
+      "name": "groups",
+      "type": "number",
+      "default": "9",
+      "description": "Groups of dots at the edges."
+    },
+    {
+      "name": "dotColor",
+      "type": "string",
+      "default": "\"#ffffff\"",
+      "description": "Colour of the dots."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "seconds",
+      "type": "number",
+      "min": 0,
+      "max": 10,
+      "step": 0.2,
+      "default": 2.2
+    },
+    {
+      "prop": "groups",
+      "type": "number",
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "default": 9
+    },
+    {
+      "prop": "dotColor",
+      "type": "color",
+      "default": "#ffffff"
+    }
+  ],
+  "createdAt": "2026-12-26T21:20:00Z"
+}

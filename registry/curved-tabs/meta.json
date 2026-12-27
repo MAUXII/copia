@@ -1,0 +1,153 @@
+{
+  "slug": "curved-tabs",
+  "name": "Curved Tabs",
+  "description": "Browser tabs that run along the top of the window, take the round corner and go on down the side. The text bends with them. Close one, and the rest slide along the edge.",
+  "category": "navigation",
+  "tags": [
+    "tabs",
+    "browser",
+    "curve",
+    "svg",
+    "window",
+    "close"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Ryan Stephen",
+    "url": "https://x.com/Ryan__Stephen/status/1907802257992618039",
+    "handle": "ryan-stephen"
+  },
+  "credits": [
+    {
+      "author": "Recent",
+      "url": "https://recent.design/i/r01g0hc-curved-browser-tabs"
+    }
+  ],
+  "assets": [
+    {
+      "file": "orange-dune.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "twilight-city.webp",
+      "author": "steph",
+      "source": "https://www.lummi.ai/photo/twilight-urban-landscape-wzl5w",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "dune-walker.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "coast-road.webp",
+      "author": "cayetanogros",
+      "source": "https://www.lummi.ai/photo/coastal-sunset-road-qybum",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "kyoto.webp",
+      "author": "Lin Mei",
+      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "tabs",
+      "type": "CurvedTab[]",
+      "default": "(required)",
+      "description": "Items: { id, title, content }."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "undefined",
+      "description": "Controlled value."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "undefined",
+      "description": "Value at the start."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(id: string) => void",
+      "default": "undefined",
+      "description": "Runs on every change."
+    },
+    {
+      "name": "onClose",
+      "type": "(id: string) => void",
+      "default": "undefined",
+      "description": "Shows a cross on each tab. Runs when it is pressed: take the tab out of `tabs`."
+    },
+    {
+      "name": "length",
+      "type": "number",
+      "default": "168",
+      "description": "Longest a tab gets, in px along the edge."
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "default": "38",
+      "description": "Height of the tabs."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "26",
+      "description": "Round corner of the window."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "undefined",
+      "description": "Colour of the tabs. Without it, the text colour, very light."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "length",
+      "type": "number",
+      "min": 80,
+      "max": 260,
+      "step": 2,
+      "default": 150
+    },
+    {
+      "prop": "thickness",
+      "type": "number",
+      "min": 28,
+      "max": 52,
+      "step": 1,
+      "default": 38
+    },
+    {
+      "prop": "radius",
+      "type": "number",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 26
+    }
+  ],
+  "createdAt": "2026-12-26T22:50:00Z"
+}

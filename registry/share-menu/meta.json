@@ -1,0 +1,152 @@
+{
+  "slug": "share-menu",
+  "name": "Share Menu",
+  "description": "The faces of the team are the button. Press them, the page goes grey, and each face flies to its row in a glass panel, with access, invites and the link.",
+  "category": "navigation",
+  "tags": [
+    "share",
+    "dropdown",
+    "avatars",
+    "invite",
+    "team",
+    "glass"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Gabriel",
+    "url": "https://x.com/gabriell_lab/status/2086065082279079968",
+    "handle": "gabriell-lab"
+  },
+  "credits": [
+    {
+      "author": "Bencho",
+      "url": "https://bencho.dev/finds/gabriel-share-dropdown"
+    }
+  ],
+  "assets": [
+    {
+      "file": "portrait-ines.webp",
+      "author": "amino",
+      "source": "https://www.lummi.ai/photo/blonde-portrait-xsh1v",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "portrait-ravi.webp",
+      "author": "granqvistsanna-xh1cz",
+      "source": "https://www.lummi.ai/photo/professional-portrait-b_uqp",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "portrait-mei.webp",
+      "author": "benginurhajjaj",
+      "source": "https://www.lummi.ai/photo/professional-portrait-qwkc9",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "staircase.webp",
+      "author": "cayetanogros",
+      "source": "https://www.lummi.ai/photo/monochromatic-staircase-in-light-and-shadow-ytmfu",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "people",
+      "type": "SharePerson[]",
+      "default": "(required)",
+      "description": "Items: { id, name, image }."
+    },
+    {
+      "name": "onPeopleChange",
+      "type": "(people: SharePerson[]) => void",
+      "default": "undefined",
+      "description": "Runs when a person is added or gets another access."
+    },
+    {
+      "name": "link",
+      "type": "string",
+      "default": "(required)",
+      "description": "Address that Copy puts on the clipboard."
+    },
+    {
+      "name": "onInvite",
+      "type": "(email: string, access: \"full\" | \"view\") => SharePerson | false | void | Promise<SharePerson | false | void>",
+      "default": "undefined",
+      "description": "Gets an address and its access. Return the new person, or false when it is refused."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Controlled state."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "State at the start."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "undefined",
+      "description": "Runs when it opens or closes."
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"end\"",
+      "default": "\"end\"",
+      "description": "Side of the button the panel hangs from."
+    },
+    {
+      "name": "dim",
+      "type": "number",
+      "default": "0.34",
+      "description": "How dark the page gets, 0 to 1."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#5c6466\"",
+      "description": "Colour of the glass."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "dim",
+      "type": "number",
+      "min": 0,
+      "max": 0.8,
+      "step": 0.02,
+      "default": 0.34
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#5c6466"
+    },
+    {
+      "prop": "align",
+      "type": "select",
+      "options": [
+        "start",
+        "end"
+      ],
+      "default": "end"
+    }
+  ],
+  "createdAt": "2026-12-26T23:30:00Z"
+}

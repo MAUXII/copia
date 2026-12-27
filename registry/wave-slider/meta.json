@@ -1,0 +1,121 @@
+{
+  "slug": "wave-slider",
+  "name": "Wave Slider",
+  "description": "A slider made of bars that dip under your finger like water: a drag pushes a wave ahead of it and leaves ripples behind, with the number afloat in the valley.",
+  "category": "effects",
+  "collection": "craft",
+  "tags": [
+    "slider",
+    "input",
+    "range",
+    "wave",
+    "physics",
+    "pricing"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Shiv",
+      "url": "https://x.com/shiv_visual/status/2018612499625787881"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "value / defaultValue / onValueChange",
+      "type": "number / number / (value) => void",
+      "default": "- / min / -",
+      "description": "Controlled or not."
+    },
+    {
+      "name": "min / max / step",
+      "type": "number",
+      "default": "0 / 100 / 1",
+      "description": "Range."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "required",
+      "description": "Name read by screen readers."
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "default": "String",
+      "description": "Text in the valley, and what screen readers say."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#0a84ff\"",
+      "description": "Filled bars."
+    },
+    {
+      "name": "bars",
+      "type": "number",
+      "default": "56",
+      "description": "How many bars. They thin out by themselves when there is no room."
+    },
+    {
+      "name": "splash",
+      "type": "number",
+      "default": "1",
+      "description": "How strongly a drag stirs the water. 0 is still."
+    },
+    {
+      "name": "alwaysOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Keeps the bars tall when nobody points at it."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Greys it out."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#0a84ff"
+    },
+    {
+      "prop": "bars",
+      "type": "number",
+      "min": 16,
+      "max": 90,
+      "step": 1,
+      "default": 56
+    },
+    {
+      "prop": "splash",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "alwaysOpen",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "createdAt": "2026-12-25T23:04:00Z"
+}

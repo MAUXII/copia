@@ -1,0 +1,104 @@
+{
+  "slug": "curve-text",
+  "name": "Curve Text",
+  "description": "A line of large type runs along a wave as you scroll. The faster you go, the higher the wave. Copia added the swell, a wave that walks, and a plain copy of the text for screen readers.",
+  "category": "text",
+  "tags": [
+    "scroll",
+    "text",
+    "path",
+    "wave",
+    "type",
+    "svg"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Made With GSAP",
+    "url": "https://madewithgsap.com/effects/effect059",
+    "handle": "madewithgsap"
+  },
+  "credits": [],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "(required)",
+      "description": "The line."
+    },
+    {
+      "name": "curve",
+      "type": "number",
+      "default": "0.17",
+      "description": "Height of the waves, in parts of the window."
+    },
+    {
+      "name": "waves",
+      "type": "number",
+      "default": "0.85",
+      "description": "Waves across the window."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "0.15",
+      "description": "Font size, in parts of the width."
+    },
+    {
+      "name": "swell",
+      "type": "number",
+      "default": "0.6",
+      "description": "How much a fast scroll swells the waves, 0 to 1."
+    },
+    {
+      "name": "pace",
+      "type": "number",
+      "default": "0.55",
+      "description": "Windows of scroll for each ten letters."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "currentColor",
+      "description": "Colour of the text."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "curve",
+      "type": "number",
+      "min": -0.35,
+      "max": 0.35,
+      "step": 0.01,
+      "default": 0.17
+    },
+    {
+      "prop": "waves",
+      "type": "number",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.05,
+      "default": 0.85
+    },
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 0.07,
+      "max": 0.26,
+      "step": 0.01,
+      "default": 0.15
+    },
+    {
+      "prop": "swell",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    }
+  ],
+  "createdAt": "2026-12-26T18:40:00Z"
+}

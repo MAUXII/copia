@@ -1,0 +1,179 @@
+{
+  "slug": "photo-folders",
+  "name": "Photo Folders",
+  "description": "Choose photos and press a folder: they fly up in a loose stack and drop behind its dark glass, and the grid closes the gaps. Open a folder to look inside or to take photos out.",
+  "category": "cards",
+  "tags": [
+    "folders",
+    "photos",
+    "sort",
+    "select",
+    "gallery",
+    "glass"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Raul Dronca",
+    "url": "https://x.com/raul_dronca/status/2094833092171100390",
+    "handle": "raul-dronca"
+  },
+  "credits": [
+    {
+      "author": "Recent",
+      "url": "https://recent.design/i/f138hkt-photo-sorting-interaction"
+    }
+  ],
+  "assets": [
+    {
+      "file": "portrait-mei.webp",
+      "author": "benginurhajjaj",
+      "source": "https://www.lummi.ai/photo/professional-portrait-qwkc9",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "kyoto.webp",
+      "author": "Lin Mei",
+      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "yellow-armchair.webp",
+      "author": "SHIHO",
+      "source": "https://www.lummi.ai/photo/elegant-yellow-armchair-t3crd",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "portrait-ravi.webp",
+      "author": "granqvistsanna-xh1cz",
+      "source": "https://www.lummi.ai/photo/professional-portrait-b_uqp",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "peach-chair.webp",
+      "author": "SHIHO",
+      "source": "https://www.lummi.ai/photo/modern-minimalist-chair-y-tlh",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "golden-lake.webp",
+      "author": "Tobias Reich",
+      "source": "https://unsplash.com/photos/JLl83G_pFpc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "portrait-ines.webp",
+      "author": "amino",
+      "source": "https://www.lummi.ai/photo/blonde-portrait-xsh1v",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "shell-chair.webp",
+      "author": "West Kast",
+      "source": "https://www.lummi.ai/photo/modern-stylish-chair-lncms",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "shibuya.webp",
+      "author": "Jezael Melgoza",
+      "source": "https://unsplash.com/photos/alY6_OpdwRQ",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "lavender-armchair.webp",
+      "author": "SHIHO",
+      "source": "https://www.lummi.ai/photo/lavender-vintage-armchair-59k6w",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "orange-dune.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "photos",
+      "type": "FolderPhoto[]",
+      "default": "(required)",
+      "description": "Items: { id, src, alt }."
+    },
+    {
+      "name": "folders",
+      "type": "PhotoFolder[]",
+      "default": "(required)",
+      "description": "Items: { id, name }."
+    },
+    {
+      "name": "value",
+      "type": "Record<string, string>",
+      "default": "undefined",
+      "description": "Folder of each photo, by its id. A photo without one lies in the grid."
+    },
+    {
+      "name": "defaultValue",
+      "type": "Record<string, string>",
+      "default": "{}",
+      "description": "Value at the start."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(places: Record<string, string>) => void",
+      "default": "undefined",
+      "description": "Runs on every change."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "\"Library\"",
+      "description": "Title."
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "default": "\"Choose photos and move them into a folder.\"",
+      "description": "Small text under the title."
+    },
+    {
+      "name": "columns",
+      "type": "number",
+      "default": "4",
+      "description": "Photos in one row."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#1f1f21\"",
+      "description": "Colour of the folders."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "columns",
+      "type": "number",
+      "min": 3,
+      "max": 8,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#1f1f21"
+    }
+  ],
+  "createdAt": "2026-12-26T22:55:00Z"
+}

@@ -1,0 +1,99 @@
+{
+  "slug": "costume-logo",
+  "name": "Costume Logo",
+  "description": "Your logo melts into a small character when someone points at it, with another costume every time. Its eyes follow the pointer. Give it any outline and choose from ten costumes.",
+  "category": "effects",
+  "collection": "craft",
+  "tags": [
+    "logo",
+    "hover",
+    "character",
+    "morph",
+    "svg",
+    "navbar"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Guillermo Rauch",
+      "url": "https://x.com/rauchg",
+      "handle": "rauchg"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "(required)",
+      "description": "Name for screen readers."
+    },
+    {
+      "name": "path",
+      "type": "string",
+      "default": "a triangle",
+      "description": "Your logo as one closed SVG outline, in a box of 100 x 100."
+    },
+    {
+      "name": "costumes",
+      "type": "Costume[]",
+      "default": "all ten",
+      "description": "Costumes it wears, in this order."
+    },
+    {
+      "name": "value",
+      "type": "Costume | null",
+      "default": "undefined",
+      "description": "Costume to show from outside. Null shows the logo."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(costume: Costume | null) => void",
+      "default": "undefined",
+      "description": "Runs when it changes."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "default": "undefined",
+      "description": "Makes it a link."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "48",
+      "description": "Width in px."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "text colour",
+      "description": "Colour of the logo and the body."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "size",
+      "type": "number",
+      "min": 32,
+      "max": 180,
+      "step": 2,
+      "default": 104
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#18181b"
+    }
+  ],
+  "createdAt": "2026-12-26T21:30:00Z"
+}

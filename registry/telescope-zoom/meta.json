@@ -1,0 +1,110 @@
+{
+  "slug": "telescope-zoom",
+  "name": "Telescope Zoom",
+  "description": "A small photo stands between two words. Scroll, and it opens like a telescope, frame after frame, until you are in it. Copia added frames that open one after the other, content at the end, and no scroll library.",
+  "category": "effects",
+  "tags": [
+    "scroll",
+    "zoom",
+    "hero",
+    "photo",
+    "frames",
+    "landing"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Codrops",
+    "url": "https://tympanus.net/Tutorials/TelescopeZoom/",
+    "handle": "codrops"
+  },
+  "credits": [],
+  "assets": [
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "before",
+      "type": "string",
+      "default": "(required)",
+      "description": "Word on the left."
+    },
+    {
+      "name": "after",
+      "type": "string",
+      "default": "(required)",
+      "description": "Word on the right."
+    },
+    {
+      "name": "src",
+      "type": "string",
+      "default": "(required)",
+      "description": "The photo."
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "default": "(required)",
+      "description": "What the photo shows."
+    },
+    {
+      "name": "rings",
+      "type": "number",
+      "default": "5",
+      "description": "Frames inside the photo."
+    },
+    {
+      "name": "zoom",
+      "type": "number",
+      "default": "1.3",
+      "description": "How much bigger the photo is in the deepest frame."
+    },
+    {
+      "name": "length",
+      "type": "number",
+      "default": "2.4",
+      "description": "How long the scroll is, in windows."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "undefined",
+      "description": "On the photo, once it fills the window."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "rings",
+      "type": "number",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "prop": "zoom",
+      "type": "number",
+      "min": 0,
+      "max": 2.4,
+      "step": 0.05,
+      "default": 1.3
+    },
+    {
+      "prop": "length",
+      "type": "number",
+      "min": 1.4,
+      "max": 5,
+      "step": 0.1,
+      "default": 2.4
+    }
+  ],
+  "createdAt": "2026-12-26T18:00:00Z"
+}

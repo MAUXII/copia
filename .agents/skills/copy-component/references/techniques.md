@@ -453,3 +453,65 @@ See `commit-terrain`.
 
 Sample a closed curve, cut it into short pieces, sort them by a height that follows the curve, and draw each piece with a wide
 outline and then its body. The outline of an upper piece cuts the lower one, and that is all the weaving there is. See `passport-book`.
+
+## A burning edge from one noise and one clip
+
+Draw several lines of the same slow noise, each with its own thickness along the way, and fill them from dark to bright. Use the last
+line as the `clip-path: path()` of the page behind, so the new page starts exactly where the fire ends. Feed the height of the tongues
+with scroll speed: rise fast, die slowly. See `burn-scroll`.
+
+## Ink that stays alive
+
+Draw a mark as a filled outline, not a stroke, so it can be light at both ends and uneven on the way. While it stays,
+switch between a few fixed seeds a few times a second. New seeds on every frame look like noise. See `scribble-link`.
+
+## A row of bars as water
+
+Keep a height and a speed per bar. Pull each bar towards the mean of its neighbours and towards rest, and let the finger press a valley.
+Draw all bars as one path with one gradient. Stop the loop when the speeds are near zero. See `wave-slider`.
+
+## Peeling film
+
+Fold along the line halfway between where the corner was and where the hand is, and mirror everything past it. Cut the shape against that
+line for the part that still sticks. Draw the shadow only outside the flap, or clear plastic turns grey. Canvas shadows do not turn
+with the canvas, so move the hidden caster in screen space. See `film-button`.
+
+## Cloth that always lands flat
+
+Do not wait for physics to flatten a sheet. Give every point a target and mix the target between flat and crumpled by speed, then let
+Verlet steps and distance links add the lag. Return depth slower than the rest, so the sheet arrives first and the folds die after it.
+17 by 24 points times nine sheets run on the processor. See `cloth-carousel`.
+
+## Many photos on one mesh
+
+Put the photos in a texture array, one layer each. It keeps mipmaps without the seams of an atlas, and rounded corners can be cut in the
+shader. Draw the far half in its own pass before the near half, so soft edges blend over it. See `globe-gallery`.
+
+## One panel for every menu
+
+Measure the content and spring the height of a single panel. Slide columns in from the side of the new index and out the other way.
+Give a pointer that moves mostly down some time before a neighbour takes over. See `mega-menu` and `morphing-tooltip`.
+
+## A wire pulled out of a photo's own pixels
+
+Draw round boxes as distances in one shader and join them to a thin line with a smooth minimum. For colour, sample the photo with
+its coordinates clamped to the edge, so outside the box the last pixels go on. Give the line the clamped colour of both ends and mix
+them along the way. Put all photos on one canvas texture: one sampler, one draw call. See `wire-carousel`.
+
+## A tab that bends round a corner
+
+Treat the edge as one length: flat, quarter circle, down. A function gives the point for a length and a side offset. The outline of a
+tab is that function at both sides, with the half width shrinking on a circle in the last 13 px. Animate the two lengths, not the
+shape, and the tab flows round the corner. The title is a `textPath` on the same function. See `curved-tabs`.
+
+## Progress with a soft edge that is really empty and really full
+
+Start the edge at minus its softness and end it at the width plus its softness. Otherwise grain stays at 0% and holes stay at 100%.
+See `texture-progress`.
+
+## Real page text inside a shader
+
+Walk the text nodes, take the rectangle of every word from a `Range`, and draw it on a canvas with the computed font at its baseline.
+The canvas is a texture that lies exactly over the page. Cut the real page away only where the shader draws, and let the effect be zero
+at that edge, so nobody sees the change. Keep surfaces in a second texture, so a glow made from the ink does not light up whole boxes.
+See `ai-view`.

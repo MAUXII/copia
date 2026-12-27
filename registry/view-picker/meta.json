@@ -1,0 +1,110 @@
+{
+  "slug": "view-picker",
+  "name": "View Picker",
+  "description": "Tick a view and its button slides into the bar. Untick it and the tile turns into an empty seat. The buttons in the bar can be dragged into another order.",
+  "category": "navigation",
+  "collection": "craft",
+  "tags": [
+    "toolbar",
+    "popover",
+    "views",
+    "toggle",
+    "reorder",
+    "settings"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Kyle Thacker (via Bencho)",
+      "url": "https://x.com/kylethacker/status/2106909046880244165"
+    }
+  ],
+  "assets": [
+    {
+      "file": "coast-road.webp",
+      "author": "cayetanogros",
+      "source": "https://www.lummi.ai/photo/coastal-sunset-road-qybum",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "views",
+      "type": "PickerView[]",
+      "default": "(required)",
+      "description": "All views: { id, label, icon }."
+    },
+    {
+      "name": "shown",
+      "type": "string[]",
+      "default": "undefined",
+      "description": "Views in the bar, in order."
+    },
+    {
+      "name": "defaultShown",
+      "type": "string[]",
+      "default": "all",
+      "description": "Views at the start."
+    },
+    {
+      "name": "onShownChange",
+      "type": "(ids: string[]) => void",
+      "default": "undefined",
+      "description": "Runs when the list or its order changes."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "undefined",
+      "description": "View that is open."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(id: string) => void",
+      "default": "undefined",
+      "description": "Runs when a view is opened."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Panel state."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Panel state at the start."
+    },
+    {
+      "name": "onAdd",
+      "type": "() => void",
+      "default": "undefined",
+      "description": "Adds a plus button."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "\"Views\"",
+      "description": "Title of the panel."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": "\"Drag the buttons to change their order.\"",
+      "description": "Line under the tiles."
+    }
+  ],
+  "createdAt": "2026-12-26T12:30:00Z"
+}

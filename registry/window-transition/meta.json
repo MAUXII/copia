@@ -1,0 +1,111 @@
+{
+  "slug": "window-transition",
+  "name": "Window Transition",
+  "description": "The next page comes up as a drop, rests as a small window, and opens until it is the page. The page before it steps back and goes dark. Works with any two pages.",
+  "category": "effects",
+  "tags": [
+    "page transition",
+    "mask",
+    "route",
+    "clip-path",
+    "reveal"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Osmo",
+    "url": "https://www.osmo.supply/resource/masked-window-page-transition",
+    "handle": "osmo"
+  },
+  "credits": [],
+  "assets": [
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "night-desert.webp",
+      "author": "steph",
+      "source": "https://www.lummi.ai/photo/nighttime-desert-scene-pszfg",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "page",
+      "type": "string",
+      "default": "(required)",
+      "description": "Id of the page on screen. Change it to start the transition."
+    },
+    {
+      "name": "children",
+      "type": "(page: string) => ReactNode",
+      "default": "(required)",
+      "description": "Draws a page. It gets the id."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "1.5",
+      "description": "Seconds for the whole way."
+    },
+    {
+      "name": "window",
+      "type": "number",
+      "default": "undefined",
+      "description": "Width of the window when it stops half way, in parts of the box."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "18",
+      "description": "Round corners of the window, in px."
+    },
+    {
+      "name": "origin",
+      "type": "{ x: number; y: number }",
+      "default": "undefined",
+      "description": "Where the window comes from, in parts of the box."
+    },
+    {
+      "name": "onDone",
+      "type": "(page: string) => void",
+      "default": "undefined",
+      "description": "Runs when it is done."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "duration",
+      "type": "number",
+      "min": 0.6,
+      "max": 4,
+      "step": 0.1,
+      "default": 1.5
+    },
+    {
+      "prop": "window",
+      "type": "number",
+      "min": 0.2,
+      "max": 0.8,
+      "step": 0.01,
+      "default": 0.37
+    },
+    {
+      "prop": "radius",
+      "type": "number",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 18
+    }
+  ],
+  "createdAt": "2026-12-26T23:15:00Z"
+}

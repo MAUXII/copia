@@ -1,0 +1,139 @@
+{
+  "slug": "burn-scroll",
+  "name": "Burn Scroll",
+  "description": "Sections that burn away as you scroll: a layered edge of fire climbs the page and leaves the next section behind it. The fire feeds on your speed, throws sparks and settles to a thin line of embers.",
+  "category": "effects",
+  "collection": "craft",
+  "tags": [
+    "scroll",
+    "transition",
+    "fire",
+    "section",
+    "svg",
+    "sparks"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Osmo",
+      "url": "https://www.osmo.supply/resource/burn-scroll-transition",
+      "handle": "osmo"
+    }
+  ],
+  "assets": [
+    {
+      "file": "dune-walker.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "required",
+      "description": "The sections, top to bottom. Each one fills the scroll area; give it its own background."
+    },
+    {
+      "name": "charColor",
+      "type": "string",
+      "default": "\"#8f1d14\"",
+      "description": "Layer next to the section that burns."
+    },
+    {
+      "name": "emberColor",
+      "type": "string",
+      "default": "\"#ec4310\"",
+      "description": "Second layer."
+    },
+    {
+      "name": "flameColor",
+      "type": "string",
+      "default": "\"#ff7a4d\"",
+      "description": "Third layer."
+    },
+    {
+      "name": "glowColor",
+      "type": "string",
+      "default": "\"#ffc046\"",
+      "description": "Layer next to the new section."
+    },
+    {
+      "name": "heat",
+      "type": "number",
+      "default": "1",
+      "description": "How much scroll speed feeds the fire. 0 keeps a calm edge."
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "default": "58",
+      "description": "Height of the fire at rest, in px."
+    },
+    {
+      "name": "sparks",
+      "type": "boolean",
+      "default": "true",
+      "description": "Sparks that fly off the edge while it moves."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "heat",
+      "type": "number",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "prop": "thickness",
+      "type": "number",
+      "min": 20,
+      "max": 120,
+      "step": 2,
+      "default": 58
+    },
+    {
+      "prop": "sparks",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "prop": "charColor",
+      "type": "color",
+      "default": "#8f1d14"
+    },
+    {
+      "prop": "emberColor",
+      "type": "color",
+      "default": "#ec4310"
+    },
+    {
+      "prop": "flameColor",
+      "type": "color",
+      "default": "#ff7a4d"
+    },
+    {
+      "prop": "glowColor",
+      "type": "color",
+      "default": "#ffc046"
+    }
+  ],
+  "createdAt": "2026-12-25T23:01:00Z"
+}

@@ -1,0 +1,108 @@
+{
+  "slug": "project-card",
+  "name": "Project Card",
+  "description": "A project in one line: a ring of its tasks, its state and its people. Press it for the list, tick tasks, change the state in place, and point at a face to see only what that person does.",
+  "category": "cards",
+  "tags": [
+    "project",
+    "tasks",
+    "status",
+    "checklist",
+    "avatars",
+    "expand"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Flo",
+    "url": "https://x.com/flohoeller/status/2109230261858656727",
+    "handle": "flohoeller"
+  },
+  "credits": [
+    {
+      "author": "Bencho",
+      "url": "https://bencho.dev/finds/flohoeller-project-card"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "(required)",
+      "description": "Title."
+    },
+    {
+      "name": "tasks",
+      "type": "ProjectTask[]",
+      "default": "(required)",
+      "description": "Items: { id, title, done, person }."
+    },
+    {
+      "name": "people",
+      "type": "ProjectPerson[]",
+      "default": "(required)",
+      "description": "Items: { id, name, image }."
+    },
+    {
+      "name": "status",
+      "type": "ProjectStatus",
+      "default": "(required)",
+      "description": "One of todo, progress, review and done."
+    },
+    {
+      "name": "due",
+      "type": "string",
+      "default": "undefined",
+      "description": "Date after the state."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Controlled state."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "State at the start."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "undefined",
+      "description": "Runs when it opens or closes."
+    },
+    {
+      "name": "onTasksChange",
+      "type": "(tasks: ProjectTask[]) => void",
+      "default": "undefined",
+      "description": "Runs when a task is ticked."
+    },
+    {
+      "name": "onStatusChange",
+      "type": "(status: ProjectStatus) => void",
+      "default": "undefined",
+      "description": "Runs when another state is chosen."
+    },
+    {
+      "name": "onOpenProject",
+      "type": "() => void",
+      "default": "undefined",
+      "description": "Shows \"Open\" at the foot."
+    },
+    {
+      "name": "colors",
+      "type": "Partial<Record<ProjectStatus, string>>",
+      "default": "undefined",
+      "description": "Colours of the four states."
+    }
+  ],
+  "createdAt": "2026-12-26T23:25:00Z"
+}

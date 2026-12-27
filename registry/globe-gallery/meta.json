@@ -1,0 +1,217 @@
+{
+  "slug": "globe-gallery",
+  "name": "Globe Gallery",
+  "description": "Photos tiled over a globe you can spin. Copia added pressing a photo: the globe turns it to face you and lifts it out while the rest steps back.",
+  "category": "cards",
+  "tags": [
+    "gallery",
+    "globe",
+    "3d",
+    "drag",
+    "photos",
+    "three"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Osmo",
+    "url": "https://www.osmo.supply/resource/globe-gallery",
+    "handle": "osmo"
+  },
+  "assets": [
+    {
+      "file": "dune-walker.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "red-umbrella.webp",
+      "author": "Pablo Stanley",
+      "source": "https://www.lummi.ai/photo/solitude-at-the-beach-r4cwn",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "palms.webp",
+      "author": "mariana",
+      "source": "https://www.lummi.ai/photo/three-palm-trees-in-a-row-with-an-ocean-in-the-backgr-77df30a0-8fe8-4fc1-9d76-2624cc07967d-Y7wHe",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "cloud.webp",
+      "author": "Ricardo Matos",
+      "source": "https://www.lummi.ai/photo/surreal-floating-landscape-5h1ml",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "red-bench.webp",
+      "author": "viridianagdz",
+      "source": "https://www.lummi.ai/photo/minimalist-geometric-composition-SBDGZ",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "chrome-drops.webp",
+      "author": "nikadominguez_",
+      "source": "https://www.lummi.ai/photo/floating-metallic-droplets-cdwx",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "dune-flowers.webp",
+      "author": "milan-bundalo",
+      "source": "https://www.lummi.ai/photo/desert-bloom-serenity-uh2u7",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "white-corner.webp",
+      "author": "mikiwa",
+      "source": "https://www.lummi.ai/photo/modern-building-corner-dr5dz",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "red-hair.webp",
+      "author": "berryone",
+      "source": "https://www.lummi.ai/photo/vivid-portrait-of-woman-fc-mm",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "violet-dancer.webp",
+      "author": "studiomiklus",
+      "source": "https://www.lummi.ai/photo/ethereal-dancer-motion-br7um",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "line-face.webp",
+      "author": "nikadominguez_",
+      "source": "https://www.lummi.ai/photo/minimalist-abstract-face-illustration-ae_2g",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "torii.webp",
+      "author": "Lin Mei",
+      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "red-portrait.webp",
+      "author": "pablostanley",
+      "source": "https://www.lummi.ai/photo/crimson-contemplation-5sozs",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "orchid.webp",
+      "author": "ms.designs.0711",
+      "source": "https://www.lummi.ai/photo/artistic-orchid-close-up-pv618",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "turtleneck.webp",
+      "author": "rena",
+      "source": "https://www.lummi.ai/photo/blurred-monochrome-portrait-noadq",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "fuji.webp",
+      "author": "JJ Ying",
+      "source": "https://unsplash.com/photos/mt-fuji-japan-9Qwbfa_RM94",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "three"
+  ],
+  "props": [
+    {
+      "name": "images",
+      "type": "{ src, alt }[]",
+      "default": "required",
+      "description": "Photos. They repeat until the globe is full."
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "default": "7",
+      "description": "Bands from top to bottom."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "0.12",
+      "description": "Space between tiles, as a share of a tile."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "0.1",
+      "description": "Roundness of the tile corners, as a share of its height."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "6",
+      "description": "Degrees a second it turns by itself. 0 is still."
+    },
+    {
+      "name": "fade",
+      "type": "number",
+      "default": "0.78",
+      "description": "How much the far side fades into the page, from 0 to 1."
+    },
+    {
+      "name": "selected / onSelect",
+      "type": "number | null / (index) => void",
+      "default": "- / -",
+      "description": "Photo in front, by its index in `images`. Controlled or not."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes. Give it a size; the globe fits itself in."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "rows",
+      "type": "number",
+      "min": 5,
+      "max": 11,
+      "step": 2,
+      "default": 7
+    },
+    {
+      "prop": "gap",
+      "type": "number",
+      "min": 0,
+      "max": 0.4,
+      "step": 0.02,
+      "default": 0.12
+    },
+    {
+      "prop": "radius",
+      "type": "number",
+      "min": 0,
+      "max": 0.5,
+      "step": 0.02,
+      "default": 0.1
+    },
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": -30,
+      "max": 30,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "prop": "fade",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.02,
+      "default": 0.78
+    }
+  ],
+  "createdAt": "2026-12-25T23:09:00Z"
+}

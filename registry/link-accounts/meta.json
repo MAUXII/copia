@@ -1,0 +1,106 @@
+{
+  "slug": "link-accounts",
+  "name": "Link Accounts",
+  "description": "Two logos go around each other while the accounts connect. They part for a lock, and end as one logo with a tick. The steps come from your own code.",
+  "category": "cards",
+  "collection": "craft",
+  "tags": [
+    "connect",
+    "bank",
+    "accounts",
+    "progress",
+    "oauth",
+    "steps"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Divan Raj",
+      "url": "https://x.com/desdivj/status/2132777872838610957",
+      "handle": "desdivj"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "from",
+      "type": "LinkedParty",
+      "default": "(required)",
+      "description": "First account: { name, logo }."
+    },
+    {
+      "name": "to",
+      "type": "LinkedParty",
+      "default": "(required)",
+      "description": "Second account: { name, logo }."
+    },
+    {
+      "name": "steps",
+      "type": "string[]",
+      "default": "(required)",
+      "description": "One line for each step. The last one has the lock."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "(required)",
+      "description": "Step that runs now. Give the number of steps when all is done."
+    },
+    {
+      "name": "details",
+      "type": "{ label, value }[]",
+      "default": "undefined",
+      "description": "Rows that show at the end."
+    },
+    {
+      "name": "doneLabel",
+      "type": "string",
+      "default": "\"Done\"",
+      "description": "Text of the button."
+    },
+    {
+      "name": "onDone",
+      "type": "() => void",
+      "default": "undefined",
+      "description": "Runs on the button."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#34c759\"",
+      "description": "Colour of the tick."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "26",
+      "description": "Turns a minute of the logos."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#34c759"
+    },
+    {
+      "prop": "speed",
+      "type": "number",
+      "min": 8,
+      "max": 60,
+      "step": 1,
+      "default": 26
+    }
+  ],
+  "createdAt": "2026-12-26T21:40:00Z"
+}

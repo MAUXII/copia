@@ -1,0 +1,105 @@
+{
+  "slug": "fingerprint-button",
+  "name": "Fingerprint Button",
+  "description": "A key of glossy plastic. It sinks where you press it and keeps your fingerprint for a while. Copia added prints that are drawn, so no two are the same, and a face that leans to your finger.",
+  "category": "buttons",
+  "tags": [
+    "button",
+    "press",
+    "glossy",
+    "3d",
+    "fingerprint",
+    "cta"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Adam Kowalski",
+    "url": "https://x.com/unrootdesign/status/2095546630313304351",
+    "handle": "unrootdesign"
+  },
+  "credits": [
+    {
+      "author": "Memorables (found there)",
+      "url": "https://memorabl.es/work/realistic-button"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "(required)",
+      "description": "Label."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#6d2be0\"",
+      "description": "Colour of the plastic."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "\"#ffffff\"",
+      "description": "Colour of the label."
+    },
+    {
+      "name": "depth",
+      "type": "number",
+      "default": "6",
+      "description": "How far it sinks, in px."
+    },
+    {
+      "name": "smudge",
+      "type": "number",
+      "default": "0.5",
+      "description": "How well the prints show, 0 to 1."
+    },
+    {
+      "name": "fade",
+      "type": "number",
+      "default": "14",
+      "description": "Seconds until a print is gone. 0 keeps it."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#6d2be0"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "depth",
+      "type": "number",
+      "min": 2,
+      "max": 14,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "prop": "smudge",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.02,
+      "default": 0.5
+    },
+    {
+      "prop": "fade",
+      "type": "number",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 14
+    }
+  ],
+  "createdAt": "2026-12-26T16:40:00Z"
+}

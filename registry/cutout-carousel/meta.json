@@ -1,0 +1,89 @@
+{
+  "slug": "cutout-carousel",
+  "name": "Cutout Carousel",
+  "description": "A carousel of cut paper, played at a few pictures a second. The cards at the sides are torn and tremble. The one in the middle is clean, in a frame drawn by hand with its own colour.",
+  "category": "cards",
+  "tags": [
+    "carousel",
+    "drag",
+    "paper",
+    "stop motion",
+    "low fps",
+    "posters"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Eduard Bodak",
+    "url": "https://x.com/eduardbodak/status/2130970294743445794",
+    "handle": "eduardbodak"
+  },
+  "credits": [
+    {
+      "author": "Recent",
+      "url": "https://recent.design/i/1ilbdh7-low-fps-drag-carousel"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "cards",
+      "type": "CutoutCard[]",
+      "default": "(required)",
+      "description": "Five or more. They repeat without an end."
+    },
+    {
+      "name": "fps",
+      "type": "number",
+      "default": "9",
+      "description": "Pictures a second. Low is the point."
+    },
+    {
+      "name": "rough",
+      "type": "number",
+      "default": "0.6",
+      "description": "How rough the paper at the sides is, 0 to 1."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "undefined",
+      "description": "Width of the card in the middle. Without it, it fits the box."
+    },
+    {
+      "name": "onChange",
+      "type": "(index: number) => void",
+      "default": "undefined",
+      "description": "Runs with the number of the item in front."
+    },
+    {
+      "name": "onSelect",
+      "type": "(index: number) => void",
+      "default": "undefined",
+      "description": "Runs when the item in front is pressed."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "fps",
+      "type": "number",
+      "min": 3,
+      "max": 30,
+      "step": 1,
+      "default": 9
+    },
+    {
+      "prop": "rough",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    }
+  ],
+  "createdAt": "2026-12-26T22:40:00Z"
+}

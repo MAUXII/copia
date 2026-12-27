@@ -1,0 +1,117 @@
+{
+  "slug": "film-develop",
+  "name": "Film Develop",
+  "description": "Drop a photo and it comes up like film in a bath. The shadows come first, then the greys, and the colour last, as fast as the upload goes. The bath is a small shader, and without WebGL it falls back to CSS.",
+  "category": "effects",
+  "collection": "craft",
+  "tags": [
+    "upload",
+    "file",
+    "photo",
+    "progress",
+    "film",
+    "dropzone"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Yanis Lebzar (via Memorables)",
+      "url": "https://x.com/dev_ya/status/2118030724955852945"
+    }
+  ],
+  "assets": [
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "kyoto.webp",
+      "author": "Lin Mei",
+      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "coast-road.webp",
+      "author": "cayetanogros",
+      "source": "https://www.lummi.ai/photo/coastal-sunset-road-qybum",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "src",
+      "type": "string | null",
+      "default": "undefined",
+      "description": "Photo on the paper. Leave it out to use the file that people drop."
+    },
+    {
+      "name": "progress",
+      "type": "number",
+      "default": "undefined",
+      "description": "How far the upload is, 0 to 1."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "file name",
+      "description": "Name under the photo."
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": "file size",
+      "description": "For example \"2.6 MB\"."
+    },
+    {
+      "name": "onFile",
+      "type": "(file: File, report: (progress: number) => void) => void | Promise<void>",
+      "default": "undefined",
+      "description": "Gets the file. Call report as the upload goes."
+    },
+    {
+      "name": "onRemove",
+      "type": "() => void",
+      "default": "undefined",
+      "description": "Runs when the photo is removed."
+    },
+    {
+      "name": "paper",
+      "type": "string",
+      "default": "\"#f3efe6\"",
+      "description": "Colour of the paper before the picture comes up."
+    },
+    {
+      "name": "maxSize",
+      "type": "number",
+      "default": "10",
+      "description": "Largest file, in MB."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "\"Drop a photo here\"",
+      "description": "Text of the empty area."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "paper",
+      "type": "color",
+      "default": "#f3efe6"
+    }
+  ],
+  "createdAt": "2026-12-26T16:00:00Z"
+}

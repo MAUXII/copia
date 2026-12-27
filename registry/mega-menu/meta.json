@@ -1,0 +1,98 @@
+{
+  "slug": "mega-menu",
+  "name": "Mega Menu",
+  "description": "One panel for the whole menu: it changes height and its content slides in from the side you come from. Copia added a pill that follows the pointer from link to link, a pause for a pointer on its way down, arrow keys, and columns that fit small screens.",
+  "category": "navigation",
+  "tags": [
+    "menu",
+    "navbar",
+    "dropdown",
+    "hover",
+    "direction",
+    "header"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Osmo",
+    "url": "https://www.osmo.supply/resource/mega-navigation-directional-hover",
+    "handle": "osmo"
+  },
+  "assets": [
+    {
+      "file": "dune-flowers.webp",
+      "author": "milan-bundalo",
+      "source": "https://www.lummi.ai/photo/desert-bloom-serenity-uh2u7",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "white-corner.webp",
+      "author": "mikiwa",
+      "source": "https://www.lummi.ai/photo/modern-building-corner-dr5dz",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "props": [
+    {
+      "name": "logo",
+      "type": "ReactNode",
+      "default": "required",
+      "description": "Left of the bar."
+    },
+    {
+      "name": "items",
+      "type": "{ label, href?, columns? }[]",
+      "default": "required",
+      "description": "The menu. A column takes `title`, `links` ({ label, description?, href? }), `content` and `tinted`."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "default": "-",
+      "description": "Buttons on the right."
+    },
+    {
+      "name": "open / onOpenChange",
+      "type": "number / (index) => void",
+      "default": "- / -",
+      "description": "Open item by its index; -1 is closed. Leave unset to let the menu keep its own."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "default": "\"#5b2df5\"",
+      "description": "Tint of the marked columns, the pill and the focus ring."
+    },
+    {
+      "name": "veilColor",
+      "type": "string",
+      "default": "\"#0b0b12\"",
+      "description": "What dims the page while the menu is open."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "-",
+      "description": "Extra classes for the root element."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "accentColor",
+      "type": "color",
+      "default": "#5b2df5"
+    },
+    {
+      "prop": "veilColor",
+      "type": "color",
+      "default": "#0b0b12"
+    }
+  ],
+  "createdAt": "2026-12-25T23:06:00Z"
+}

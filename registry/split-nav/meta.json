@@ -1,0 +1,98 @@
+{
+  "slug": "split-nav",
+  "name": "Split Nav",
+  "description": "One bar that breaks apart around the page you are on. The open page gets its colour and room on both sides, and the pieces next to it grow round ends. Copia added a small crack around the piece under the pointer and arrow keys.",
+  "category": "navigation",
+  "tags": [
+    "nav",
+    "navigation",
+    "tabs",
+    "menu",
+    "split",
+    "spring"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Swami Malode",
+    "url": "https://x.com/SwamiMalode/status/2094065656648134690",
+    "handle": "swamimalode"
+  },
+  "credits": [
+    {
+      "author": "Bencho (found there)",
+      "url": "https://bencho.dev/finds/swami-moving-pill"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "SplitNavItem[]",
+      "default": "(required)",
+      "description": "Pages: { id, label, icon, href }."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "undefined",
+      "description": "Controlled page."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "first item",
+      "description": "Page at the start."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(id: string) => void",
+      "default": "undefined",
+      "description": "Runs when a page is chosen."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#ff3d0a\"",
+      "description": "Colour of the open page."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "default": "\"#ffffff\"",
+      "description": "Text on that colour."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "8",
+      "description": "Room on both sides of the open page, in px."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#ff3d0a"
+    },
+    {
+      "prop": "textColor",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "prop": "gap",
+      "type": "number",
+      "min": 2,
+      "max": 20,
+      "step": 1,
+      "default": 8
+    }
+  ],
+  "createdAt": "2026-12-26T12:10:00Z"
+}

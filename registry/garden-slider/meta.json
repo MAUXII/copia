@@ -1,0 +1,125 @@
+{
+  "slug": "garden-slider",
+  "name": "Garden Slider",
+  "description": "Drag, and a garden grows behind a bee. Go back, and the flowers give their petals to the wind. It is a normal range input underneath. Copia added wind from the speed of the drag, colours of your own and a density.",
+  "category": "effects",
+  "tags": [
+    "slider",
+    "range",
+    "flowers",
+    "garden",
+    "canvas",
+    "playful"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Sasha Balandina",
+    "url": "https://x.com/aleksksaa/status/2111107877473603928",
+    "handle": "aleksksaa"
+  },
+  "credits": [
+    {
+      "author": "Memorables (found there)",
+      "url": "https://memorabl.es/work/garden-slider"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "(required)",
+      "description": "Name of the value."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "default": "undefined",
+      "description": "Controlled value."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "default": "min",
+      "description": "Value at the start."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number) => void",
+      "default": "undefined",
+      "description": "Runs while you drag."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "default": "0",
+      "description": "Lowest value."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "100",
+      "description": "Highest value."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "1",
+      "description": "Size of a step."
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "default": "n%",
+      "description": "Text of the value."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#5f9e5a\"",
+      "description": "Grass and stems."
+    },
+    {
+      "name": "petals",
+      "type": "string[]",
+      "default": "six colours",
+      "description": "Colours of the flowers."
+    },
+    {
+      "name": "density",
+      "type": "number",
+      "default": "7",
+      "description": "Flowers for each 100 px."
+    },
+    {
+      "name": "bee",
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows the bee."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#5f9e5a"
+    },
+    {
+      "prop": "density",
+      "type": "number",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 7
+    },
+    {
+      "prop": "bee",
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "createdAt": "2026-12-26T12:50:00Z"
+}

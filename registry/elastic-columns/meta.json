@@ -1,0 +1,209 @@
+{
+  "slug": "elastic-columns",
+  "name": "Elastic Columns",
+  "description": "Scroll, and the column under your pointer comes at once. The others follow later and later, as if they hung on rubber, and stretch a little on a hard scroll. The scroll itself stays the browser's own.",
+  "category": "effects",
+  "collection": "craft",
+  "tags": [
+    "scroll",
+    "masonry",
+    "grid",
+    "gallery",
+    "spring",
+    "columns"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Codrops, Elastic Grid Scroll",
+      "url": "https://tympanus.net/codrops/?p=94826"
+    }
+  ],
+  "assets": [
+    {
+      "file": "orange-dune.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "kyoto.webp",
+      "author": "Lin Mei",
+      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "blue-portrait.webp",
+      "author": "existacial",
+      "source": "https://www.lummi.ai/photo/abstract-portrait-sqvo",
+      "license": "Lummi License"
+    },
+    {
+      "file": "red-umbrella.webp",
+      "author": "Pablo Stanley",
+      "source": "https://www.lummi.ai/photo/solitude-at-the-beach-r4cwn",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "northern-lights.webp",
+      "author": "pablostanley",
+      "source": "https://www.lummi.ai/photo/majestic-snowy-mountains-and-northern-lights-5pag0",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "fern.webp",
+      "author": "Clemara Studio (background removed by Copia)",
+      "source": "https://www.lummi.ai/photo/lush-green-fern-xd15j",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "two-palms.webp",
+      "author": "mariana",
+      "source": "https://www.lummi.ai/photo/three-palm-trees-in-a-row-with-an-ocean-in-the-backgr-77df30a0-8fe8-4fc1-9d76-2624cc07967d-Y7wHe",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "red-silhouette.webp",
+      "author": "kubadesign",
+      "source": "https://www.lummi.ai/photo/dramatic-silhouette-portrait-zqaqg",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "floating-cloud.webp",
+      "author": "Ricardo Matos",
+      "source": "https://www.lummi.ai/photo/surreal-floating-landscape-5h1ml",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "artistic-orchid.webp",
+      "author": "ms.designs.0711",
+      "source": "https://www.lummi.ai/photo/artistic-orchid-close-up-pv618",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "coast-road.webp",
+      "author": "cayetanogros",
+      "source": "https://www.lummi.ai/photo/coastal-sunset-road-qybum",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "night-desert.webp",
+      "author": "steph",
+      "source": "https://www.lummi.ai/photo/nighttime-desert-scene-pszfg",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "elegant-red-portrait.webp",
+      "author": "axelnascimentto",
+      "source": "https://www.lummi.ai/photo/elegant-red-portrait-lx5ig",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "fuji.webp",
+      "author": "JJ Ying",
+      "source": "https://unsplash.com/photos/mt-fuji-japan-9Qwbfa_RM94",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "surreal-face.webp",
+      "author": "SHIHO",
+      "source": "https://www.lummi.ai/photo/surreal-face-art-vl8nd",
+      "license": "Lummi License"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "photos",
+      "type": "ElasticPhoto[]",
+      "default": "(required)",
+      "description": "Photos: { id, src, alt, ratio }."
+    },
+    {
+      "name": "column",
+      "type": "number",
+      "default": "170",
+      "description": "Column width to aim for, in px."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "10",
+      "description": "Space between photos, in px."
+    },
+    {
+      "name": "lag",
+      "type": "number",
+      "default": "0.5",
+      "description": "How late the last column is, 0 to 1."
+    },
+    {
+      "name": "from",
+      "type": "\"pointer\" | \"left\" | \"center\"",
+      "default": "\"pointer\"",
+      "description": "Where the pull starts."
+    },
+    {
+      "name": "stretch",
+      "type": "number",
+      "default": "0.5",
+      "description": "How much the photos stretch with the speed, 0 to 1."
+    },
+    {
+      "name": "onSelect",
+      "type": "(photo: ElasticPhoto) => void",
+      "default": "undefined",
+      "description": "Runs when a photo is pressed."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "lag",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    {
+      "prop": "stretch",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    {
+      "prop": "column",
+      "type": "number",
+      "min": 90,
+      "max": 320,
+      "step": 10,
+      "default": 170
+    },
+    {
+      "prop": "from",
+      "type": "select",
+      "options": [
+        "pointer",
+        "left",
+        "center"
+      ],
+      "default": "pointer"
+    }
+  ],
+  "createdAt": "2026-12-26T16:30:00Z"
+}

@@ -1,0 +1,90 @@
+{
+  "slug": "liquid-arrow-button",
+  "name": "Liquid Arrow Button",
+  "description": "A button that holds its arrow like a drop. Point at it: the neck gets thin and snaps, and the arrow turns to where you go. A press fires the arrow and the next one takes its place.",
+  "category": "buttons",
+  "collection": "craft",
+  "tags": [
+    "button",
+    "gooey",
+    "liquid",
+    "arrow",
+    "cta",
+    "hover"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Kopp (via Memorables)",
+      "url": "https://x.com/koppkev/status/2118648019490934950"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "(required)",
+      "description": "Label."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "default": "undefined",
+      "description": "Makes it a link."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Shows the drop apart."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "12",
+      "description": "Space between the button and its drop, in px."
+    },
+    {
+      "name": "goo",
+      "type": "number",
+      "default": "6",
+      "description": "How soft the neck is."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "default": "ArrowUpRight",
+      "description": "Icon in the drop."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "gap",
+      "type": "number",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "prop": "goo",
+      "type": "number",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 6
+    }
+  ],
+  "createdAt": "2026-12-26T12:20:00Z"
+}

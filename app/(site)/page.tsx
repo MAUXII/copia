@@ -1,59 +1,38 @@
-import { CommandLine } from "@/components/site/copy-button"
-import Link from "next/link"
-import { ComponentCard } from "@/components/site/component-card"
-import { KeysHero } from "@/components/site/keys-hero"
-import { HeroGlyphBackground } from "@/components/site/hero-glyph-background"
+import { Shantell_Sans } from "next/font/google"
+import { Landing, type Person, type Piece } from "@/components/site/landing/landing"
 import { getComponents } from "@/lib/registry"
 import type { Meta } from "@/lib/schema"
-import { NAMESPACE } from "@/lib/site"
 
-/** A home section: a heading with a "See all" link and up to six cards. */
-function Strip({ title, text, href, items }: { title: string; text: string; href: string; items: Meta[] }) {
-  if (!items.length) return null
-  return (
-    <section className="flex flex-col gap-6">
-      <div className="flex items-end justify-between gap-6">
-        <div className="flex flex-col gap-1">
-          <h2 className="text-2xl font-medium tracking-tight">{title}</h2>
-          <p className="text-sm text-muted-foreground">{text}</p>
-        </div>
-        <Link href={href} className="shrink-0 text-sm text-muted-foreground transition-colors hover:text-foreground">
-          See all →
-        </Link>
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((meta) => (
-          <ComponentCard key={meta.slug} meta={meta} />
-        ))}
-      </div>
-    </section>
-  )
-}
+// Named in the hero one after the other, each with whoever made it first.
+const FEATURED = ["holo-badge", "dynamic-island", "effort-slider", "hover-reel", "ios-caret", "token-swap", "type-frame", "toolbar-tooltip", "stamp-book", "boarding-pass"]
+
+// Two screens of pieces. The first of each is shown large.
+const GRIDS = [
+  ["tracking-hud", "holo-badge", "voice-glow", "type-frame", "spin-reward", "liquid-metal", "dot-field-image", "ios-caret", "light-route"],
+  ["commit-terrain", "glow-chart", "passport-book", "fan-cards", "heartbeat-fire", "swipe-to-send", "glass-orb", "bot-avatar", "text-helix"],
+]
+
+const hand = Shantell_Sans({ subsets: ["latin"], axes: ["BNCE", "INFM"], variable: "--font-hand" })
+
+const shortName = (name: string) => name.split(/,| \(|\s\|/)[0].trim()
 
 export default function Home() {
   const items = getComponents()
-  const example = (items.find((m) => m.slug === "dynamic-island") ?? items[0])?.slug ?? "dynamic-island"
+  const bySlug = new Map(items.map((m) => [m.slug, m]))
+  const piece = (m: Meta): Piece => ({ slug: m.slug, name: m.name, by: m.inspiration.url ? shortName(m.inspiration.author) : null })
+  const pick = (slugs: string[]) => slugs.flatMap((s) => bySlug.get(s) ?? []).map(piece)
+
+  // Everyone whose work was recreated, once each, with one of their pieces.
+  const people = new Map<string, Person>()
+  for (const m of items) {
+    const name = shortName(m.inspiration.author)
+    if (!m.inspiration.url || name.length < 3 || people.has(name)) continue
+    people.set(name, { name, slug: m.slug, piece: m.name, href: m.inspiration.handle ? `/@${m.inspiration.handle}` : `/c/${m.slug}` })
+  }
+  const featured = FEATURED.flatMap((s) => bySlug.get(s) ?? []).map((m) => ({ slug: m.slug, name: m.name, by: shortName(m.inspiration.author) }))
   return (
-    <>
-      {/* The hero follows the theme: white in light, near black in dark. */}
-      <section className="relative isolate flex min-h-[640px] items-center justify-center overflow-hidden bg-white px-4 pt-24 pb-20 text-neutral-900 sm:min-h-[760px] dark:bg-[#0a0a0b] dark:text-neutral-50">
-        <HeroGlyphBackground />
-        <div className="flex w-full flex-col items-center gap-6 text-center">
-          <KeysHero />
-          <p className="max-w-sm text-[15px] leading-relaxed text-neutral-500 dark:text-neutral-400">
-            Free, open-source recreations of the interfaces you wish you&apos;d built. Credited, one file each.
-          </p>
-          <CommandLine command={`npx shadcn add ${NAMESPACE}/${example}`} className="mt-2 w-full max-w-sm border-transparent bg-black/[0.04] backdrop-blur dark:border-transparent dark:bg-white/[0.05]" />
-        </div>
-        <span className="absolute bottom-5 left-6 hidden font-mono text-[11px] tracking-wide text-black/45 dark:text-white/45 sm:block">
-          {String(items.length).padStart(2, "0")} COMPONENTS — MIT
-        </span>
-        <span className="absolute right-6 bottom-5 hidden font-mono text-[11px] tracking-wide text-black/45 dark:text-white/45 sm:block">LAT. &quot;ABUNDANCE&quot;</span>
-      </section>
-      <div id="components" className="mx-auto flex max-w-6xl flex-col gap-20 px-4 pt-16">
-        <Strip title="New craft" text="Copia's own pieces: small interactions that morph and settle. Try them right here." href="/components/craft" items={items.filter((m) => m.collection === "craft").slice(0, 6)} />
-        <Strip title="Latest copies" text="The best interfaces on the web, recreated and credited." href="/components/copies" items={items.filter((m) => m.collection === "copies").slice(0, 6)} />
-      </div>
-    </>
+    <div className={hand.variable}>
+      <Landing total={items.length} featured={featured} grids={GRIDS.map(pick)} people={[...people.values()]} />
+    </div>
   )
 }

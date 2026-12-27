@@ -1,0 +1,108 @@
+{
+  "slug": "quote-card",
+  "name": "Quote Card",
+  "description": "Select a passage and it becomes a card to share. Five looks stand in a row, and a marker runs over the words of the one in front. Copy or save it as a picture, the same as you see it.",
+  "category": "text",
+  "collection": "craft",
+  "tags": [
+    "quote",
+    "share",
+    "selection",
+    "highlight",
+    "blog",
+    "carousel"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "Spotted in Prod, community pick 1190",
+      "url": "https://www.spottedinprod.com/staff-picks/community-1190"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": "(required)",
+      "description": "Your article."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "(required)",
+      "description": "Title at the foot of the card."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "default": "(required)",
+      "description": "Where it was published."
+    },
+    {
+      "name": "looks",
+      "type": "QuoteLook[]",
+      "default": "five looks",
+      "description": "Looks: { name, paper, ink, marker, font, page }."
+    },
+    {
+      "name": "marker",
+      "type": "string",
+      "default": "\"#f6e64b\"",
+      "description": "Colour of the marker."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#2448ff\"",
+      "description": "Paper of the plain card."
+    },
+    {
+      "name": "passage",
+      "type": "QuotePassage | null",
+      "default": "undefined",
+      "description": "Passage on the cards. Null closes them."
+    },
+    {
+      "name": "onPassageChange",
+      "type": "(passage: QuotePassage | null) => void",
+      "default": "undefined",
+      "description": "Runs when the cards open or close."
+    },
+    {
+      "name": "look",
+      "type": "number",
+      "default": "undefined",
+      "description": "Card in front."
+    },
+    {
+      "name": "onLookChange",
+      "type": "(index: number) => void",
+      "default": "undefined",
+      "description": "Runs when another card comes to the front."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "marker",
+      "type": "color",
+      "default": "#f6e64b"
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#2448ff"
+    }
+  ],
+  "createdAt": "2026-12-26T13:50:00Z"
+}

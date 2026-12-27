@@ -1,0 +1,147 @@
+{
+  "slug": "trip-search",
+  "name": "Trip Search",
+  "description": "The search bar grows into three questions: where, when and who. One is open at a time, and each answer folds up into its line and opens the next. Copia added a filter for places, months with a length of stay, and the answer in the closed bar.",
+  "category": "navigation",
+  "tags": [
+    "search",
+    "booking",
+    "travel",
+    "steps",
+    "morph",
+    "form"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Airbnb",
+    "url": "https://www.airbnb.com",
+    "handle": "airbnb"
+  },
+  "credits": [
+    {
+      "author": "Spotted in Prod (found there)",
+      "url": "https://www.spottedinprod.com/apps/airbnb"
+    }
+  ],
+  "assets": [
+    {
+      "file": "lake-braies.webp",
+      "author": "Pietro De Grandi",
+      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "kyoto.webp",
+      "author": "Lin Mei",
+      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "orange-dune.webp",
+      "author": "Mariana Pedroza",
+      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "red-umbrella.webp",
+      "author": "Pablo Stanley",
+      "source": "https://www.lummi.ai/photo/solitude-at-the-beach-r4cwn",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "northern-lights.webp",
+      "author": "pablostanley",
+      "source": "https://www.lummi.ai/photo/majestic-snowy-mountains-and-northern-lights-5pag0",
+      "license": "Lummi License (free, credit appreciated)"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "places",
+      "type": "TripPlace[]",
+      "default": "(required)",
+      "description": "Places: { id, label, src }."
+    },
+    {
+      "name": "months",
+      "type": "string[]",
+      "default": "(required)",
+      "description": "Months to choose from, as 2027-03."
+    },
+    {
+      "name": "guests",
+      "type": "{ label, note }[]",
+      "default": "adults, children, pets",
+      "description": "Kinds of guest."
+    },
+    {
+      "name": "value",
+      "type": "Trip",
+      "default": "undefined",
+      "description": "Controlled answer: { place, length, month, guests }."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(trip: Trip) => void",
+      "default": "undefined",
+      "description": "Runs on every answer."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Controlled state."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "undefined",
+      "description": "Runs when it opens or closes."
+    },
+    {
+      "name": "step",
+      "type": "\"where\" | \"when\" | \"who\"",
+      "default": "undefined",
+      "description": "Question that is open."
+    },
+    {
+      "name": "onStepChange",
+      "type": "(step: TripStep) => void",
+      "default": "undefined",
+      "description": "Runs when another question opens."
+    },
+    {
+      "name": "onSearch",
+      "type": "(trip: Trip) => void",
+      "default": "undefined",
+      "description": "Runs on Search."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#e0245e\"",
+      "description": "Colour of the button."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "default": "\"en\"",
+      "description": "Language of the months."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#e0245e"
+    }
+  ],
+  "createdAt": "2026-12-26T19:10:00Z"
+}

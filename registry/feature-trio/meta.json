@@ -1,0 +1,116 @@
+{
+  "slug": "feature-trio",
+  "name": "Feature Trio",
+  "description": "Three cards tell one thing about your product, then all three turn to the next with a soft blur, one after the other. Tabs, a clock, and a pause for people who read slowly.",
+  "category": "cards",
+  "tags": [
+    "features",
+    "cards",
+    "landing",
+    "autoplay",
+    "tabs",
+    "marketing"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "Roman Tesliuk, ElevenLabs",
+    "url": "https://x.com/RomaTesla/status/2122316404066242649",
+    "handle": "romatesla"
+  },
+  "credits": [
+    {
+      "author": "Recent",
+      "url": "https://recent.design/i/wstxmxc-elevenlabs-feature-cards"
+    }
+  ],
+  "assets": [
+    {
+      "file": "coast-road.webp",
+      "author": "cayetanogros",
+      "source": "https://www.lummi.ai/photo/coastal-sunset-road-qybum",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "portrait-mei.webp",
+      "author": "benginurhajjaj",
+      "source": "https://www.lummi.ai/photo/professional-portrait-qwkc9",
+      "license": "Lummi License (free, credit appreciated)"
+    },
+    {
+      "file": "golden-lake.webp",
+      "author": "Tobias Reich",
+      "source": "https://unsplash.com/photos/JLl83G_pFpc",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "kyoto.webp",
+      "author": "Lin Mei",
+      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
+      "license": "Unsplash License"
+    }
+  ],
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "sets",
+      "type": "TrioSet[]",
+      "default": "(required)",
+      "description": "Items: { id, label, cards }. Each card has a title, a text and a visual."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "undefined",
+      "description": "Controlled value."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "undefined",
+      "description": "Value at the start."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(id: string) => void",
+      "default": "undefined",
+      "description": "Runs on every change."
+    },
+    {
+      "name": "seconds",
+      "type": "number",
+      "default": "5",
+      "description": "Seconds on each set. 0 stops the walk."
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": "0.07",
+      "description": "Seconds between one card and the next when they change."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "seconds",
+      "type": "number",
+      "min": 0,
+      "max": 12,
+      "step": 0.5,
+      "default": 5
+    },
+    {
+      "prop": "stagger",
+      "type": "number",
+      "min": 0,
+      "max": 0.25,
+      "step": 0.01,
+      "default": 0.07
+    }
+  ],
+  "createdAt": "2026-12-26T22:45:00Z"
+}

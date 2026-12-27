@@ -1,0 +1,128 @@
+{
+  "slug": "scrub-number",
+  "name": "Scrub Number",
+  "description": "Hold a number and pull. A small badge over the pointer says how far you went, and past the end the field stretches like rubber. A press lets you type instead.",
+  "category": "buttons",
+  "collection": "craft",
+  "tags": [
+    "slider",
+    "input",
+    "number",
+    "drag",
+    "inspector",
+    "editor"
+  ],
+  "author": {
+    "name": "Copia",
+    "github": "MAUXII"
+  },
+  "inspiration": {
+    "author": "original",
+    "url": null
+  },
+  "credits": [
+    {
+      "author": "David Haz",
+      "url": "https://x.com/davidhaz",
+      "handle": "davidhaz"
+    }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "(required)",
+      "description": "Name of the value."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "default": "undefined",
+      "description": "Controlled value."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "default": "0",
+      "description": "Value at the start."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number) => void",
+      "default": "undefined",
+      "description": "Runs on every change."
+    },
+    {
+      "name": "onCommit",
+      "type": "(value: number) => void",
+      "default": "undefined",
+      "description": "Runs once, when you let go or press Enter."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "default": "0",
+      "description": "Smallest value."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "100",
+      "description": "Biggest value."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "1",
+      "description": "One step."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "default": "undefined",
+      "description": "Unit after the number."
+    },
+    {
+      "name": "pixels",
+      "type": "number",
+      "default": "2",
+      "description": "Pixels that you pull for one step."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "a grey of the theme",
+      "description": "Colour of the filled part."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Turns it off."
+    }
+  ],
+  "controls": [
+    {
+      "prop": "pixels",
+      "type": "number",
+      "min": 1,
+      "max": 8,
+      "step": 0.5,
+      "default": 2
+    },
+    {
+      "prop": "color",
+      "type": "color",
+      "default": "#0a84ff"
+    },
+    {
+      "prop": "disabled",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "createdAt": "2026-12-26T21:50:00Z"
+}
