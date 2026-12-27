@@ -69,15 +69,19 @@ type Props = {
   source: string
   onSource: (id: string) => void
   total: number
+  /** False when everything here is of one kind. */
+  kinds?: boolean
 }
 
 /** The library's controls: what kind, from whom, in which order, and search. */
-export function LibraryToolbar({ category, onCategory, order, onOrder, query, onQuery, sources, source, onSource, total }: Props) {
+export function LibraryToolbar({ category, onCategory, order, onOrder, query, onQuery, sources, source, onSource, total, kinds = true }: Props) {
   return (
     <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-      <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden">
-        <SegmentedControl label="Category" size="sm" options={CATEGORY_OPTIONS} value={category} onValueChange={onCategory} className={TRACK} />
-      </div>
+      {kinds && (
+        <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden">
+          <SegmentedControl label="Category" size="sm" options={CATEGORY_OPTIONS} value={category} onValueChange={onCategory} className={TRACK} />
+        </div>
+      )}
       <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
         {sources.length > 1 && <SourceMenu sources={sources} value={source} total={total} onChange={onSource} />}
         <SegmentedControl label="Sort by" size="sm" labels="active" options={ORDERS} value={order} onValueChange={(v) => onOrder(v as SortOrder)} className={cn(TRACK, "shrink-0 [&>button]:px-2.5")} />

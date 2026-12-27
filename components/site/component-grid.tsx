@@ -3,14 +3,14 @@
 import Link from "next/link"
 import { ArrowUpRight, X } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
-import { filterComponents, sortComponents, type SortOrder } from "@/lib/filter"
-import type { Meta } from "@/lib/schema"
-import { fromSource, OTHERS, OURS, type Source } from "@/lib/sources"
+import { filterComponents, sortComponents, spreadOriginals, type SortOrder } from "@/lib/filter"
+import type { Piece } from "@/lib/library"
+import { fromSource, ORIGINAL, OTHERS, OURS, type Source } from "@/lib/sources"
 import { ComponentCard } from "./component-card"
 import { LibraryToolbar } from "./library-toolbar"
 import { SourceLogo } from "./source-menu"
 
-export function ComponentGrid({ items, fresh, sources = [] }: { items: Meta[]; fresh?: Set<string>; sources?: Source[] }) {
+export function ComponentGrid({ items, fresh, sources = [] }: { items: Piece[]; fresh?: Set<string>; sources?: Source[] }) {
   const [category, setCategory] = useState("all")
   const [query, setQuery] = useState("")
   const [order, setOrder] = useState<SortOrder>("newest")
@@ -18,7 +18,9 @@ export function ComponentGrid({ items, fresh, sources = [] }: { items: Meta[]; f
   const section = useRef<HTMLElement>(null)
   const grid = useRef<HTMLDivElement>(null)
   const family = sources.find((s) => s.id === source) ?? null
-  const visible = sortComponents(filterComponents(fromSource(items, source, sources), category, query), order)
+  const sorted = sortComponents(filterComponents(fromSource(items, source, sources), category, query), order)
+  const visible = order === "newest" ? spreadOriginals(sorted) : sorted
+  const page = family && family.id !== OURS ? { [OTHERS]: { href: "/authors", label: "All authors" }, [ORIGINAL]: { href: "/original", label: "What you get" } }[family.id] ?? { href: `/@${family.id}`, label: "Their page" } : null
 
   // ?from=<handle> opens one family, so a family can be shared as a link.
   useEffect(() => {
@@ -56,6 +58,7 @@ export function ComponentGrid({ items, fresh, sources = [] }: { items: Meta[]; f
           source={source}
           onSource={pickSource}
           total={items.length}
+          kinds={new Set(items.map((m) => m.category)).size > 1}
         />
       </div>
       {family && (
@@ -65,12 +68,12 @@ export function ComponentGrid({ items, fresh, sources = [] }: { items: Meta[]; f
             <p className="truncate text-sm font-medium">{family.name}</p>
             <p className="text-xs text-muted-foreground tabular-nums">
               {visible.length} {visible.length === 1 ? "component" : "components"}
-              {family.id !== OURS && family.id !== OTHERS && " inspired by their work"}
+              {family.id === ORIGINAL ? ", free to play with, the code is for buyers" : family.id !== OURS && family.id !== OTHERS && " inspired by their work"}
             </p>
           </div>
-          {family.id !== OURS && (
-            <Link href={family.id === OTHERS ? "/authors" : `/@${family.id}`} className="inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground">
-              {family.id === OTHERS ? "All authors" : "Their page"}
+          {page && (
+            <Link href={page.href} className="inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground">
+              {page.label}
               <ArrowUpRight className="size-3.5" aria-hidden />
             </Link>
           )}

@@ -1,19 +1,19 @@
 import Link from "next/link"
-import { Bot, Copy, LayoutGrid, Sparkles } from "lucide-react"
+import { AppWindow, Bot, Copy, LayoutGrid, Sparkles } from "lucide-react"
 import { ComponentGrid } from "@/components/site/component-grid"
 import { avatarUrl, getPeople } from "@/lib/authors"
 import { newestSlugs } from "@/lib/filter"
-import { getComponents } from "@/lib/registry"
+import { getLibrary } from "@/lib/library"
 import { getSources } from "@/lib/sources"
 
-export type Collection = "all" | "craft" | "copies" | "agents"
+export type Collection = "all" | "craft" | "copies" | "agents" | "templates"
 
 export const COLLECTIONS: Record<Collection, { label: string; href: string; title: string; intro: string; icon: typeof LayoutGrid }> = {
   all: {
     label: "All",
     href: "/components",
     title: "Components",
-    intro: "Everything in Copia: our own crafted pieces and credited copies of the best interfaces on the web. One file each, free and open source.",
+    intro: "Everything in Copia: our own crafted pieces and credited copies of the best interfaces on the web. One file each. Every copy is free and open source.",
     icon: LayoutGrid,
   },
   craft: { label: "Craft", href: "/components/craft", title: "Craft", intro: "Copia's own pieces: small, clean interactions that morph and settle, made here from scratch.", icon: Sparkles },
@@ -31,11 +31,18 @@ export const COLLECTIONS: Record<Collection, { label: string; href: string; titl
     intro: "Interfaces for AI agents: prompts, streaming answers, thinking and tool states, approvals. Calm, clear motion for software that talks back.",
     icon: Bot,
   },
+  templates: {
+    label: "Templates",
+    href: "/components/templates",
+    title: "Templates",
+    intro: "Whole pages, designed at Copia and put together from the pieces in the library. Open one and use it like a real page.",
+    icon: AppWindow,
+  },
 }
 
 /** The main column of /components, /components/craft and /components/copies; the sidebar lives in their layout. */
 export function Library({ collection }: { collection: Collection }) {
-  const all = getComponents()
+  const all = getLibrary()
   const items = collection === "all" ? all : all.filter((m) => m.collection === collection)
   const meta = COLLECTIONS[collection]
   const sources = getSources(items, getPeople().map((p) => ({ handle: p.handle, name: p.name, logo: avatarUrl(p) })))
@@ -46,13 +53,13 @@ export function Library({ collection }: { collection: Collection }) {
         <p className="mt-3 mb-8 max-w-2xl text-muted-foreground">{meta.intro}</p>
         {/* Collections as tabs on small screens, where the sidebar is hidden. */}
         <div className="mb-8 flex gap-5 text-sm md:hidden">
-          {(Object.keys(COLLECTIONS) as Collection[]).map((c) => (
+          {(Object.keys(COLLECTIONS) as Collection[]).filter((c) => c !== "templates" || all.some((m) => m.collection === c)).map((c) => (
             <Link key={c} href={COLLECTIONS[c].href} className={c === collection ? "font-medium text-foreground" : "text-muted-foreground"}>
               {COLLECTIONS[c].label}
             </Link>
           ))}
         </div>
-        {items.length ? <ComponentGrid items={items} fresh={newestSlugs(all)} sources={sources} /> : <p className="border-t border-border pt-10 text-sm text-muted-foreground">Nothing here yet.</p>}
+        {items.length ? <ComponentGrid items={items} fresh={newestSlugs(all.filter((m) => !m.original))} sources={sources} /> : <p className="border-t border-border pt-10 text-sm text-muted-foreground">Nothing here yet.</p>}
     </div>
   )
 }

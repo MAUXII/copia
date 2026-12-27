@@ -1,8 +1,8 @@
 "use client"
 
-import { Check, ChevronDown, Shapes, Users } from "lucide-react"
+import { Check, ChevronDown, Lock, Shapes, Users } from "lucide-react"
 import { useState } from "react"
-import { OTHERS, OURS, type Source } from "@/lib/sources"
+import { ORIGINAL, OTHERS, OURS, type Source } from "@/lib/sources"
 import { cn } from "@/lib/utils"
 import { Avatar } from "./avatar"
 import { LiquidMenu, LiquidRows, useCloseMenu } from "./liquid-menu"
@@ -14,6 +14,7 @@ export function SourceLogo({ source, className }: { source: Source | null; class
   const box = cn("grid size-5 shrink-0 place-items-center overflow-hidden rounded-[6px]", className)
   if (!source) return <span className={cn(box, "text-muted-foreground")}><Shapes className="size-4" aria-hidden /></span>
   if (source.id === OURS) return <span className={box}><LogoMark className="h-auto w-full" /></span>
+  if (source.id === ORIGINAL) return <span className={cn(box, "bg-foreground text-background")}><Lock className="size-1/2" strokeWidth={2.5} aria-hidden /></span>
   if (source.id === OTHERS) return <span className={cn(box, "text-muted-foreground")}><Users className="size-4" aria-hidden /></span>
   if (!source.logo || state === "broken") return <Avatar src={null} name={source.name} seed={source.id} className={cn("size-5", className)} />
   return (

@@ -2,16 +2,18 @@
 
 import Link from "next/link"
 import { useEffect, useRef } from "react"
-import type { Meta } from "@/lib/schema"
+import type { Piece } from "@/lib/library"
 import { PREVIEW_THEMES } from "@/lib/previews"
 import { cn } from "@/lib/utils"
 import { LiveDemo } from "./live-demo"
 import { NewBadge } from "./new-badge"
+import { OriginalBadge } from "./original/original-badge"
 
-type CardProps = { meta: Meta; isNew?: boolean }
+type CardProps = { meta: Piece; isNew?: boolean }
 
 /** "Apple (iPhone Dynamic Island), studied via …" -> "after Apple". */
-function shortCredit(meta: Meta) {
+function shortCredit(meta: Piece) {
+  if (meta.original) return "made by Copia"
   if (!meta.inspiration.url) return "original"
   return `after ${meta.inspiration.author.split(/,| \(/)[0]}`
 }
@@ -36,7 +38,8 @@ function LiveCard({ meta, isNew }: CardProps) {
 }
 
 export function ComponentCard({ meta, isNew }: CardProps) {
-  if (meta.collection !== "copies") return <LiveCard meta={meta} isNew={isNew} />
+  // Copia Original demos run on their own site, one frame each: too heavy for a grid, so their card plays the video.
+  if (meta.collection !== "copies" && !meta.original) return <LiveCard meta={meta} isNew={isNew} />
   return <VideoCard meta={meta} isNew={isNew} />
 }
 
@@ -80,12 +83,12 @@ function VideoCard({ meta, isNew }: CardProps) {
           <div key={suffix} className={cn("relative size-full", suffix ? "dark:hidden" : "hidden dark:block")}>
             {/* An image and not `poster`: a poster loads at once, also far down the page and in the other theme. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/previews/${meta.slug}${suffix}.webp`} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+            <img src={`${meta.original ?? ""}/previews/${meta.slug}${suffix}.webp`} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
             <video
               ref={(el) => {
                 videos.current[i] = el
               }}
-              src={`/previews/${meta.slug}${suffix}.mp4`}
+              src={`${meta.original ?? ""}/previews/${meta.slug}${suffix}.mp4`}
               muted
               playsInline
               loop
@@ -99,7 +102,7 @@ function VideoCard({ meta, isNew }: CardProps) {
       <div className="flex flex-col gap-0.5 px-2 pt-3 pb-1">
         <span className="flex items-center gap-2 text-sm font-medium">
           {meta.name}
-          {isNew && <NewBadge />}
+          {meta.original ? <OriginalBadge /> : isNew && <NewBadge />}
         </span>
         <span className="truncate text-xs text-muted-foreground">{shortCredit(meta)}</span>
       </div>

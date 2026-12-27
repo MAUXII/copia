@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Code2, Expand, Home, Info, Moon, RotateCcw, Shrink, SlidersHorizontal, Sun } from "lucide-react"
+import { Code2, Expand, Home, Info, Lock, Moon, RotateCcw, Shrink, SlidersHorizontal, Sun } from "lucide-react"
 import { Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { DemoBoundary, lazyDemo } from "../demo-boundary"
 import { defaultValues, type ControlValues } from "@/lib/jsx"
@@ -11,6 +11,8 @@ import { AnimatePresence, motion } from "motion/react"
 import { cn } from "@/lib/utils"
 import { CurvedScrollbar } from "./curved-scrollbar"
 import { InstallCommand } from "./install-command"
+import { LockedInstall } from "../original/unlock"
+import { OriginalStage } from "../original/original-stage"
 
 type Props = {
   name: string
@@ -22,6 +24,8 @@ type Props = {
   controls: Control[]
   /** The specification panel content. */
   info: React.ReactNode
+  /** Set on Copia Original pieces: where the demo runs. Its code is not here. */
+  original?: string
   /** The collection the breadcrumb leads back to. */
   section?: { label: string; href: string }
 }
@@ -47,7 +51,7 @@ function DockButton({ label, onClick, active, children }: { label: string; onCli
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "grid size-8 place-items-center rounded-full bg-white/[0.06] text-neutral-300 transition-colors outline-none hover:bg-white/15 hover:text-white focus-visible:ring-2 focus-visible:ring-white/40 [&_svg]:size-4",
+        "relative grid size-8 place-items-center rounded-full bg-white/[0.06] text-neutral-300 transition-colors outline-none hover:bg-white/15 hover:text-white focus-visible:ring-2 focus-visible:ring-white/40 [&_svg]:size-4",
         active && "bg-white/20 text-white",
       )}
     >
@@ -57,7 +61,7 @@ function DockButton({ label, onClick, active, children }: { label: string; onCli
 }
 
 /** Full-screen component page: the demo fills the viewport, specs slide in from the left. */
-export function ComponentViewer({ name, installTarget, slug, componentName, controls, info, section = { label: "Copies", href: "/components/copies" } }: Props) {
+export function ComponentViewer({ name, installTarget, slug, componentName, controls, info, original, section = { label: "Copies", href: "/components/copies" } }: Props) {
   // The demo renders on the client so customizer values can flow into it as props.
   const Demo = useMemo(() => lazyDemo(slug), [slug])
   const [values, setValues] = useState<ControlValues>(() => defaultValues(controls))
@@ -171,16 +175,20 @@ export function ComponentViewer({ name, installTarget, slug, componentName, cont
           className={cn("relative min-w-0 flex-1 overflow-hidden", !focus && "m-3 rounded-2xl", !focus && panel && "ml-0 max-md:hidden", !focus && customize && "mr-0 max-md:mr-3 max-md:mb-0")}
         >
           {/* The demo owns the whole area; if it is taller, this area scrolls (never a box inside). */}
-          <div
-            data-copia-scroll
-            className={cn("h-full overflow-x-hidden overflow-y-auto transition-colors", light ? "bg-[#f2f2f0] text-neutral-900" : "bg-[#0b0b0c]")}
-          >
-            <div key={run} className={cn("flex min-h-full w-full flex-col bg-background text-foreground", light ? "light" : "dark")}>
-              <DemoBoundary>
-                <Suspense fallback={<div className="flex-1" />}>{Demo && <Demo {...values} />}</Suspense>
-              </DemoBoundary>
+          {original ? (
+            <OriginalStage origin={original} slug={slug} name={name} values={values} light={light} run={run} className="h-full" />
+          ) : (
+            <div
+              data-copia-scroll
+              className={cn("h-full overflow-x-hidden overflow-y-auto transition-colors", light ? "bg-[#f2f2f0] text-neutral-900" : "bg-[#0b0b0c]")}
+            >
+              <div key={run} className={cn("flex min-h-full w-full flex-col bg-background text-foreground", light ? "light" : "dark")}>
+                <DemoBoundary>
+                  <Suspense fallback={<div className="flex-1" />}>{Demo && <Demo {...values} />}</Suspense>
+                </DemoBoundary>
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Dock */}
           <div className={cn("absolute top-3 right-3 z-40 flex items-center gap-1 rounded-full bg-neutral-800/85 p-1 transition-opacity", focus && "opacity-40 hover:opacity-100")}>
@@ -195,6 +203,7 @@ export function ComponentViewer({ name, installTarget, slug, componentName, cont
             </DockButton>
             <DockButton label="Code and details" onClick={() => openPanel(!panel)} active={panel}>
               {panel ? <Code2 /> : <Info />}
+              {original && <Lock aria-hidden strokeWidth={3} className="absolute -top-1 -right-1 !size-4 rounded-full bg-[#ff7a45] p-[3px] text-black" />}
             </DockButton>
             {controls.length > 0 && (
               <DockButton
@@ -247,7 +256,7 @@ export function ComponentViewer({ name, installTarget, slug, componentName, cont
                 exit={{ opacity: 0, y: 10 }}
                 className="absolute inset-x-0 bottom-4 z-30 flex justify-center px-4"
               >
-                <InstallCommand target={installTarget} className="w-full max-w-xl bg-neutral-900/95" />
+                {original ? <LockedInstall className="w-full max-w-xl bg-neutral-900/95" /> : <InstallCommand target={installTarget} className="w-full max-w-xl bg-neutral-900/95" />}
               </motion.div>
             )}
           </AnimatePresence>
