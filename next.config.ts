@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
       { source: "/suggest", destination: "/requests", permanent: true },
       { source: "/copies", destination: "/components/copies", permanent: true },
       { source: "/agents/:path*", destination: "/components/agents", permanent: false },
+      // Two handles for one studio, now one page.
+      { source: "/@made-with-gsap", destination: "/@madewithgsap", permanent: true },
     ]
   },
   async rewrites() {

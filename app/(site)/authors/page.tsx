@@ -1,39 +1,52 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { AuthorWall } from "@/components/site/author-wall"
 import { Avatar } from "@/components/site/avatar"
-import { avatarUrl, getPeople, type Person } from "@/lib/authors"
+import { splitPeople } from "@/lib/author-wall"
+import { avatarUrl, getPeople } from "@/lib/authors"
 
 export const metadata: Metadata = {
   title: "Authors",
-  description: "Everyone Copia credits or who recreated a component, each with their own page.",
+  description: "The people and studios behind the interfaces Copia recreates, each with a page of their own to claim.",
 }
 
-const count = (person: Person) => new Set([...person.made, ...person.inspired, ...person.requested]).size
-
 export default function AuthorsPage() {
-  const people = getPeople()
+  const { sources, makers } = splitPeople(getPeople(), avatarUrl)
   return (
-    <div className="mx-auto max-w-2xl px-4 pt-32">
-      <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">
-        The <span className="font-serif font-light italic">people</span> behind it.
-      </h1>
-      <p className="mt-4 text-muted-foreground">Who made the originals and who recreated them. Every credit gets a page; if one is yours, claim it.</p>
-      <h2 className="mt-12 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">Everyone · {people.length}</h2>
-      <ul className="-mx-3 mt-3 grid gap-1 sm:grid-cols-2">
-        {people.map((person) => (
-          <li key={person.handle}>
-            <Link href={`/@${person.handle}`} className="flex items-center gap-4 rounded-3xl p-3 transition-colors hover:bg-muted">
-              <Avatar src={avatarUrl(person)} name={person.name} seed={person.handle} verified={person.claimed} className="size-20" />
-              <span className="flex min-w-0 flex-col">
-                <span className="truncate text-lg font-medium">{person.name}</span>
-                <span className="truncate text-sm text-muted-foreground">
-                  @{person.handle} · {count(person)} {count(person) === 1 ? "component" : "components"}
+    <div className="px-4 pt-32 md:px-5 md:pt-40">
+      <header className="mb-14 md:mb-20">
+        <h1 className="text-[clamp(2.75rem,8.5vw,7rem)] leading-[0.9] font-medium tracking-[-0.055em] text-balance">Someone made it first.</h1>
+        <p className="mt-7 max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground">
+          These {sources.length} people and studios made the originals, or led us to them. Each one has a page here. <span className="text-foreground">Is one of them you?</span> Find your name, open the page and claim it.
+        </p>
+      </header>
+
+      <AuthorWall people={sources} />
+
+      <section className="pt-28 md:pt-36">
+        <h2 className="text-4xl font-medium tracking-[-0.04em] md:text-5xl">Rebuilt for Copia by</h2>
+        <ul className="mt-8 flex flex-wrap gap-x-12 gap-y-6">
+          {makers.map((maker) => (
+            <li key={maker.handle}>
+              <Link href={`/@${maker.handle}`} className="group flex items-center gap-4 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <Avatar src={maker.avatar} name={maker.name} seed={maker.handle} verified={maker.claimed} className="size-16" />
+                <span>
+                  <span className="block text-2xl font-medium tracking-[-0.04em] decoration-1 underline-offset-4 group-hover:underline">{maker.name}</span>
+                  <span className="text-[15px] text-muted-foreground">
+                    {maker.pieces.length} {maker.pieces.length === 1 ? "piece" : "pieces"}
+                  </span>
                 </span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 text-muted-foreground">
+          <Link href="/publish" className="rounded text-foreground underline decoration-foreground/30 underline-offset-4 outline-none hover:decoration-foreground focus-visible:ring-2 focus-visible:ring-ring">
+            Publish a piece
+          </Link>{" "}
+          and your name goes next.
+        </p>
+      </section>
     </div>
   )
 }
