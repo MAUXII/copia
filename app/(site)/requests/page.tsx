@@ -1,129 +1,86 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
 import { CopyButton } from "@/components/site/copy-button"
-import { Emoji } from "@/components/site/emoji"
-import { RequestForm } from "@/components/site/request-form"
+import { PieceTile } from "@/components/site/piece-tile"
+import { type Made, RequestForm } from "@/components/site/request-form"
 import { buildRequestPrompt } from "@/lib/prompt"
 import { getComponents } from "@/lib/registry"
-import { getRequests, type Request } from "@/lib/requests"
-import { REPO_URL } from "@/lib/site"
-import { cn } from "@/lib/utils"
+import { getRequests } from "@/lib/requests"
+import { linkKey, shortSource } from "@/lib/source-link"
 
 export const metadata: Metadata = {
   title: "Requests",
-  description: "Components people want copied. Vote for one, or build it with your agent.",
+  description: "Saw a good interface? Paste its link. If Copia has it, take it. If not, ask for it.",
 }
 
-// Votes live on GitHub; refresh the page every 10 minutes.
+// Requests live on GitHub; refresh the page every 10 minutes.
 export const revalidate = 600
 
-function hostname(url: string) {
-  return new URL(url).hostname.replace(/^www\./, "")
-}
+/** Pieces that show what they are in one second, at a small size. */
+const SHOWN = ["holo-badge", "type-frame", "heartbeat-fire", "glow-chart", "glass-orb", "swipe-to-send", "voice-glow", "bot-avatar"]
 
-function Row({ request, slug }: { request: Request; slug?: string }) {
-  return (
-    <li className={cn("flex gap-4 py-5", request.done && "opacity-60")}>
-      <a
-        href={request.url}
-        target="_blank"
-        rel="noreferrer"
-        title="Vote with 👍 on GitHub"
-        className="flex h-12 w-11 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl bg-muted text-xs tabular-nums transition-colors hover:bg-[#ff4d1c]/15 hover:text-[#ff7a45]"
-      >
-        <Emoji char="👍" label="" className="size-4" />
-        {request.votes}
-      </a>
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="font-medium">{request.title}</span>
-        {request.description && <p className="line-clamp-2 text-sm text-muted-foreground">{request.description}</p>}
-        <p className="flex flex-wrap gap-x-3 text-xs text-muted-foreground">
-          {request.reference && (
-            <a href={request.reference} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 hover:text-foreground">
-              {hostname(request.reference)}
-              <ArrowUpRight className="size-3" aria-hidden />
-            </a>
-          )}
-          <a href={`https://github.com/${request.by}`} target="_blank" rel="noreferrer" className="hover:text-foreground">
-            by @{request.by}
-          </a>
-          <a href={request.url} target="_blank" rel="noreferrer" className="hover:text-foreground">
-            #{request.number}
-          </a>
-        </p>
-      </div>
-      <div className="flex shrink-0 items-start">
-        {request.done ? (
-          slug ? (
-            <Link href={`/c/${slug}`} className="text-sm text-highlight underline-offset-4 hover:underline">
-              Built →
-            </Link>
-          ) : (
-            <span className="text-sm text-muted-foreground">Done</span>
-          )
-        ) : (
-          <CopyButton
-            value={buildRequestPrompt(request)}
-            label="Copy a prompt to build it with your agent"
-            className="h-8 w-auto gap-1.5 rounded-lg bg-[#ff4d1c]/10 px-3 text-xs text-[#ff7a45] hover:bg-[#ff4d1c]/20"
-          >
-            Build it
-          </CopyButton>
-        )}
-      </div>
-    </li>
-  )
-}
+const line = "text-[clamp(1.25rem,2.4vw,2.25rem)] leading-tight font-medium tracking-[-0.04em]"
 
 export default async function RequestsPage() {
-  const requests = await getRequests()
-  // Closed requests link to the component that fulfilled them.
-  const built = new Map(getComponents().flatMap((meta) => (meta.request ? [[meta.request.issue, meta.slug] as const] : [])))
+  const open = ((await getRequests()) ?? []).filter((request) => !request.done)
+  const copied = getComponents().flatMap(({ slug, name, inspiration }) => (inspiration.url ? [{ slug, name, url: inspiration.url }] : []))
+  const made: Made = {}
+  for (const { slug, name, url } of copied) {
+    const key = linkKey(new URL(url))
+    if (key) made[key] ??= { slug, name }
+  }
+  const links = new Set(copied.map((piece) => piece.url)).size
+  const shown = SHOWN.flatMap((slug) => copied.find((piece) => piece.slug === slug) ?? [])
 
   return (
-    <div className="mx-auto max-w-2xl px-4 pt-32">
-      <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">
-        Wanted<span className="font-serif font-light italic">.</span>
-      </h1>
-      <p className="mt-4 text-muted-foreground">
-        Components people want copied. Vote with <Emoji char="👍" label="thumbs up" /> on the ones you want too, or pick one and press <span className="text-foreground">Build it</span>: it copies a prompt that has your
-        agent recreate it with Copia&apos;s skill and open the pull request.
-      </p>
+    <div className="[--big:clamp(2.125rem,7.2vw,8.25rem)]">
+      <section className="px-4 pt-[20vh] md:px-5">
+        <RequestForm made={made} />
+      </section>
 
-      <section className="mt-12">
-        <h2 className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">Open requests</h2>
-        {requests === null ? (
-          <p className="mt-5 text-sm text-muted-foreground">
-            Could not reach GitHub right now. See the requests on{" "}
-            <a href={`${REPO_URL}/issues?q=label%3Asuggestion`} className="text-highlight underline-offset-4 hover:underline">
-              GitHub
-            </a>
-            .
-          </p>
-        ) : requests.length === 0 ? (
-          <p className="mt-5 text-sm text-muted-foreground">No requests yet. Be the first.</p>
-        ) : (
-          <ul className="mt-2 divide-y">
-            {requests.map((request) => (
-              <Row key={request.number} request={request} slug={built.get(request.number)} />
+      {/* Only when there is one: an empty list tells nothing. */}
+      {open.length > 0 && (
+        <section className="px-4 pt-24 md:px-5">
+          <h2 className="text-muted-foreground">Asked for. Build one with your agent.</h2>
+          <ul className="mt-4 divide-y border-y">
+            {open.map((request) => (
+              <li key={request.number} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-5">
+                <a href={request.url} target="_blank" rel="noreferrer" className="min-w-0 rounded outline-none hover:underline hover:decoration-1 hover:underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring">
+                  <span className={`block break-words ${line}`}>{request.title}</span>
+                  <span className="text-[15px] text-muted-foreground">
+                    {request.reference && `from ${shortSource(request.reference)}, `}asked by @{request.by}
+                  </span>
+                </a>
+                <CopyButton value={buildRequestPrompt(request)} label={`Copy a prompt to build ${request.title} with your agent`} className="h-11 w-auto gap-2 rounded-full bg-muted px-5 text-[15px] font-medium text-foreground">
+                  Copy the prompt
+                </CopyButton>
+              </li>
             ))}
           </ul>
-        )}
-      </section>
+        </section>
+      )}
 
-      <section className="mt-16">
-        <h2 className="mb-5 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">New request</h2>
-        <RequestForm />
+      <section className="pt-[14vh]">
+        <h2 className="px-4 text-(length:--big) leading-[0.98] font-medium tracking-[-0.06em] md:px-5">
+          {links} links in. <br />
+          <span className="text-foreground/35">{copied.length} pieces out.</span>
+        </h2>
+        <div className="group/tiles mt-[7vh] grid grid-cols-2 md:grid-cols-4">
+          {shown.map(({ slug, name, url }) => (
+            <PieceTile key={slug} slug={slug} name={name} source={shortSource(url)} />
+          ))}
+        </div>
+        <p className={`flex flex-wrap gap-x-[0.4em] px-4 pt-10 text-muted-foreground md:px-5 ${line}`}>
+          Yours could be next.
+          <Link href="/components" className="rounded text-foreground underline-offset-4 outline-none hover:underline hover:decoration-1 focus-visible:ring-2 focus-visible:ring-ring">
+            See all of them
+          </Link>
+          or
+          <Link href="/publish" className="rounded text-foreground underline-offset-4 outline-none hover:underline hover:decoration-1 focus-visible:ring-2 focus-visible:ring-ring">
+            publish your own
+          </Link>
+        </p>
       </section>
-
-      <p className="mt-16 text-sm text-muted-foreground">
-        Built it already?{" "}
-        <Link href="/publish" className="text-foreground underline-offset-4 hover:underline">
-          Publish it
-        </Link>
-        .
-      </p>
     </div>
   )
 }
