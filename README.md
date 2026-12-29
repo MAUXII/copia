@@ -6,7 +6,7 @@
 
   <p><b>A copying machine for UI components.</b></p>
 
-  <p>258 free React components, and the open source machine that makes them: it teaches your AI agent to study an interface, rebuild it, improve it and credit its maker.</p>
+  <p>Free React components, and the open source machine that makes them: it teaches your AI agent to study an interface, rebuild it, improve it and credit its maker.</p>
 
   <p>
     <a href="https://www.copiaui.dev">Website</a> ·
@@ -87,8 +87,8 @@
   </tr>
 </table>
 
-The library holds 205 copies like these, plus 53 pieces of Copia's own: 29
-small interactions and 24 for AI interfaces. [See them all](https://www.copiaui.dev).
+The library holds many more copies like these, plus Copia's own pieces: small
+interactions and parts for AI interfaces. [See them all](https://www.copiaui.dev/components).
 
 ## Copy something new
 
