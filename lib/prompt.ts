@@ -27,3 +27,18 @@ export function buildPrompt(meta: Meta, registryUrl: string, demoSource: string)
     `What it does: ${meta.description}`,
   ].join("\n")
 }
+
+/** The whole way from a link to a pull request, for an agent on the contributor's computer. */
+export function buildPublishPrompt(link = ""): string {
+  const source = link.trim()
+  return [
+    `Copy a component into Copia (${REPO_URL}) and open a pull request in my name.`,
+    source ? `The component: ${source}` : "Ask me for the link to the component before you start.",
+    "",
+    "1. Fork the repository to my GitHub account, clone the fork, create a branch and run npm install.",
+    "2. Follow .agents/skills/copy-component/SKILL.md from start to finish. Credit whoever made the original.",
+    "3. In meta.json, set author to my name and my GitHub username.",
+    "4. Run npm run preview <slug>, npm run check and npm run lint. Fix what they report. The preview needs ffmpeg and Playwright's Chromium.",
+    "5. Show me the result. When I say yes, push the branch and open the pull request to main with the repository's template.",
+  ].join("\n")
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { buildIssueUrl, isValidPrUrl, MAX_ISSUE_URL } from "@/lib/issues"
-import { buildPrompt, buildRequestPrompt } from "@/lib/prompt"
+import { buildPrompt, buildPublishPrompt, buildRequestPrompt } from "@/lib/prompt"
 import { sortRequests, toRequest } from "@/lib/requests"
 import type { Meta } from "@/lib/schema"
 
@@ -84,5 +84,15 @@ describe("requests", () => {
     expect(prompt).toContain('"request": { "issue": 7, "by": "jane" }')
     expect(prompt).toContain("Closes #7")
     expect(prompt).toContain("https://example.com/slider")
+  })
+})
+
+describe("buildPublishPrompt", () => {
+  it("carries the link, or tells the agent to ask for it", () => {
+    expect(buildPublishPrompt(" https://a.dev/x ")).toContain("The component: https://a.dev/x\n")
+    expect(buildPublishPrompt()).toContain("Ask me for the link")
+  })
+  it("makes the agent wait for a yes before the pull request", () => {
+    expect(buildPublishPrompt()).toContain("When I say yes, push the branch and open the pull request")
   })
 })
