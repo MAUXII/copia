@@ -12,10 +12,8 @@ const LINKS = [
   { href: "/components", label: "Components", icon: LayoutGrid, active: (p: string) => (p.startsWith("/components") && !p.endsWith("/agents")) || p.startsWith("/c/") },
   { href: "/components/agents", label: "Agents", icon: Bot, active: (p: string) => p.endsWith("/components/agents") },
   { href: "/guides", label: "Guides", icon: BookOpen, active: (p: string) => p.startsWith("/guides") },
+  { href: "/pricing", label: "Pricing", icon: Tag, active: (p: string) => p === "/pricing" },
 ]
-
-/** Only shown while the library has Copia Original pieces. */
-const PRICING = { href: "/pricing", label: "Pricing", icon: Tag, active: (p: string) => p === "/pricing" }
 
 // One line each, so every row has the same height.
 const COMMUNITY = [
@@ -63,13 +61,13 @@ function CommunityMenu({ onOpen }: { onOpen: () => void }) {
 }
 
 /** Text links: small icon + label, dim until active or hovered. One pill follows the pointer between them. */
-export function NavLinks({ pricing = false }: { pricing?: boolean }) {
+export function NavLinks() {
   const pathname = usePathname()
   const [over, setOver] = useState<string | null>(null)
   const calm = useReducedMotion()
   return (
     <div className="hidden items-center sm:flex" onPointerLeave={() => setOver(null)}>
-      {(pricing ? [...LINKS, PRICING] : LINKS).map(({ href, label, icon: Icon, active }) => (
+      {LINKS.map(({ href, label, icon: Icon, active }) => (
         <Link key={label} href={href} aria-current={active(pathname) ? "page" : undefined} onPointerEnter={(e) => e.pointerType === "mouse" && setOver(label)} className={linkClass(active(pathname))}>
           <AnimatePresence>
             {over === label && (

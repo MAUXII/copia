@@ -41,7 +41,7 @@ export default function PricingPage() {
         <h1 className="text-[clamp(3rem,8.5vw,7rem)] leading-[0.9] font-medium tracking-[-0.055em] text-balance">
           The pieces people ask you about.
         </h1>
-        <p className="mt-7 max-w-lg text-lg leading-relaxed text-pretty text-muted-foreground">Copia Original opens the code of the {originals.length} pieces and templates we design ourselves. Pay once, keep every one. The library stays free.</p>
+        <p className="mt-7 max-w-lg text-lg leading-relaxed text-pretty text-muted-foreground">Copia Original opens the code of the {originals.length || ""} pieces and templates we design ourselves. Pay once, keep every one. The library stays free.</p>
       </header>
 
       <div className="mx-auto mt-14 grid max-w-[920px] gap-3 md:mt-20 md:grid-cols-2">
@@ -83,11 +83,11 @@ export default function PricingPage() {
           </button>
         </section>
       </div>
-      <p className="mt-6 text-center text-sm">
+      {originals.length > 0 && (<p className="mt-6 text-center text-sm">
         <a href="#originals" className="inline-flex items-center gap-1.5 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
           Play with all {originals.length} first <ArrowDown className="size-3.5" aria-hidden />
         </a>
-      </p>
+      </p>)}
 
       <div id="originals" className="scroll-mt-16">
         {[

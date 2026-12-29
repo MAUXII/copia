@@ -1,6 +1,5 @@
 import Link from "next/link"
 import { getStars } from "@/lib/github"
-import { getOriginals } from "@/lib/library"
 import { REPO_URL } from "@/lib/site"
 import { LogoMark } from "./logo"
 import { LocalTime, NavLinks } from "./nav-links"
@@ -23,7 +22,7 @@ export async function Nav() {
         <Link href="/" aria-label="Copia home" className="grid h-8 place-items-center">
           <LogoMark className="h-6 w-[29px]" />
         </Link>
-        <NavLinks pricing={getOriginals().length > 0} />
+        <NavLinks />
         <div className="ml-auto flex items-center gap-3">
           <LocalTime />
           <ThemeToggle />

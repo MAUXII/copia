@@ -2,7 +2,10 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { CopyButton } from "@/components/site/copy-button"
+import { ComponentCard } from "@/components/site/component-card"
 import { Emoji } from "@/components/site/emoji"
+import { EmberFluid } from "@/components/site/landing/ember-fluid"
+import { LinkToPiece } from "@/components/site/link-to-piece"
 import { RequestForm } from "@/components/site/request-form"
 import { buildRequestPrompt } from "@/lib/prompt"
 import { getComponents } from "@/lib/registry"
@@ -17,6 +20,12 @@ export const metadata: Metadata = {
 
 // Votes live on GitHub; refresh the page every 10 minutes.
 export const revalidate = 600
+
+/** Pieces that started as one post or page, shown as link in, component out. */
+const SHOWN = ["glass-orb", "stamp-book", "ios-caret", "retro-monitor", "liquid-metal"]
+const MORE = ["holo-badge", "commit-terrain", "boarding-pass", "now-playing", "dynamic-island", "toolbar-tooltip"]
+
+const card = "relative isolate flex flex-col overflow-hidden rounded-[28px] p-7 sm:p-9"
 
 function hostname(url: string) {
   return new URL(url).hostname.replace(/^www\./, "")
@@ -81,49 +90,70 @@ export default async function RequestsPage() {
   // Closed requests link to the component that fulfilled them.
   const built = new Map(getComponents().flatMap((meta) => (meta.request ? [[meta.request.issue, meta.slug] as const] : [])))
 
+  const pick = (slugs: string[]) => slugs.flatMap((slug) => getComponents().find((m) => m.slug === slug) ?? [])
+  const shown = pick(SHOWN).flatMap((m) => (m.inspiration.url ? [{ slug: m.slug, name: m.name, by: m.inspiration.author.split(/,| \(/)[0], url: m.inspiration.url.replace(/\/$/, "") }] : []))
+
   return (
-    <div className="mx-auto max-w-2xl px-4 pt-32">
-      <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">
-        Wanted<span className="font-serif font-light italic">.</span>
-      </h1>
-      <p className="mt-4 text-muted-foreground">
-        Components people want copied. Vote with <Emoji char="👍" label="thumbs up" /> on the ones you want too, or pick one and press <span className="text-foreground">Build it</span>: it copies a prompt that has your
-        agent recreate it with Copia&apos;s skill and open the pull request.
-      </p>
+    <div className="px-4 pt-32 md:px-8 md:pt-40">
+      <header className="mx-auto flex max-w-4xl flex-col items-center text-center">
+        <h1 className="text-[clamp(3rem,8.5vw,7rem)] leading-[0.9] font-medium tracking-[-0.055em] text-balance">Seen something worth copying?</h1>
+        <p className="mt-7 max-w-md text-lg leading-relaxed text-pretty text-muted-foreground">Send the link. When it gets built, the code is free for everyone, and whoever made it first gets the credit.</p>
+      </header>
 
-      <section className="mt-12">
-        <h2 className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">Open requests</h2>
-        {requests === null ? (
-          <p className="mt-5 text-sm text-muted-foreground">
-            Could not reach GitHub right now. See the requests on{" "}
-            <a href={`${REPO_URL}/issues?q=label%3Asuggestion`} className="text-highlight underline-offset-4 hover:underline">
-              GitHub
-            </a>
-            .
+      <div className="mx-auto mt-14 grid max-w-[1080px] gap-3 md:mt-20 md:grid-cols-2">
+        <section aria-labelledby="ask" className={`${card} bg-muted/70`}>
+          <h2 id="ask" className="mb-7 text-[17px] font-semibold tracking-tight">Your request</h2>
+          <RequestForm />
+        </section>
+        <section aria-labelledby="became" className={`${card} dark bg-[#121213] text-neutral-100`}>
+          <div aria-hidden className="absolute inset-0 -z-10">
+            <EmberFluid level={0.5} foot={0.001} lean={0.4} ground="#121213" />
+          </div>
+          <h2 id="became" className="mb-7 text-[17px] font-semibold tracking-tight">What a link turns into</h2>
+          <LinkToPiece pieces={shown} />
+        </section>
+      </div>
+
+      {requests === null ? (
+        <p className="mt-6 text-center text-sm text-muted-foreground">
+          Could not reach GitHub right now. See the requests on{" "}
+          <a href={`${REPO_URL}/issues?q=label%3Asuggestion`} className="text-foreground underline underline-offset-4">
+            GitHub
+          </a>
+          .
+        </p>
+      ) : (
+        requests.length > 0 && (
+          <section className="grid gap-x-12 gap-y-8 pt-32 lg:grid-cols-[1fr_1.4fr]">
+            <div>
+              <h2 className="text-4xl font-medium tracking-[-0.04em] md:text-5xl">Asked for</h2>
+              <p className="mt-4 max-w-xs text-pretty text-muted-foreground">Vote for the ones you want too, or build one with your agent.</p>
+            </div>
+            <ul className="divide-y border-y">
+              {requests.map((request) => (
+                <Row key={request.number} request={request} slug={built.get(request.number)} />
+              ))}
+            </ul>
+          </section>
+        )
+      )}
+
+      <section className="pt-28">
+        <div className="mb-7 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <h2 className="text-4xl font-medium tracking-[-0.04em] md:text-5xl">These were links too</h2>
+          <p className="text-muted-foreground">
+            Rather build it yourself?{" "}
+            <Link href="/publish" className="text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground">
+              Publish it
+            </Link>
           </p>
-        ) : requests.length === 0 ? (
-          <p className="mt-5 text-sm text-muted-foreground">No requests yet. Be the first.</p>
-        ) : (
-          <ul className="mt-2 divide-y">
-            {requests.map((request) => (
-              <Row key={request.number} request={request} slug={built.get(request.number)} />
-            ))}
-          </ul>
-        )}
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {pick(MORE).map((meta) => (
+            <ComponentCard key={meta.slug} meta={meta} />
+          ))}
+        </div>
       </section>
-
-      <section className="mt-16">
-        <h2 className="mb-5 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">New request</h2>
-        <RequestForm />
-      </section>
-
-      <p className="mt-16 text-sm text-muted-foreground">
-        Built it already?{" "}
-        <Link href="/publish" className="text-foreground underline-offset-4 hover:underline">
-          Publish it
-        </Link>
-        .
-      </p>
     </div>
   )
 }

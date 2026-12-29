@@ -5,45 +5,10 @@ import { useEffect, useRef } from "react"
 import type { Piece } from "@/lib/library"
 import { PREVIEW_THEMES } from "@/lib/previews"
 import { cn } from "@/lib/utils"
-import { LiveDemo } from "./live-demo"
-import { NewBadge } from "./new-badge"
 import { OriginalBadge } from "./original/original-badge"
 
-type CardProps = { meta: Piece; isNew?: boolean }
-
-/** "Apple (iPhone Dynamic Island), studied via …" -> "after Apple". */
-function shortCredit(meta: Piece) {
-  if (meta.original) return "made by Copia"
-  if (!meta.inspiration.url) return "original"
-  return `after ${meta.inspiration.author.split(/,| \(/)[0]}`
-}
-
-/** Craft and agent pieces are small and light, so their card runs the demo live; you can use it right there. */
-function LiveCard({ meta, isNew }: CardProps) {
-  return (
-    <div className="group relative rounded-2xl border bg-card p-2 transition-colors hover:border-foreground/20">
-      <LiveDemo slug={meta.slug} />
-      <Link href={`/c/${meta.slug}`} className="flex items-end justify-between gap-2 rounded-lg px-2 pt-3 pb-1 outline-none focus-visible:outline-2 focus-visible:outline-highlight">
-        <span className="flex flex-col gap-0.5">
-          <span className="flex items-center gap-2 text-sm font-medium">
-            {meta.name}
-            {isNew && <NewBadge />}
-          </span>
-          <span className="truncate text-xs text-muted-foreground">{shortCredit(meta)}</span>
-        </span>
-        <span className="text-xs text-muted-foreground transition-colors group-hover:text-foreground">Open →</span>
-      </Link>
-    </div>
-  )
-}
-
-export function ComponentCard({ meta, isNew }: CardProps) {
-  // Copia Original demos run on their own site, one frame each: too heavy for a grid, so their card plays the video.
-  if (meta.collection !== "copies" && !meta.original) return <LiveCard meta={meta} isNew={isNew} />
-  return <VideoCard meta={meta} isNew={isNew} />
-}
-
-function VideoCard({ meta, isNew }: CardProps) {
+/** Only the video, with no frame, name or credit; those are on the page it opens. A paid piece says so in the corner. */
+export function ComponentCard({ meta }: { meta: Piece }) {
   // One take per theme; CSS shows the one that matches the page and only that one plays.
   const videos = useRef<(HTMLVideoElement | null)[]>([])
   const frame = useRef<HTMLDivElement>(null)
@@ -68,7 +33,8 @@ function VideoCard({ meta, isNew }: CardProps) {
   return (
     <Link
       href={`/c/${meta.slug}`}
-      className="group block rounded-2xl border bg-card p-2 transition-colors hover:border-foreground/20 focus-visible:outline-2 focus-visible:outline-highlight"
+      aria-label={meta.original ? `${meta.name}, Copia Original` : meta.name}
+      className="group block rounded-[24px] focus-visible:outline-2 focus-visible:outline-highlight"
       onMouseEnter={() => shown()?.play().catch(() => {})}
       onMouseLeave={() => {
         videos.current.forEach((v) => {
@@ -78,7 +44,7 @@ function VideoCard({ meta, isNew }: CardProps) {
         })
       }}
     >
-      <div ref={frame} className="aspect-[16/10] overflow-hidden rounded-xl bg-background">
+      <div ref={frame} className="relative aspect-[16/10] overflow-hidden rounded-[24px] bg-card ring-1 ring-foreground/10 transition-shadow group-hover:ring-foreground/25">
         {PREVIEW_THEMES.map(({ suffix }, i) => (
           <div key={suffix} className={cn("relative size-full", suffix ? "dark:hidden" : "hidden dark:block")}>
             {/* An image and not `poster`: a poster loads at once, also far down the page and in the other theme. */}
@@ -98,13 +64,11 @@ function VideoCard({ meta, isNew }: CardProps) {
             />
           </div>
         ))}
-      </div>
-      <div className="flex flex-col gap-0.5 px-2 pt-3 pb-1">
-        <span className="flex items-center gap-2 text-sm font-medium">
-          {meta.name}
-          {meta.original ? <OriginalBadge /> : isNew && <NewBadge />}
-        </span>
-        <span className="truncate text-xs text-muted-foreground">{shortCredit(meta)}</span>
+        {meta.original && (
+          <span className="absolute top-4 left-4 flex">
+            <OriginalBadge />
+          </span>
+        )}
       </div>
     </Link>
   )

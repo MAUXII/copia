@@ -10,7 +10,7 @@ import { ComponentCard } from "./component-card"
 import { LibraryToolbar } from "./library-toolbar"
 import { SourceLogo } from "./source-menu"
 
-export function ComponentGrid({ items, fresh, sources = [] }: { items: Piece[]; fresh?: Set<string>; sources?: Source[] }) {
+export function ComponentGrid({ items, sources = [] }: { items: Piece[]; sources?: Source[] }) {
   const [category, setCategory] = useState("all")
   const [query, setQuery] = useState("")
   const [order, setOrder] = useState<SortOrder>("newest")
@@ -85,7 +85,7 @@ export function ComponentGrid({ items, fresh, sources = [] }: { items: Piece[]; 
       {visible.length > 0 ? (
         <div ref={grid} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((meta) => (
-            <ComponentCard key={meta.slug} meta={meta} isNew={fresh?.has(meta.slug)} />
+            <ComponentCard key={meta.slug} meta={meta} />
           ))}
         </div>
       ) : (

@@ -4,7 +4,8 @@ import { ArrowUpRight } from "lucide-react"
 import { useState } from "react"
 import { buildIssueUrl } from "@/lib/issues"
 
-const field = "w-full rounded-lg border bg-card px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-highlight"
+const field = "w-full rounded-2xl bg-foreground/[0.06] px-4 text-[15px] outline-none placeholder:text-muted-foreground/70 hover:bg-foreground/[0.08] focus-visible:ring-2 focus-visible:ring-highlight"
+const label = "flex flex-col gap-2 text-sm font-medium"
 
 /** "New request": opens a prefilled GitHub issue that shows up on /requests. */
 export function RequestForm() {
@@ -20,32 +21,29 @@ export function RequestForm() {
   }
 
   return (
-    <form onSubmit={submit} onInput={() => setError(null)} className="flex flex-col gap-4">
-      <label className="flex flex-col gap-1.5 text-sm">
-        Component name
-        <input name="title" className={field} placeholder="Elastic slider" />
+    <form onSubmit={submit} onInput={() => setError(null)} className="flex flex-1 flex-col gap-5">
+      <label className={label}>
+        Where did you see it?
+        <input name="reference" type="url" inputMode="url" className={`${field} h-12`} placeholder="Paste a link" />
       </label>
-      <label className="flex flex-col gap-1.5 text-sm">
+      <label className={label}>
+        What should we call it?
+        <input name="title" className={`${field} h-12`} placeholder="Elastic slider" />
+      </label>
+      <label className={`${label} flex-1`}>
         What does it do?
-        <textarea name="description" rows={3} className={field} placeholder="A slider that stretches when you drag past the end…" />
-      </label>
-      <label className="flex flex-col gap-1.5 text-sm">
-        <span>
-          Where did you see it? <span className="text-muted-foreground">(link)</span>
-        </span>
-        <input name="reference" type="url" className={field} placeholder="https://…" />
+        <textarea name="description" rows={3} className={`${field} min-h-24 flex-1 resize-none py-3`} placeholder="It stretches when you drag past the end" />
       </label>
       {error && (
         <p role="alert" className="text-sm text-destructive">
           {error}
         </p>
       )}
-      <div className="flex flex-wrap items-center gap-3">
-        <button type="submit" className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-foreground px-4 text-sm font-medium whitespace-nowrap text-background">
-          Request on GitHub
+      <div className="mt-3">
+        <button type="submit" className="flex h-12 w-full items-center justify-center gap-1.5 rounded-2xl bg-foreground text-[15px] font-semibold text-background outline-none hover:bg-foreground/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+          Send it on GitHub
           <ArrowUpRight className="size-4" aria-hidden />
         </button>
-        <span className="text-xs text-muted-foreground">Opens a prefilled issue. It shows up here within minutes.</span>
       </div>
     </form>
   )

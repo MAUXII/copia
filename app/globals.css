@@ -210,3 +210,21 @@
   animation: none;
   mix-blend-mode: normal;
 }
+
+/* A signature being written (components/site/signature.tsx). The room around it keeps tall letters and tails whole. */
+@keyframes sign {
+  from {
+    clip-path: inset(-40% 105% -40% -5%);
+  }
+  to {
+    clip-path: inset(-40% -5% -40% -5%);
+  }
+}
+@keyframes sign-back {
+  from {
+    clip-path: inset(-40% -5% -40% 105%);
+  }
+  to {
+    clip-path: inset(-40% -5% -40% -5%);
+  }
+}
