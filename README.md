@@ -1,54 +1,150 @@
-# Copia
+<div align="center">
 
-**A copying machine for UI components.** Free and open source.
+  <a href="https://www.copiaui.dev"><img src="./.github/readme/logo.svg" alt="Copia" width="88"></a>
 
-Copia (Latin for *abundance*, and the root of "copy") recreates the best
-interfaces on the web — Apple's Dynamic Island, Vercel's toolbar, Nike's menu,
-iOS progressive blur — as single-file React components you can paste or
-install with the shadcn CLI. Every component credits the people who made the
-original.
+  <h1>Copia</h1>
 
-The repository is the machine: agent skills that teach any AI (Claude Code,
-Codex, Cursor…) to find a component, reverse engineer it with
-[REA](https://github.com/morluto/rea), rebuild it, improve it and credit it.
-The website is the showcase of what the machine has copied so far.
+  <p><b>A copying machine for UI components.</b></p>
 
-## Use a component
+  <p>258 free React components, and the open source machine that makes them: it teaches your AI agent to study an interface, rebuild it, improve it and credit its maker.</p>
 
-```bash
-npx shadcn@latest add @copia/dynamic-island
-```
+  <p>
+    <a href="https://www.copiaui.dev">Website</a> ·
+    <a href="https://www.copiaui.dev/components">Browse components</a> ·
+    <a href="#copy-something-new">Copy something new</a> ·
+    <a href="https://www.copiaui.dev/requests">Request a copy</a> ·
+    <a href="#credit-and-removal">Credit and removal</a>
+  </p>
 
-If your CLI answers `Unknown registry @copia`, install from the URL instead
-(or see [docs/installation.md](docs/installation.md) to add the namespace):
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./.github/readme/commit-terrain-study-light.png">
+    <img src="./.github/readme/commit-terrain-study.png" alt="Commit Terrain cut in half by a line. Left, what Copia studies: a line drawing with notes on its spring and camera. Right, what you download: the finished green land. First made by Enzo Manuel Mangano." width="840">
+  </picture>
 
-```bash
-npx shadcn@latest add https://www.copiaui.dev/r/dynamic-island.json
-```
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./.github/readme/leather-wallet-study-light.png">
+    <img src="./.github/readme/leather-wallet-study.png" alt="Leather Wallet cut in half by a line. Left, what Copia studies: an outline with notes on its springs and grain. Right, what you download: the finished wallet, with cards you can pull by hand. First made by Chánh Đại." width="840">
+  </picture>
 
-Or open any component on the site, copy the code, or copy the ready-made
-prompt for your AI editor.
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./.github/readme/machine-light.png">
+    <img src="./.github/readme/machine.png" alt="How the machine works: you ask for a copy of the Passport Book by Vishal Bhardwaj, the agent finds the original, studies it, rebuilds it as one file, adds something the original lacks and credits the maker." width="840">
+  </picture>
 
-## Copy a new component
+  <p>
+    Commit Terrain was first made by <a href="https://www.spottedinprod.com/reactiive"><b>Enzo Manuel Mangano</b></a>,
+    Leather Wallet by <a href="https://x.com/iamncdai/status/2117279668240044542"><b>Chánh Đại</b></a>
+    and Passport Book by <a href="https://www.spottedinprod.com/vishlbhardwaj"><b>Vishal Bhardwaj</b></a>.
+    <br>The ideas belong to the people who made the originals. Every copy names them and links to their work.
+  </p>
 
-Clone the repo and ask your agent:
+</div>
+
+## Six copies, and who made the originals
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://www.copiaui.dev/c/retro-monitor"><picture><source media="(prefers-color-scheme: light)" srcset=".github/readme/retro-monitor-light.webp"><img src=".github/readme/retro-monitor.webp" alt="Retro Monitor, animated preview" width="400"></picture></a>
+      <br><b><a href="https://www.copiaui.dev/c/retro-monitor">Retro Monitor</a></b>
+      <br>Original by <a href="https://x.com/emilkowalski/status/2130351007544619146"><b>Emil Kowalski</b></a>
+      <br>Copia added a power button.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://www.copiaui.dev/c/typewriter-keyboard"><picture><source media="(prefers-color-scheme: light)" srcset=".github/readme/typewriter-keyboard-light.webp"><img src=".github/readme/typewriter-keyboard.webp" alt="Typewriter Keyboard, animated preview" width="400"></picture></a>
+      <br><b><a href="https://www.copiaui.dev/c/typewriter-keyboard">Typewriter Keyboard</a></b>
+      <br>Original by <a href="https://x.com/soybonjour/status/2125285106591936993"><b>Soybean</b></a>
+      <br>Copia added the paper that takes each letter.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://www.copiaui.dev/c/embossed-coin"><picture><source media="(prefers-color-scheme: light)" srcset=".github/readme/embossed-coin-light.webp"><img src=".github/readme/embossed-coin.webp" alt="Embossed Coin, animated preview" width="400"></picture></a>
+      <br><b><a href="https://www.copiaui.dev/c/embossed-coin">Embossed Coin</a></b>
+      <br>Original by <a href="https://x.com/imharshin/status/2123811084603973725"><b>Harsh Sharma</b></a>
+      <br>Copia added striking it again with your own words, mark or metal.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://www.copiaui.dev/c/receipt-printer"><picture><source media="(prefers-color-scheme: light)" srcset=".github/readme/receipt-printer-light.webp"><img src=".github/readme/receipt-printer.webp" alt="Receipt Printer, animated preview" width="400"></picture></a>
+      <br><b><a href="https://www.copiaui.dev/c/receipt-printer">Receipt Printer</a></b>
+      <br>Original by <a href="https://x.com/RypeArts/status/2130093675137118521"><b>Ryan Putnam</b></a>
+      <br>Copia added a choice of dithering, and sound.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://www.copiaui.dev/c/folding-map"><picture><source media="(prefers-color-scheme: light)" srcset=".github/readme/folding-map-light.webp"><img src=".github/readme/folding-map.webp" alt="Folding Map, animated preview" width="400"></picture></a>
+      <br><b><a href="https://www.copiaui.dev/c/folding-map">Folding Map</a></b>
+      <br>Original by <a href="https://x.com/AdityaSur11/status/2127319220728074315"><b>Adi</b></a>
+      <br>Copia added pulling the folded map open by hand.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://www.copiaui.dev/c/dynamic-island"><picture><source media="(prefers-color-scheme: light)" srcset=".github/readme/dynamic-island-light.webp"><img src=".github/readme/dynamic-island.webp" alt="Dynamic Island, animated preview" width="400"></picture></a>
+      <br><b><a href="https://www.copiaui.dev/c/dynamic-island">Dynamic Island</a></b>
+      <br>Original by <a href="https://developer.apple.com/design/human-interface-guidelines/live-activities"><b>Apple</b></a>
+      <br>Copia added custom content, and every colour as a prop.
+    </td>
+  </tr>
+</table>
+
+The library holds 205 copies like these, plus 53 pieces of Copia's own: 29
+small interactions and 24 for AI interfaces. [See them all](https://www.copiaui.dev).
+
+## Copy something new
+
+This repository is the machine: a set of skills that teach Claude Code, Codex,
+Cursor or any other agent to copy an interface properly. Clone it and ask:
 
 > Copy the progressive blur from skiper-ui.com and add it to Copia.
 
-Your agent reads [`AGENTS.md`](AGENTS.md) and follows the
-[`copy-component`](.agents/skills/copy-component/SKILL.md) skill: it searches
-every good version, investigates how it works, rebuilds it as one file, adds a
-feature, records the preview, runs the checks and writes a case study. Open a
-pull request and it shows up on the site.
+The agent follows the [`copy-component`](.agents/skills/copy-component/SKILL.md) skill:
 
-To only install the skills (the "brain") into your agent:
+1. **Find** the original and the best versions of it.
+2. **Investigate** how it works, with [REA](https://github.com/morluto/rea) when it is available ([how](docs/using-rea.md)).
+3. **Rebuild** it as one file, with typed props, light and dark.
+4. **Add** at least one thing the original did not have.
+5. **Credit** the maker, and write down the technique as a [case study](knowledge/case-studies/).
+
+Open a pull request and the copy joins the site. To use the skills in your own
+project, without cloning:
 
 ```bash
 npx skills add MAUXII/copia
 ```
 
-Prefer to request instead? Use the [requests page](https://copiaui.dev/requests)
-or [open an issue](https://github.com/MAUXII/copia/issues/new/choose).
+No agent at hand? [Request a copy](https://www.copiaui.dev/requests) instead.
+
+## Use a component
+
+You need a React project with Tailwind CSS and
+[shadcn/ui](https://ui.shadcn.com) set up.
+
+```bash
+npx shadcn@latest add @copia/retro-monitor
+```
+
+If the CLI answers `Unknown registry @copia`, install from the URL:
+
+```bash
+npx shadcn@latest add https://www.copiaui.dev/r/retro-monitor.json
+```
+
+You get one file, and it is yours to edit. You can also copy the code, or a
+prompt for your AI editor, from the component's page. More in
+[installation](docs/installation.md).
+
+## Credit and removal
+
+Most components here are recreations, and we do not claim to have invented
+them. Each component page names the original creator, and each
+[case study](knowledge/case-studies/) lists the versions we studied and what we
+changed.
+
+Made something you see here? You can ask us to change the credit or take the
+component down with a
+[removal request](https://github.com/MAUXII/copia/issues/new?template=removal-request.yml).
+We answer within a week. The full policy is in
+[credits and removal](docs/credits-and-removal.md).
 
 ## Develop
 
@@ -61,17 +157,10 @@ npm run check            # validate every component
 npm test
 ```
 
-See [docs/](docs/) for installation, contributing, previews, REA and the
-credit and removal policy.
-
-## Credit and removal
-
-Most components here are recreations. We credit the original creator and the
-versions we studied on every component page and in
-[`knowledge/case-studies/`](knowledge/case-studies/). If you made something
-here and want the credit changed or the component removed, open a
-[removal request](https://github.com/MAUXII/copia/issues/new?template=removal-request.yml).
+Start with [contributing](docs/contributing.md) and [`AGENTS.md`](AGENTS.md). Recording
+previews has [its own guide](docs/previews.md).
 
 ## License
 
-[MIT](LICENSE)
+The code is [MIT](LICENSE). Demo images belong to their authors and are
+[credited separately](public/demo/NOTICE.md).
