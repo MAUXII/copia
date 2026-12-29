@@ -1,16 +1,14 @@
 "use client"
 
 import Link from "next/link"
-import { FileCode2, Infinity as Forever, Lock, Shapes, Terminal, Undo2, X } from "lucide-react"
+import { Lock, X } from "lucide-react"
 import { createContext, useContext, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 import { EmberFluid } from "../landing/ember-fluid"
 import { OFFER } from "./offer"
+import { OfferList } from "./offer-list"
 
 const Unlock = createContext<() => void>(() => {})
-
-/** One for each line of OFFER.includes. */
-const ICONS = [Shapes, FileCode2, Terminal, Forever, Undo2]
 
 /** Holds the one dialog that every lock on the page opens. */
 export function UnlockProvider({ name, children }: { name: string; children: React.ReactNode }) {
@@ -50,20 +48,10 @@ export function UnlockProvider({ name, children }: { name: string; children: Rea
             <span className="text-[44px] leading-none font-semibold tracking-[-0.05em]">{OFFER.price}</span>
             <span className="text-sm text-neutral-400">{OFFER.terms}</span>
           </p>
-          <ul className="mt-8 flex flex-col gap-3.5 text-[15px] font-medium tracking-[-0.01em] text-neutral-200">
-            {OFFER.includes.map((line, i) => {
-              const Icon = ICONS[i]
-              return (
-                <li key={line} className="flex items-center gap-2.5">
-                  <Icon className="size-4 shrink-0 text-white" aria-hidden />
-                  {line}
-                </li>
-              )
-            })}
-          </ul>
+          <OfferList className="mt-8 text-neutral-200" />
           <p className="mt-8 text-sm leading-relaxed text-neutral-200">
             {name} is one of them.{" "}
-            <Link href="/original" className="rounded text-white underline decoration-white/40 underline-offset-4 outline-none hover:decoration-white focus-visible:ring-2 focus-visible:ring-white/40">
+            <Link href="/pricing" className="rounded text-white underline decoration-white/40 underline-offset-4 outline-none hover:decoration-white focus-visible:ring-2 focus-visible:ring-white/40">
               See every Original
             </Link>
           </p>

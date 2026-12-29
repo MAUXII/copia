@@ -23,7 +23,7 @@ export async function Nav() {
         <Link href="/" aria-label="Copia home" className="grid h-8 place-items-center">
           <LogoMark className="h-6 w-[29px]" />
         </Link>
-        <NavLinks original={getOriginals().length > 0} />
+        <NavLinks pricing={getOriginals().length > 0} />
         <div className="ml-auto flex items-center gap-3">
           <LocalTime />
           <ThemeToggle />

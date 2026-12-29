@@ -20,7 +20,7 @@ export function ComponentGrid({ items, fresh, sources = [] }: { items: Piece[]; 
   const family = sources.find((s) => s.id === source) ?? null
   const sorted = sortComponents(filterComponents(fromSource(items, source, sources), category, query), order)
   const visible = order === "newest" ? spreadOriginals(sorted) : sorted
-  const page = family && family.id !== OURS ? { [OTHERS]: { href: "/authors", label: "All authors" }, [ORIGINAL]: { href: "/original", label: "What you get" } }[family.id] ?? { href: `/@${family.id}`, label: "Their page" } : null
+  const page = family && family.id !== OURS ? { [OTHERS]: { href: "/authors", label: "All authors" }, [ORIGINAL]: { href: "/pricing", label: "What you get" } }[family.id] ?? { href: `/@${family.id}`, label: "Their page" } : null
 
   // ?from=<handle> opens one family, so a family can be shared as a link.
   useEffect(() => {

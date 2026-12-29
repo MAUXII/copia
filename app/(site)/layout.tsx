@@ -1,6 +1,7 @@
 import { LogoMark } from "@/components/site/logo"
 import { Nav } from "@/components/site/nav"
 import { RidgelineFooter } from "@/components/site/ridgeline-footer"
+import { getOriginals } from "@/lib/library"
 import { REPO_URL } from "@/lib/site"
 
 const COLUMNS = [
@@ -11,6 +12,7 @@ const COLUMNS = [
       { label: "Craft", href: "/components/craft", badge: "New" },
       { label: "Copies", href: "/components/copies" },
       { label: "Agents", href: "/components/agents" },
+      ...(getOriginals().length ? [{ label: "Pricing", href: "/pricing" }] : []),
     ],
   },
   {

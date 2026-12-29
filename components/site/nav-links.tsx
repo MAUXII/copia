@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { BookOpen, Bot, ChevronDown, LayoutGrid, Lightbulb, Lock, Upload, Users } from "lucide-react"
+import { BookOpen, Bot, ChevronDown, LayoutGrid, Lightbulb, Tag, Upload, Users } from "lucide-react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { useEffect, useState } from "react"
 import { cn } from "@/lib/utils"
@@ -15,7 +15,7 @@ const LINKS = [
 ]
 
 /** Only shown while the library has Copia Original pieces. */
-const ORIGINAL = { href: "/original", label: "Original", icon: Lock, active: (p: string) => p === "/original" }
+const PRICING = { href: "/pricing", label: "Pricing", icon: Tag, active: (p: string) => p === "/pricing" }
 
 // One line each, so every row has the same height.
 const COMMUNITY = [
@@ -63,13 +63,13 @@ function CommunityMenu({ onOpen }: { onOpen: () => void }) {
 }
 
 /** Text links: small icon + label, dim until active or hovered. One pill follows the pointer between them. */
-export function NavLinks({ original = false }: { original?: boolean }) {
+export function NavLinks({ pricing = false }: { pricing?: boolean }) {
   const pathname = usePathname()
   const [over, setOver] = useState<string | null>(null)
   const calm = useReducedMotion()
   return (
     <div className="hidden items-center sm:flex" onPointerLeave={() => setOver(null)}>
-      {(original ? [...LINKS, ORIGINAL] : LINKS).map(({ href, label, icon: Icon, active }) => (
+      {(pricing ? [...LINKS, PRICING] : LINKS).map(({ href, label, icon: Icon, active }) => (
         <Link key={label} href={href} aria-current={active(pathname) ? "page" : undefined} onPointerEnter={(e) => e.pointerType === "mouse" && setOver(label)} className={linkClass(active(pathname))}>
           <AnimatePresence>
             {over === label && (

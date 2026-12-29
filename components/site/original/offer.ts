@@ -2,10 +2,14 @@
 export const OFFER = {
   price: "$49",
   terms: "One payment. No subscription.",
+  /** The price may go up for new buyers as the collection grows. */
+  later: "$49 while the collection grows. Buyers never pay again.",
   includes: [
-    "Every piece and template, now and later",
-    "Full source, one file each",
-    "AI prompt and install command",
+    "Whole pages: chat, billing, account, portfolio",
+    "Pieces you won’t find in the free library",
+    "Everything we add later, at no extra cost",
+    "Source, AI prompt and install command",
+    "Your request gets reviewed first",
     "One person, unlimited projects",
     "Full refund within 14 days",
   ],
