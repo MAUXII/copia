@@ -11,6 +11,7 @@ const COLUMNS = [
       { label: "Craft", href: "/components/craft", badge: "New" },
       { label: "Copies", href: "/components/copies" },
       { label: "Agents", href: "/components/agents" },
+      { label: "Pricing", href: "/pricing" },
     ],
   },
   {

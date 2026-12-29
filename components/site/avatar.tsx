@@ -8,7 +8,7 @@ const GRAIN =
 const HUES = [218, 232, 252, 272, 296, 336, 352, 14, 30, 196, 172]
 
 /** Same handle, same colour: a stable pick from the palette. */
-function hue(seed: string) {
+export function hue(seed: string) {
   let h = 0
   for (const char of seed) h = (Math.imul(h, 31) + char.charCodeAt(0)) | 0
   return HUES[Math.abs(h) % HUES.length]

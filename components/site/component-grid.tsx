@@ -10,7 +10,7 @@ import { ComponentCard } from "./component-card"
 import { LibraryToolbar } from "./library-toolbar"
 import { SourceLogo } from "./source-menu"
 
-export function ComponentGrid({ items, fresh, sources = [] }: { items: Piece[]; fresh?: Set<string>; sources?: Source[] }) {
+export function ComponentGrid({ items, sources = [] }: { items: Piece[]; sources?: Source[] }) {
   const [category, setCategory] = useState("all")
   const [query, setQuery] = useState("")
   const [order, setOrder] = useState<SortOrder>("newest")
@@ -20,7 +20,7 @@ export function ComponentGrid({ items, fresh, sources = [] }: { items: Piece[]; 
   const family = sources.find((s) => s.id === source) ?? null
   const sorted = sortComponents(filterComponents(fromSource(items, source, sources), category, query), order)
   const visible = order === "newest" ? spreadOriginals(sorted) : sorted
-  const page = family && family.id !== OURS ? { [OTHERS]: { href: "/authors", label: "All authors" }, [ORIGINAL]: { href: "/original", label: "What you get" } }[family.id] ?? { href: `/@${family.id}`, label: "Their page" } : null
+  const page = family && family.id !== OURS ? { [OTHERS]: { href: "/authors", label: "All authors" }, [ORIGINAL]: { href: "/pricing", label: "What you get" } }[family.id] ?? { href: `/@${family.id}`, label: "Their page" } : null
 
   // ?from=<handle> opens one family, so a family can be shared as a link.
   useEffect(() => {
@@ -85,7 +85,7 @@ export function ComponentGrid({ items, fresh, sources = [] }: { items: Piece[]; 
       {visible.length > 0 ? (
         <div ref={grid} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((meta) => (
-            <ComponentCard key={meta.slug} meta={meta} isNew={fresh?.has(meta.slug)} />
+            <ComponentCard key={meta.slug} meta={meta} />
           ))}
         </div>
       ) : (
