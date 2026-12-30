@@ -1,98 +1,68 @@
-import { readdirSync, readFileSync } from "node:fs"
-import path from "node:path"
 import type { Metadata } from "next"
-import { ArrowUpRight } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
+import { ComponentCard } from "@/components/site/component-card"
+import { GuideShell } from "@/components/site/guides/article"
+import { CodeBox, TextLink } from "@/components/site/guides/markdown"
+import { OnThisPage } from "@/components/site/guides/on-this-page"
 import { getComponents } from "@/lib/registry"
-import { REPO_URL } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Guides",
-  description: "How Copia copies and crafts components, the techniques behind the effects, and a write-up for every component.",
+  description: "Install a component, have your agent copy a new one, and learn how the effects are made.",
+  alternates: { canonical: "/guides" },
 }
 
-const BLOB = `${REPO_URL}/blob/main`
+const EXAMPLE = "globe-gallery"
 
-const START = [
-  { title: "How Copia copies", hint: "The skill your agent follows to recreate anything", href: `${BLOB}/.agents/skills/copy-component/SKILL.md` },
-  { title: "How Copia crafts", hint: "Copia's style and feel rules for its own pieces", href: `${BLOB}/.agents/skills/craft-component/SKILL.md` },
-  { title: "Agent guide", hint: "AGENTS.md: rules, commands, definition of done", href: `${BLOB}/AGENTS.md` },
-  { title: "Previews", hint: "Recording the light and dark loops", href: `${BLOB}/docs/previews.md` },
+const HEADINGS = [
+  { id: "use-one", title: "Use a component", depth: 2 },
+  { id: "make-one", title: "Make a component", depth: 2 },
+  { id: "learn-how", title: "Learn how it works", depth: 2 },
 ]
 
-/** GitHub's anchor for a markdown heading. */
-const anchor = (title: string) =>
-  title
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, "")
-    .trim()
-    .replace(/\s+/g, "-")
+const MAKE = [
+  { href: "/guides/copy-a-component", title: "Copy a component", text: "Your agent finds the original, studies how it moves and rebuilds it as one file." },
+  { href: "/guides/craft-a-component", title: "Craft a component", text: "Start from an idea of your own and follow the style Copia uses." },
+  { href: "/guides/contributing", title: "Send a component", text: "Open a pull request and get credited on a page with your name." },
+]
 
-function techniques() {
-  const file = ".agents/skills/copy-component/references/techniques.md"
-  const text = readFileSync(path.join(process.cwd(), file), "utf8")
-  return [...text.matchAll(/^## (.+)$/gm)]
-    .map((m) => m[1].trim())
-    .filter((t) => !t.startsWith("<") && !/^(Template|Recording tip)/.test(t))
-    .map((title) => ({ title, href: `${BLOB}/${file}#${anchor(title)}` }))
-}
-
-function caseStudies() {
-  const names = new Map(getComponents().map((m) => [m.slug, m.name]))
-  return readdirSync(path.join(process.cwd(), "knowledge/case-studies"))
-    .filter((f) => f.endsWith(".md"))
-    .map((f) => f.replace(/\.md$/, ""))
-    .map((slug) => ({ title: names.get(slug) ?? slug, href: `${BLOB}/knowledge/case-studies/${slug}.md` }))
-    .sort((a, b) => a.title.localeCompare(b.title))
-}
-
-function Row({ title, hint, href }: { title: string; hint?: string; href: string }) {
-  return (
-    <a href={href} target="_blank" rel="noreferrer" className="group flex h-12 items-center justify-between gap-4 border-b border-border text-sm last:border-0">
-      <span className="flex min-w-0 items-baseline gap-3">
-        <span className="shrink-0 font-medium">{title}</span>
-        {hint && <span className="truncate text-muted-foreground">{hint}</span>}
-      </span>
-      <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" aria-hidden />
-    </a>
-  )
-}
-
-function Section({ title, count, children }: { title: string; count?: number; children: React.ReactNode }) {
-  return (
-    <section className="mt-12">
-      <h2 className="mb-2 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-        {title}
-        {count !== undefined && ` · ${count}`}
-      </h2>
-      <div className="flex flex-col">{children}</div>
-    </section>
-  )
+function Heading({ at, children }: { at: number; children: React.ReactNode }) {
+  return <h2 id={HEADINGS[at].id} className="mt-14 mb-3 scroll-mt-24 text-2xl font-medium tracking-[-0.02em] first:mt-0">{children}</h2>
 }
 
 export default function GuidesPage() {
-  const tech = techniques()
-  const studies = caseStudies()
+  const example = getComponents().find((m) => m.slug === EXAMPLE)
+  const text = "text-[15px] leading-7 text-pretty text-foreground/75"
   return (
-    <div className="mx-auto max-w-2xl px-4 pt-32">
-      <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">
-        Guides<span className="font-serif font-light italic">.</span>
-      </h1>
-      <p className="mt-4 text-muted-foreground">How every piece here was made: the workflow, the techniques with their numbers, and a write-up per component.</p>
-      <Section title="Start here">
-        {START.map((g) => (
-          <Row key={g.title} {...g} />
+    <GuideShell kind="Get started" title="Introduction" description="Copia is a copying machine for interfaces. Take a component from the library, or point your agent at one you saw and let it make the copy." aside={<OnThisPage items={HEADINGS} />}>
+      <Heading at={0}>{HEADINGS[0].title}</Heading>
+      <p className={text}>Every component is one file. Add it with the shadcn CLI and it becomes your code.</p>
+      <CodeBox lang="bash" code={`npx shadcn@latest add @copia/${EXAMPLE}`} />
+      {example && <ComponentCard meta={example} />}
+      <p className={`mt-6 ${text}`}>
+        First time? <TextLink href="/guides/installation">Installation</TextLink> covers the setup, and how to install by hand or from your AI editor.
+      </p>
+
+      <Heading at={1}>{HEADINGS[1].title}</Heading>
+      <p className={text}>The repository has the skills that teach an agent to do it from start to finish.</p>
+      <div className="mt-6 flex flex-col gap-3">
+        {MAKE.map((g) => (
+          <Link key={g.href} href={g.href} className="group flex items-center gap-6 rounded-2xl bg-muted/70 p-5 transition-colors hover:bg-muted">
+            <span className="min-w-0 flex-1">
+              <span className="block font-medium">{g.title}</span>
+              <span className="mt-1 block text-[15px] text-pretty text-muted-foreground">{g.text}</span>
+            </span>
+            <ArrowRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
+          </Link>
         ))}
-      </Section>
-      <Section title="Techniques" count={tech.length}>
-        {tech.map((t) => (
-          <Row key={t.title} {...t} />
-        ))}
-      </Section>
-      <Section title="Case studies" count={studies.length}>
-        {studies.map((c) => (
-          <Row key={c.href} {...c} />
-        ))}
-      </Section>
-    </div>
+      </div>
+
+      <Heading at={2}>{HEADINGS[2].title}</Heading>
+      <p className={text}>
+        Techniques explain one effect at a time, with the numbers that make it feel right. <TextLink href="/guides/techniques/progressive-blur">Progressive blur</TextLink> is a good first one.{" "}
+        <TextLink href="/guides/case-studies">Case studies</TextLink> take one component apart: where it comes from, how it works and what we changed.
+      </p>
+    </GuideShell>
   )
 }

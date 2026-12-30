@@ -25,8 +25,8 @@ const COLUMNS = [
   {
     title: "Learn",
     links: [
-      { label: "Docs", href: `${REPO_URL}/tree/main/docs` },
-      { label: "Case studies", href: `${REPO_URL}/tree/main/knowledge/case-studies` },
+      { label: "Guides", href: "/guides" },
+      { label: "Case studies", href: "/guides/case-studies" },
       { label: "Agent skills", href: `${REPO_URL}/tree/main/.agents/skills` },
     ],
   },
