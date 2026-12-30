@@ -129,15 +129,11 @@ function Original() {
         <p aria-hidden className={cn(words, "inset-x-0 top-[calc(53px+3svh)] text-center text-[19vw] leading-[0.86] md:text-[10.4vw]", closed && "-translate-y-8 opacity-0")}>
           The copies <br className="md:hidden" />are free.
         </p>
-        <p aria-hidden className={cn(words, "inset-x-4 top-[11svh] bottom-[17svh] flex flex-col items-center justify-between text-[17vw] leading-none sm:inset-x-5 md:inset-y-0 md:flex-row md:text-[6.3vw]", !closed && "opacity-0")}>
+        <p aria-hidden className={cn(words, "inset-x-4 top-[11svh] bottom-[11svh] flex flex-col items-center justify-between text-[17vw] leading-none sm:inset-x-5 md:inset-y-0 md:flex-row md:text-[6.3vw]", !closed && "opacity-0")}>
           <span className={cn("transition-transform duration-1000 ease-[cubic-bezier(.16,1,.3,1)]", !closed && "md:translate-x-[8vw]")}>The original</span>
           <span className={cn("transition-transform duration-1000 ease-[cubic-bezier(.16,1,.3,1)]", !closed && "md:-translate-x-[8vw]")}>isn’t.</span>
         </p>
         <Whole name="ORIGINAL" progress={progress} className="absolute inset-0" />
-        <div className={cn("absolute inset-x-4 bottom-6 flex flex-col justify-between gap-2 text-[15px] leading-snug tracking-[-0.015em] transition-opacity duration-700 sm:inset-x-5 sm:flex-row sm:items-end", !closed && "opacity-0")}>
-          <p className="max-w-[23em] text-foreground/55"><span className="font-medium text-foreground">Copia Original.</span> Finished screens, put together from these pieces and ready to ship. Every copy stays free.</p>
-          <p className="font-medium">In the making</p>
-        </div>
       </div>
     </section>
   )

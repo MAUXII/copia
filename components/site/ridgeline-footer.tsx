@@ -3,14 +3,14 @@
 // Site footer adapted from "Ridgeline Dither Footer" by Kedhareswer Naidu
 // (https://21st.dev/@kedhareswer/components/ridgeline-dither-footer, MIT).
 // Copia's changes: Ember palettes that follow the site theme, Geist faces, the
-// Copia mark and links, internal links through next/link, trimmed presets and
-// icons, and a credit line that names the footer's author.
+// Copia mark and links, internal links through next/link, trimmed presets,
+// icons and altimeter, and a credit line that names the footer's author.
 //
 // Six ridges generated from ridged noise recede into drifting valley mist and
 // are printed in 8×8 Bayer dither on a pixel-scaled canvas. When the footer
 // scrolls into view the hairlines draw down, the columns rise out of a blur
 // and the range develops back to front like a print in the tray. The pointer
-// parts the mist, tilts the ridges in parallax and reads the crest's altitude;
+// parts the mist and tilts the ridges in parallax;
 // a click sends a gust through the mist.
 
 import Link from "next/link"
@@ -53,7 +53,6 @@ export interface RidgelineFooterProps {
   mist?: number
   drift?: number
   radius?: number
-  altimeter?: boolean
   maxWidth?: string
   height?: string
   sceneMinHeight?: string
@@ -189,11 +188,6 @@ function rdfRidgeline(cols: number, rows: number, i: number, layers: number, see
   return out
 }
 
-/** Altitude in metres shown for a crest at `crest` rows down a `rows`-tall range. */
-function rdfElevation(crest: number, rows: number, layer: number, layers: number) {
-  const up = rows > 0 ? 1 - Math.min(1, Math.max(0, crest / rows)) : 0
-  return Math.round(420 + up * 2600 + (layers - 1 - layer) * 140)
-}
 // #endregion
 
 const RDF_CSS = `
@@ -288,20 +282,6 @@ const RDF_CSS = `
   position: absolute; left: 0; bottom: 0; display: block; max-width: none;
   image-rendering: pixelated; image-rendering: crisp-edges;
 }
-.rdf-alt {
-  position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; opacity: 0;
-  transition: opacity .35s ease; font: 500 10px/1 var(--rdf-mono); letter-spacing: .08em; color: var(--rdf-ink);
-}
-.rdf-alt i {
-  position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%;
-  background: var(--rdf-paper); box-shadow: 0 0 0 1.5px var(--rdf-ink);
-}
-.rdf-alt b { position: absolute; left: -.5px; bottom: 6px; width: 1px; height: 26px; background: var(--rdf-ink); opacity: .55; }
-.rdf-alt span {
-  position: absolute; left: 0; bottom: 34px; transform: translateX(-50%); white-space: nowrap; padding: 5px 7px 4px;
-  border-radius: 5px; background: color-mix(in srgb, var(--rdf-paper) 88%, transparent); box-shadow: 0 0 0 1px var(--rdf-line);
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
-}
 .rdf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (max-width: 640px) {
@@ -335,7 +315,6 @@ export function RidgelineFooter({
   mist = 0.8,
   drift = 1,
   radius = 130,
-  altimeter = true,
   maxWidth = "1120px",
   height = "600px",
   sceneMinHeight = "260px",
@@ -344,8 +323,6 @@ export function RidgelineFooter({
   const rootRef = React.useRef<HTMLElement | null>(null)
   const sceneRef = React.useRef<HTMLDivElement | null>(null)
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null)
-  const altRef = React.useRef<HTMLDivElement | null>(null)
-  const altTextRef = React.useRef<HTMLSpanElement | null>(null)
   // When the reveal began, shared by the CSS and the canvas so a re-layout never replays it.
   const revealAt = React.useRef<number | null>(null)
   const [inView, setInView] = React.useState(false)
@@ -357,9 +334,9 @@ export function RidgelineFooter({
   const deep = tones[Math.max(1, tones.length - 2)]
   const layers = Math.max(2, Math.min(9, Math.round(ridges)))
 
-  const opts = React.useRef({ mist, drift, radius, altimeter })
+  const opts = React.useRef({ mist, drift, radius })
   React.useLayoutEffect(() => {
-    opts.current = { mist, drift, radius, altimeter }
+    opts.current = { mist, drift, radius }
   })
   const key = [seed, layers, pixel, tones.join(",")].join("|")
 
@@ -437,8 +414,6 @@ export function RidgelineFooter({
     let pe = 0
     let windV = 0
     let windX = 0
-    let altShown = false
-    let altLabel = ""
 
     const layout = () => {
       const rect = scene.getBoundingClientRect()
@@ -581,31 +556,6 @@ export function RidgelineFooter({
         }
       }
       ctx.putImageData(img, 0, 0)
-
-      // The altimeter rides the crest of the ridge under the pointer.
-      const alt = altRef.current
-      const label = altTextRef.current
-      let show = false
-      if (alt && label && o.altimeter && inside && age > 1600) {
-        const x = Math.max(0, Math.min(cols - 1, Math.round(ex)))
-        for (let i = layers - 1; i >= 0; i--) {
-          const crest = colTop[i * cols + x]
-          if (ey >= crest - 6) {
-            show = true
-            alt.style.transform = "translate(" + (x * p).toFixed(1) + "px," + (crest * p).toFixed(1) + "px)"
-            const text = rdfElevation(crest, rows, i, layers).toLocaleString("en-US") + " m"
-            if (text !== altLabel) {
-              altLabel = text
-              label.textContent = text
-            }
-            break
-          }
-        }
-      }
-      if (alt && show !== altShown) {
-        altShown = show
-        alt.style.opacity = show ? "1" : "0"
-      }
 
       const settling =
         Math.abs(tx - ex) + Math.abs(ty - ey) > 0.05 || Math.abs((inside ? 1 : 0) - clear) > 0.005 || Math.abs((live ? pt : 0) - pe) > 0.001 || Math.abs(windV) > 0.002
@@ -788,11 +738,6 @@ export function RidgelineFooter({
         </div>
         <div ref={sceneRef} className="rdf-scene">
           <canvas ref={canvasRef} aria-hidden="true" />
-          <div ref={altRef} className="rdf-alt" aria-hidden="true">
-            <b />
-            <i />
-            <span ref={altTextRef} />
-          </div>
         </div>
       </div>
     </footer>
