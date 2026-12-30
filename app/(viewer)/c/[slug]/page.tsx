@@ -216,7 +216,7 @@ export default async function ComponentPage({ params }: Params) {
           </p>
         )}
         {!original && <p className="mt-2 text-sm">
-          <a href={`${REPO_URL}/blob/main/knowledge/case-studies/${slug}.md`} className="text-neutral-400 underline-offset-4 hover:text-white hover:underline">
+          <a href={`/guides/case-studies/${slug}`} className="text-neutral-400 underline-offset-4 hover:text-white hover:underline">
             Read how it was reverse engineered
           </a>
         </p>}
