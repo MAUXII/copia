@@ -16,7 +16,7 @@ const FADE = "opacity-0 transition-[opacity,translate] duration-300 ease-out gro
  */
 export function PreviewName({ name }: { name: string }) {
   return (
-    <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 flex h-28 items-end">
+    <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 flex h-14 items-end">
       {LAYERS.map(({ blur, mask }) => {
         const image = `linear-gradient(to bottom, ${mask})`
         return (
@@ -27,9 +27,9 @@ export function PreviewName({ name }: { name: string }) {
           />
         )
       })}
-      <span className={`absolute inset-0 bg-linear-to-t from-background/85 via-background/45 via-45% to-transparent ${FADE}`} />
+      <span className={`absolute inset-0 bg-linear-to-t from-background/75 via-background/40 via-50% to-transparent ${FADE}`} />
       <span
-        className={`relative min-w-0 translate-y-1.5 truncate px-5 pb-4 text-[15px] font-medium tracking-tight text-foreground group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:translate-y-0 ${FADE}`}
+        className={`relative min-w-0 translate-y-1.5 truncate px-5 pb-3.5 text-[15px] font-medium tracking-tight text-foreground group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:translate-y-0 ${FADE}`}
       >
         {name}
       </span>
