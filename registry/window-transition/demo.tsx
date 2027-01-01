@@ -3,6 +3,13 @@
 import { useEffect, useRef, useState } from "react"
 import { WindowTransition, type WindowTransitionProps } from "./window-transition"
 
+/** Film stills without text, from TMDB. The films are in meta.json → assets. */
+const STILLS: Record<string, string> = {
+  coast: "/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg",
+  dusk: "/xFlBpDX3LKWfw02ThAqmtZviNDr.jpg",
+}
+const still = (name: string) => `https://image.tmdb.org/t/p/w1280${STILLS[name]}`
+
 type Hand = { to: (place: string | [number, number], ms?: number) => Promise<void>; press: (selector: string, ms?: number) => Promise<void>; down: () => void; up: () => void; type: (selector: string, text: string, ms?: number) => Promise<void>; wait: (ms: number) => Promise<void> }
 
 /** A pointer that shows the piece by itself. It stops for good when you take over. */
@@ -20,11 +27,17 @@ function useHand(play: (hand: Hand) => Promise<void>) {
     const first = el.getBoundingClientRect()
     let x = first.left + first.width * 0.7
     let y = first.top + first.height * 0.85
+    // Only what is inside the piece: on a page that scrolls, the point can lie over something else.
+    const under = () => {
+      const hit = document.elementFromPoint(x, y)
+      return hit && el.contains(hit) ? hit : null
+    }
     const fire = (type: string, target: Element | null, relatedTarget: Element | null = null) => target?.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, composed: true, pointerId: 77, pointerType: "mouse", isPrimary: true, button: 0, buttons: held ? 1 : 0, clientX: x, clientY: y, relatedTarget }))
     const move = () => {
       const box = el.getBoundingClientRect()
-      cursor.style.transform = `translate(${x - box.left}px, ${y - box.top}px)`
-      const next = document.elementFromPoint(x, y)
+      const scale = box.width / el.offsetWidth || 1 // A card shows the piece smaller.
+      cursor.style.transform = `translate(${(x - box.left) / scale}px, ${(y - box.top) / scale}px)`
+      const next = under()
       if (next !== over) {
         fire("pointerout", over, next)
         fire("pointerover", next, over)
@@ -61,7 +74,7 @@ function useHand(play: (hand: Hand) => Promise<void>) {
         hand.up()
       },
       down: () => {
-        held = document.elementFromPoint(x, y)
+        held = under()
         // This pointer is not real, so it is captured by hand.
         for (let node = held; node && node !== el; node = node.parentElement) node.setPointerCapture = () => void (held = node)
         fire("pointerdown", held)
@@ -70,7 +83,7 @@ function useHand(play: (hand: Hand) => Promise<void>) {
         const target = held
         held = null
         fire("pointerup", target)
-        if (target?.contains(document.elementFromPoint(x, y))) target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: x, clientY: y, detail: 1 }))
+        if (target?.contains(under())) target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: x, clientY: y, detail: 1 }))
       },
       type: async (selector, text, ms = 60) => {
         const field = el.querySelector<HTMLInputElement>(selector)
@@ -111,7 +124,7 @@ function useHand(play: (hand: Hand) => Promise<void>) {
   return { root, cursor }
 }
 
-const LINKS = [["home", "House"], ["valley", "Valley"], ["night", "Night"]]
+const LINKS = [["home", "House"], ["coast", "Coast"], ["night", "Night"]]
 
 function Page({ id, go }: { id: string; go: (id: string) => void }) {
   const nav = (
@@ -130,10 +143,10 @@ function Page({ id, go }: { id: string; go: (id: string) => void }) {
         </div>
       </div>
     )
-  const [file, title] = id === "valley" ? ["lake-braies", "The valley"] : ["night-desert", "The night"]
+  const [file, title] = id === "coast" ? ["coast", "The coast"] : ["dusk", "The night"]
   return (
     <div className="relative flex min-h-full flex-col text-white">
-      <img src={`/demo/window-transition/${file}.webp`} alt="" className="absolute inset-0 size-full object-cover" />
+      <img src={still(file)} alt="" className="absolute inset-0 size-full object-cover" />
       <span className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/35" />
       <div className="relative">{nav}</div>
       <h2 className="relative m-auto pb-10 text-[clamp(40px,11vw,104px)] leading-none font-semibold tracking-[-0.055em]">{title}</h2>
@@ -145,7 +158,7 @@ export default function WindowTransitionDemo(props: Partial<WindowTransitionProp
   const [page, setPage] = useState("home")
   const { root, cursor } = useHand(async (hand) => {
     await hand.wait(700)
-    for (const to of ["valley", "night", "home"]) {
+    for (const to of ["coast", "night", "home"]) {
       await hand.press(`[data-to=${to}]`, 500)
       await hand.to([0.7, 0.8], 500)
       await hand.wait(1700)

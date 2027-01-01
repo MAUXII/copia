@@ -5,6 +5,22 @@ import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } fr
 import { useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 
+/** Loads a picture whose pixels can be read. A plain <img> may have cached a copy without the CORS header, so a failure asks the server once more. */
+function loadReadable(img: HTMLImageElement, src: string) {
+  const { onerror } = img
+  img.crossOrigin = "anonymous"
+  img.onerror = () => {
+    img.onerror = onerror
+    fetch(src, { cache: "reload" })
+      .then((answer) => (answer.ok ? answer.blob() : Promise.reject()))
+      .then((blob) => {
+        img.src = URL.createObjectURL(blob)
+      })
+      .catch(() => onerror?.call(img, "error"))
+  }
+  img.src = src
+}
+
 export type PixelRevealProps = {
   /** The picture. Change it to break the old one up and build the new one. */
   src?: string
@@ -87,10 +103,9 @@ function rgb(color: string): [number, number, number] {
 const load = (src: string) =>
   new Promise<HTMLImageElement>((done, fail) => {
     const img = new Image()
-    img.crossOrigin = "anonymous"
     img.onload = () => done(img)
     img.onerror = fail
-    img.src = src
+    loadReadable(img, src)
   })
 
 type Sheet = { src: string; texture: WebGLTexture; ratio: number }

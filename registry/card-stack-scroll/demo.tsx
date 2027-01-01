@@ -1,18 +1,27 @@
 import { CardStackScroll, type CardStackScrollProps } from "./card-stack-scroll"
 
-/** Free photos from Lummi (lummi.ai); authors in meta.json → assets. */
+/** Film stills without text, from TMDB. The films are in meta.json → assets. */
+const STILLS: Record<string, string> = {
+  gargantua: "/tPy2KCum5rJjoDxJlp0hpT3MB2N.jpg",
+  hal: "/ywSZYk8D8kOt572L6k2SBDbdlEC.jpg",
+  cymbal: "/gin2Zg2THaFBoTOxy77QHz5ls3b.jpg",
+  window: "/c6OLXfKAk5BKeR6broC8pYiCquX.jpg",
+  cycles: "/y5UsyvmYx7UgrEMKisUcjzzXUBx.jpg",
+}
+const still = (name: string) => `https://image.tmdb.org/t/p/original${STILLS[name]}`
+
 const CARDS = [
-  { file: "intense-eye", title: "Look closer" },
-  { file: "textured-glass", title: "Glass" },
-  { file: "contrasting-vision", title: "Contrast" },
-  { file: "metallic-droplets", title: "Chrome" },
-  { file: "close-up-eye", title: "Detail" },
+  { file: "hal", title: "Look closer" },
+  { file: "window", title: "Glass" },
+  { file: "gargantua", title: "Contrast" },
+  { file: "cycles", title: "Chrome" },
+  { file: "cymbal", title: "Detail" },
 ]
 
 const items = CARDS.map((card, i) => (
   <div key={card.file} className="relative size-full">
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src={`/demo/card-stack-scroll/${card.file}.webp`} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
+    <img src={still(card.file)} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
     <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
     <div className="absolute inset-x-6 bottom-5 flex items-end justify-between text-white">
       <span className="text-3xl font-medium">{card.title}</span>

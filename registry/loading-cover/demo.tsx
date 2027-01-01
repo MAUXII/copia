@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from "react"
 import { LoadingCover, type LoadingCoverProps } from "./loading-cover"
 
 const photos = [
-  { src: "/demo/loading-cover/red-umbrella.webp", alt: "A red umbrella on a beach" },
-  { src: "/demo/loading-cover/lake-braies.webp", alt: "A green lake between mountains" },
-  { src: "/demo/loading-cover/orange-dune.webp", alt: "A dune in orange light" },
-  { src: "/demo/loading-cover/northern-lights.webp", alt: "Northern lights over snow" },
-  { src: "/demo/loading-cover/night-desert.webp", alt: "A desert at night" },
+  { src: "https://image.tmdb.org/t/p/w1280/kCEXA22ASuq7Y29jnngyaisyA0X.jpg", alt: "A red suit in a white corridor" },
+  { src: "https://image.tmdb.org/t/p/w1280/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg", alt: "A green dress by the sea" },
+  { src: "https://image.tmdb.org/t/p/w1280/lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg", alt: "A figure on an orange dune" },
+  { src: "https://image.tmdb.org/t/p/w1280/jHv81BZkKBhgkG1wNbUbMNvSEte.jpg", alt: "A column of light over a farm" },
+  { src: "https://image.tmdb.org/t/p/original/sl9kwxR8z8IMMJ8EjI55aamPajR.jpg", alt: "A couple above a city at night" },
 ]
 
 export default function LoadingCoverDemo(props: Partial<LoadingCoverProps>) {

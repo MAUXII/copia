@@ -3,6 +3,33 @@
 import { useEffect, useRef } from "react"
 import { PhotoTimeline, type PhotoTimelineProps, type TimelineWork } from "./photo-timeline"
 
+/** Film stills without text, from TMDB. The films are in meta.json → assets. */
+const STILLS: Record<string, string> = {
+  ridge: "/lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg",
+  dunes: "/uUVQCwBsWdQDMssXv1TRvYKnXgS.jpg",
+  duel: "/f6ahdeUZPwUVirr86gcZ1QmiasQ.jpg",
+  glacier: "/iEp8R4AwftEmn7otXT8tuWOvi1Y.jpg",
+  keys: "/5vPW6MPAyCFd84FEQQgtPDmVDPQ.jpg",
+  coast: "/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg",
+  grass: "/ulPs1hyDtE22lkDvFk5yUT6EWIW.jpg",
+  rails: "/1wT3hf8eC7wGrb9M1SF9AypRaMW.jpg",
+  dusk: "/xFlBpDX3LKWfw02ThAqmtZviNDr.jpg",
+  flowers: "/8xlq21ppNksi2qkH9zYg6go1pDt.jpg",
+  corridor: "/kCEXA22ASuq7Y29jnngyaisyA0X.jpg",
+  eclipse: "/uvzXZptrdnLQPPuBHwNGzmLPFIq.jpg",
+  joi: "/gNdLJU9TxrpGx4dkZidjys3fyy0.jpg",
+  vegas: "/9V3jPJyACY1AI1sYvRIwdq8fLNO.jpg",
+  brutal: "/moznI7GGqXWZz1AKfRiObxb171V.jpg",
+  stairs: "/7GF2CRqOcdOegmvEXjC9KTOAZPh.jpg",
+  snow: "/rYrFGcM1MuqrGcrX1lSFSaJVgmx.jpg",
+  arch: "/cqa3sa4c4jevgnEJwq3CMF8UfTG.jpg",
+  mars: "/85HTanlbuRqW4Zf1tFV3aHouTOW.jpg",
+  light: "/lFPuvESRxNpbuILbCC4thdHod5z.jpg",
+  tunnel: "/lInQVVbPjKFGX7GDcxNMXALy2Y4.jpg",
+  counter: "/8e6avmXiqurj5LHkmdHBq6rc5jm.jpg",
+}
+const still = (name: string) => `https://image.tmdb.org/t/p/w1280${STILLS[name]}`
+
 type Hand = { to: (place: string | [number, number], ms?: number) => Promise<void>; press: (selector: string, ms?: number) => Promise<void>; down: () => void; up: () => void; type: (selector: string, text: string, ms?: number) => Promise<void>; wait: (ms: number) => Promise<void> }
 
 /** A pointer that shows the piece by itself. It stops for good when you take over. */
@@ -20,11 +47,17 @@ function useHand(play: (hand: Hand) => Promise<void>) {
     const first = el.getBoundingClientRect()
     let x = first.left + first.width * 0.7
     let y = first.top + first.height * 0.85
+    // Only what is inside the piece: on a page that scrolls, the point can lie over something else.
+    const under = () => {
+      const hit = document.elementFromPoint(x, y)
+      return hit && el.contains(hit) ? hit : null
+    }
     const fire = (type: string, target: Element | null, relatedTarget: Element | null = null) => target?.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, composed: true, pointerId: 77, pointerType: "mouse", isPrimary: true, button: 0, buttons: held ? 1 : 0, clientX: x, clientY: y, relatedTarget }))
     const move = () => {
       const box = el.getBoundingClientRect()
-      cursor.style.transform = `translate(${x - box.left}px, ${y - box.top}px)`
-      const next = document.elementFromPoint(x, y)
+      const scale = box.width / el.offsetWidth || 1 // A card shows the piece smaller.
+      cursor.style.transform = `translate(${(x - box.left) / scale}px, ${(y - box.top) / scale}px)`
+      const next = under()
       if (next !== over) {
         fire("pointerout", over, next)
         fire("pointerover", next, over)
@@ -61,7 +94,7 @@ function useHand(play: (hand: Hand) => Promise<void>) {
         hand.up()
       },
       down: () => {
-        held = document.elementFromPoint(x, y)
+        held = under()
         // This pointer is not real, so it is captured by hand.
         for (let node = held; node && node !== el; node = node.parentElement) node.setPointerCapture = () => void (held = node)
         fire("pointerdown", held)
@@ -70,7 +103,7 @@ function useHand(play: (hand: Hand) => Promise<void>) {
         const target = held
         held = null
         fire("pointerup", target)
-        if (target?.contains(document.elementFromPoint(x, y))) target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: x, clientY: y, detail: 1 }))
+        if (target?.contains(under())) target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: x, clientY: y, detail: 1 }))
       },
       type: async (selector, text, ms = 60) => {
         const field = el.querySelector<HTMLInputElement>(selector)
@@ -112,11 +145,11 @@ function useHand(play: (hand: Hand) => Promise<void>) {
 }
 
 const WORKS: TimelineWork[] = ([
-  ["lake-braies", "Forty boats", 2021.1, 1.5], ["fuji", "Shy mountain", 2021.35, 0.75], ["coast-road", "Road to the salt", 2021.5, 2.1], ["desert-bloom", "Pink field", 2021.7, 1.5], ["violet-dancer", "She turned twice", 2021.95, 1.19], ["orange-dune", "Dry sea", 2022.1, 1.4],
-  ["shibuya", "Crossing", 2022.6, 0.75], ["dune-flowers", "After one rain", 2022.75, 1.5], ["golden-lake", "Low sun", 2022.95, 2.4], ["dune-walker", "One set of steps", 2023.1, 1.41], ["torii", "The gate", 2023.3, 1.2], ["coastal-ruins", "House with no roof", 2023.45, 1.6],
-  ["kyoto", "Eleven roofs", 2024.05, 0.75], ["twilight-city", "Blue hour", 2024.2, 1.78], ["red-umbrella", "Only red", 2024.4, 1.33], ["night-desert", "Nine below", 2024.55, 1.5], ["staircase", "Down is up", 2024.8, 1.75], ["red-silhouette", "Ravi at noon", 2025, 2.15],
-  ["cloud-valley", "Valley, lost", 2025.5, 1.9], ["white-flowers-on-black", "Night garden", 2025.65, 0.8], ["northern-lights", "Green noise", 2025.8, 1.78], ["bright-door", "Way out", 2026, 1.78],
-] as const).map(([id, title, at, ratio]) => ({ id, title, at, ratio, src: `/demo/photo-timeline/${id}.webp`, alt: title }))
+  ["coast", "The green dress", 2021.1, 1.5], ["glacier", "White out", 2021.35, 0.75], ["rails", "Road to the salt", 2021.5, 2.1], ["flowers", "Queen of May", 2021.7, 1.5], ["joi", "She turned twice", 2021.95, 1.19], ["ridge", "Dry sea", 2022.1, 1.4],
+  ["tunnel", "Crossing", 2022.6, 0.75], ["grass", "After one rain", 2022.75, 1.5], ["vegas", "Low sun", 2022.95, 2.4], ["mars", "One set of steps", 2023.1, 1.41], ["arch", "The gate", 2023.3, 1.2], ["brutal", "House with no light", 2023.45, 1.6],
+  ["keys", "Eleven keys", 2024.05, 0.75], ["dusk", "Blue hour", 2024.2, 1.78], ["corridor", "Only red", 2024.4, 1.33], ["snow", "Nine below", 2024.55, 1.5], ["stairs", "Down is up", 2024.8, 1.75], ["duel", "Two at noon", 2025, 2.15],
+  ["dunes", "Valley, lost", 2025.5, 1.9], ["eclipse", "Three moons", 2025.65, 0.8], ["counter", "Green noise", 2025.8, 1.78], ["light", "Way out", 2026, 1.78],
+] as const).map(([id, title, at, ratio]) => ({ id, title, at, ratio, src: still(id), alt: title }))
 
 export default function PhotoTimelineDemo(props: Partial<PhotoTimelineProps>) {
   const { root, cursor } = useHand(async (hand) => {

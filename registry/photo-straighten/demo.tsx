@@ -51,8 +51,8 @@ export default function Demo({ tilt = TILT, drawHorizon = true, levelColor, ...p
           <PhotoStraighten
             {...props}
             ref={editor}
-            src="/demo/photo-straighten/lake-braies.webp"
-            alt="Rowing boats on a turquoise lake below mountains"
+            src="https://image.tmdb.org/t/p/original/iTyh3hqTUjiRqQo8Uz1w1KtQti9.jpg"
+            alt="A figure before a white sky at the edge of the sea"
             tilt={tilt}
             drawHorizon={drawHorizon}
             levelColor={levelColor?.toLowerCase() === DEFAULT_LEVEL ? undefined : levelColor}

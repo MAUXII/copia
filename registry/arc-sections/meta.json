@@ -23,16 +23,16 @@
   "credits": [],
   "assets": [
     {
-      "file": "orange-dune.webp",
-      "author": "Mariana Pedroza",
-      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg",
+      "author": "Dune (2021)",
+      "source": "https://www.themoviedb.org/movie/438631",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "lake-braies.webp",
-      "author": "Pietro De Grandi",
-      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
-      "license": "Unsplash License"
+      "file": "xFlBpDX3LKWfw02ThAqmtZviNDr.jpg",
+      "author": "Perfect Days (2023)",
+      "source": "https://www.themoviedb.org/movie/976893",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [],

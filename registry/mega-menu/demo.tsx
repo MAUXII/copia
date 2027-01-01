@@ -32,7 +32,7 @@ const items = (accent?: string): MegaMenuItem[] => [
         content: (
           <div className="text-[10px] @3xl:text-sm">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/demo/mega-menu/white-corner.webp" alt="White building corner against a green sky" className="aspect-[16/9] w-full rounded-sm object-cover" />
+            <img src="https://image.tmdb.org/t/p/w1280/z830hvnEW6E7KyMSLRKm4HvJRhN.jpg" alt="A woman on a stage in blue light" className="aspect-[16/9] w-full rounded-sm object-cover" />
             <p className="mt-2 font-medium @3xl:mt-3">Join us at the ’27 conf</p>
             <p className="text-muted-foreground">Tickets on sale now</p>
             <a href="#" className="mt-2 inline-block rounded-sm px-2 py-1 font-medium text-white @3xl:mt-3 @3xl:px-3 @3xl:py-1.5" style={{ background: accent }}>
@@ -68,7 +68,7 @@ export default function Demo({ accentColor = "#5b2df5", ...props }: Pick<MegaMen
   return (
     <div className="relative min-h-svh flex-1 overflow-hidden">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/demo/mega-menu/dune-flowers.webp" alt="" className="absolute inset-0 size-full object-cover" />
+      <img src="https://image.tmdb.org/t/p/original/sl9kwxR8z8IMMJ8EjI55aamPajR.jpg" alt="" className="absolute inset-0 size-full object-cover" />
       {/* Room at the top for the viewer's own buttons on wide screens. */}
       <div className="relative mx-auto max-w-6xl px-3 pt-3 min-[640px]:px-6 min-[640px]:pt-16" onPointerDown={() => setTouring(false)} onKeyDown={() => setTouring(false)}>
         <MegaMenu

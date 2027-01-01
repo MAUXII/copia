@@ -13,6 +13,22 @@ import {
 } from "react";
 import { cn } from "@/lib/utils";
 
+/** Loads a picture whose pixels can be read. A plain <img> may have cached a copy without the CORS header, so a failure asks the server once more. */
+function loadReadable(img: HTMLImageElement, src: string) {
+  const { onerror } = img;
+  img.crossOrigin = "anonymous";
+  img.onerror = () => {
+    img.onerror = onerror;
+    fetch(src, { cache: "reload" })
+      .then((answer) => (answer.ok ? answer.blob() : Promise.reject()))
+      .then((blob) => {
+        img.src = URL.createObjectURL(blob);
+      })
+      .catch(() => onerror?.call(img, "error"));
+  };
+  img.src = src;
+}
+
 /** A point on the glass, from 0,0 (top left) to 1,1 (bottom right). */
 export interface GlassPoint {
   x: number;
@@ -625,7 +641,6 @@ export function RainGlassBackground({
     start();
 
     const image = new Image();
-    image.crossOrigin = "anonymous";
     image.decoding = "async";
     image.onload = () => {
       pane.setScene(image, width, height);
@@ -636,7 +651,7 @@ export function RainGlassBackground({
         render();
       }
     };
-    image.src = src;
+    loadReadable(image, src);
 
     const resizeObserver = new ResizeObserver(() => build());
     resizeObserver.observe(root);

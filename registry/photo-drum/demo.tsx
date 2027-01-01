@@ -3,10 +3,24 @@
 import { useEffect, useRef } from "react"
 import { PhotoDrum, type PhotoDrumProps } from "./photo-drum"
 
+/** Film stills without text, from TMDB. The films are in meta.json → assets. */
+const STILLS: Record<string, string> = {
+  ridge: "/lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg",
+  boat: "/iTyh3hqTUjiRqQo8Uz1w1KtQti9.jpg",
+  coast: "/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg",
+  pink: "/moTOuNKnM2phZCYPF49Y1Hb7WJj.jpg",
+  flowers: "/8xlq21ppNksi2qkH9zYg6go1pDt.jpg",
+  corridor: "/kCEXA22ASuq7Y29jnngyaisyA0X.jpg",
+  joi: "/gNdLJU9TxrpGx4dkZidjys3fyy0.jpg",
+  hills: "/sl9kwxR8z8IMMJ8EjI55aamPajR.jpg",
+  tunnel: "/lInQVVbPjKFGX7GDcxNMXALy2Y4.jpg",
+}
+const still = (name: string) => `https://image.tmdb.org/t/p/w1280${STILLS[name]}?photo-drum`
+
 const photos = [
-  ["lake-braies", "Lake"], ["elegant-red-portrait", "Red veil"], ["orange-dune", "Dune"], ["blue-portrait", "Blue hour"], ["kyoto", "Gates"],
-  ["artistic-orchid", "Orchid"], ["red-umbrella", "Umbrella"], ["northern-lights", "North"], ["two-palms", "Palms"],
-].map(([id, alt]) => ({ alt, src: `/demo/photo-drum/${id}.webp` }))
+  ["coast", "Green dress"], ["pink", "The pink room"], ["ridge", "The ridge"], ["joi", "Blue hair"], ["corridor", "Red suit"],
+  ["flowers", "May queen"], ["boat", "The boat"], ["tunnel", "Tunnel"], ["hills", "Hills"],
+].map(([id, alt]) => ({ alt, src: still(id) }))
 
 export default function PhotoDrumDemo(props: Partial<PhotoDrumProps>) {
   const root = useRef<HTMLDivElement>(null)

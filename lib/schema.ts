@@ -43,7 +43,7 @@ export const MetaSchema = z.object({
   }),
   /** Extra people or places the reference itself credits (secondary inspirations). */
   credits: z.array(z.object({ author: z.string().min(1), url: z.url(), handle: Handle.optional() })).optional(),
-  /** Credits for images used by the demo (files in public/demo/<slug>/). */
+  /** Credits for images used by the demo: files in public/demo/<slug>/, or film stills that TMDB serves. */
   assets: z
     .array(z.object({ file: z.string().min(1), author: z.string().min(1), source: z.url(), license: z.string().min(1) }))
     .optional(),

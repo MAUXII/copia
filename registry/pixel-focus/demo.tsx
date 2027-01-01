@@ -53,8 +53,8 @@ export default function Demo({ frameColor, sway = 7, ...props }: Controls) {
         <PixelFocus
           {...props}
           ref={focus}
-          src="/demo/pixel-focus/fern.webp"
-          alt="A bright green fern in a round grey pot"
+          src="https://image.tmdb.org/t/p/w1280/8xlq21ppNksi2qkH9zYg6go1pDt.jpg?pixel-focus"
+          alt="A young woman in a dress made of flowers"
           sway={sway}
           still={0.4}
           focused={whole}

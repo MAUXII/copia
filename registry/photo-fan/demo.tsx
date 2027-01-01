@@ -3,10 +3,27 @@
 import { useEffect, useRef } from "react"
 import { PhotoFan, type PhotoFanProps } from "./photo-fan"
 
+/** Film stills without text, from TMDB. The films are in meta.json → assets. */
+const STILLS: Record<string, string> = {
+  ridge: "/lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg",
+  boat: "/iTyh3hqTUjiRqQo8Uz1w1KtQti9.jpg",
+  coast: "/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg",
+  ember: "/xhuGwXvm5o2G9ms9YxP23NXjbl7.jpg",
+  pink: "/moTOuNKnM2phZCYPF49Y1Hb7WJj.jpg",
+  leaves: "/hTauRLAveZV0q9CtIKOgKVhRS0V.jpg",
+  flowers: "/8xlq21ppNksi2qkH9zYg6go1pDt.jpg",
+  corridor: "/kCEXA22ASuq7Y29jnngyaisyA0X.jpg",
+  eclipse: "/uvzXZptrdnLQPPuBHwNGzmLPFIq.jpg",
+  joi: "/gNdLJU9TxrpGx4dkZidjys3fyy0.jpg",
+  hills: "/sl9kwxR8z8IMMJ8EjI55aamPajR.jpg",
+  tunnel: "/lInQVVbPjKFGX7GDcxNMXALy2Y4.jpg",
+}
+const still = (name: string) => `https://image.tmdb.org/t/p/w1280${STILLS[name]}?photo-fan`
+
 const photos = [
-  ["elegant-red-portrait", "Portrait in red"], ["artistic-orchid", "Orchid"], ["kyoto", "Red gates"], ["blue-portrait", "Portrait in blue"], ["orange-dune", "Dune"], ["surreal-face", "Painted face"],
-  ["northern-lights", "Northern lights"], ["fiery-profile", "Profile in fire colours"], ["two-palms", "Palm trees"], ["red-silhouette", "Silhouette"], ["fern", "Fern"], ["red-umbrella", "Red umbrella"],
-].map(([id, alt]) => ({ src: `/demo/photo-fan/${id}.webp`, alt }))
+  ["pink", "The pink room"], ["ridge", "The ridge"], ["joi", "Blue hair"], ["corridor", "Red suit"], ["flowers", "May queen"], ["boat", "The boat"],
+  ["coast", "Green dress"], ["ember", "Fire hem"], ["leaves", "Leaves"], ["hills", "Hills"], ["eclipse", "Eclipse"], ["tunnel", "Tunnel"],
+].map(([id, alt]) => ({ src: still(id), alt }))
 
 export default function PhotoFanDemo(props: Partial<PhotoFanProps>) {
   const root = useRef<HTMLDivElement>(null)

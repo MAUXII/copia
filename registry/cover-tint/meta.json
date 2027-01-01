@@ -28,28 +28,28 @@
   ],
   "assets": [
     {
-      "file": "orange-dune.webp",
-      "author": "Mariana Pedroza",
-      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg",
+      "author": "Dune (2021)",
+      "source": "https://www.themoviedb.org/movie/438631",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "northern-lights.webp",
-      "author": "pablostanley",
-      "source": "https://www.lummi.ai/photo/majestic-snowy-mountains-and-northern-lights-5pag0",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "lInQVVbPjKFGX7GDcxNMXALy2Y4.jpg",
+      "author": "Fallen Angels (1995)",
+      "source": "https://www.themoviedb.org/movie/11220",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "red-umbrella.webp",
-      "author": "Pablo Stanley",
-      "source": "https://www.lummi.ai/photo/solitude-at-the-beach-r4cwn",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "moTOuNKnM2phZCYPF49Y1Hb7WJj.jpg",
+      "author": "Paris, Texas (1984)",
+      "source": "https://www.themoviedb.org/movie/655",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "artistic-orchid.webp",
-      "author": "ms.designs.0711",
-      "source": "https://www.lummi.ai/photo/artistic-orchid-close-up-pv618",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "sl9kwxR8z8IMMJ8EjI55aamPajR.jpg",
+      "author": "La La Land (2016)",
+      "source": "https://www.themoviedb.org/movie/313369",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

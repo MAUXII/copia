@@ -6,6 +6,22 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 
+/** Loads a picture whose pixels can be read. A plain <img> may have cached a copy without the CORS header, so a failure asks the server once more. */
+function loadReadable(img: HTMLImageElement, src: string) {
+  const { onerror } = img
+  img.crossOrigin = "anonymous"
+  img.onerror = () => {
+    img.onerror = onerror
+    fetch(src, { cache: "reload" })
+      .then((answer) => (answer.ok ? answer.blob() : Promise.reject()))
+      .then((blob) => {
+        img.src = URL.createObjectURL(blob)
+      })
+      .catch(() => onerror?.call(img, "error"))
+  }
+  img.src = src
+}
+
 export type InkBloomImage = {
   src: string
   alt: string
@@ -203,7 +219,6 @@ export function InkBloom({
       if (!src || pictures.has(src)) return
       pictures.set(src, null)
       const img = new Image()
-      img.crossOrigin = "anonymous"
       img.onload = () => {
         if (gone) return
         const texture = gl.createTexture()!
@@ -214,7 +229,7 @@ export function InkBloom({
         pictures.set(src, { texture, ratio: img.naturalWidth / img.naturalHeight })
         start()
       }
-      img.src = src
+      loadReadable(img, src)
     }
     const ready = (i: number) => pictures.get(latest.current.images[i]?.src)
 

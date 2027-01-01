@@ -2,7 +2,21 @@
 
 import { WordPhotos, type WordPhotosProps } from "./word-photos"
 
-const photos = ["red-silhouette", "artistic-orchid", "kyoto", "two-palms", "lake-braies", "orange-dune", "red-umbrella", "northern-lights", "floating-cloud"].map((name) => `/demo/word-photos/${name}.webp`)
+/** Film stills without text, from TMDB. The films are in meta.json → assets. */
+const STILLS: Record<string, string> = {
+  ridge: "/lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg",
+  coast: "/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg",
+  pink: "/moTOuNKnM2phZCYPF49Y1Hb7WJj.jpg",
+  leaves: "/hTauRLAveZV0q9CtIKOgKVhRS0V.jpg",
+  flowers: "/8xlq21ppNksi2qkH9zYg6go1pDt.jpg",
+  corridor: "/kCEXA22ASuq7Y29jnngyaisyA0X.jpg",
+  joi: "/gNdLJU9TxrpGx4dkZidjys3fyy0.jpg",
+  hills: "/sl9kwxR8z8IMMJ8EjI55aamPajR.jpg",
+  tunnel: "/lInQVVbPjKFGX7GDcxNMXALy2Y4.jpg",
+}
+const still = (name: string) => `https://image.tmdb.org/t/p/w300${STILLS[name]}`
+
+const photos = ["corridor", "flowers", "tunnel", "hills", "coast", "ridge", "pink", "joi", "leaves"].map((name) => still(name))
 
 export default function WordPhotosDemo(props: Partial<WordPhotosProps>) {
   return (

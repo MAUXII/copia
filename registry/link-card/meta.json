@@ -29,16 +29,16 @@
   ],
   "assets": [
     {
-      "file": "lake-braies.webp",
-      "author": "Pietro De Grandi",
-      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
-      "license": "Unsplash License"
+      "file": "foFq1RZWQIgFuCQ0nyYccywjFyX.jpg",
+      "author": "Portrait of a Lady on Fire (2019)",
+      "source": "https://www.themoviedb.org/movie/531428",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "coast-road.webp",
-      "author": "cayetanogros",
-      "source": "https://www.lummi.ai/photo/coastal-sunset-road-qybum",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "1wT3hf8eC7wGrb9M1SF9AypRaMW.jpg",
+      "author": "Paris, Texas (1984)",
+      "source": "https://www.themoviedb.org/movie/655",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

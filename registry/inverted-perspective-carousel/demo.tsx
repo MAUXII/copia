@@ -3,18 +3,32 @@
 import { useEffect, useState } from "react"
 import { InvertedPerspectiveCarousel, type InvertedPerspectiveCarouselProps } from "./inverted-perspective-carousel"
 
-const image = (file: string, alt: string) => ({ src: `/demo/inverted-perspective-carousel/${file}.webp`, alt })
+/** Film stills without text, from TMDB. The films are in meta.json → assets. */
+const STILLS: Record<string, string> = {
+  boat: "/iTyh3hqTUjiRqQo8Uz1w1KtQti9.jpg",
+  gargantua: "/tPy2KCum5rJjoDxJlp0hpT3MB2N.jpg",
+  ember: "/xhuGwXvm5o2G9ms9YxP23NXjbl7.jpg",
+  pink: "/moTOuNKnM2phZCYPF49Y1Hb7WJj.jpg",
+  flowers: "/8xlq21ppNksi2qkH9zYg6go1pDt.jpg",
+  corridor: "/kCEXA22ASuq7Y29jnngyaisyA0X.jpg",
+  stargate: "/yot8byrkI5ZEvQuShZJU1je29G.jpg",
+  joi: "/gNdLJU9TxrpGx4dkZidjys3fyy0.jpg",
+  tokyo: "/45He7gApNQyDbqCDjxew9BnHzjf.jpg",
+}
+const still = (name: string) => `https://image.tmdb.org/t/p/w1280${STILLS[name]}`
+
+const image = (file: string, alt: string) => ({ src: still(file), alt })
 
 const IMAGES = [
-  image("expressive-eyes-close-up", "Expressive eyes, close up"),
-  image("abstract-black-and-white", "Abstract black and white"),
-  image("focused-red-portrait", "Focused red portrait"),
-  image("blurred-monochrome-portrait", "Blurred monochrome portrait"),
-  image("spiral-glow-abstract", "Spiral glow"),
-  image("dramatic-dual-portrait", "Dramatic dual portrait"),
-  image("abstract-face-illustration", "Minimal face illustration"),
-  image("freckled-beauty-close-up", "Freckles, close up"),
-  image("ethereal-dancer-motion", "Dancer in motion"),
+  image("pink", "A woman in a pink jumper"),
+  image("gargantua", "A black hole"),
+  image("corridor", "A red suit in a white corridor"),
+  image("joi", "A giant with blue hair"),
+  image("stargate", "A burst of pink light"),
+  image("tokyo", "Two people at a bar at night"),
+  image("boat", "A figure before a white sky"),
+  image("flowers", "A dress made of flowers"),
+  image("ember", "A dress on fire at night"),
 ]
 
 type DemoProps = Pick<InvertedPerspectiveCarouselProps, "rotate" | "depth" | "spaceBetween" | "autoplay" | "slideShadows" | "reflection">

@@ -49,8 +49,8 @@ export default function Demo({ sliderColor, spring, orientation = "horizontal", 
         value={value}
         onValueChange={setValue}
       >
-        <ImageComparisonImage src="/demo/image-comparison/lake-flat.webp" alt="Mountain lake, flat and ungraded" position="left" />
-        <ImageComparisonImage src="/demo/image-comparison/lake-graded.webp" alt="The same lake after colour grading" position="right" />
+        <ImageComparisonImage src="https://image.tmdb.org/t/p/original/9V3jPJyACY1AI1sYvRIwdq8fLNO.jpg" className="brightness-110 contrast-[0.62] saturate-[0.28]" alt="A man and his car in the desert, flat and ungraded" position="left" />
+        <ImageComparisonImage src="https://image.tmdb.org/t/p/original/9V3jPJyACY1AI1sYvRIwdq8fLNO.jpg" alt="The same frame after colour grading" position="right" />
         <ImageComparisonSlider
           color={sliderColor}
           className={cn(

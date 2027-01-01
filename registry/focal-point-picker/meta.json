@@ -22,10 +22,10 @@
   },
   "assets": [
     {
-      "file": "sea-of-clouds-wide.webp",
-      "author": "Samuel Ferrara",
-      "source": "https://unsplash.com/photos/1527pjeb6jg",
-      "license": "Unsplash License"
+      "file": "sl9kwxR8z8IMMJ8EjI55aamPajR.jpg",
+      "author": "La La Land (2016)",
+      "source": "https://www.themoviedb.org/movie/313369",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

@@ -22,34 +22,40 @@
   },
   "assets": [
     {
-      "file": "northern-lights.webp",
-      "author": "pablostanley",
-      "source": "https://www.lummi.ai/photo/majestic-snowy-mountains-and-northern-lights-5pag0",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "uUVQCwBsWdQDMssXv1TRvYKnXgS.jpg",
+      "author": "Dune Part Two (2024)",
+      "source": "https://www.themoviedb.org/movie/693134",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "coastal-ruins.webp",
-      "author": "mariana",
-      "source": "https://www.lummi.ai/photo/ancient-coastal-ruins-at-sunset-xvyJ1",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "2ssWTSVklAEc98frZUQhgtGHx7s.jpg",
+      "author": "Interstellar (2014)",
+      "source": "https://www.themoviedb.org/movie/157336",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "night-desert.webp",
-      "author": "steph",
-      "source": "https://www.lummi.ai/photo/nighttime-desert-scene-pszfg",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "iEp8R4AwftEmn7otXT8tuWOvi1Y.jpg",
+      "author": "Interstellar (2014)",
+      "source": "https://www.themoviedb.org/movie/157336",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "twilight-city.webp",
-      "author": "steph",
-      "source": "https://www.lummi.ai/photo/twilight-urban-landscape-wzl5w",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "5vPW6MPAyCFd84FEQQgtPDmVDPQ.jpg",
+      "author": "The Grand Budapest Hotel (2014)",
+      "source": "https://www.themoviedb.org/movie/120467",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "fuji.webp",
-      "author": "JJ Ying",
-      "source": "https://unsplash.com/photos/mt-fuji-japan-9Qwbfa_RM94",
-      "license": "Unsplash License"
+      "file": "9XdfaXHL22kE7XjCxEiqqdp8kmF.jpg",
+      "author": "Portrait of a Lady on Fire (2019)",
+      "source": "https://www.themoviedb.org/movie/531428",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
+    },
+    {
+      "file": "kigFtODI9H1j6hSnZsNNcpu9TDU.jpg",
+      "author": "Her (2013)",
+      "source": "https://www.themoviedb.org/movie/152601",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

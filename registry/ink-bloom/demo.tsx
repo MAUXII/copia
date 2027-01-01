@@ -5,11 +5,11 @@ import { AnimatePresence, motion } from "motion/react"
 import { InkBloom, type InkBloomImage, type InkBloomProps } from "./ink-bloom"
 
 const PICTURES: (InkBloomImage & { title: string })[] = [
-  { src: "/demo/ink-bloom/green-cow.webp", alt: "A black cow with a green sheen on a dry plain, a pale mountain behind it", title: "Low pasture", focus: [0.28, 0.5] },
-  { src: "/demo/ink-bloom/orange-dune.webp", alt: "A woman in a white dress on an orange dune", title: "Noon shadow", focus: [0.56, 0.3] },
-  { src: "/demo/ink-bloom/bright-door.webp", alt: "Sheep on a hill at dusk beside a tall door of light", title: "The open door", focus: [0.5, 0.5] },
-  { src: "/demo/ink-bloom/red-umbrella.webp", alt: "A red umbrella on an empty beach", title: "Last day of summer", focus: [0.74, 0.5] },
-  { src: "/demo/ink-bloom/floating-cloud.webp", alt: "A cloud with a lawn under it floats over a house", title: "Moving house", focus: [0.5, 0.5] },
+  { src: "https://image.tmdb.org/t/p/original/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg?ink-bloom", alt: "A woman in a green dress between dark rocks and the sea", title: "Low tide", focus: [0.5, 0.62] },
+  { src: "https://image.tmdb.org/t/p/original/lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg?ink-bloom", alt: "A figure on the ridge of an orange dune", title: "Noon shadow", focus: [0.5, 0.33] },
+  { src: "https://image.tmdb.org/t/p/original/jHv81BZkKBhgkG1wNbUbMNvSEte.jpg?ink-bloom", alt: "A column of light over a farm at night", title: "The open door", focus: [0.49, 0.5] },
+  { src: "https://image.tmdb.org/t/p/original/lInQVVbPjKFGX7GDcxNMXALy2Y4.jpg?ink-bloom", alt: "A motorbike in a green tunnel", title: "The long way home", focus: [0.5, 0.5] },
+  { src: "https://image.tmdb.org/t/p/original/iTyh3hqTUjiRqQo8Uz1w1KtQti9.jpg?ink-bloom", alt: "A figure stands at the edge of a dark sea", title: "Moving house", focus: [0.51, 0.55] },
 ]
 /** Where the self-played presses land, and when, in ms. */
 const PRESS: [number, number, number][] = [

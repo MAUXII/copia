@@ -20,11 +20,17 @@ function useHand(play: (hand: Hand) => Promise<void>) {
     const first = el.getBoundingClientRect()
     let x = first.left + first.width * 0.7
     let y = first.top + first.height * 0.85
+    // Only what is inside the piece: on a page that scrolls, the point can lie over something else.
+    const under = () => {
+      const hit = document.elementFromPoint(x, y)
+      return hit && el.contains(hit) ? hit : null
+    }
     const fire = (type: string, target: Element | null, relatedTarget: Element | null = null) => target?.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, composed: true, pointerId: 77, pointerType: "mouse", isPrimary: true, button: 0, buttons: held ? 1 : 0, clientX: x, clientY: y, relatedTarget }))
     const move = () => {
       const box = el.getBoundingClientRect()
-      cursor.style.transform = `translate(${x - box.left}px, ${y - box.top}px)`
-      const next = document.elementFromPoint(x, y)
+      const scale = box.width / el.offsetWidth || 1 // A card shows the piece smaller.
+      cursor.style.transform = `translate(${(x - box.left) / scale}px, ${(y - box.top) / scale}px)`
+      const next = under()
       if (next !== over) {
         fire("pointerout", over, next)
         fire("pointerover", next, over)
@@ -61,7 +67,7 @@ function useHand(play: (hand: Hand) => Promise<void>) {
         hand.up()
       },
       down: () => {
-        held = document.elementFromPoint(x, y)
+        held = under()
         // This pointer is not real, so it is captured by hand.
         for (let node = held; node && node !== el; node = node.parentElement) node.setPointerCapture = () => void (held = node)
         fire("pointerdown", held)
@@ -70,7 +76,7 @@ function useHand(play: (hand: Hand) => Promise<void>) {
         const target = held
         held = null
         fire("pointerup", target)
-        if (target?.contains(document.elementFromPoint(x, y))) target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: x, clientY: y, detail: 1 }))
+        if (target?.contains(under())) target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: x, clientY: y, detail: 1 }))
       },
       type: async (selector, text, ms = 60) => {
         const field = el.querySelector<HTMLInputElement>(selector)
@@ -137,16 +143,16 @@ export default function ShareMenuDemo(props: Partial<ShareMenuProps>) {
   })
   return (
     <div ref={root} className="relative min-h-80 flex-1 overflow-hidden bg-muted/60 bg-[radial-gradient(circle,var(--border)_1px,transparent_1px)] bg-[size:16px_16px]">
-      <div className="absolute top-3 right-3 flex items-center gap-2">
-        <ShareMenu link="https://studio.example/p/lake" onInvite={(mail) => ({ id: mail, name: mail.split("@")[0], access: "view" })} {...props} people={people} onPeopleChange={setPeople} open={open} onOpenChange={setOpen} />
+      <div className="absolute top-1.5 right-3 flex [@media(min-height:520px)]:top-3 items-center gap-2">
+        <ShareMenu link="https://studio.example/p/coast" onInvite={(mail) => ({ id: mail, name: mail.split("@")[0], access: "view" })} {...props} people={people} onPeopleChange={setPeople} open={open} onOpenChange={setOpen} />
       </div>
       <figure className="absolute top-14 left-6 w-[46%] rounded-xl bg-background p-1.5 shadow-[0_8px_30px_rgb(0_0_0/0.1)] [@media(min-height:520px)]:top-28 [@media(min-height:520px)]:left-10">
-        <figcaption className="px-1 pt-0.5 pb-1.5 text-[11px] leading-4 text-muted-foreground">staircase_final.png</figcaption>
-        <img src="/demo/share-menu/staircase.webp" alt="Black and white spiral of stairs" className="aspect-[4/3] w-full rounded-lg object-cover" />
+        <figcaption className="px-1 pt-0.5 pb-1.5 text-[11px] leading-4 text-muted-foreground">hallway_final.png</figcaption>
+        <img src="https://image.tmdb.org/t/p/w1280/7GF2CRqOcdOegmvEXjC9KTOAZPh.jpg" alt="Black and white spiral of stairs" className="aspect-[4/3] w-full rounded-lg object-cover" />
       </figure>
       <figure className="absolute bottom-[-40px] left-[38%] w-[40%] rounded-xl bg-background p-1.5 shadow-[0_8px_30px_rgb(0_0_0/0.1)] [@media(min-height:520px)]:bottom-20">
-        <figcaption className="px-1 pt-0.5 pb-1.5 text-[11px] leading-4 text-muted-foreground">lake_two.png</figcaption>
-        <img src="/demo/share-menu/lake-braies.webp" alt="Boat on a green lake" className="aspect-[4/3] w-full rounded-lg object-cover" />
+        <figcaption className="px-1 pt-0.5 pb-1.5 text-[11px] leading-4 text-muted-foreground">coast_two.png</figcaption>
+        <img src="https://image.tmdb.org/t/p/w1280/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg" alt="Boat on a green lake" className="aspect-[4/3] w-full rounded-lg object-cover" />
       </figure>
       {cursor}
     </div>

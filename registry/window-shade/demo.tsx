@@ -20,11 +20,17 @@ function useHand(play: (hand: Hand) => Promise<void>) {
     const first = el.getBoundingClientRect()
     let x = first.left + first.width * 0.7
     let y = first.top + first.height * 0.85
+    // Only what is inside the piece: on a page that scrolls, the point can lie over something else.
+    const under = () => {
+      const hit = document.elementFromPoint(x, y)
+      return hit && el.contains(hit) ? hit : null
+    }
     const fire = (type: string, target: Element | null, relatedTarget: Element | null = null) => target?.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, composed: true, pointerId: 77, pointerType: "mouse", isPrimary: true, button: 0, buttons: held ? 1 : 0, clientX: x, clientY: y, relatedTarget }))
     const move = () => {
       const box = el.getBoundingClientRect()
-      cursor.style.transform = `translate(${x - box.left}px, ${y - box.top}px)`
-      const next = document.elementFromPoint(x, y)
+      const scale = box.width / el.offsetWidth || 1 // A card shows the piece smaller.
+      cursor.style.transform = `translate(${(x - box.left) / scale}px, ${(y - box.top) / scale}px)`
+      const next = under()
       if (next !== over) {
         fire("pointerout", over, next)
         fire("pointerover", next, over)
@@ -61,7 +67,7 @@ function useHand(play: (hand: Hand) => Promise<void>) {
         hand.up()
       },
       down: () => {
-        held = document.elementFromPoint(x, y)
+        held = under()
         // This pointer is not real, so it is captured by hand.
         for (let node = held; node && node !== el; node = node.parentElement) node.setPointerCapture = () => void (held = node)
         fire("pointerdown", held)
@@ -70,7 +76,7 @@ function useHand(play: (hand: Hand) => Promise<void>) {
         const target = held
         held = null
         fire("pointerup", target)
-        if (target?.contains(document.elementFromPoint(x, y))) target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: x, clientY: y, detail: 1 }))
+        if (target?.contains(under())) target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: x, clientY: y, detail: 1 }))
       },
       type: async (selector, text, ms = 60) => {
         const field = el.querySelector<HTMLInputElement>(selector)
@@ -152,7 +158,7 @@ export default function WindowShadeDemo({ size, ...props }: Partial<WindowShadeP
     <div ref={root} className="relative flex min-h-80 flex-1 overflow-hidden">
       <div ref={page} className="flex flex-1 items-center justify-center bg-background p-5 text-foreground">
         <div className="flex w-full max-w-[440px] items-center gap-8 max-[430px]:flex-col max-[430px]:items-start [@media(min-height:520px)]:max-w-[520px] [@media(min-height:520px)]:gap-12">
-          <WindowShade src="/demo/window-shade/sea-of-clouds.webp" size={size ?? 138} {...props} value={dark} onValueChange={setDark} onPull={paint} />
+          <WindowShade src="https://image.tmdb.org/t/p/w1280/xFlBpDX3LKWfw02ThAqmtZviNDr.jpg" size={size ?? 138} {...props} value={dark} onValueChange={setDark} onPull={paint} />
           <div className="w-full min-w-0 flex-1">
             <p className="text-[15px] leading-5 font-semibold">Noor Haddad</p>
             <p className="mt-1.5 text-[13px] leading-[19px] text-pretty text-muted-foreground">Designer of quiet software. I write most of it at the window seat.</p>

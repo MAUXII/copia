@@ -21,11 +21,17 @@ function useHand(play: (hand: Hand) => Promise<void>) {
     const first = el.getBoundingClientRect()
     let x = first.left + first.width * 0.7
     let y = first.top + first.height * 0.85
+    // Only what is inside the piece: on a page that scrolls, the point can lie over something else.
+    const under = () => {
+      const hit = document.elementFromPoint(x, y)
+      return hit && el.contains(hit) ? hit : null
+    }
     const fire = (type: string, target: Element | null, relatedTarget: Element | null = null) => target?.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, composed: true, pointerId: 77, pointerType: "mouse", isPrimary: true, button: 0, buttons: held ? 1 : 0, clientX: x, clientY: y, relatedTarget }))
     const move = () => {
       const box = el.getBoundingClientRect()
-      cursor.style.transform = `translate(${x - box.left}px, ${y - box.top}px)`
-      const next = document.elementFromPoint(x, y)
+      const scale = box.width / el.offsetWidth || 1 // A card shows the piece smaller.
+      cursor.style.transform = `translate(${(x - box.left) / scale}px, ${(y - box.top) / scale}px)`
+      const next = under()
       if (next !== over) {
         fire("pointerout", over, next)
         fire("pointerover", next, over)
@@ -62,7 +68,7 @@ function useHand(play: (hand: Hand) => Promise<void>) {
         hand.up()
       },
       down: () => {
-        held = document.elementFromPoint(x, y)
+        held = under()
         // This pointer is not real, so it is captured by hand.
         for (let node = held; node && node !== el; node = node.parentElement) node.setPointerCapture = () => void (held = node)
         fire("pointerdown", held)
@@ -71,7 +77,7 @@ function useHand(play: (hand: Hand) => Promise<void>) {
         const target = held
         held = null
         fire("pointerup", target)
-        if (target?.contains(document.elementFromPoint(x, y))) target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: x, clientY: y, detail: 1 }))
+        if (target?.contains(under())) target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: x, clientY: y, detail: 1 }))
       },
       type: async (selector, text, ms = 60) => {
         const field = el.querySelector<HTMLInputElement>(selector)
@@ -144,7 +150,7 @@ export default function DockPanelDemo(props: Partial<DockPanelProps>) {
           <article className="mx-auto max-w-[560px] px-6 pt-7 pb-10 [@media(min-height:520px)]:pt-14">
             <p className="text-[13px] text-muted-foreground">Issue 08, winter</p>
             <h2 className="mt-1.5 text-[28px] leading-[1.1] font-semibold tracking-[-0.04em] text-balance [@media(min-height:520px)]:text-[36px]">The last ferry leaves without a bell</h2>
-            <img src="/demo/dock-panel/fuji.webp" alt="Mount Fuji over the clouds" className="mt-4 aspect-[2/1] w-full rounded-xl object-cover object-bottom" />
+            <img src="https://image.tmdb.org/t/p/w1280/iTyh3hqTUjiRqQo8Uz1w1KtQti9.jpg" alt="A figure stands at the edge of a dark sea" className="mt-4 aspect-[2/1] w-full rounded-xl object-cover object-bottom" />
             <p className="mt-4 text-[15px] leading-6 text-pretty">For forty years a man with a brass bell told the harbour that it was time to go home. In October he put the bell on a shelf, and the ferry learned to be quiet.</p>
             <p className="mt-3 text-[15px] leading-6 text-pretty">We went with it on its first silent evening. There were six of us, a dog, and a crate of lemons nobody had asked for.</p>
           </article>

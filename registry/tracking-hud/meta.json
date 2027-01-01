@@ -22,10 +22,10 @@
   },
   "assets": [
     {
-      "file": "twilight-city.webp",
-      "author": "steph",
-      "source": "https://www.lummi.ai/photo/twilight-urban-landscape-wzl5w",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "5Tx8wzR4kqGfBzrsgmq62QhsB2L.jpg",
+      "author": "Her (2013)",
+      "source": "https://www.themoviedb.org/movie/152601",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

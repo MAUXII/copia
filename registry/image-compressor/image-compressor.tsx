@@ -322,7 +322,8 @@ export function ImageCompressor({
     latest.current.step = "bagged"
     let file: Blob
     try {
-      file = await (await fetch(sample)).blob()
+      // A plain <img> may have cached a copy without the CORS header: ask once more past the cache.
+      file = await (await fetch(sample).catch(() => fetch(sample, { cache: "reload" }))).blob()
     } catch {
       latest.current.step = "empty"
       setProblem(true)

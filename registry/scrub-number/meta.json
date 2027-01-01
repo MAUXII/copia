@@ -27,6 +27,14 @@
       "handle": "davidhaz"
     }
   ],
+  "assets": [
+    {
+      "file": "yot8byrkI5ZEvQuShZJU1je29G.jpg",
+      "author": "2001 A Space Odyssey (1968)",
+      "source": "https://www.themoviedb.org/movie/62",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
+    }
+  ],
   "dependencies": [
     "motion"
   ],

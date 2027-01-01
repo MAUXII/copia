@@ -20,11 +20,17 @@ function useHand(play: (hand: Hand) => Promise<void>) {
     const first = el.getBoundingClientRect()
     let x = first.left + first.width * 0.7
     let y = first.top + first.height * 0.85
+    // Only what is inside the piece: on a page that scrolls, the point can lie over something else.
+    const under = () => {
+      const hit = document.elementFromPoint(x, y)
+      return hit && el.contains(hit) ? hit : null
+    }
     const fire = (type: string, target: Element | null, relatedTarget: Element | null = null) => target?.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, composed: true, pointerId: 77, pointerType: "mouse", isPrimary: true, button: 0, buttons: held ? 1 : 0, clientX: x, clientY: y, relatedTarget }))
     const move = () => {
       const box = el.getBoundingClientRect()
-      cursor.style.transform = `translate(${x - box.left}px, ${y - box.top}px)`
-      const next = document.elementFromPoint(x, y)
+      const scale = box.width / el.offsetWidth || 1 // A card shows the piece smaller.
+      cursor.style.transform = `translate(${(x - box.left) / scale}px, ${(y - box.top) / scale}px)`
+      const next = under()
       if (next !== over) {
         fire("pointerout", over, next)
         fire("pointerover", next, over)
@@ -61,7 +67,7 @@ function useHand(play: (hand: Hand) => Promise<void>) {
         hand.up()
       },
       down: () => {
-        held = document.elementFromPoint(x, y)
+        held = under()
         // This pointer is not real, so it is captured by hand.
         for (let node = held; node && node !== el; node = node.parentElement) node.setPointerCapture = () => void (held = node)
         fire("pointerdown", held)
@@ -70,7 +76,7 @@ function useHand(play: (hand: Hand) => Promise<void>) {
         const target = held
         held = null
         fire("pointerup", target)
-        if (target?.contains(document.elementFromPoint(x, y))) target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: x, clientY: y, detail: 1 }))
+        if (target?.contains(under())) target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: x, clientY: y, detail: 1 }))
       },
       type: async (selector, text, ms = 60) => {
         const field = el.querySelector<HTMLInputElement>(selector)
@@ -114,8 +120,8 @@ function useHand(play: (hand: Hand) => Promise<void>) {
 const load: LinkCardProps["load"] = async (url) => {
   await new Promise((done) => setTimeout(done, 1300))
   const { hostname } = new URL(url)
-  if (hostname === "fieldnotes.example") return { url, title: "Three nights at Lake Braies", text: "The boats go out at six, before the wind. What to pack, where to stand, and why the water is that green.", image: "/demo/link-card/lake-braies.webp" }
-  return { url, title: hostname, text: "In your app, this comes from your server.", image: "/demo/link-card/coast-road.webp" }
+  if (hostname === "fieldnotes.example") return { url, title: "Three nights on the north coast", text: "The tide goes out at six, before the wind. What to pack, where to stand, and why the water is that green.", image: "https://image.tmdb.org/t/p/w1280/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg" }
+  return { url, title: hostname, text: "In your app, this comes from your server.", image: "https://image.tmdb.org/t/p/w1280/1wT3hf8eC7wGrb9M1SF9AypRaMW.jpg" }
 }
 
 export default function LinkCardDemo(props: Partial<LinkCardProps>) {
@@ -123,7 +129,7 @@ export default function LinkCardDemo(props: Partial<LinkCardProps>) {
     await hand.wait(500)
     await hand.press("button")
     await hand.wait(250)
-    await hand.type("input", "fieldnotes.example/lake-braies", 38)
+    await hand.type("input", "fieldnotes.example/north-coast", 38)
     await hand.press("[aria-label=Open]", 450)
     await hand.wait(2100)
     await hand.to("img", 450)

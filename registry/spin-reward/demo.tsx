@@ -4,9 +4,9 @@ import { useEffect, useRef } from "react"
 import { SpinReward, type SpinRewardPrize, type SpinRewardProps } from "./spin-reward"
 
 const PRIZES: SpinRewardPrize[] = [
-  { name: "Sea of Clouds", detail: "No. 12 of 40, rare", content: <Picture src="/demo/spin-reward/sea-of-clouds.webp" /> },
-  { name: "Desert Bloom", detail: "No. 31 of 40, common", content: <Picture src="/demo/spin-reward/desert-bloom.webp" /> },
-  { name: "Lake Braies", detail: "No. 7 of 40, rare", content: <Picture src="/demo/spin-reward/lake-braies.webp" /> },
+  { name: "North Coast", detail: "No. 12 of 40, rare", content: <Picture src="https://image.tmdb.org/t/p/w1280/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg" /> },
+  { name: "Dry Sea", detail: "No. 31 of 40, common", content: <Picture src="https://image.tmdb.org/t/p/w1280/lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg" /> },
+  { name: "Purple Hills", detail: "No. 7 of 40, rare", content: <Picture src="https://image.tmdb.org/t/p/w1280/sl9kwxR8z8IMMJ8EjI55aamPajR.jpg" /> },
 ]
 
 function Picture({ src }: { src: string }) {

@@ -26,7 +26,7 @@ export default function ViewPickerDemo(props: Partial<ViewPickerProps>) {
   return (
     <div onPointerDownCapture={() => (hands.current = true)} onKeyDownCapture={() => (hands.current = true)} className="grid flex-1 place-items-center p-5">
       <div className="relative flex h-[min(420px,calc(100svh-40px))] w-full max-w-[560px] items-end justify-end overflow-hidden rounded-3xl p-[clamp(20px,7%,44px)]">
-        <img src="/demo/view-picker/coast-road.webp" alt="" className="absolute inset-0 size-full object-cover" />
+        <img src="https://image.tmdb.org/t/p/w1280/uUVQCwBsWdQDMssXv1TRvYKnXgS.jpg" alt="" className="absolute inset-0 size-full object-cover" />
         <ViewPicker views={views} defaultOpen onAdd={() => {}} {...props} shown={shown} onShownChange={setShown} value={view} onValueChange={setView} />
       </div>
     </div>

@@ -34,58 +34,58 @@
   ],
   "assets": [
     {
-      "file": "blurred-monochrome-portrait.webp",
-      "author": "rena",
-      "source": "https://www.lummi.ai/photo/blurred-monochrome-portrait-noadq",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "iTyh3hqTUjiRqQo8Uz1w1KtQti9.jpg",
+      "author": "Arrival (2016)",
+      "source": "https://www.themoviedb.org/movie/329865",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "abstract-black-and-white.webp",
-      "author": "ricardomatos",
-      "source": "https://www.lummi.ai/photo/abstract-black-and-white-tyvyn",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "tPy2KCum5rJjoDxJlp0hpT3MB2N.jpg",
+      "author": "Interstellar (2014)",
+      "source": "https://www.themoviedb.org/movie/157336",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "expressive-eyes-close-up.webp",
-      "author": "kubadesign",
-      "source": "https://www.lummi.ai/photo/expressive-eyes-close-up-uhy7a",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "xhuGwXvm5o2G9ms9YxP23NXjbl7.jpg",
+      "author": "Portrait of a Lady on Fire (2019)",
+      "source": "https://www.themoviedb.org/movie/531428",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "dramatic-dual-portrait.webp",
-      "author": "westkast",
-      "source": "https://www.lummi.ai/photo/dramatic-dual-portrait-cq4p2",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "moTOuNKnM2phZCYPF49Y1Hb7WJj.jpg",
+      "author": "Paris, Texas (1984)",
+      "source": "https://www.themoviedb.org/movie/655",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "focused-red-portrait.webp",
-      "author": "studiomiklus",
-      "source": "https://www.lummi.ai/photo/focused-red-portrait-yrenf",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "8xlq21ppNksi2qkH9zYg6go1pDt.jpg",
+      "author": "Midsommar (2019)",
+      "source": "https://www.themoviedb.org/movie/530385",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "ethereal-dancer-motion.webp",
-      "author": "studiomiklus",
-      "source": "https://www.lummi.ai/photo/ethereal-dancer-motion-br7um",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "kCEXA22ASuq7Y29jnngyaisyA0X.jpg",
+      "author": "2001 A Space Odyssey (1968)",
+      "source": "https://www.themoviedb.org/movie/62",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "freckled-beauty-close-up.webp",
-      "author": "oddatide",
-      "source": "https://www.lummi.ai/photo/freckled-beauty-close-up-wpw0y",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "yot8byrkI5ZEvQuShZJU1je29G.jpg",
+      "author": "2001 A Space Odyssey (1968)",
+      "source": "https://www.themoviedb.org/movie/62",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "abstract-face-illustration.webp",
-      "author": "nikadominguez_",
-      "source": "https://www.lummi.ai/photo/minimalist-abstract-face-illustration-ae_2g",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "gNdLJU9TxrpGx4dkZidjys3fyy0.jpg",
+      "author": "Blade Runner 2049 (2017)",
+      "source": "https://www.themoviedb.org/movie/335984",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "spiral-glow-abstract.webp",
-      "author": "kubadesign",
-      "source": "https://www.lummi.ai/photo/spiral-glow-abstract-jbwko",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "45He7gApNQyDbqCDjxew9BnHzjf.jpg",
+      "author": "Lost in Translation (2003)",
+      "source": "https://www.themoviedb.org/movie/153",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

@@ -5,6 +5,22 @@ import { useEffect, useImperativeHandle, useRef, useState, type KeyboardEvent, t
 import { useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 
+/** Loads a picture whose pixels can be read. A plain <img> may have cached a copy without the CORS header, so a failure asks the server once more. */
+function loadReadable(img: HTMLImageElement, src: string) {
+  const { onerror } = img
+  img.crossOrigin = "anonymous"
+  img.onerror = () => {
+    img.onerror = onerror
+    fetch(src, { cache: "reload" })
+      .then((answer) => (answer.ok ? answer.blob() : Promise.reject()))
+      .then((blob) => {
+        img.src = URL.createObjectURL(blob)
+      })
+      .catch(() => onerror?.call(img, "error"))
+  }
+  img.src = src
+}
+
 export type PixelFocusHandle = {
   /** Sends the square to a point, both from 0 to 1 across the component. */
   moveTo: (x: number, y: number) => void
@@ -102,7 +118,6 @@ export function PixelFocus({
     const g = canvas?.getContext("2d")
     if (!canvas || !root || !g) return
     const img = new Image()
-    img.crossOrigin = "anonymous"
     let frame = 0
     let last = 0
     let seen = true
@@ -325,7 +340,7 @@ export function PixelFocus({
       wake.current()
     }
     img.onload = again
-    img.src = src
+    loadReadable(img, src)
     const sizes = new ResizeObserver(again)
     sizes.observe(root)
     const sight = new IntersectionObserver(([entry]) => {

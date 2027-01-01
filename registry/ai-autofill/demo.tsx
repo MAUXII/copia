@@ -9,11 +9,11 @@ const FIELDS: AutofillField[] = [
   { id: "title", label: "Title", placeholder: "Name this photo" },
   { id: "about", label: "Description", kind: "area", placeholder: "What is in it?" },
   { id: "tags", label: "Tags", kind: "tags" },
-  { id: "album", label: "Collection", kind: "select", placeholder: "Choose one", options: ["Mountains", "Lakes", "Cities"] },
+  { id: "album", label: "Collection", kind: "select", placeholder: "Choose one", options: ["Mountains", "Coasts", "Cities"] },
 ]
 const suggest = () =>
   new Promise<Record<string, string | string[]>>((done) =>
-    setTimeout(() => done({ title: "Boats on Lake Braies", about: "Wooden rowing boats tied up on a green alpine lake, with the Dolomites behind them.", tags: ["Lake", "Boats"], album: "Lakes" }), 2000),
+    setTimeout(() => done({ title: "The green dress", about: "A woman in a green dress stands between dark rocks while the sea breaks behind her.", tags: ["Coast", "Waves"], album: "Coasts" }), 2000),
   )
 
 /** Fills itself in once. Change a field and its mark turns into a way back. */
@@ -37,7 +37,7 @@ export default function Demo({
         suggest={suggest}
         media={
           // eslint-disable-next-line @next/next/no-img-element
-          <img src="/demo/ai-autofill/lake-braies.webp" alt="Wooden boats on a mountain lake" />
+          <img src="https://image.tmdb.org/t/p/w1280/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg" alt="A woman in a green dress between dark rocks and the sea" />
         }
         className="h-auto [@media(min-height:520px)]:[&>form]:pb-24"
       />

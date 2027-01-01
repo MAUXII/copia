@@ -6,6 +6,22 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { type DragEvent, useEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 
+/** Loads a picture whose pixels can be read. A plain <img> may have cached a copy without the CORS header, so a failure asks the server once more. */
+function loadReadable(img: HTMLImageElement, src: string) {
+  const { onerror } = img
+  img.crossOrigin = "anonymous"
+  img.onerror = () => {
+    img.onerror = onerror
+    fetch(src, { cache: "reload" })
+      .then((answer) => (answer.ok ? answer.blob() : Promise.reject()))
+      .then((blob) => {
+        img.src = URL.createObjectURL(blob)
+      })
+      .catch(() => onerror?.call(img, "error"))
+  }
+  img.src = src
+}
+
 export type FilmDevelopProps = {
   /** Photo on the paper. Leave it out and the piece takes the file that people drop. */
   src?: string | null
@@ -119,7 +135,6 @@ function Bath({ src, progress, paper, alt }: { src: string; progress: number; pa
       wake.current()
     }
     const img = new Image()
-    img.crossOrigin = "anonymous"
     img.onload = () => {
       ratio = img.naturalWidth / img.naturalHeight
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
@@ -128,7 +143,7 @@ function Bath({ src, progress, paper, alt }: { src: string; progress: number; pa
       wake.current()
     }
     img.onerror = () => setPlain(true)
-    img.src = src
+    loadReadable(img, src)
     const observer = new ResizeObserver(fit)
     observer.observe(el)
     return () => {

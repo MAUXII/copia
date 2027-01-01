@@ -3,21 +3,38 @@
 import { useEffect, useRef, useState } from "react"
 import { GridSlideshow, type GridSlideshowProps } from "./grid-slideshow"
 
+/** Film stills without text, from TMDB. The films are in meta.json → assets. */
+const STILLS: Record<string, string> = {
+  ridge: "/lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg",
+  ice: "/2ssWTSVklAEc98frZUQhgtGHx7s.jpg",
+  launch: "/jHv81BZkKBhgkG1wNbUbMNvSEte.jpg",
+  coast: "/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg",
+  beach: "/9XdfaXHL22kE7XjCxEiqqdp8kmF.jpg",
+  rails: "/1wT3hf8eC7wGrb9M1SF9AypRaMW.jpg",
+  dusk: "/xFlBpDX3LKWfw02ThAqmtZviNDr.jpg",
+  leaves: "/hTauRLAveZV0q9CtIKOgKVhRS0V.jpg",
+  vegas: "/9V3jPJyACY1AI1sYvRIwdq8fLNO.jpg",
+  stairs: "/7GF2CRqOcdOegmvEXjC9KTOAZPh.jpg",
+  hills: "/sl9kwxR8z8IMMJ8EjI55aamPajR.jpg",
+  tunnel: "/lInQVVbPjKFGX7GDcxNMXALy2Y4.jpg",
+}
+const still = (name: string) => `https://image.tmdb.org/t/p/w1280${STILLS[name]}`
+
 const items = [
-  ["orange-dune", "Dunes", "One hour before the heat. The sand still holds the cold of the night."],
-  ["kyoto", "Kyoto", "Ten thousand gates, and nobody there at six in the morning."],
-  ["lake-braies", "Braies", "The boats go out when the fog has gone."],
-  ["northern-lights", "North", "Ten past one, minus eighteen degrees."],
-  ["red-umbrella", "Beach", "The last umbrella of the season."],
-  ["sea-of-clouds", "Clouds", "Up at five for eleven minutes of this."],
-  ["coast-road", "Coast", "The long way home, on purpose."],
-  ["bright-door", "Door", "A light in a field that nobody could explain."],
-  ["fuji", "Fuji", "From the train, seat on the right."],
-  ["two-palms", "Palms", "The wall behind them is the good part."],
-  ["night-desert", "Night", "Flowers that only open after ten."],
-  ["floating-cloud", "Island", "It moved on before lunch."],
-].map(([id, title, text]) => ({ id, title, text, alt: title, src: `/demo/grid-slideshow/${id}.webp` }))
-const TOUR = ["kyoto", "lake-braies", "northern-lights", null, "coast-road", "bright-door", null]
+  ["ridge", "Dunes", "One hour before the heat. The sand still holds the cold of the night."],
+  ["tunnel", "Tunnel", "Four in the morning, and one other person on the road."],
+  ["coast", "Coast", "The sea was loud enough to end the talk."],
+  ["launch", "Field", "Ten past one, and the night turned white."],
+  ["beach", "Beach", "The last three people of the season."],
+  ["dusk", "Dusk", "Up on the roof for eleven minutes of this."],
+  ["rails", "Rails", "The long way home, on purpose."],
+  ["stairs", "Stairs", "A light that nobody could explain."],
+  ["hills", "Hills", "From the last bus, seat on the right."],
+  ["leaves", "Leaves", "Lie down first. Then look up."],
+  ["vegas", "Dust", "The city is still in there somewhere."],
+  ["ice", "Ice", "It moved on before lunch."],
+].map(([id, title, text]) => ({ id, title, text, alt: title, src: still(id) }))
+const TOUR = ["tunnel", "coast", "launch", null, "rails", "stairs", null]
 
 export default function GridSlideshowDemo(props: Partial<GridSlideshowProps>) {
   const [id, setId] = useState<string | null>(null)

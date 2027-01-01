@@ -12,7 +12,7 @@ export default function Demo(props: Pick<ImageCompressorProps, "format" | "wrink
       onPointerDownCapture={(e) => e.nativeEvent.isTrusted && setOwn(true)}
       onKeyDownCapture={(e) => e.nativeEvent.isTrusted && setOwn(true)}
     >
-      <ImageCompressor {...props} sample="/demo/image-compressor/portrait.webp" autoPlay={!own} className="text-[min(1.9vw,5.1px)] max-[700px]:[@media(min-height:520px)]:text-[min(1.9vw,9.5px)] min-[701px]:[@media(min-height:520px)]:text-[min(.98vw,(100vh-144px)/60,12px)]" />
+      <ImageCompressor {...props} sample="https://image.tmdb.org/t/p/w1280/8e6avmXiqurj5LHkmdHBq6rc5jm.jpg?image-compressor#/night-shift.jpg" autoPlay={!own} className="text-[min(1.9vw,5.1px)] max-[700px]:[@media(min-height:520px)]:text-[min(1.9vw,9.5px)] min-[701px]:[@media(min-height:520px)]:text-[min(.98vw,(100vh-144px)/60,12px)]" />
     </div>
   )
 }

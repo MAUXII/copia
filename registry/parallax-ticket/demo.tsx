@@ -34,7 +34,7 @@ export default function Demo(
       <div className="-my-12 scale-[.72]">
         <ParallaxTicket
           {...props}
-          image="/demo/parallax-ticket/northern-lights.webp"
+          image="https://image.tmdb.org/t/p/w1280/jHv81BZkKBhgkG1wNbUbMNvSEte.jpg"
           title={"Polar\nSounds"}
           details="Feb 14 · 21:00 · Tromsø"
           number="No. 0318"

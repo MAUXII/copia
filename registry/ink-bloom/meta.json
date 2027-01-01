@@ -22,34 +22,34 @@
   },
   "assets": [
     {
-      "file": "green-cow.webp",
-      "author": "imaginary",
-      "source": "https://www.lummi.ai/photo/iridescent-cow-in-surreal-landscape-6pt5s",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "foFq1RZWQIgFuCQ0nyYccywjFyX.jpg",
+      "author": "Portrait of a Lady on Fire (2019)",
+      "source": "https://www.themoviedb.org/movie/531428",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "orange-dune.webp",
-      "author": "Mariana Pedroza",
-      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg",
+      "author": "Dune (2021)",
+      "source": "https://www.themoviedb.org/movie/438631",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "bright-door.webp",
-      "author": "Kuba",
-      "source": "https://www.lummi.ai/photo/pastoral-monolith-scene-mfds6",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "jHv81BZkKBhgkG1wNbUbMNvSEte.jpg",
+      "author": "Interstellar (2014)",
+      "source": "https://www.themoviedb.org/movie/157336",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "red-umbrella.webp",
-      "author": "Pablo Stanley",
-      "source": "https://www.lummi.ai/photo/solitude-at-the-beach-r4cwn",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "lInQVVbPjKFGX7GDcxNMXALy2Y4.jpg",
+      "author": "Fallen Angels (1995)",
+      "source": "https://www.themoviedb.org/movie/11220",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "floating-cloud.webp",
-      "author": "Ricardo Matos",
-      "source": "https://www.lummi.ai/photo/surreal-floating-landscape-5h1ml",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "iTyh3hqTUjiRqQo8Uz1w1KtQti9.jpg",
+      "author": "Arrival (2016)",
+      "source": "https://www.themoviedb.org/movie/329865",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

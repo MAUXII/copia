@@ -28,34 +28,34 @@
   ],
   "assets": [
     {
-      "file": "lake-braies.webp",
-      "author": "Pietro De Grandi",
-      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
-      "license": "Unsplash License"
+      "file": "lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg",
+      "author": "Dune (2021)",
+      "source": "https://www.themoviedb.org/movie/438631",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "kyoto.webp",
-      "author": "Lin Mei",
-      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
-      "license": "Unsplash License"
+      "file": "2ssWTSVklAEc98frZUQhgtGHx7s.jpg",
+      "author": "Interstellar (2014)",
+      "source": "https://www.themoviedb.org/movie/157336",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "orange-dune.webp",
-      "author": "Mariana Pedroza",
-      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "foFq1RZWQIgFuCQ0nyYccywjFyX.jpg",
+      "author": "Portrait of a Lady on Fire (2019)",
+      "source": "https://www.themoviedb.org/movie/531428",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "red-umbrella.webp",
-      "author": "Pablo Stanley",
-      "source": "https://www.lummi.ai/photo/solitude-at-the-beach-r4cwn",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "8xuLnoLM8zJ5BgUjMPQ81Wi4u6k.jpg",
+      "author": "Perfect Days (2023)",
+      "source": "https://www.themoviedb.org/movie/976893",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "northern-lights.webp",
-      "author": "pablostanley",
-      "source": "https://www.lummi.ai/photo/majestic-snowy-mountains-and-northern-lights-5pag0",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "sl9kwxR8z8IMMJ8EjI55aamPajR.jpg",
+      "author": "La La Land (2016)",
+      "source": "https://www.themoviedb.org/movie/313369",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

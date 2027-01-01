@@ -4,8 +4,8 @@ import { useEffect, useState } from "react"
 import { DotFieldImage, type DotFieldImageProps } from "./dot-field-image"
 
 const PICTURES = [
-  { src: "/demo/dot-field-image/artistic-orchid.webp", alt: "An orchid", label: "Orchid, soft studio light" },
-  { src: "/demo/dot-field-image/golden-lake.webp", alt: "A lake at sunset", label: "Lake at sunset, warm haze" },
+  { src: "https://image.tmdb.org/t/p/w1280/tPy2KCum5rJjoDxJlp0hpT3MB2N.jpg?dot-field-image", alt: "A black hole", label: "Black hole, seen from close" },
+  { src: "https://image.tmdb.org/t/p/w1280/lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg?dot-field-image", alt: "A figure on a dune at sunset", label: "Dune at sunset, warm haze" },
 ]
 
 /** Makes one picture after another. Press the frame for the next one. */

@@ -4,9 +4,9 @@ import { useEffect, useState } from "react"
 import { LenticularCard, type LenticularCardProps } from "./lenticular-card"
 
 const frames = [
-  { src: "/demo/lenticular-card/kyoto.webp", title: "Kyoto", detail: "Days 1 to 4" },
-  { src: "/demo/lenticular-card/fuji.webp", title: "Mt. Fuji", detail: "Days 5 and 6" },
-  { src: "/demo/lenticular-card/shibuya.webp", title: "Tokyo", detail: "Days 7 to 10" },
+  { src: "https://image.tmdb.org/t/p/w1280/8xuLnoLM8zJ5BgUjMPQ81Wi4u6k.jpg?lenticular-card", title: "The river", detail: "Days 1 to 4" },
+  { src: "https://image.tmdb.org/t/p/w1280/hTauRLAveZV0q9CtIKOgKVhRS0V.jpg?lenticular-card", title: "The park", detail: "Days 5 and 6" },
+  { src: "https://image.tmdb.org/t/p/w1280/xFlBpDX3LKWfw02ThAqmtZviNDr.jpg?lenticular-card", title: "Tokyo", detail: "Days 7 to 10" },
 ]
 
 /** Sways by itself until you click, scroll or press a key; then it is yours to tilt. */

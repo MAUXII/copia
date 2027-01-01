@@ -3,14 +3,24 @@
 import { useEffect, useRef } from "react"
 import { ReceiptPrinter, type ReceiptPrint, type ReceiptPrinterHandle, type ReceiptPrinterProps } from "./receipt-printer"
 
-const photo = (file: string) => `/demo/receipt-printer/${file}.webp`
+/** Film stills without text, from TMDB. The films are in meta.json → assets. */
+const STILLS: Record<string, string> = {
+  boat: "/iTyh3hqTUjiRqQo8Uz1w1KtQti9.jpg",
+  pink: "/moTOuNKnM2phZCYPF49Y1Hb7WJj.jpg",
+  rails: "/1wT3hf8eC7wGrb9M1SF9AypRaMW.jpg",
+  flowers: "/8xlq21ppNksi2qkH9zYg6go1pDt.jpg",
+  corridor: "/kCEXA22ASuq7Y29jnngyaisyA0X.jpg",
+}
+const still = (name: string) => `https://image.tmdb.org/t/p/w1280${STILLS[name]}?receipt-printer`
+
+const photo = (file: string) => still(file)
 
 const prints: ReceiptPrint[] = [
-  { src: photo("fiery-profile"), alt: "A woman in profile, hair in the wind", title: "Golden hour", caption: "Roll 04, windy", date: "19:42", header: ["No. 01", "COPIA PHOTO"], focus: [0.5, 0] },
-  { src: photo("fuji"), alt: "Mount Fuji under blossom", title: "Mount Fuji", caption: "Roll 04, no clouds", date: "06:10", header: ["No. 02", "COPIA PHOTO"], focus: [0.5, 1] },
-  { src: photo("close-up-eye"), alt: "Close-up of an eye", title: "Look here", caption: "Roll 05, 85 mm", date: "14:27", header: ["No. 03", "COPIA PHOTO"], focus: [0.5, 0.4] },
-  { src: photo("blurred-monochrome-portrait"), alt: "A person turning their head", title: "Hold still", caption: "Roll 05, half a second", date: "15:03", header: ["No. 04", "COPIA PHOTO"], focus: [0.5, 0.15] },
-  { src: photo("kyoto"), alt: "A path under red shrine gates", title: "Ten thousand gates", caption: "Roll 06, before breakfast", date: "05:31", header: ["No. 05", "COPIA PHOTO"], focus: [0.5, 0.45] },
+  { src: photo("pink"), alt: "A woman in a pink jumper", title: "The red phone", caption: "Roll 04, room nine", date: "19:42", header: ["No. 01", "COPIA PHOTO"], focus: [0.6, 0.4] },
+  { src: photo("rails"), alt: "A man in a red cap on a railway line", title: "The long walk", caption: "Roll 04, no clouds", date: "06:10", header: ["No. 02", "COPIA PHOTO"], focus: [0.48, 0.3] },
+  { src: photo("corridor"), alt: "A red space suit in a white corridor", title: "Look here", caption: "Roll 05, 18 mm", date: "14:27", header: ["No. 03", "COPIA PHOTO"], focus: [0.5, 0.5] },
+  { src: photo("boat"), alt: "A figure before a white sky", title: "Hold still", caption: "Roll 05, half a second", date: "15:03", header: ["No. 04", "COPIA PHOTO"], focus: [0.51, 0.5] },
+  { src: photo("flowers"), alt: "A young woman in a dress made of flowers", title: "Ten thousand flowers", caption: "Roll 06, before breakfast", date: "05:31", header: ["No. 05", "COPIA PHOTO"], focus: [0.5, 0.45] },
 ]
 
 type DemoProps = Omit<ReceiptPrinterProps, "prints" | "ref" | "className" | "onPrint" | "onTear">

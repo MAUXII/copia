@@ -8,6 +8,22 @@ import { type CSSProperties, type Ref, useEffect, useImperativeHandle, useRef, u
 import * as THREE from "three"
 import { cn } from "@/lib/utils"
 
+/** Loads a picture whose pixels can be read. A plain <img> may have cached a copy without the CORS header, so a failure asks the server once more. */
+function loadReadable(img: HTMLImageElement, src: string) {
+  const { onerror } = img
+  img.crossOrigin = "anonymous"
+  img.onerror = () => {
+    img.onerror = onerror
+    fetch(src, { cache: "reload" })
+      .then((answer) => (answer.ok ? answer.blob() : Promise.reject()))
+      .then((blob) => {
+        img.src = URL.createObjectURL(blob)
+      })
+      .catch(() => onerror?.call(img, "error"))
+  }
+  img.src = src
+}
+
 // One unit is about 5 cm. The desk is y = 0 and the printer's front is z = 0, facing +z.
 const PAPER_W = 1.56
 const PAPER_L = 2.16
@@ -1319,9 +1335,11 @@ function createStage(host: HTMLElement, button: HTMLElement, first: Settings, re
     if (images.has(src)) return
     images.set(src, "loading")
     const image = new Image()
-    image.crossOrigin = "anonymous"
-    image.src = src
-    image.decode().then(
+    new Promise((done, fail) => {
+      image.onload = done
+      image.onerror = fail
+      loadReadable(image, src)
+    }).then(
       () => {
         images.set(src, image)
         for (const body of bodies) if (body.print.src === src) paintSheet(body)

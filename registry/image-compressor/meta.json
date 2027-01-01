@@ -21,10 +21,10 @@
   },
   "assets": [
     {
-      "file": "portrait.webp",
-      "author": "berryone",
-      "source": "https://www.lummi.ai/photo/vivid-portrait-of-woman-fc-mm",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "8e6avmXiqurj5LHkmdHBq6rc5jm.jpg",
+      "author": "Chungking Express (1994)",
+      "source": "https://www.themoviedb.org/movie/11104",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

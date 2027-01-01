@@ -4,8 +4,15 @@
 import { useEffect, useRef } from "react"
 import { ArcSection, type ArcSectionProps } from "./arc-sections"
 
+/** Film stills without text, from TMDB. The films are in meta.json → assets. */
+const STILLS: Record<string, string> = {
+  ridge: "/lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg",
+  dusk: "/xFlBpDX3LKWfw02ThAqmtZviNDr.jpg",
+}
+const still = (name: string) => `https://image.tmdb.org/t/p/original${STILLS[name]}`
+
 const Title = ({ children }: { children: React.ReactNode }) => <h2 className="relative max-w-[11ch] text-center text-[clamp(30px,8.4cqw,80px)] leading-[0.98] font-medium tracking-[-0.05em]">{children}</h2>
-const Photo = ({ name }: { name: string }) => <img src={`/demo/arc-sections/${name}.webp`} alt="" className="absolute inset-0 size-full object-cover" />
+const Photo = ({ name }: { name: string }) => <img src={still(name)} alt="" className="absolute inset-0 size-full object-cover" />
 const page = "grid h-[100cqh] place-items-center"
 
 export default function ArcSectionsDemo({ curve = 0.16 }: Partial<ArcSectionProps>) {
@@ -43,9 +50,9 @@ export default function ArcSectionsDemo({ curve = 0.16 }: Partial<ArcSectionProp
   return (
     <div className="relative min-h-0 flex-1">
       <div ref={scroller} tabIndex={0} aria-label="Page" className="absolute inset-0 [container-type:size] overflow-x-hidden overflow-y-auto outline-none [scrollbar-width:none]">
-        <ArcSection mode="none" className={`${page} text-white`}><Photo name="orange-dune" /><Title>Leave before the sun</Title></ArcSection>
+        <ArcSection mode="none" className={`${page} text-white`}><Photo name="ridge" /><Title>Leave before the sun</Title></ArcSection>
         <ArcSection curve={curve} className={`${page} bg-background`}><Title>The edge bends on the way in</Title></ArcSection>
-        <ArcSection curve={curve} className={`${page} text-white`}><Photo name="lake-braies" /><Title>And it is flat when it lands</Title></ArcSection>
+        <ArcSection curve={curve} className={`${page} text-white`}><Photo name="dusk" /><Title>And it is flat when it lands</Title></ArcSection>
         <ArcSection curve={-curve} className={`${page} bg-muted`}><Title>It can bend down, too</Title></ArcSection>
       </div>
     </div>

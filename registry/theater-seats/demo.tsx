@@ -59,9 +59,9 @@ export default function Demo({ accentColor, ...colors }: Pick<TheaterSeatsProps,
       <TheaterSeats
         {...changed}
         accentColor={accentColor}
-        title="Above the Clouds"
+        title="The Long Tide"
         subtitle="Cinépolis JK Iguatemi"
-        screen="/demo/theater-seats/sea-of-clouds-wide.webp"
+        screen="https://image.tmdb.org/t/p/w1280/ln2Gre4IYRhpjuGVybbtaF4CLo5.jpg?theater-seats"
         halls={HALLS}
         currency="R$"
         defaultSeats={["M12", "M13"]}

@@ -53,8 +53,8 @@ export default function Demo({
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/demo/lens/aconcagua-camp.webp"
-            alt="Climbers in red and yellow jackets between tents on Aconcagua at sunset"
+            src="https://image.tmdb.org/t/p/original/9V3jPJyACY1AI1sYvRIwdq8fLNO.jpg"
+            alt="A man walks away from his car into a city of orange dust"
             width={1200}
             height={800}
             draggable={false}
