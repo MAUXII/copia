@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { ArrowUpRight } from "lucide-react"
 import { Avatar, hue } from "@/components/site/avatar"
 import { ComponentCard } from "@/components/site/component-card"
+import { PreviewName } from "@/components/site/preview-name"
 import { Signature } from "@/components/site/signature"
 import { avatarUrl, claimUrl, getPeople, getPerson, hasAuthorFile } from "@/lib/authors"
 import { PREVIEW_THEMES } from "@/lib/previews"
@@ -45,7 +46,7 @@ function OutLink({ href, children }: { href: string; children: React.ReactNode }
   )
 }
 
-/** One piece, playing, with nothing around it. */
+/** One piece, playing, with nothing around it. Its name shows on hover. */
 function PlayingPiece({ meta, className }: { meta: Meta; className?: string }) {
   return (
     <Link href={`/c/${meta.slug}`} aria-label={meta.name} className={cn("group flex flex-col rounded-[24px] outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}>
@@ -57,6 +58,7 @@ function PlayingPiece({ meta, className }: { meta: Meta; className?: string }) {
             <video src={`/previews/${meta.slug}${suffix}.mp4`} autoPlay muted loop playsInline preload="none" aria-hidden className="absolute inset-0 size-full object-cover motion-reduce:hidden" />
           </span>
         ))}
+        <PreviewName name={meta.name} />
       </span>
     </Link>
   )
