@@ -28,40 +28,40 @@
   ],
   "assets": [
     {
-      "file": "orange-dune.webp",
-      "author": "Mariana Pedroza",
-      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg",
+      "author": "Dune (2021)",
+      "source": "https://www.themoviedb.org/movie/438631",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "twilight-city.webp",
-      "author": "steph",
-      "source": "https://www.lummi.ai/photo/twilight-urban-landscape-wzl5w",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "9XdfaXHL22kE7XjCxEiqqdp8kmF.jpg",
+      "author": "Portrait of a Lady on Fire (2019)",
+      "source": "https://www.themoviedb.org/movie/531428",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "lake-braies.webp",
-      "author": "Pietro De Grandi",
-      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
-      "license": "Unsplash License"
+      "file": "1wT3hf8eC7wGrb9M1SF9AypRaMW.jpg",
+      "author": "Paris, Texas (1984)",
+      "source": "https://www.themoviedb.org/movie/655",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "dune-walker.webp",
-      "author": "Mariana Pedroza",
-      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "xFlBpDX3LKWfw02ThAqmtZviNDr.jpg",
+      "author": "Perfect Days (2023)",
+      "source": "https://www.themoviedb.org/movie/976893",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "coast-road.webp",
-      "author": "cayetanogros",
-      "source": "https://www.lummi.ai/photo/coastal-sunset-road-qybum",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "lInQVVbPjKFGX7GDcxNMXALy2Y4.jpg",
+      "author": "Fallen Angels (1995)",
+      "source": "https://www.themoviedb.org/movie/11220",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "kyoto.webp",
-      "author": "Lin Mei",
-      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
-      "license": "Unsplash License"
+      "file": "45He7gApNQyDbqCDjxew9BnHzjf.jpg",
+      "author": "Lost in Translation (2003)",
+      "source": "https://www.themoviedb.org/movie/153",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

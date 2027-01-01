@@ -515,3 +515,10 @@ Walk the text nodes, take the rectangle of every word from a `Range`, and draw i
 The canvas is a texture that lies exactly over the page. Cut the real page away only where the shader draws, and let the effect be zero
 at that edge, so nobody sees the change. Keep surfaces in a second texture, so a glow made from the ink does not light up whole boxes.
 See `ai-view`.
+
+## Reading the pixels of a picture from another server
+
+Many image servers send the CORS header only when the request has an `Origin`. A plain `<img>` has none, so the browser may cache a copy
+that a canvas cannot read, and a later `crossOrigin` request fails with that same copy. When the read fails, ask once more with
+`fetch(src, { cache: "reload" })` and draw the blob. In a demo, give the picture its own address (`?<slug>`).
+See `loadReadable` in `pixel-reveal`.

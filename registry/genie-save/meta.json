@@ -22,10 +22,10 @@
   },
   "assets": [
     {
-      "file": "fuji.webp",
-      "author": "JJ Ying",
-      "source": "https://unsplash.com/photos/mt-fuji-japan-9Qwbfa_RM94",
-      "license": "Unsplash License"
+      "file": "lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg",
+      "author": "Dune (2021)",
+      "source": "https://www.themoviedb.org/movie/438631",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

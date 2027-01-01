@@ -42,7 +42,7 @@ export default function Demo({ fogColor, ...props }: Partial<Pick<RainGlassBackg
         className="absolute inset-0 min-h-0 cursor-grab active:cursor-grabbing"
         // The untouched control keeps the light and dark pair.
         fogColor={fogColor === DEFAULT_FOG ? undefined : fogColor}
-        src="/demo/rain-glass-background/lake-braies.webp"
+        src="https://image.tmdb.org/t/p/w1280/pF5EZm87Cn5ltuQKeh6qRZ2IWbo.jpg?rain-glass-background"
       />
     </div>
   )

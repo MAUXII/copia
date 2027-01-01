@@ -37,8 +37,8 @@ export default function Demo({ buttonOffset = 0, radius = 18, buttonColor, iconC
   return (
     <div className="grid flex-1 grid-cols-1 place-items-center overflow-hidden p-5">
       <GenieSave
-        src="/demo/genie-save/fuji.webp"
-        alt="Mount Fuji under a clear blue sky"
+        src="https://image.tmdb.org/t/p/w1280/lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg"
+        alt="A figure on the ridge of an orange dune"
         saved={saved}
         onSavedChange={setSaved}
         radius={radius}

@@ -11,6 +11,22 @@ import {
 } from "react";
 import { cn } from "@/lib/utils";
 
+/** Loads a picture whose pixels can be read. A plain <img> may have cached a copy without the CORS header, so a failure asks the server once more. */
+function loadReadable(img: HTMLImageElement, src: string) {
+  const { onerror } = img;
+  img.crossOrigin = "anonymous";
+  img.onerror = () => {
+    img.onerror = onerror;
+    fetch(src, { cache: "reload" })
+      .then((answer) => (answer.ok ? answer.blob() : Promise.reject()))
+      .then((blob) => {
+        img.src = URL.createObjectURL(blob);
+      })
+      .catch(() => onerror?.call(img, "error"));
+  };
+  img.src = src;
+}
+
 export type LenticularFrame = {
   /** Same origin, or served with CORS so WebGL can read it. */
   src: string;
@@ -149,11 +165,10 @@ function compile(gl: WebGL2RenderingContext, type: number, source: string) {
 const loadImage = (src: string) =>
   new Promise<HTMLImageElement>((resolve, reject) => {
     const image = new Image();
-    image.crossOrigin = "anonymous";
     image.decoding = "async";
     image.onload = () => resolve(image);
     image.onerror = reject;
-    image.src = src;
+    loadReadable(image, src);
   });
 
 /** Any CSS colour as three numbers, 0 to 255. */

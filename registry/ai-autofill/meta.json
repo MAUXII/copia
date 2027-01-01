@@ -21,10 +21,10 @@
   },
   "assets": [
     {
-      "file": "lake-braies.webp",
-      "author": "Pietro De Grandi",
-      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
-      "license": "Unsplash License"
+      "file": "foFq1RZWQIgFuCQ0nyYccywjFyX.jpg",
+      "author": "Portrait of a Lady on Fire (2019)",
+      "source": "https://www.themoviedb.org/movie/531428",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

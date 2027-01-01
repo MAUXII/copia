@@ -5,6 +5,22 @@ import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } fr
 import { useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 
+/** Loads a picture whose pixels can be read. A plain <img> may have cached a copy without the CORS header, so a failure asks the server once more. */
+function loadReadable(img: HTMLImageElement, src: string) {
+  const { onerror } = img
+  img.crossOrigin = "anonymous"
+  img.onerror = () => {
+    img.onerror = onerror
+    fetch(src, { cache: "reload" })
+      .then((answer) => (answer.ok ? answer.blob() : Promise.reject()))
+      .then((blob) => {
+        img.src = URL.createObjectURL(blob)
+      })
+      .catch(() => onerror?.call(img, "error"))
+  }
+  img.src = src
+}
+
 export type DotFieldImageProps = {
   /** The picture. While it is missing or `loading` is true, waves roll through the dots. */
   src?: string
@@ -174,7 +190,6 @@ export function DotFieldImage({
     const fetchPicture = (from: string) => {
       asked = from
       const img = new Image()
-      img.crossOrigin = "anonymous"
       img.onload = () => {
         if (gone || asked !== from) return
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img)
@@ -184,7 +199,7 @@ export function DotFieldImage({
       }
       // No access to the pixels: show the picture as it is.
       img.onerror = () => !gone && asked === from && setSettled(from)
-      img.src = from
+      loadReadable(img, from)
     }
     const draw = (now: number) => {
       const o = latest.current

@@ -4,10 +4,10 @@ import { useEffect, useRef } from "react"
 import { FlutedGallery, type FlutedGalleryProps } from "./fluted-gallery"
 
 const IMAGES = [
-  { src: "/demo/fluted-gallery/sea-of-clouds.webp", alt: "Sea of clouds" },
-  { src: "/demo/fluted-gallery/desert-bloom.webp", alt: "Desert bloom" },
-  { src: "/demo/fluted-gallery/lake-braies.webp", alt: "Green lake" },
-  { src: "/demo/fluted-gallery/golden-lake.webp", alt: "Golden lake" },
+  { src: "https://image.tmdb.org/t/p/w1280/xFlBpDX3LKWfw02ThAqmtZviNDr.jpg?fluted-gallery", alt: "A city at dusk" },
+  { src: "https://image.tmdb.org/t/p/w1280/lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg?fluted-gallery", alt: "An orange dune" },
+  { src: "https://image.tmdb.org/t/p/w1280/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg?fluted-gallery", alt: "A green dress by the sea" },
+  { src: "https://image.tmdb.org/t/p/w1280/sl9kwxR8z8IMMJ8EjI55aamPajR.jpg?fluted-gallery", alt: "A purple night over the hills" },
 ]
 
 /** Drags the glass half way and back, then lets go and turns a photo, until you take over. */

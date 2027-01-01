@@ -23,40 +23,40 @@
   "credits": [],
   "assets": [
     {
-      "file": "orange-dune.webp",
-      "author": "Mariana Pedroza",
-      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg",
+      "author": "Dune (2021)",
+      "source": "https://www.themoviedb.org/movie/438631",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "lake-braies.webp",
-      "author": "Pietro De Grandi",
-      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
-      "license": "Unsplash License"
+      "file": "2ssWTSVklAEc98frZUQhgtGHx7s.jpg",
+      "author": "Interstellar (2014)",
+      "source": "https://www.themoviedb.org/movie/157336",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "red-umbrella.webp",
-      "author": "Pablo Stanley",
-      "source": "https://www.lummi.ai/photo/solitude-at-the-beach-r4cwn",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "jHv81BZkKBhgkG1wNbUbMNvSEte.jpg",
+      "author": "Interstellar (2014)",
+      "source": "https://www.themoviedb.org/movie/157336",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "sea-of-clouds.webp",
-      "author": "Samuel Ferrara",
-      "source": "https://unsplash.com/photos/1527pjeb6jg",
-      "license": "Unsplash License"
+      "file": "xFlBpDX3LKWfw02ThAqmtZviNDr.jpg",
+      "author": "Perfect Days (2023)",
+      "source": "https://www.themoviedb.org/movie/976893",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "coast-road.webp",
-      "author": "cayetanogros",
-      "source": "https://www.lummi.ai/photo/coastal-sunset-road-qybum",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "kCEXA22ASuq7Y29jnngyaisyA0X.jpg",
+      "author": "2001 A Space Odyssey (1968)",
+      "source": "https://www.themoviedb.org/movie/62",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "bright-door.webp",
-      "author": "Kuba",
-      "source": "https://www.lummi.ai/photo/pastoral-monolith-scene-mfds6",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "lInQVVbPjKFGX7GDcxNMXALy2Y4.jpg",
+      "author": "Fallen Angels (1995)",
+      "source": "https://www.themoviedb.org/movie/11220",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

@@ -142,7 +142,7 @@ export function PhotoTimeline({ works, color = "#3350e8", textColor = "#ffffff",
                 role="option"
                 aria-selected={on}
                 className="absolute px-1 py-px whitespace-nowrap transition-opacity duration-200 ease-out"
-                style={{ [p.up ? "bottom" : "top"]: p.lift - 1, [p.flip ? "right" : "left"]: 0, opacity: on ? 1 : now ? 0.1 + near * 0.75 : 1, backgroundColor: on ? color : undefined, color: on ? textColor : undefined, zIndex: on ? 1 : undefined }}
+                style={{ [p.up ? "bottom" : "top"]: p.lift - 1, [p.flip ? "right" : "left"]: 0, opacity: on ? 1 : now ? 0.3 + near * 0.6 : 1, backgroundColor: on ? color : undefined, color: on ? textColor : undefined, zIndex: on ? 1 : undefined }}
               >
                 {p.work.title}
               </span>

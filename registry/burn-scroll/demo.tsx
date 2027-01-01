@@ -66,7 +66,7 @@ export default function Demo(props: Omit<BurnScrollProps, "children" | "classNam
         </section>
         <section className="relative grid place-items-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/demo/burn-scroll/dune-walker.webp" alt="A person walking along the ridge of an orange dune" className="absolute inset-0 size-full object-cover" />
+          <img src="https://image.tmdb.org/t/p/original/85HTanlbuRqW4Zf1tFV3aHouTOW.jpg" alt="An astronaut alone on a red desert" className="absolute inset-0 size-full object-cover" />
         </section>
       </BurnScroll>
     </div>

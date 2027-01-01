@@ -34,22 +34,10 @@
       "license": "Lummi License (free, credit appreciated)"
     },
     {
-      "file": "kyoto.webp",
-      "author": "Lin Mei",
-      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
-      "license": "Unsplash License"
-    },
-    {
       "file": "yellow-armchair.webp",
       "author": "SHIHO",
       "source": "https://www.lummi.ai/photo/elegant-yellow-armchair-t3crd",
       "license": "Lummi License (free, credit appreciated)"
-    },
-    {
-      "file": "lake-braies.webp",
-      "author": "Pietro De Grandi",
-      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
-      "license": "Unsplash License"
     },
     {
       "file": "portrait-ravi.webp",
@@ -64,12 +52,6 @@
       "license": "Lummi License (free, credit appreciated)"
     },
     {
-      "file": "golden-lake.webp",
-      "author": "Tobias Reich",
-      "source": "https://unsplash.com/photos/JLl83G_pFpc",
-      "license": "Unsplash License"
-    },
-    {
       "file": "portrait-ines.webp",
       "author": "amino",
       "source": "https://www.lummi.ai/photo/blonde-portrait-xsh1v",
@@ -82,22 +64,40 @@
       "license": "Lummi License (free, credit appreciated)"
     },
     {
-      "file": "shibuya.webp",
-      "author": "Jezael Melgoza",
-      "source": "https://unsplash.com/photos/alY6_OpdwRQ",
-      "license": "Unsplash License"
-    },
-    {
       "file": "lavender-armchair.webp",
       "author": "SHIHO",
       "source": "https://www.lummi.ai/photo/lavender-vintage-armchair-59k6w",
       "license": "Lummi License (free, credit appreciated)"
     },
     {
-      "file": "orange-dune.webp",
-      "author": "Mariana Pedroza",
-      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg",
+      "author": "Dune (2021)",
+      "source": "https://www.themoviedb.org/movie/438631",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
+    },
+    {
+      "file": "foFq1RZWQIgFuCQ0nyYccywjFyX.jpg",
+      "author": "Portrait of a Lady on Fire (2019)",
+      "source": "https://www.themoviedb.org/movie/531428",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
+    },
+    {
+      "file": "xFlBpDX3LKWfw02ThAqmtZviNDr.jpg",
+      "author": "Perfect Days (2023)",
+      "source": "https://www.themoviedb.org/movie/976893",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
+    },
+    {
+      "file": "sl9kwxR8z8IMMJ8EjI55aamPajR.jpg",
+      "author": "La La Land (2016)",
+      "source": "https://www.themoviedb.org/movie/313369",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
+    },
+    {
+      "file": "lInQVVbPjKFGX7GDcxNMXALy2Y4.jpg",
+      "author": "Fallen Angels (1995)",
+      "source": "https://www.themoviedb.org/movie/11220",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

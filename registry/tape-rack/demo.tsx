@@ -3,18 +3,28 @@
 import { useEffect, useState } from "react"
 import { TapeRack, type Tape, type TapeRackProps } from "./tape-rack"
 
-const photo = (name: string) => `/demo/tape-rack/${name}.webp`
+/** Film stills without text, from TMDB. The films are in meta.json → assets. */
+const STILLS: Record<string, string> = {
+  gargantua: "/tPy2KCum5rJjoDxJlp0hpT3MB2N.jpg",
+  coast: "/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg",
+  hills: "/sl9kwxR8z8IMMJ8EjI55aamPajR.jpg",
+  tunnel: "/lInQVVbPjKFGX7GDcxNMXALy2Y4.jpg",
+  red: "/gx3Iat10dc39XbDwbmdfKPsow3U.jpg",
+}
+const still = (name: string) => `https://image.tmdb.org/t/p/w1280${STILLS[name]}?tape-rack`
+
+const photo = (name: string) => still(name)
 const TAPES: Tape[] = [
   { title: "Paper Suns", artist: "Mira Vale", color: "#efe6cf", ink: "#2b2420", accent: "#d9822b", design: "sun" },
-  { title: "Green Glass", artist: "The Low Season", color: "#7fd6a4", ink: "#ffffff", design: "photo", image: photo("pop-portrait") },
+  { title: "Green Glass", artist: "The Low Season", color: "#7fd6a4", ink: "#ffffff", design: "photo", image: photo("tunnel") },
   { title: "Night Bus", artist: "Oskar Lund", color: "#4fc3bf", ink: "#10201f", accent: "#10201f", design: "bold" },
-  { title: "Coast Road", artist: "Palma & Reyes", color: "#c05ea0", ink: "#ffffff", design: "photo", image: photo("coast-road") },
+  { title: "Coast Road", artist: "Palma & Reyes", color: "#5b8f86", ink: "#ffffff", design: "photo", image: photo("coast") },
   { title: "Do the Change", artist: "Kid Tangent", color: "#ffd53d", ink: "#1a1a1c", accent: "#ec2f8b", design: "checks" },
-  { title: "Red Room", artist: "Sable", color: "#e84a1f", ink: "#ffffff", design: "photo", image: photo("red-silhouette") },
+  { title: "Red Room", artist: "Sable", color: "#e84a1f", ink: "#ffffff", design: "photo", image: photo("red") },
   { title: "Demo, June", artist: "Hana Ito", color: "#f3f1ec", ink: "#27408f", accent: "#27408f", design: "script" },
-  { title: "Black & White", artist: "Vera Lang", color: "#1a1a1a", ink: "#ffffff", design: "photo", image: photo("noir-portrait") },
+  { title: "Black & White", artist: "Vera Lang", color: "#1a1a1a", ink: "#ffffff", design: "photo", image: photo("gargantua") },
   { title: "Sunday League", artist: "Field Notes FC", color: "#f2ead8", ink: "#1d3a2c", accent: "#d4452c", design: "stripes" },
-  { title: "Two Palms", artist: "Lido", color: "#8fd9c4", ink: "#ffffff", design: "photo", image: photo("two-palms") },
+  { title: "Two Lights", artist: "Lido", color: "#5a35b8", ink: "#ffffff", design: "photo", image: photo("hills") },
 ]
 
 /** Chosen tape, tape in the player, and how long to wait before it, in ms. */

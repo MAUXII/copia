@@ -22,10 +22,10 @@
   },
   "assets": [
     {
-      "file": "golden-lake.webp",
-      "author": "Tobias Reich",
-      "source": "https://unsplash.com/photos/JLl83G_pFpc",
-      "license": "Unsplash License"
+      "file": "9V3jPJyACY1AI1sYvRIwdq8fLNO.jpg",
+      "author": "Blade Runner 2049 (2017)",
+      "source": "https://www.themoviedb.org/movie/335984",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

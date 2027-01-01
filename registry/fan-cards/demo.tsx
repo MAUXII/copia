@@ -3,11 +3,19 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react"
 import { FanCards, type FanCardsProps } from "./fan-cards"
 
-const photo = (file: string) => `url(/demo/fan-cards/${file}.webp) center/cover`
+/** Film stills without text, from TMDB. The films are in meta.json → assets. */
+const STILLS: Record<string, string> = {
+  ridge: "/lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg",
+  flowers: "/8xlq21ppNksi2qkH9zYg6go1pDt.jpg",
+  brutal: "/moznI7GGqXWZz1AKfRiObxb171V.jpg",
+}
+const still = (name: string) => `https://image.tmdb.org/t/p/w1280${STILLS[name]}`
+
+const photo = (file: string) => `url(${still(file)}) center/cover`
 const CARDS = [
-  { title: "Dune House", note: "12 photos", art: photo("minimalist-geometric-composition") },
-  { title: "Orchid", note: "8 photos", art: photo("artistic-orchid") },
-  { title: "North Corner", note: "21 photos", art: photo("modern-building-corner") },
+  { title: "Dune House", note: "12 photos", art: photo("ridge") },
+  { title: "May Queen", note: "8 photos", art: photo("flowers") },
+  { title: "North Corner", note: "21 photos", art: photo("brutal") },
 ]
 // Each round browses these cards and picks the last: it is the one on top when the fan closes.
 const ROUNDS = [[1], [0, 1, 2], [2, 1, 0]]

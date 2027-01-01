@@ -3,12 +3,29 @@
 import { useEffect, useRef, useState } from "react"
 import { PhotoLift, type PhotoLiftProps } from "./photo-lift"
 
+/** Film stills without text, from TMDB. The films are in meta.json → assets. */
+const STILLS: Record<string, string> = {
+  ridge: "/lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg",
+  boat: "/iTyh3hqTUjiRqQo8Uz1w1KtQti9.jpg",
+  coast: "/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg",
+  ember: "/xhuGwXvm5o2G9ms9YxP23NXjbl7.jpg",
+  pink: "/moTOuNKnM2phZCYPF49Y1Hb7WJj.jpg",
+  leaves: "/hTauRLAveZV0q9CtIKOgKVhRS0V.jpg",
+  flowers: "/8xlq21ppNksi2qkH9zYg6go1pDt.jpg",
+  corridor: "/kCEXA22ASuq7Y29jnngyaisyA0X.jpg",
+  eclipse: "/uvzXZptrdnLQPPuBHwNGzmLPFIq.jpg",
+  joi: "/gNdLJU9TxrpGx4dkZidjys3fyy0.jpg",
+  hills: "/sl9kwxR8z8IMMJ8EjI55aamPajR.jpg",
+  tunnel: "/lInQVVbPjKFGX7GDcxNMXALy2Y4.jpg",
+}
+const still = (name: string) => `https://image.tmdb.org/t/p/w1280${STILLS[name]}`
+
 const photos = [
-  ["red-umbrella", "Red umbrella"], ["kyoto", "Red gates"], ["orange-dune", "Dune"], ["blue-portrait", "Portrait in blue"],
-  ["lake-braies", "Green lake"], ["red-silhouette", "Silhouette"], ["two-palms", "Palm trees"], ["artistic-orchid", "Orchid"],
-  ["northern-lights", "Northern lights"], ["floating-cloud", "Cloud"], ["fern", "Fern"], ["coast-road", "Coast road"],
-].map(([id, alt]) => ({ id, alt, src: `/demo/photo-lift/${id}.webp` }))
-const TOUR = ["red-silhouette", null, "orange-dune", null, "floating-cloud", null, "artistic-orchid", null]
+  ["pink", "The pink room"], ["ridge", "The ridge"], ["joi", "Blue hair"], ["corridor", "Red suit"],
+  ["flowers", "May queen"], ["boat", "The boat"], ["coast", "Green dress"], ["ember", "Fire hem"],
+  ["leaves", "Leaves"], ["hills", "Hills"], ["eclipse", "Eclipse"], ["tunnel", "Tunnel"],
+].map(([id, alt]) => ({ id, alt, src: still(id) }))
+const TOUR = ["corridor", null, "ridge", null, "joi", null, "leaves", null]
 
 export default function PhotoLiftDemo(props: Partial<PhotoLiftProps>) {
   const [front, setFront] = useState<string | null>(null)

@@ -3,18 +3,33 @@
 import { useEffect, useRef, useState } from "react"
 import { BurstBook, type BurstBookHandle, type BurstBookProps } from "./burst-book"
 
+/** Film stills without text, from TMDB. The films are in meta.json → assets. */
+const STILLS: Record<string, string> = {
+  dunes: "/uUVQCwBsWdQDMssXv1TRvYKnXgS.jpg",
+  coast: "/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg",
+  beach: "/9XdfaXHL22kE7XjCxEiqqdp8kmF.jpg",
+  grass: "/ulPs1hyDtE22lkDvFk5yUT6EWIW.jpg",
+  cave: "/unuHl404IDqMocrE3PPqqgC8XN3.jpg",
+  rails: "/1wT3hf8eC7wGrb9M1SF9AypRaMW.jpg",
+  dusk: "/xFlBpDX3LKWfw02ThAqmtZviNDr.jpg",
+  leaves: "/hTauRLAveZV0q9CtIKOgKVhRS0V.jpg",
+  river: "/8xuLnoLM8zJ5BgUjMPQ81Wi4u6k.jpg",
+  hills: "/sl9kwxR8z8IMMJ8EjI55aamPajR.jpg",
+}
+const still = (name: string) => `https://image.tmdb.org/t/p/w1280${STILLS[name]}?burst-book`
+
 const IMAGES = [
-  ["orange-dune", "A woman in white on an orange dune"],
-  ["green-cow", "A cow in front of a pale mountain"],
-  ["red-silhouette", "A man with glasses in red light"],
-  ["red-umbrella", "A red umbrella on an empty beach"],
-  ["monochromatic-staircase", "White stairs under a beam of light"],
-  ["two-palms", "Two palms on a green sky"],
-  ["floating-cloud", "A cloud that carries a piece of land"],
-  ["minimalist-geometric-composition", "A yellow bench on a red wall"],
-  ["bright-door", "Sheep near a door of light"],
-  ["coastal-ruins", "Ruins on a rocky coast"],
-].map(([file, alt]) => ({ src: `/demo/burst-book/${file}.webp`, alt }))
+  ["dunes", "Two people on a dune at dusk"],
+  ["coast", "A woman in a green dress by the sea"],
+  ["leaves", "Tree tops from below"],
+  ["beach", "Three figures cross a beach"],
+  ["hills", "A couple over the city lights"],
+  ["cave", "A blue coat at the mouth of a cave"],
+  ["rails", "A man in a red cap on a railway line"],
+  ["grass", "Three people in high grass"],
+  ["river", "Two bicycles on a bridge at sunset"],
+  ["dusk", "A city under an orange horizon"],
+].map(([file, alt]) => ({ src: still(file), alt }))
 
 export default function Demo({ hazeColor, ...props }: Pick<BurstBookProps, "pages" | "spin" | "curl" | "haze" | "ratio" | "hazeColor">) {
   const book = useRef<BurstBookHandle>(null)

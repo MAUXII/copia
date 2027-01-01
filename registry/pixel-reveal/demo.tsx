@@ -5,9 +5,9 @@ import { RefreshCw } from "lucide-react"
 import { PixelReveal, type PixelRevealProps } from "./pixel-reveal"
 
 const PICTURES = [
-  { src: "/demo/pixel-reveal/desert-bloom.webp", alt: "Flowers in a desert" },
-  { src: "/demo/pixel-reveal/lake-braies.webp", alt: "A mountain lake" },
-  { src: "/demo/pixel-reveal/sea-of-clouds.webp", alt: "Peaks above the clouds" },
+  { src: "https://image.tmdb.org/t/p/w1280/lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg?pixel-reveal", alt: "A figure on an orange dune" },
+  { src: "https://image.tmdb.org/t/p/w1280/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg?pixel-reveal", alt: "A green dress by the sea" },
+  { src: "https://image.tmdb.org/t/p/w1280/sl9kwxR8z8IMMJ8EjI55aamPajR.jpg?pixel-reveal", alt: "A couple above a city at night" },
 ]
 
 /** Makes one picture after another. */

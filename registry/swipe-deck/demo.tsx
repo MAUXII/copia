@@ -3,13 +3,24 @@
 import { useEffect, useRef } from "react"
 import { SwipeDeck, type SwipeDeckHandle, type SwipeDeckProps } from "./swipe-deck"
 
-const image = (name: string) => `/demo/swipe-deck/${name}.webp`
+/** Film stills without text, from TMDB. The films are in meta.json → assets. */
+const STILLS: Record<string, string> = {
+  dunes: "/uUVQCwBsWdQDMssXv1TRvYKnXgS.jpg",
+  ice: "/2ssWTSVklAEc98frZUQhgtGHx7s.jpg",
+  glacier: "/iEp8R4AwftEmn7otXT8tuWOvi1Y.jpg",
+  keys: "/5vPW6MPAyCFd84FEQQgtPDmVDPQ.jpg",
+  beach: "/9XdfaXHL22kE7XjCxEiqqdp8kmF.jpg",
+  office: "/kigFtODI9H1j6hSnZsNNcpu9TDU.jpg",
+}
+const still = (name: string) => `https://image.tmdb.org/t/p/w1280${STILLS[name]}`
+
+const image = (name: string) => still(name)
 const TRIPS = [
-  { id: "aurora", title: "Aurora cabin", value: "$140", meta: "Finnmark · 3 nights", image: image("northern-lights") },
-  { id: "cove", title: "Red cliff cove", value: "$95", meta: "Algarve · 5 nights", image: image("coastal-ruins") },
-  { id: "cactus", title: "Cactus camp", value: "$60", meta: "Sonora · 2 nights", image: image("night-desert") },
-  { id: "loft", title: "42nd floor loft", value: "$210", meta: "Midtown · 2 nights", image: image("twilight-city") },
-  { id: "fuji", title: "Blossom inn", value: "$120", meta: "Lake Kawaguchi · 4 nights", image: image("fuji") },
+  { id: "glacier", title: "Glacier cabin", value: "$140", meta: "Finnmark · 3 nights", image: image("ice") },
+  { id: "cove", title: "Black rock cove", value: "$95", meta: "Algarve · 5 nights", image: image("beach") },
+  { id: "dunes", title: "Dune camp", value: "$60", meta: "Erg Chebbi · 2 nights", image: image("dunes") },
+  { id: "loft", title: "42nd floor loft", value: "$210", meta: "Midtown · 2 nights", image: image("office") },
+  { id: "keys", title: "The red lobby", value: "$120", meta: "Görlitz · 4 nights", image: image("keys") },
 ]
 
 const SCALE = 0.84

@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react"
 import { FocalPointPicker, type FocalPointPickerHandle, type FocalPointPickerProps } from "./focal-point-picker"
 
-const PEAK = { x: 0.25, y: 0.36 }
-const SUNSET = { x: 0.82, y: 0.44 }
+const COUPLE = { x: 0.26, y: 0.55 }
+const LAMP = { x: 0.88, y: 0.2 }
 
 /** Moves the point and shows each crop by itself, until you press, type or scroll. */
 export default function Demo({ thirds = true, ...props }: Pick<FocalPointPickerProps, "thirds" | "showLabels" | "showValue" | "pointColor" | "markColor">) {
@@ -17,11 +17,11 @@ export default function Demo({ thirds = true, ...props }: Pick<FocalPointPickerP
     let timer = 0
     // [wait before, what to do]
     const steps: [number, (p: FocalPointPickerHandle) => void][] = [
-      [300, (p) => p.moveTo(PEAK, 0.9)],
+      [300, (p) => p.moveTo(COUPLE, 0.9)],
       [1000, (p) => p.showCrop(0)],
       [700, (p) => p.showCrop(1)],
       [700, (p) => p.showCrop(null)],
-      [250, (p) => p.moveTo(SUNSET, 0.9)],
+      [250, (p) => p.moveTo(LAMP, 0.9)],
       [1000, (p) => p.showCrop(2)],
       [700, (p) => p.showCrop(null)],
     ]
@@ -55,9 +55,9 @@ export default function Demo({ thirds = true, ...props }: Pick<FocalPointPickerP
         <FocalPointPicker
           {...props}
           ref={picker}
-          src="/demo/focal-point-picker/sea-of-clouds-wide.webp"
-          alt="Peaks above a sea of clouds"
-          defaultValue={SUNSET}
+          src="https://image.tmdb.org/t/p/w1280/sl9kwxR8z8IMMJ8EjI55aamPajR.jpg"
+          alt="A couple and a street lamp above a city at night"
+          defaultValue={LAMP}
           thirds={thirds}
         />
       </div>

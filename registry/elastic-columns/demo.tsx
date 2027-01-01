@@ -3,11 +3,32 @@
 import { useEffect, useRef } from "react"
 import { ElasticColumns, type ElasticColumnsProps } from "./elastic-columns"
 
-const names = ["orange-dune", "kyoto", "lake-braies", "blue-portrait", "red-umbrella", "northern-lights", "fern", "two-palms", "red-silhouette", "floating-cloud", "artistic-orchid", "coast-road", "night-desert", "elegant-red-portrait", "fuji", "surreal-face"]
+/** Film stills without text, from TMDB. The films are in meta.json → assets. */
+const STILLS: Record<string, string> = {
+  ridge: "/lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg",
+  boat: "/iTyh3hqTUjiRqQo8Uz1w1KtQti9.jpg",
+  keys: "/5vPW6MPAyCFd84FEQQgtPDmVDPQ.jpg",
+  coast: "/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg",
+  pink: "/moTOuNKnM2phZCYPF49Y1Hb7WJj.jpg",
+  rails: "/1wT3hf8eC7wGrb9M1SF9AypRaMW.jpg",
+  dusk: "/xFlBpDX3LKWfw02ThAqmtZviNDr.jpg",
+  leaves: "/hTauRLAveZV0q9CtIKOgKVhRS0V.jpg",
+  flowers: "/8xlq21ppNksi2qkH9zYg6go1pDt.jpg",
+  corridor: "/kCEXA22ASuq7Y29jnngyaisyA0X.jpg",
+  eclipse: "/uvzXZptrdnLQPPuBHwNGzmLPFIq.jpg",
+  joi: "/gNdLJU9TxrpGx4dkZidjys3fyy0.jpg",
+  vegas: "/9V3jPJyACY1AI1sYvRIwdq8fLNO.jpg",
+  hills: "/sl9kwxR8z8IMMJ8EjI55aamPajR.jpg",
+  tunnel: "/lInQVVbPjKFGX7GDcxNMXALy2Y4.jpg",
+  counter: "/8e6avmXiqurj5LHkmdHBq6rc5jm.jpg",
+}
+const still = (name: string) => `https://image.tmdb.org/t/p/w780${STILLS[name]}`
+
+const names = ["ridge", "keys", "coast", "joi", "corridor", "tunnel", "leaves", "hills", "vegas", "boat", "flowers", "rails", "dusk", "pink", "eclipse", "counter"]
 const ratios = [0.8, 0.7, 1, 0.75, 0.9]
 const photos = Array.from({ length: 84 }, (_, i) => {
   const name = names[(i * 5 + Math.floor(i / 16) * 3) % names.length]
-  return { id: `${i}`, alt: name.replace(/-/g, " "), src: `/demo/elastic-columns/${name}.webp`, ratio: ratios[(i * 3) % ratios.length] }
+  return { id: `${i}`, alt: name, src: still(name), ratio: ratios[(i * 3) % ratios.length] }
 })
 
 export default function ElasticColumnsDemo(props: Partial<ElasticColumnsProps>) {

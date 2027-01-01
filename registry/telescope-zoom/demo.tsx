@@ -30,7 +30,7 @@ export default function TelescopeZoomDemo(props: Partial<TelescopeZoomProps>) {
   return (
     <div className="relative min-h-0 flex-1">
       <div ref={scroller} tabIndex={0} aria-label="Page" className="absolute inset-0 overflow-x-hidden overflow-y-auto outline-none [scrollbar-width:none]">
-        <TelescopeZoom before="Look" after="closer" src="/demo/telescope-zoom/lake-braies.webp" alt="A green lake between mountains" {...props}>
+        <TelescopeZoom before="Look" after="closer" src="https://image.tmdb.org/t/p/original/9V3jPJyACY1AI1sYvRIwdq8fLNO.jpg" alt="A man and his car in a city of orange dust" {...props}>
           <p className="text-[clamp(26px,7cqw,64px)] leading-none font-medium tracking-[-0.05em]">You are here</p>
         </TelescopeZoom>
       </div>

@@ -22,10 +22,10 @@
   },
   "assets": [
     {
-      "file": "northern-lights.webp",
-      "author": "pablostanley",
-      "source": "https://www.lummi.ai/photo/majestic-snowy-mountains-and-northern-lights-5pag0",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "jHv81BZkKBhgkG1wNbUbMNvSEte.jpg",
+      "author": "Interstellar (2014)",
+      "source": "https://www.themoviedb.org/movie/157336",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

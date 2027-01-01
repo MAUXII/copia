@@ -4,6 +4,14 @@ import { type ReactNode, useEffect, useRef } from "react"
 import { AudioLines, Check, CloudSun, MapPin, Mic, Play } from "lucide-react"
 import { FeatureTrio, type FeatureTrioProps, type TrioSet } from "./feature-trio"
 
+/** Film stills without text, from TMDB. The films are in meta.json → assets. */
+const STILLS: Record<string, string> = {
+  river: "/8xuLnoLM8zJ5BgUjMPQ81Wi4u6k.jpg",
+  mars: "/85HTanlbuRqW4Zf1tFV3aHouTOW.jpg",
+  tunnel: "/lInQVVbPjKFGX7GDcxNMXALy2Y4.jpg",
+}
+const still = (name: string) => STILLS[name] ? `https://image.tmdb.org/t/p/w1280${STILLS[name]}` : `/demo/feature-trio/${name}.webp`
+
 type Hand = { to: (place: string | [number, number], ms?: number) => Promise<void>; press: (selector: string, ms?: number) => Promise<void>; down: () => void; up: () => void; type: (selector: string, text: string, ms?: number) => Promise<void>; wait: (ms: number) => Promise<void> }
 
 /** A pointer that shows the piece by itself. It stops for good when you take over. */
@@ -21,11 +29,17 @@ function useHand(play: (hand: Hand) => Promise<void>) {
     const first = el.getBoundingClientRect()
     let x = first.left + first.width * 0.7
     let y = first.top + first.height * 0.85
+    // Only what is inside the piece: on a page that scrolls, the point can lie over something else.
+    const under = () => {
+      const hit = document.elementFromPoint(x, y)
+      return hit && el.contains(hit) ? hit : null
+    }
     const fire = (type: string, target: Element | null, relatedTarget: Element | null = null) => target?.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, composed: true, pointerId: 77, pointerType: "mouse", isPrimary: true, button: 0, buttons: held ? 1 : 0, clientX: x, clientY: y, relatedTarget }))
     const move = () => {
       const box = el.getBoundingClientRect()
-      cursor.style.transform = `translate(${x - box.left}px, ${y - box.top}px)`
-      const next = document.elementFromPoint(x, y)
+      const scale = box.width / el.offsetWidth || 1 // A card shows the piece smaller.
+      cursor.style.transform = `translate(${(x - box.left) / scale}px, ${(y - box.top) / scale}px)`
+      const next = under()
       if (next !== over) {
         fire("pointerout", over, next)
         fire("pointerover", next, over)
@@ -62,7 +76,7 @@ function useHand(play: (hand: Hand) => Promise<void>) {
         hand.up()
       },
       down: () => {
-        held = document.elementFromPoint(x, y)
+        held = under()
         // This pointer is not real, so it is captured by hand.
         for (let node = held; node && node !== el; node = node.parentElement) node.setPointerCapture = () => void (held = node)
         fire("pointerdown", held)
@@ -71,7 +85,7 @@ function useHand(play: (hand: Hand) => Promise<void>) {
         const target = held
         held = null
         fire("pointerup", target)
-        if (target?.contains(document.elementFromPoint(x, y))) target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: x, clientY: y, detail: 1 }))
+        if (target?.contains(under())) target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: x, clientY: y, detail: 1 }))
       },
       type: async (selector, text, ms = 60) => {
         const field = el.querySelector<HTMLInputElement>(selector)
@@ -112,7 +126,7 @@ function useHand(play: (hand: Hand) => Promise<void>) {
   return { root, cursor }
 }
 
-const photo = (file: string, over?: ReactNode) => <><img src={`/demo/feature-trio/${file}.webp`} alt="" className="size-full object-cover" />{over}</>
+const photo = (file: string, over?: ReactNode) => <><img src={still(file)} alt="" className="size-full object-cover" />{over}</>
 const middle = (children: ReactNode) => <div className="absolute inset-0 grid place-items-center p-3">{children}</div>
 const play = <span className="absolute inset-0 grid place-items-center"><span className="grid size-11 place-items-center rounded-full bg-white/25 text-white shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.6)] backdrop-blur-md"><Play className="size-4 translate-x-px fill-current" /></span></span>
 const wave = (
@@ -129,7 +143,7 @@ const pill = (icon: ReactNode, text: string) => <span className="flex h-7 items-
 
 const SETS: TrioSet[] = [
   { id: "listen", label: "Listen", cards: [
-    { title: "Walk with a voice", text: "Stories that know the street you are on.", visual: photo("coast-road", play) },
+    { title: "Walk with a voice", text: "Stories that know the street you are on.", visual: photo("river", play) },
     { title: "Read by neighbours", text: "Recorded at kitchen tables, not in studios.", visual: middle(wave) },
     { title: "Stops when you stop", text: "It waits at the corner while you look.", visual: middle(rows([["The old pier", "4:12"], ["Lemon market", "2:50"], ["Sea wall", "6:03"]])) },
   ] },
@@ -140,8 +154,8 @@ const SETS: TrioSet[] = [
   ] },
   { id: "travel", label: "Travel", cards: [
     { title: "Works on the train", text: "A whole city fits in eleven megabytes.", visual: middle(rows([["Lisbon", "11 MB"], ["Kyoto", "9 MB"], ["Tromsø", "6 MB"]])) },
-    { title: "Finds the light", text: "Walks end where the sun goes down.", visual: photo("golden-lake", <span className="absolute inset-x-0 bottom-3 flex justify-center text-foreground">{pill(<CloudSun className="size-3" />, "19:42")}</span>) },
-    { title: "Leaves a pin", text: "So your friends hear it where you stood.", visual: photo("kyoto", <span className="absolute inset-0 grid place-items-center text-foreground">{pill(<MapPin className="size-3" />, "Kiyomizu")}</span>) },
+    { title: "Finds the light", text: "Walks end where the sun goes down.", visual: photo("mars", <span className="absolute inset-x-0 bottom-3 flex justify-center text-foreground">{pill(<CloudSun className="size-3" />, "19:42")}</span>) },
+    { title: "Leaves a pin", text: "So your friends hear it where you stood.", visual: photo("tunnel", <span className="absolute inset-0 grid place-items-center text-foreground">{pill(<MapPin className="size-3" />, "Harbour tunnel")}</span>) },
   ] },
 ]
 

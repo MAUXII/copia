@@ -46,16 +46,16 @@
       "license": "Lummi License (free, credit appreciated)"
     },
     {
-      "file": "staircase.webp",
-      "author": "cayetanogros",
-      "source": "https://www.lummi.ai/photo/monochromatic-staircase-in-light-and-shadow-ytmfu",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "7GF2CRqOcdOegmvEXjC9KTOAZPh.jpg",
+      "author": "Blade Runner 2049 (2017)",
+      "source": "https://www.themoviedb.org/movie/335984",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "lake-braies.webp",
-      "author": "Pietro De Grandi",
-      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
-      "license": "Unsplash License"
+      "file": "foFq1RZWQIgFuCQ0nyYccywjFyX.jpg",
+      "author": "Portrait of a Lady on Fire (2019)",
+      "source": "https://www.themoviedb.org/movie/531428",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

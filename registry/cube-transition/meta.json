@@ -22,16 +22,22 @@
   "credits": [],
   "assets": [
     {
-      "file": "coastal-ruins.webp",
-      "author": "mariana",
-      "source": "https://www.lummi.ai/photo/ancient-coastal-ruins-at-sunset-xvyJ1",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "foFq1RZWQIgFuCQ0nyYccywjFyX.jpg",
+      "author": "Portrait of a Lady on Fire (2019)",
+      "source": "https://www.themoviedb.org/movie/531428",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "aconcagua-camp.webp",
-      "author": "Slava Auchynnikau",
-      "source": "https://unsplash.com/photos/a-group-of-tents-sitting-on-top-of-a-mountain-6-XmefpXK3k",
-      "license": "Unsplash License"
+      "file": "xFlBpDX3LKWfw02ThAqmtZviNDr.jpg",
+      "author": "Perfect Days (2023)",
+      "source": "https://www.themoviedb.org/movie/976893",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
+    },
+    {
+      "file": "5iWrolOVQiHOffNStEmPQf6cGfe.jpg",
+      "author": "Blade Runner 2049 (2017)",
+      "source": "https://www.themoviedb.org/movie/335984",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

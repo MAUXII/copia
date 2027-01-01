@@ -21,64 +21,64 @@
   },
   "assets": [
     {
-      "file": "orange-dune.webp",
-      "author": "Mariana Pedroza",
-      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "uUVQCwBsWdQDMssXv1TRvYKnXgS.jpg",
+      "author": "Dune Part Two (2024)",
+      "source": "https://www.themoviedb.org/movie/693134",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "green-cow.webp",
-      "author": "imaginary",
-      "source": "https://www.lummi.ai/photo/iridescent-cow-in-surreal-landscape-6pt5s",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "foFq1RZWQIgFuCQ0nyYccywjFyX.jpg",
+      "author": "Portrait of a Lady on Fire (2019)",
+      "source": "https://www.themoviedb.org/movie/531428",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "red-silhouette.webp",
-      "author": "kubadesign",
-      "source": "https://www.lummi.ai/photo/dramatic-silhouette-portrait-zqaqg",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "9XdfaXHL22kE7XjCxEiqqdp8kmF.jpg",
+      "author": "Portrait of a Lady on Fire (2019)",
+      "source": "https://www.themoviedb.org/movie/531428",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "red-umbrella.webp",
-      "author": "Pablo Stanley",
-      "source": "https://www.lummi.ai/photo/solitude-at-the-beach-r4cwn",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "ulPs1hyDtE22lkDvFk5yUT6EWIW.jpg",
+      "author": "Portrait of a Lady on Fire (2019)",
+      "source": "https://www.themoviedb.org/movie/531428",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "monochromatic-staircase.webp",
-      "author": "cayetanogros",
-      "source": "https://www.lummi.ai/photo/monochromatic-staircase-in-light-and-shadow-ytmfu",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "unuHl404IDqMocrE3PPqqgC8XN3.jpg",
+      "author": "Portrait of a Lady on Fire (2019)",
+      "source": "https://www.themoviedb.org/movie/531428",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "two-palms.webp",
-      "author": "mariana",
-      "source": "https://www.lummi.ai/photo/three-palm-trees-in-a-row-with-an-ocean-in-the-backgr-77df30a0-8fe8-4fc1-9d76-2624cc07967d-Y7wHe",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "1wT3hf8eC7wGrb9M1SF9AypRaMW.jpg",
+      "author": "Paris, Texas (1984)",
+      "source": "https://www.themoviedb.org/movie/655",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "floating-cloud.webp",
-      "author": "Ricardo Matos",
-      "source": "https://www.lummi.ai/photo/surreal-floating-landscape-5h1ml",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "xFlBpDX3LKWfw02ThAqmtZviNDr.jpg",
+      "author": "Perfect Days (2023)",
+      "source": "https://www.themoviedb.org/movie/976893",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "minimalist-geometric-composition.webp",
-      "author": "viridianagdz",
-      "source": "https://www.lummi.ai/photo/minimalist-geometric-composition-SBDGZ",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "hTauRLAveZV0q9CtIKOgKVhRS0V.jpg",
+      "author": "Perfect Days (2023)",
+      "source": "https://www.themoviedb.org/movie/976893",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "bright-door.webp",
-      "author": "Kuba",
-      "source": "https://www.lummi.ai/photo/pastoral-monolith-scene-mfds6",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "8xuLnoLM8zJ5BgUjMPQ81Wi4u6k.jpg",
+      "author": "Perfect Days (2023)",
+      "source": "https://www.themoviedb.org/movie/976893",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "coastal-ruins.webp",
-      "author": "mariana",
-      "source": "https://www.lummi.ai/photo/ancient-coastal-ruins-at-sunset-xvyJ1",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "sl9kwxR8z8IMMJ8EjI55aamPajR.jpg",
+      "author": "La La Land (2016)",
+      "source": "https://www.themoviedb.org/movie/313369",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

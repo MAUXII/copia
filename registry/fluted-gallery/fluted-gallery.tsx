@@ -5,6 +5,22 @@ import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type 
 import { useAnimationFrame, useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 
+/** Loads a picture whose pixels can be read. A plain <img> may have cached a copy without the CORS header, so a failure asks the server once more. */
+function loadReadable(img: HTMLImageElement, src: string) {
+  const { onerror } = img
+  img.crossOrigin = "anonymous"
+  img.onerror = () => {
+    img.onerror = onerror
+    fetch(src, { cache: "reload" })
+      .then((answer) => (answer.ok ? answer.blob() : Promise.reject()))
+      .then((blob) => {
+        img.src = URL.createObjectURL(blob)
+      })
+      .catch(() => onerror?.call(img, "error"))
+  }
+  img.src = src
+}
+
 export type FlutedGalleryImage = {
   /** Same origin, or served with CORS headers. Without them the glass still bends the photo, but has no colour split. */
   src: string
@@ -144,7 +160,6 @@ export function FlutedGallery({
       const photo: Photo = { src, image: null, data: null }
       const load = (cors: boolean) => {
         const img = new Image()
-        if (cors) img.crossOrigin = "anonymous"
         img.onload = () => {
           if (!alive) return
           const buffer = document.createElement("canvas")
@@ -165,7 +180,8 @@ export function FlutedGallery({
         }
         // No CORS headers: load it anyway, for drawing only.
         img.onerror = () => alive && cors && load(false)
-        img.src = src
+        if (cors) loadReadable(img, src)
+        else img.src = src
       }
       load(true)
       return photo

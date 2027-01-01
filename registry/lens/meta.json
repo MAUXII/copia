@@ -22,10 +22,10 @@
   },
   "assets": [
     {
-      "file": "aconcagua-camp.webp",
-      "author": "Slava Auchynnikau",
-      "source": "https://unsplash.com/photos/a-group-of-tents-sitting-on-top-of-a-mountain-6-XmefpXK3k",
-      "license": "Unsplash License"
+      "file": "9V3jPJyACY1AI1sYvRIwdq8fLNO.jpg",
+      "author": "Blade Runner 2049 (2017)",
+      "source": "https://www.themoviedb.org/movie/335984",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

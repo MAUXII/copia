@@ -56,8 +56,8 @@ export default function Demo({
         <ClipTrimmer
           {...props}
           ref={clip}
-          src="/demo/clip-trimmer/golden-lake.webp"
-          alt="An autumn lake below snowy mountains at sunset"
+          src="https://image.tmdb.org/t/p/w1280/9V3jPJyACY1AI1sYvRIwdq8fLNO.jpg"
+          alt="A man and his car in a city of orange dust"
           playheadColor={playheadColor?.toLowerCase() === PLAYHEAD ? undefined : playheadColor}
         />
       </div>

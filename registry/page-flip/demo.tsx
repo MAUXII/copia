@@ -3,14 +3,22 @@
 import { useEffect, useRef } from "react"
 import { PageFlip, type PageFlipHandle, type PageFlipProps } from "./page-flip"
 
+/** Film stills without text, from TMDB. The films are in meta.json → assets. */
+const STILLS: Record<string, string> = {
+  boat: "/iTyh3hqTUjiRqQo8Uz1w1KtQti9.jpg",
+  grass: "/ulPs1hyDtE22lkDvFk5yUT6EWIW.jpg",
+  cave: "/unuHl404IDqMocrE3PPqqgC8XN3.jpg",
+}
+const still = (name: string) => `https://image.tmdb.org/t/p/w1280${STILLS[name]}`
+
 const PAGES = [
-  { file: "lake-braies", place: "Lago di Braies" },
-  { file: "desert-bloom", place: "After the rain" },
-  { file: "sea-of-clouds", place: "Above the clouds" },
+  { file: "cave", place: "The cave at low tide" },
+  { file: "grass", place: "After the rain" },
+  { file: "boat", place: "The edge of the sea" },
 ].map(({ file, place }) => (
   <div key={file} className="relative size-full">
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src={`/demo/page-flip/${file}.webp`} alt="" draggable={false} className="size-full object-cover" />
+    <img src={still(file)} alt="" draggable={false} className="size-full object-cover" />
     <span className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-black/45 to-transparent" />
     <p className="absolute bottom-5 left-6 text-[22px] leading-none font-semibold tracking-[-0.02em] text-white">{place}</p>
   </div>

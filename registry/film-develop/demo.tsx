@@ -4,9 +4,9 @@ import { useEffect, useState } from "react"
 import { FilmDevelop, type FilmDevelopProps } from "./film-develop"
 
 const rolls = [
-  { src: "/demo/film-develop/lake-braies.webp", name: "lake-morning.jpg", size: "2.6 MB" },
-  { src: "/demo/film-develop/kyoto.webp", name: "kyoto-gates.jpg", size: "3.1 MB" },
-  { src: "/demo/film-develop/coast-road.webp", name: "coast-road.jpg", size: "1.9 MB" },
+  { src: "https://image.tmdb.org/t/p/w1280/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg?film-develop", name: "green-dress.jpg", size: "2.6 MB" },
+  { src: "https://image.tmdb.org/t/p/w1280/sl9kwxR8z8IMMJ8EjI55aamPajR.jpg?film-develop", name: "city-lights.jpg", size: "3.1 MB" },
+  { src: "https://image.tmdb.org/t/p/w1280/1wT3hf8eC7wGrb9M1SF9AypRaMW.jpg?film-develop", name: "red-cap.jpg", size: "1.9 MB" },
 ]
 
 export default function FilmDevelopDemo(props: Partial<FilmDevelopProps>) {

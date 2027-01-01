@@ -6,6 +6,22 @@ import { animate, AnimatePresence, motion, useReducedMotion } from "motion/react
 import { type ReactNode, useEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 
+/** Loads a picture whose pixels can be read. A plain <img> may have cached a copy without the CORS header, so a failure asks the server once more. */
+function loadReadable(img: HTMLImageElement, src: string) {
+  const { onerror } = img
+  img.crossOrigin = "anonymous"
+  img.onerror = () => {
+    img.onerror = onerror
+    fetch(src, { cache: "reload" })
+      .then((answer) => (answer.ok ? answer.blob() : Promise.reject()))
+      .then((blob) => {
+        img.src = URL.createObjectURL(blob)
+      })
+      .catch(() => onerror?.call(img, "error"))
+  }
+  img.src = src
+}
+
 export type Cover = { id: string; src: string; alt: string }
 
 export type CoverTintProps = {
@@ -35,9 +51,10 @@ function Wash({ src, from, strength, onDone }: { src: string; from: { x: number;
     let run: { stop: () => void } | undefined
     let on = true
     const img = new Image()
-    img.crossOrigin = "anonymous"
-    img.src = src
-    void img.decode().catch(() => {}).then(() => {
+    void new Promise((done) => {
+      img.onload = img.onerror = done
+      loadReadable(img, src)
+    }).then(() => {
       const pen = sheet.current?.getContext("2d")
       if (!on || !pen || !layer.current) return
       if (img.naturalWidth) {

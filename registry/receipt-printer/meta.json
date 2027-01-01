@@ -29,34 +29,34 @@
   ],
   "assets": [
     {
-      "file": "fiery-profile.webp",
-      "author": "ibis_design",
-      "source": "https://www.lummi.ai/photo/fiery-profile-portrait-fatsu",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "iTyh3hqTUjiRqQo8Uz1w1KtQti9.jpg",
+      "author": "Arrival (2016)",
+      "source": "https://www.themoviedb.org/movie/329865",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "fuji.webp",
-      "author": "JJ Ying",
-      "source": "https://unsplash.com/photos/mt-fuji-japan-9Qwbfa_RM94",
-      "license": "Unsplash License"
+      "file": "moTOuNKnM2phZCYPF49Y1Hb7WJj.jpg",
+      "author": "Paris, Texas (1984)",
+      "source": "https://www.themoviedb.org/movie/655",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "close-up-eye.webp",
-      "author": "rena",
-      "source": "https://www.lummi.ai/photo/close-up-eye-portrait-axhc4",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "1wT3hf8eC7wGrb9M1SF9AypRaMW.jpg",
+      "author": "Paris, Texas (1984)",
+      "source": "https://www.themoviedb.org/movie/655",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "blurred-monochrome-portrait.webp",
-      "author": "rena",
-      "source": "https://www.lummi.ai/photo/blurred-monochrome-portrait-noadq",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "8xlq21ppNksi2qkH9zYg6go1pDt.jpg",
+      "author": "Midsommar (2019)",
+      "source": "https://www.themoviedb.org/movie/530385",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "kyoto.webp",
-      "author": "Lin Mei",
-      "source": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc",
-      "license": "Unsplash License"
+      "file": "kCEXA22ASuq7Y29jnngyaisyA0X.jpg",
+      "author": "2001 A Space Odyssey (1968)",
+      "source": "https://www.themoviedb.org/movie/62",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

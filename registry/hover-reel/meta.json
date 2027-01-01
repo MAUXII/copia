@@ -28,34 +28,34 @@
   ],
   "assets": [
     {
-      "file": "modern-building-corner.webp",
-      "author": "mikiwa",
-      "source": "https://www.lummi.ai/photo/modern-building-corner-dr5dz",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg",
+      "author": "Dune (2021)",
+      "source": "https://www.themoviedb.org/movie/438631",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "abstract-toroidal-form.webp",
-      "author": "ricardomatos",
-      "source": "https://www.lummi.ai/photo/abstract-toroidal-form-wb7ko",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "eXdZ37PSZCL0GpllxeiI3AO6jG.jpg",
+      "author": "2001 A Space Odyssey (1968)",
+      "source": "https://www.themoviedb.org/movie/62",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "minimalist-geometric-composition.webp",
-      "author": "viridianagdz",
-      "source": "https://www.lummi.ai/photo/minimalist-geometric-composition-SBDGZ",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "7GF2CRqOcdOegmvEXjC9KTOAZPh.jpg",
+      "author": "Blade Runner 2049 (2017)",
+      "source": "https://www.themoviedb.org/movie/335984",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "monochromatic-staircase.webp",
-      "author": "cayetanogros",
-      "source": "https://www.lummi.ai/photo/monochromatic-staircase-in-light-and-shadow-ytmfu",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "kigFtODI9H1j6hSnZsNNcpu9TDU.jpg",
+      "author": "Her (2013)",
+      "source": "https://www.themoviedb.org/movie/152601",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "modern-workspace-setup.webp",
-      "author": "ui.jaymez",
-      "source": "https://www.lummi.ai/photo/modern-workspace-setup-ldidg",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "bVjDuKsJsz7wy81I9HwTyEBOyln.jpg",
+      "author": "TRON Legacy (2010)",
+      "source": "https://www.themoviedb.org/movie/20526",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [],

@@ -5,6 +5,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, Lock, Mail } from "lucide-reac
 import { CopyButton } from "@/components/site/copy-button"
 import { OriginalBadge } from "@/components/site/original/original-badge"
 import { LockedCode, LockedInstall, LockedPrompt, UnlockProvider } from "@/components/site/original/unlock"
+import { TmdbCredit } from "@/components/site/tmdb-credit"
 import { PropsTable } from "@/components/site/props-table"
 import { CodeBlock } from "@/components/site/viewer/code-block"
 import { ComponentViewer } from "@/components/site/viewer/component-viewer"
@@ -81,6 +82,9 @@ export default async function ComponentPage({ params }: Params) {
   const meta = getPiece(slug)
   if (!meta || (!meta.original && !demos[slug])) notFound()
   const { original } = meta
+  const isStill = (asset: { source: string }) => asset.source.startsWith("https://www.themoviedb.org/")
+  const stills = (meta.assets ?? []).filter(isStill)
+  const images = (meta.assets ?? []).filter((asset) => !isStill(asset))
 
   const all = getLibrary()
   const index = all.findIndex((m) => m.slug === slug)
@@ -194,10 +198,10 @@ export default async function ComponentPage({ params }: Params) {
           </Link>
           .
         </p>
-        {meta.assets && meta.assets.length > 0 && (
+        {images.length > 0 && (
           <p className="mt-2 text-sm text-neutral-500">
             Demo images by{" "}
-            {[...new Map(meta.assets.map((a) => [a.author, a])).values()].map((asset, i, list) => (
+            {[...new Map(images.map((a) => [a.author, a])).values()].map((asset, i, list) => (
               <span key={asset.author}>
                 <a href={asset.source} target="_blank" rel="noreferrer" className="underline-offset-4 hover:text-white hover:underline">
                   {asset.author}
@@ -208,6 +212,8 @@ export default async function ComponentPage({ params }: Params) {
             .
           </p>
         )}
+        {stills.length > 0 && <TmdbCredit films={stills} />}
+        {stills.length > 0 && <link rel="preconnect" href="https://image.tmdb.org" />}
         {meta.skill && (
           <p className="mt-2 text-sm text-neutral-400">
             The original has its own agent skill,{" "}

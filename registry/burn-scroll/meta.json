@@ -29,10 +29,10 @@
   ],
   "assets": [
     {
-      "file": "dune-walker.webp",
-      "author": "Mariana Pedroza",
-      "source": "https://www.lummi.ai/photo/contemplation-in-the-desert-oORhc",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "85HTanlbuRqW4Zf1tFV3aHouTOW.jpg",
+      "author": "The Martian (2015)",
+      "source": "https://www.themoviedb.org/movie/286217",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [],

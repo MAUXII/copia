@@ -22,10 +22,10 @@
   },
   "assets": [
     {
-      "file": "lake-braies.webp",
-      "author": "Pietro De Grandi",
-      "source": "https://unsplash.com/photos/T7K4aEPoGGk",
-      "license": "Unsplash License"
+      "file": "pF5EZm87Cn5ltuQKeh6qRZ2IWbo.jpg",
+      "author": "Her (2013)",
+      "source": "https://www.themoviedb.org/movie/152601",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [],

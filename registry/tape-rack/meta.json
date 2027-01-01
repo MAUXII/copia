@@ -21,34 +21,34 @@
   },
   "assets": [
     {
-      "file": "pop-portrait.webp",
-      "author": "ms.designs.0711",
-      "source": "https://www.lummi.ai/photo/retro-pop-art-portrait-1a2by",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "tPy2KCum5rJjoDxJlp0hpT3MB2N.jpg",
+      "author": "Interstellar (2014)",
+      "source": "https://www.themoviedb.org/movie/157336",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "noir-portrait.webp",
-      "author": "schwartzs2001",
-      "source": "https://www.lummi.ai/photo/vintage-hollywood-portrait-3yj3n",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "foFq1RZWQIgFuCQ0nyYccywjFyX.jpg",
+      "author": "Portrait of a Lady on Fire (2019)",
+      "source": "https://www.themoviedb.org/movie/531428",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "coast-road.webp",
-      "author": "cayetanogros",
-      "source": "https://www.lummi.ai/photo/coastal-sunset-road-qybum",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "sl9kwxR8z8IMMJ8EjI55aamPajR.jpg",
+      "author": "La La Land (2016)",
+      "source": "https://www.themoviedb.org/movie/313369",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "red-silhouette.webp",
-      "author": "kubadesign",
-      "source": "https://www.lummi.ai/photo/dramatic-silhouette-portrait-zqaqg",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "lInQVVbPjKFGX7GDcxNMXALy2Y4.jpg",
+      "author": "Fallen Angels (1995)",
+      "source": "https://www.themoviedb.org/movie/11220",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     },
     {
-      "file": "two-palms.webp",
-      "author": "mariana",
-      "source": "https://www.lummi.ai/photo/three-palm-trees-in-a-row-with-an-ocean-in-the-backgr-77df30a0-8fe8-4fc1-9d76-2624cc07967d-Y7wHe",
-      "license": "Lummi License (free, credit appreciated)"
+      "file": "gx3Iat10dc39XbDwbmdfKPsow3U.jpg",
+      "author": "In the Mood for Love (2000)",
+      "source": "https://www.themoviedb.org/movie/843",
+      "license": "Copyright of the film's owners. Served by TMDB, for demonstration only."
     }
   ],
   "dependencies": [

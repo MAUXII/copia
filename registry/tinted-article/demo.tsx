@@ -4,11 +4,20 @@
 import { useEffect, useRef } from "react"
 import { TintedArticle, type TintedArticleProps } from "./tinted-article"
 
+/** Film stills without text, from TMDB. The films are in meta.json → assets. */
+const STILLS: Record<string, string> = {
+  ridge: "/lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg",
+  launch: "/jHv81BZkKBhgkG1wNbUbMNvSEte.jpg",
+  coast: "/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg",
+  rails: "/1wT3hf8eC7wGrb9M1SF9AypRaMW.jpg",
+}
+const still = (name: string) => `https://image.tmdb.org/t/p/w1280${STILLS[name]}?tinted-article`
+
 const parts = [
-  { photo: "orange-dune", alt: "A dune in orange light", title: "Before the heat", text: "You start walking in the dark, because sand forgets the sun quickly. By six the ridge is a clean line, and one side of it is already warm. Nobody talks. There is a lot to hear." },
-  { photo: "lake-braies", alt: "A green lake between mountains", title: "Water keeps the cold", text: "The lake is green for a simple reason: fine dust from the rock stays in it and sends the light back. Put a hand in and you believe the mountain. The boats go out at nine." },
-  { photo: "red-umbrella", alt: "A red umbrella on a beach", title: "One red thing", text: "A beach out of season has few colours, so the eye goes to any that is left. Somebody opened an umbrella and sat down behind it. From the road it was the whole view." },
-  { photo: "northern-lights", alt: "Northern lights over snow", title: "The late show", text: "They said to wait until eleven. At ten past one the sky moved, first like smoke, then like a curtain that somebody pulls. The snow took the colour too, and so did our faces." },
+  { photo: "ridge", alt: "A figure on the ridge of an orange dune", title: "Before the heat", text: "You start walking in the dark, because sand forgets the sun quickly. By six the ridge is a clean line, and one side of it is already warm. Nobody talks. There is a lot to hear." },
+  { photo: "coast", alt: "A woman in a green dress by the sea", title: "Water keeps the cold", text: "The sea is green for a simple reason: the sand under it is pale and sends the light back. Put a hand in and you believe the north. The tide turns at nine." },
+  { photo: "rails", alt: "A man in a red cap on a railway line", title: "One red thing", text: "The desert has few colours, so the eye goes to any that is left. Somebody walked down the old line in a red cap. From the road he was the whole view." },
+  { photo: "launch", alt: "A column of light over a farm at night", title: "The late show", text: "They said to wait until eleven. At ten past one the field lit up, first like smoke, then like a curtain that somebody pulls. The road took the colour too, and so did our faces." },
 ]
 
 export default function TintedArticleDemo(props: Partial<TintedArticleProps>) {
@@ -49,7 +58,7 @@ export default function TintedArticleDemo(props: Partial<TintedArticleProps>) {
               <section key={part.photo} className="mt-10">
                 <h2 className="mb-2 text-[15px] font-semibold" style={{ color: "var(--tint)" }}>{part.title}</h2>
                 <p className="text-[16px] leading-7">{part.text}</p>
-                <img src={`/demo/tinted-article/${part.photo}.webp`} alt={part.alt} className="mt-6 aspect-[3/2] w-full rounded-xl object-cover" />
+                <img crossOrigin="anonymous" src={still(part.photo)} alt={part.alt} className="mt-6 aspect-[3/2] w-full rounded-xl object-cover" />
               </section>
             ))}
           </article>

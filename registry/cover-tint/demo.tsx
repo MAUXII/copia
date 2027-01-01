@@ -5,10 +5,10 @@ import { useEffect, useRef, useState } from "react"
 import { CoverTint, type CoverTintProps } from "./cover-tint"
 
 const covers = [
-  { id: "orange-dune", alt: "Dune", src: "/demo/cover-tint/orange-dune.webp" },
-  { id: "northern-lights", alt: "Northern lights", src: "/demo/cover-tint/northern-lights.webp" },
-  { id: "red-umbrella", alt: "Red umbrella", src: "/demo/cover-tint/red-umbrella.webp" },
-  { id: "artistic-orchid", alt: "Orchid", src: "/demo/cover-tint/artistic-orchid.webp" },
+  { id: "ridge", alt: "A figure on a dune", src: "https://image.tmdb.org/t/p/w1280/lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg?cover-tint" },
+  { id: "tunnel", alt: "A motorbike in a tunnel", src: "https://image.tmdb.org/t/p/w1280/lInQVVbPjKFGX7GDcxNMXALy2Y4.jpg?cover-tint" },
+  { id: "pink", alt: "A woman in a pink room", src: "https://image.tmdb.org/t/p/w1280/moTOuNKnM2phZCYPF49Y1Hb7WJj.jpg?cover-tint" },
+  { id: "hills", alt: "A couple over the city", src: "https://image.tmdb.org/t/p/w1280/sl9kwxR8z8IMMJ8EjI55aamPajR.jpg?cover-tint" },
 ]
 const rows = [
   { icon: <CalendarDays />, name: "Starts", value: "Fri 7 Nov, 19:00" },
