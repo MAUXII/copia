@@ -6,8 +6,9 @@ import type { Piece } from "@/lib/library"
 import { PREVIEW_THEMES } from "@/lib/previews"
 import { cn } from "@/lib/utils"
 import { OriginalBadge } from "./original/original-badge"
+import { PreviewName } from "./preview-name"
 
-/** Only the video, with no frame, name or credit; those are on the page it opens. A paid piece says so in the corner. */
+/** Only the video, with no frame or credit; those are on the page it opens. The name shows on hover. A paid piece says so in the corner. */
 export function ComponentCard({ meta }: { meta: Piece }) {
   // One take per theme; CSS shows the one that matches the page and only that one plays.
   const videos = useRef<(HTMLVideoElement | null)[]>([])
@@ -64,6 +65,7 @@ export function ComponentCard({ meta }: { meta: Piece }) {
             />
           </div>
         ))}
+        <PreviewName name={meta.name} />
         {meta.original && (
           <span className="absolute top-4 left-4 flex">
             <OriginalBadge />

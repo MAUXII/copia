@@ -61,6 +61,13 @@ describe("sortComponents", () => {
 })
 
 describe("ComponentCard", () => {
+  it("shows the name over the preview, and lets only the link say it", () => {
+    const { container } = render(<ComponentCard meta={base} />)
+    const name = [...container.querySelectorAll("span")].find((el) => el.children.length === 0 && el.textContent === "Magnetic Button")!
+    expect(name.closest("[aria-hidden]")).not.toBeNull()
+    expect(container.querySelector("a")!.getAttribute("aria-label")).toBe("Magnetic Button")
+  })
+
   it("renders a muted inline looping video over its lazy webp picture", () => {
     const { container } = render(<ComponentCard meta={base} />)
     const video = container.querySelector("video")!
